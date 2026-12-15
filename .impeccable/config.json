@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-12T00:13:12.489Z",
+        "reason": "Claude: DESIGN.md names Geist as the app's only face; the user kept the design system (Geist, Ink/Lemon/Paper) in the scoping round"
+      },
+      {
+        "rule": "overused-font",
+        "value": "roboto",
+        "createdAt": "2026-12-12T00:13:12.516Z",
+        "reason": "Claude: Roboto appears only in the Android system status-bar chrome of redesign mockups, not app UI"
+      }
+    ]
+  }
+}

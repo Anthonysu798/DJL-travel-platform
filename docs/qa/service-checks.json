@@ -1,0 +1,108 @@
+{
+  "build": {
+    "build": "mock-0be8c374b0c8aec4",
+    "api": "f751881183d428da",
+    "web": "efb1164d29e5b6b8",
+    "staff": "5e270bca0ea48291",
+    "mobile": "25407f9d944bcfcc",
+    "contracts": "ee002f3c8c450387"
+  },
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "timeUTC": "2026-12-04T09:05:52+00:00",
+  "fixture": "Synthetic roles, flights, hotels, separate disposable PostgreSQL databases; fixed clocks inside suites.",
+  "executor": "integration lead rerunning owner and independent reviewer suites",
+  "runs": [
+    {
+      "suite": "tracker",
+      "command": "python3 infra/local/validate-tracker.py",
+      "startedUTC": "2026-12-04T09:05:52+00:00",
+      "result": "pass",
+      "expected": "All task IDs, criteria, gates and dependencies resolve without cycles.",
+      "actual": "Command returned 0"
+    },
+    {
+      "suite": "palette",
+      "command": "python3 packages/design-tokens/verify.py",
+      "startedUTC": "2026-12-04T09:05:52+00:00",
+      "result": "pass",
+      "expected": "All three clients use the shared palette; text contrast at least 4.5:1 and focus contrast at least 3:1.",
+      "actual": "Command returned 0"
+    },
+    {
+      "suite": "drift",
+      "command": "python3 packages/contracts/generate.py --check",
+      "startedUTC": "2026-12-04T09:05:53+00:00",
+      "result": "pass",
+      "expected": "Checked-in bindings match the published OpenAPI contract.",
+      "actual": "Command returned 0"
+    },
+    {
+      "suite": "typescript",
+      "command": "apps/web/node_modules/.bin/tsc --strict --target es2022 --moduleResolution bundler --module esnext --skipLibCheck --noEmit packages/contracts/generated/client.ts",
+      "startedUTC": "2026-12-04T09:05:53+00:00",
+      "result": "pass",
+      "expected": "Generated TypeScript compiles in strict mode.",
+      "actual": "Command returned 0"
+    },
+    {
+      "suite": "dart",
+      "command": "dart analyze packages/contracts/generated/dart",
+      "startedUTC": "2026-12-04T09:05:53+00:00",
+      "result": "pass",
+      "expected": "Generated Dart models and transport analyze cleanly.",
+      "actual": "Command returned 0; no issues found"
+    },
+    {
+      "suite": "providers",
+      "command": "npm --prefix services/api test",
+      "startedUTC": "2026-12-04T09:05:54+00:00",
+      "result": "pass",
+      "expected": "Mock catalog, split collection, local flight times, return availability and payment token contract.",
+      "actual": "Command returned 0; tests 5, pass 5, fail 0"
+    },
+    {
+      "suite": "bookings-and-recovery",
+      "command": "python3 tests/integration/run-backend-local.py",
+      "startedUTC": "2026-12-04T09:05:54+00:00",
+      "result": "pass",
+      "expected": "Real PostgreSQL booking and money invariants plus encrypted recovery, journal replay, retention holds and audit sink recovery.",
+      "actual": "Command returned 0; tests 10, pass 10, fail 0",
+      "restoration": {
+        "code": "ISOLATED_RESTORE_VERIFIED",
+        "ready": true,
+        "recoveryMs": 267,
+        "snapshotToReplayMs": 352,
+        "missingBookings": 0,
+        "unappliedApprovals": 0,
+        "replayedAudit": 1,
+        "replayedInbox": 1,
+        "erasureEntries": 1,
+        "reconciliationDrift": 0,
+        "unavailableKeys": 0,
+        "syntheticSnapshotToLatestReplayedMs": 3000,
+        "legalHoldAndExpiry": true,
+        "auditDeliveryAfterOutage": 3,
+        "revocationPreserved": true,
+        "sessionsInvalidated": true,
+        "tamperedBackupRejected": true,
+        "monitorSignalsVerified": 9
+      }
+    },
+    {
+      "suite": "security",
+      "command": "python3 tests/security/run-local.py",
+      "startedUTC": "2026-12-04T09:05:57+00:00",
+      "result": "pass",
+      "expected": "WebAuthn, permissions, scope, approval, encryption, audit and risk-state assertions.",
+      "actual": "Command returned 0; tests 8, pass 8, fail 0"
+    },
+    {
+      "suite": "independent-http",
+      "command": "python3 tests/reviewer/run-local.py",
+      "startedUTC": "2026-12-04T09:06:00+00:00",
+      "result": "pass",
+      "expected": "Independent API role, visibility, binding and canary assertions on a new reviewer database.",
+      "actual": "Command returned 0; tests 5, pass 5, fail 0"
+    }
+  ]
+}

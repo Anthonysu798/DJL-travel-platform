@@ -1,0 +1,36 @@
+{
+  "buildIdentifier": "mock-961ee296a04a26f1 (API) + DJL Travel 0.1.0 Debug, proxy variant (only DJL_API_URL differs from the main build; hashes in environment.appBinary)",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300 serving build mock-961ee296a04a26f1 after the QA rebuild; PostgreSQL 55439) with deterministic mock travel and payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning; runs 2026-12-09T13:38Z-13:57Z (Wed Dec 9 2026 08:38-08:57 Toronto). Host and simulator time zone America/Toronto, locale en_CA. Stack shared with other packages (the Android native agent and suites) at the same time, so api.log contains their traffic too.",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator, iOS 26.5 (Xcode 27.0, 27A266a)",
+    "api": "http://127.0.0.1:4391, a local test proxy (<scratch>/proxy/delay_proxy.py, copy in the evidence folder) that forwards every request to the live API http://127.0.0.1:4300 unchanged except GET /v1/hotels|/v1/cars|/v1/flights with refundable=true, which it delayed 8 s or answered 503 UPSTREAM_UNAVAILABLE on demand",
+    "appBinary": "Runner.app Debug arm64-simulator built from a scratch mirror of apps/mobile (lib/, ios/Runner, pbxproj, pubspec.lock identical to the repo) with --dart-define=DJL_API_URL=http://127.0.0.1:4391; sha256 Runner 34d4033a54af5d374717b8948e2cfd2894abb04424ec66123ea84d09bbb20a0e, App.framework/App 683c39740eea4ba44c978d452f1f94d7097b8f15a5c1c4a4988faad802e93f0b, kernel_blob.bin bce41c87e965a917e3c26680f05abe46d8cfc1aca5b8c38a37462c84d82a7281",
+    "build": "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4391 in the mirror (fat-binary check exit 1), then xcodebuild Debug iphonesimulator ARCHS=arm64 ONLY_ACTIVE_ARCH=YES -derivedDataPath <scratch>/dd-debug-proxy (BUILD SUCCEEDED ~13:53Z); installed over the main build for this run only and the main build reinstalled afterwards (13:57Z)"
+  },
+  "surface": "Native Flutter iOS app driven through the iOS Simulator tool (tap/swipe/text/screenshot); evidence PNGs from xcrun simctl io screenshot",
+  "roleAlias": "traveler-ios (fresh synthetic account native-ios-<hex>@example.invalid created by in-app Account > Create account at ~13:39Z; iOS 'Use Strong Password' and 'Save Password' prompts declined; credentials only in wave2ij/ios/credentials.local.json, mode 600)",
+  "criterion": "PM decision 30 (a) and (b) on cars, native iOS (cars_page.dart was the last page changed for decision 30)",
+  "journey": "Cars: 'Free cancellation only' with an 8 s server delay, then with an injected 503, then Retry",
+  "steps": [
+    "Cars YYZ Fri Jan 8 10:00 - Mon Jan 11 10:00 2027, driver 25-69 -> '13 cars' (01)",
+    "Proxy mode delay:8; tap 'Free cancellation only' (13:55:51Z) -> screenshot during the request (02); after the answer (03)",
+    "Proxy mode pass; tap the chip off -> '13 cars'",
+    "Proxy mode fail; tap 'Free cancellation only' (~13:56:16Z) -> 503 (04)",
+    "Proxy mode pass; tap 'Retry' (~13:56:24Z) -> (05)",
+    "Proxy log (06); rows measured at x=25 pt with <scratch>/rowy.py"
+  ],
+  "expected": "As for hotels: previous results and filters stay while updating; on a 5xx previous results stay, the chip reverts, an inline error with Retry appears near the count, Retry works; a brand-new search is not involved.",
+  "observed": "(a) During the delayed request: '13 cars' and the dimmed Kia Rio card stay, progress bar under the chips, 'Searching cars' disabled, chip shows selected (02); chip at 519-553 pt and first card at 577.3 pt in 01, 02, 03 (no movement); after the answer '11 cars' (03). (b) After the 503: '13 cars' and list kept, chip reverted to unselected, 'This action could not be completed. Try again.' with 'Retry' under the count (04); the chip row moved down to 625-659 pt while the notice shows. Retry -> '11 cars', notice gone, chip selected with a focus ring (05). Proxy log: one GET /v1/cars per action (06).",
+  "result": "pass",
+  "notes": "Same 106 pt shift of the filter row in the failure state as on hotels (cars_page.dart renders the failure notice above the filters).",
+  "sanitization": "No personal data in the images; proxy log has path, mode and status only.",
+  "evidence": [
+    "01-car-results-13-cars-chip-off.png",
+    "02-updating-previous-13-cars-kept-chip-same-row.png",
+    "03-settled-free-cancellation-only.png",
+    "04-503-previous-13-cars-kept-chip-reverted-inline-error-retry.png",
+    "05-retry-11-cars-chip-selected-focus-ring.png",
+    "06-proxy-log.txt"
+  ]
+}

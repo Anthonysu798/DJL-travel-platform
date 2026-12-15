@@ -1,0 +1,523 @@
+/* Post-booking and footer surfaces share the trip journal palette. */
+:is(.journey-care, .voyage-start, .foot, .logbook) {
+  color: var(--voyage-ink);
+  --color-focus: var(--voyage-bronze);
+}
+:is(.journey-care, .voyage-start, .foot, .logbook) :is(h1, h2, h3, p) {
+  margin: 0;
+}
+:is(.journey-care, .voyage-start, .foot, .logbook) :is(h1, h2, h3) {
+  font-weight: 660;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+:is(.journey-care, .voyage-start, .foot, .logbook) a {
+  text-decoration: none;
+}
+:is(.journey-care, .voyage-start, .foot, .logbook) :is(a, button, summary):focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+}
+:is(.journey-care, .voyage-start, .foot, .logbook) :is(a, button, summary) {
+  transition:
+    color 0.18s ease,
+    background 0.18s ease,
+    transform 0.2s var(--ease-out);
+  cursor: pointer;
+}
+.voyage-action,
+.voyage-text,
+.care-heading a,
+.foot-cta,
+.foot-up,
+.foot-col a,
+.foot-legal,
+.foot-base,
+.voyage-actions,
+.care-heading,
+.refund-path summary,
+.sample-terms summary {
+  display: flex;
+  align-items: center;
+}
+.voyage-actions {
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.voyage-action,
+.voyage-text,
+.foot-cta,
+.care-heading a {
+  width: fit-content;
+  gap: 10px;
+  font-size: 0.9375rem;
+  font-weight: 610;
+  line-height: 1.3;
+  min-height: 44px;
+}
+.voyage-action {
+  min-height: 50px;
+  padding: 12px 21px;
+  border-radius: 11px;
+  color: var(--voyage-paper);
+  background: var(--voyage-ink);
+  justify-content: center;
+}
+.voyage-action:hover {
+  background: var(--voyage-hover);
+}
+.voyage-action svg,
+.voyage-text svg,
+.care-heading a svg,
+.foot-cta svg {
+  flex: none;
+  transition: transform 180ms var(--ease-out);
+}
+.logbook .voyage-action svg,
+.cta-band .voyage-text svg {
+  color: var(--voyage-gold);
+}
+.logbook .voyage-text svg,
+.care-heading a svg,
+.foot-cta svg {
+  color: var(--voyage-bronze);
+}
+.voyage-action:hover svg {
+  transform: translateX(3px);
+}
+.voyage-text:hover svg,
+.care-heading a:hover svg:last-child,
+.foot-cta:hover svg {
+  transform: translate(2px, -2px);
+}
+.voyage-action:active,
+.foot-up:active {
+  transform: scale(0.97);
+}
+.journey-care {
+  margin-top: clamp(54px, 7vw, 102px);
+}
+.care-heading {
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+.care-heading h2 {
+  font-size: clamp(2.1rem, 3.6vw, 3.3rem);
+}
+.care-heading a,
+.foot-cta {
+  color: var(--voyage-ink);
+}
+.care-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 22px;
+}
+.care-pair article {
+  border-radius: 16px;
+  padding: clamp(24px, 3.5vw, 48px);
+}
+.care-pair h3 {
+  font-size: clamp(1.7rem, 2.6vw, 2.35rem);
+}
+.care-photo {
+  display: flex;
+  isolation: isolate;
+  position: relative;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 14px;
+  overflow: hidden;
+  background: var(--voyage-ink);
+  color: var(--voyage-paper);
+  --color-focus: var(--color-tint);
+}
+.care-photo img,
+.care-photo::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.care-photo img {
+  object-fit: cover;
+  z-index: -2;
+  outline: none;
+}
+.care-photo::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(0deg, rgb(14 12 9 / 0.94), rgb(14 12 9 / 0.68) 42%, transparent 92%);
+}
+.care-photo p,
+.boarding-copy p,
+.refund-path p {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.care-photo p {
+  max-width: 40ch;
+}
+.care-photo .voyage-action {
+  margin-top: 10px;
+}
+.cta-band .voyage-action {
+  background: var(--voyage-gold);
+  color: var(--voyage-ink);
+}
+.care-photo .voyage-action {
+  background: var(--voyage-paper);
+  color: var(--voyage-ink);
+}
+:is(.care-photo, .cta-band) .voyage-action:hover {
+  background: var(--journey-sun-hover);
+}
+.refund-guide {
+  background: var(--voyage-cream);
+  display: grid;
+  align-content: center;
+  gap: 24px;
+}
+.refund-path {
+  display: grid;
+  position: relative;
+}
+.refund-path::before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: 35px;
+  bottom: 35px;
+  border-left: 1px dashed var(--voyage-edge);
+}
+.refund-path details {
+  position: relative;
+}
+.refund-path summary {
+  gap: 17px;
+  font-size: 1.08rem;
+  line-height: 1.3;
+  font-weight: 610;
+  letter-spacing: -0.018em;
+  min-height: 76px;
+  list-style: none;
+}
+.refund-path summary::-webkit-details-marker,
+.sample-terms summary::-webkit-details-marker {
+  display: none;
+}
+.refund-path summary > span {
+  flex: none;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--voyage-paper);
+  color: var(--voyage-ink);
+  box-shadow: 0 0 0 5px var(--voyage-cream);
+}
+.refund-path details[open] summary > span {
+  color: var(--voyage-gold);
+  background: var(--voyage-ink);
+}
+.refund-path summary > svg,
+.sample-terms summary svg {
+  margin-left: auto;
+  flex: none;
+  transition: rotate 0.2s var(--ease-out);
+}
+.refund-path details[open] summary > svg,
+.sample-terms[open] summary svg {
+  rotate: 180deg;
+}
+.refund-path summary:hover {
+  color: var(--voyage-bronze);
+}
+.refund-path p {
+  padding: 0 24px 12px 62px;
+  font-size: 0.95rem;
+  max-width: 52ch;
+  color: var(--voyage-copy);
+}
+.refund-path details + details:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 62px;
+  border-top: 1px solid var(--voyage-sand);
+}
+.refund-path details:last-child[open] p {
+  background: var(--voyage-cream);
+}
+.sample-terms {
+  margin-top: 24px;
+  border-block-end: 1px solid var(--voyage-line);
+  padding-bottom: 16px;
+}
+.sample-terms summary {
+  min-height: 48px;
+  justify-content: space-between;
+  font-weight: 640;
+}
+.sample-terms dl {
+  max-width: 480px;
+}
+.sample-terms dl > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--voyage-line);
+}
+.voyage-start {
+  margin-top: clamp(44px, 5.8vw, 88px);
+}
+.cta-band {
+  --color-focus: var(--color-tint);
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 5%;
+  background-color: var(--voyage-ink);
+  background-image: radial-gradient(ellipse at 82% 50%, var(--voyage-hover), transparent 64%);
+  color: var(--voyage-paper);
+  overflow: hidden;
+  border-radius: 16px;
+  padding: clamp(32px, 5vw, 74px);
+}
+.boarding-copy {
+  grid-column: 1;
+  grid-row: 1;
+}
+.cta-band h2 {
+  max-width: 16ch;
+  font-size: clamp(2.1rem, 4vw, 3.75rem);
+  letter-spacing: -0.04em;
+  line-height: 1.03;
+}
+.boarding-copy p {
+  max-width: 42ch;
+  margin: 18px 0 26px;
+}
+.cabin-windows {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9%;
+  align-items: center;
+  pointer-events: none;
+}
+.cabin-windows i {
+  display: block;
+  aspect-ratio: 0.67;
+  background: url("/images/home/wing-clouds-700.webp") no-repeat;
+  background-size: 370% auto;
+  border-radius: 50% / 36%;
+  box-shadow:
+    0 0 0 5px rgb(230 203 149 / 0.88),
+    0 0 0 10px rgb(245 207 136 / 0.14),
+    inset 2px 5px 12px rgb(32 25 12 / 0.4),
+    0 11px 15px rgb(0 0 0 / 0.5);
+}
+.cabin-windows i:nth-child(1) {
+  background-position: 0 35%;
+}
+.cabin-windows i:nth-child(2) {
+  background-position: 50% 35%;
+}
+.cabin-windows i:nth-child(3) {
+  background-position: 100% 35%;
+}
+.foot {
+  margin-top: clamp(64px, 7vw, 100px);
+  background: var(--voyage-linen);
+  border-top: 1px solid var(--voyage-line);
+}
+.foot-top {
+  padding-block: 61px 48px;
+  display: grid;
+  grid-template-columns: 1.6fr 0.85fr 1fr 0.8fr auto;
+  gap: clamp(26px, 4vw, 58px);
+}
+.foot-intro .wordmark {
+  font-size: 1.35rem;
+  letter-spacing: -0.035em;
+}
+.foot .brand-mark {
+  color: var(--voyage-ink);
+}
+.foot .foot-note {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  max-width: 28ch;
+  color: var(--voyage-copy);
+  margin: 12px 0;
+}
+.foot-col h2 {
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+  margin: 12px 0 16px;
+}
+.foot-col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.foot-col a {
+  color: var(--voyage-copy);
+  min-height: 36px;
+  gap: 8px;
+  font-size: 0.9375rem;
+}
+.foot-col li a svg {
+  color: var(--voyage-bronze);
+}
+.foot a:hover {
+  color: var(--voyage-bronze);
+}
+.foot-up {
+  color: var(--voyage-ink);
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  background: var(--voyage-paper);
+  border: 1px solid var(--voyage-line);
+  border-radius: 50%;
+}
+.foot-up svg {
+  rotate: -45deg;
+}
+.foot-base {
+  gap: 16px;
+  justify-content: space-between;
+  padding-block: 22px;
+  font-size: 0.875rem;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--voyage-line);
+  color: var(--voyage-copy);
+}
+.foot-legal {
+  gap: 24px;
+}
+.foot-legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+}
+@media (max-width: 1000px) {
+  .foot-top {
+    grid-template-columns: 1.35fr 0.8fr 1fr 0.8fr;
+    position: relative;
+  }
+  .foot-up {
+    position: absolute;
+    right: 0;
+    bottom: 24px;
+  }
+  .cta-band {
+    grid-template-columns: 1.12fr 0.88fr;
+  }
+  .cabin-windows {
+    gap: 11%;
+  }
+  .cabin-windows i {
+    background-size: 394% auto;
+  }
+}
+@media (max-width: 760px) {
+  .care-pair,
+  .cta-band {
+    grid-template-columns: 100%;
+    gap: 16px;
+  }
+  .care-photo {
+    min-height: 355px;
+  }
+  .care-heading {
+    gap: 0;
+    margin-bottom: 15px;
+  }
+  .care-heading h2 {
+    width: 100%;
+  }
+  .care-heading a {
+    font-size: 0.875rem;
+  }
+  .refund-guide {
+    gap: 12px;
+  }
+  .refund-path summary {
+    min-height: 68px;
+    font-size: 1rem;
+    gap: 12px;
+  }
+  .refund-path p {
+    padding: 0 0 14px 57px;
+    font-size: 0.9rem;
+  }
+  .refund-path details + details:before {
+    left: 57px;
+  }
+  .cta-band {
+    padding: 34px 26px;
+    gap: 30px;
+  }
+  .cabin-windows {
+    width: min(92%, 360px);
+    margin: 6px auto 0;
+  }
+  .cabin-windows i {
+    box-shadow:
+      0 0 0 3px rgb(230 203 149 / 0.88),
+      0 0 0 7px rgb(245 207 136 / 0.14),
+      inset 2px 4px 8px rgb(32 25 12 / 0.4);
+  }
+  .boarding-copy {
+    grid-row: 2;
+  }
+  .foot-top {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px 14px;
+    padding: 30px 0;
+  }
+  .foot-intro {
+    grid-column: 1/-1;
+  }
+  .foot-up {
+    top: 32px;
+  }
+  .foot-col a {
+    font-size: 0.875rem;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .foot-base {
+    gap: 6px;
+    flex-direction: column;
+    align-items: start;
+  }
+}
+@media (max-width: 500px) {
+  .foot-top {
+    grid-template-columns: 1fr 1fr;
+  }
+  .foot-col:last-of-type {
+    grid-column: 1/-1;
+  }
+  .foot-col:last-of-type ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+  }
+  .foot-legal {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.journey-care, .voyage-start, .foot, .logbook) *,
+  .refund-path summary > svg {
+    animation: none !important;
+    transition: none !important;
+  }
+}

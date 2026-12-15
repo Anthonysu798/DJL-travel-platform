@@ -1,0 +1,34 @@
+{
+  "buildIdentifier": "mock-8194cf5c30ba4361 (python3 infra/local/build-id.py at 2026-12-07T21:35Z) + DJL Travel 0.1.0 (build 0.1.0) debug, contract v1.2.2 / djl_contracts 1.2.2",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439) with the deterministic mock travel/payment providers and seeded synthetic catalog. Real wall clock, no clock pinning; runs 2026-12-07T21:38Z-23:15Z (16:38-18:15 Toronto, EST). Device time zone America/New_York (iOS) / America/Toronto (Android).",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator, iOS 26.5 (SIMULATOR-UDID-REDACTED)",
+    "api": "http://127.0.0.1:4300 (Debug default + --dart-define=DJL_API_URL=http://127.0.0.1:4300)",
+    "appBinary": "Runner.app Debug arm64-simulator; Runner sha256 deec34e12782fe29233998b9fd965e90315e68ab90d91b42d7185e1e79451d35; App.framework/App sha256 a62b14ce0120f693896cdaef44a6f4ffa3f40d2fcba7218a307c4c41f028afd8",
+    "build": "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4300 (fails on Flutter.framework fat-binary check, as documented), then xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator -destination id=SIMULATOR-UDID-REDACTED ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build"
+  },
+  "surface": "Native Flutter iOS app (Runner.app) driven through the iOS Simulator tool (tap/swipe/touch_path/text/screenshot)",
+  "roleAlias": "traveler-ios (fresh synthetic account native-ios-<hex>@example.invalid created by in-app Create account; credentials only in credentials.local.json)",
+  "journey": "Hotel search -> detail with real photos (decision 16) -> checkout (decision 13 expiry label) -> trip",
+  "steps": [
+    "Sign up a fresh synthetic traveler in-app (Account > Create account)",
+    "Explore > Hotels; destination 'Toronto'; keep the form's default dates (Wed Jan 6 - Fri Jan 8 2027, 1 guest); Search hotels",
+    "Check the result cards and the Harbourfront detail show the bundled synthetic photos (decision 16)",
+    "Open The Harbourfront > Review final quote; read the Quote expires line (decision 13)",
+    "Accept the total, Pay with the Approved test payment; receipt; My Trips"
+  ],
+  "expected": "Real synthetic photos (no placeholder) on cards and detail; browse-default or explicit dates shown; 'Quote expires <date \u00b7 HH:MM> (Toronto time)'; booking confirmed; trip listed once.",
+  "observed": "Results '2 stays' (The Harbourfront USD 486.00 / Yorkville Court USD 427.00 for 2 nights) with real synthetic room photos on both cards and on the detail hero (no placeholder icon). Detail: Check-in Wed Jan 6 2027 15:00, Check-out Fri Jan 8 2027 11:00, 'Times shown in Toronto time', fee tier 'USD 25.00 fee until Tue, Jan 5, 2027 \u00b7 15:00 (Toronto time)'. Checkout 'Quote expires Mon, Dec 7, 2026 \u00b7 16:58 (Toronto time)'. Pay -> receipt 'Booking confirmed', 'Refresh status' action, 'Cancelling now USD 25.00 fee until Tue, Jan 5, 2027 \u00b7 15:00 (Toronto time)'. Back from the receipt returns to Hotel details; My Trips lists The Harbourfront Booking confirmed USD 486.00.",
+  "result": "pass",
+  "evidence": [
+    "01-search-toronto-default-dates.png",
+    "02-results-real-photos.png",
+    "03-detail-real-photo.png",
+    "04-detail-terms-fee-tier.png",
+    "05-checkout-quote-expires-toronto-time.png",
+    "06-receipt-confirmed-refresh-status.png",
+    "07-my-trips-listed.png"
+  ],
+  "sanitization": "Booking references blacked out on every receipt image (verified by viewing); no email, password or session material in any image; the sign-up screens were not captured."
+}

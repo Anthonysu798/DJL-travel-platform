@@ -1,0 +1,154 @@
+{
+  "buildIdentifier": {
+    "repoBuildId": "mock-4340659d46079523 (python3 infra/local/build-id.py --json at 2026-12-11T09:11Z: build mock-4340659d46079523, api f8c0a4836518e4ae, web 93a45bc79d00af40, staff 916ac7490e39dc7a, mobile 1b504a5f94fac950, contracts 2349afcfbb4ca9aa)",
+    "snapshotDigest": "1d145126f83764f1905866dae635273cd1c3079650c76af0aba15e8c225fa099 (sha256 of apps/mobile lib and test in the frozen snapshot b3c/src; re-computed equal in the private copy b3c/android-build at 09:11Z)",
+    "mobileFingerprint": "1b504a5f94fac950",
+    "binarySha256": "e0e96c5afc5efadf511a4399cc4e8a266f2f799ded0c9a891dbab6f8bee94e64 (app-debug.apk in b3c/android-build; the installed base.apk on the emulator hashed equal with sha256sum at 09:11Z)"
+  },
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439; not started, restarted, migrated or reset by this lane) with the deterministic mock travel and payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning (run window 2026-12-11T09:11Z onward; host and emulator time zone America/Toronto, so the app shows Dec 11 early morning). Traveler A is shared with the other lanes, so My Trips and the API also hold earlier rounds' trips.",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro (emulator-5554), 1280x2856 at 480 dpi, gesture navigation, time zone America/Toronto, light mode",
+    "os": "Android 16 (API 36)",
+    "api": "http://10.0.2.2:4398 (DJL_API_URL baked into the APK) -> python3 infra/local/qa-delay-proxy.py --port 4398 --upstream http://127.0.0.1:4300 --rules b3c/android-rules.json --log b3c/aj/proxy.log (restarted by this lane at 09:12:30Z; pass-through {\"rules\": []} except where a step says otherwise) -> shared API 127.0.0.1:4300",
+    "appBinary": "com.djltravel.djl_travel 0.1.0 debug, build/app/outputs/flutter-apk/app-debug.apk, sha256 e0e96c5afc5efadf511a4399cc4e8a266f2f799ded0c9a891dbab6f8bee94e64 (built and installed from the private snapshot copy by an earlier B3c Android lane at 05:19Z (log b3c/aw/build.log, hash b3c/aw/apk.sha256); not rebuilt or reinstalled by this lane after its hash matched)",
+    "build": "rsync of the frozen snapshot b3c/src to the private copy b3c/android-build; in apps/mobile: flutter pub get; flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4398 (exit 0, log b3c/aw/build.log)"
+  },
+  "surface": "Native Flutter Android app on the emulator, driven through the UI with adb input (tap, swipe, keyevent) and read with uiautomator dumps (every UUID redacted on disk); evidence PNGs from adb exec-out screencap -p, masked before keeping; frame strips from adb shell screenrecord, masked, with the recording deleted",
+  "roleAlias": "traveler_A through the debug 'Sign in as Traveler A' button (no password, no account creation); shared seeded synthetic traveler",
+  "criterion": "CU11 on Android, final build (mixed_search): search hotels and one-way flights, adjust dates and guests, filter and sort, navigate back; exercise empty results, delayed load (proxy hold), long names, missing photo and an overnight layover on the US/Canada DST weekend; state and focus survive navigation, every price names its currency and basis, dates stay local (also decision 121 on the hotel and flight ticket paths)",
+  "journey": "Explore > Hotels Belize City Jan 23-25, 2 guests > Search (held) > results > Refundable only (held) > Lowest total > long-name card > detail > Back > Edit search Jan 24-27, 3 guests > Search > Edit search Atlantis > empty > Explore > Flights one way YYZ-BZE Sat Mar 13 2027, 1 passenger > Search (held) > Air Meridian fare details > Back > Nonstop + Lowest total > Back to Explore",
+  "steps": [
+    {
+      "step": "Explore > Hotels: Destination Belize City, Sat Jan 23 - Mon Jan 25 (2 nights), guests sheet '+' to 2",
+      "evidence": "01-explore-hotels-belize-city-jan23-25-2-guests.png",
+      "time": "2026-12-11T10:00:24Z"
+    },
+    {
+      "step": "Proxy hold GET /v1/hotels 4000 ms; Search hotels -> at about 0.6 s and 1.6 s the results page is already pushed with the real stub ('Belize City', 'Sat, Jan 23 – Mon, Jan 25 · 2 guests'), title and chips over card-shaped skeletons with inner blocks (decision 121)",
+      "evidence": "02-delayed-load-4s-hold-results-pushed-at-once-on-skeletons-0.6s-and-1.8s-d121.png",
+      "time": "2026-12-11T10:00:37Z"
+    },
+    {
+      "step": "Answer after 4005 ms -> 'Stays in Belize City', '8 stays · Totals for 2 nights, taxes included'; Grand Resort & Residences shows the 'Property photo unavailable' placeholder; 'Stay total · 2 nights', 'USD 158.00 a night', USD 316.00",
+      "evidence": "03-results-8-stays-missing-photo-placeholder-2-guests.png",
+      "time": "2026-12-11T10:00:43Z"
+    },
+    {
+      "step": "Hold again; Refundable only -> chip checked at once, progress line in the reserved slot under the chips, '8 stays  Updating results', list dimmed in place; after the held answer '7 stays'",
+      "evidence": "04-refundable-only-re-search-held-updating-results.png",
+      "time": "2026-12-11T10:01:07Z"
+    },
+    {
+      "step": "Lowest total (client sort; both chips checked) -> Pier Studio first, 7 stays",
+      "evidence": "05-refundable-only-and-lowest-total-7-stays.png",
+      "time": "2026-12-11T10:01:26Z"
+    },
+    {
+      "step": "Scroll: 'The Garden Residences at the Old Harbour Promenade' wraps on whole words over two lines, missing-photo placeholder, USD 372.00 stay total ('USD 186.00 a night'); 'Change search' at the end of the list",
+      "evidence": "06-long-name-garden-residences-card-wraps-whole-words-missing-photo.png",
+      "time": "2026-12-11T10:02:09Z"
+    },
+    {
+      "step": "Open it -> Hotel details: title on two lines on whole words, placeholder photo, Garden Suite 2 guests, 15:00 Sat Jan 23 - 11:00 Mon Jan 25, Belize time; stub USD 372.00",
+      "evidence": "07-long-name-hotel-detail-title-whole-words.png",
+      "time": "2026-12-11T10:02:18Z"
+    },
+    {
+      "step": "System Back -> results at the same scroll position, the opened card at the same bounds [60,851..2181]",
+      "evidence": "08-back-from-detail-results-state-kept-card-in-view.png",
+      "time": "2026-12-11T10:02:27Z"
+    },
+    {
+      "step": "Scrolled up by hand: Refundable only and Lowest total still selected",
+      "evidence": "09-results-scrolled-up-refundable-and-lowest-total-still-on-7-stays.png",
+      "time": "2026-12-11T10:02:48Z"
+    },
+    {
+      "step": "Edit search (stub) -> 'Find a stay' sheet -> dates sheet: Sun Jan 24 - Wed Jan 27, 3 nights",
+      "evidence": "10-change-search-dates-sheet-sun-jan24-wed-jan27-3-nights.png",
+      "time": "2026-12-11T10:03:09Z"
+    },
+    {
+      "step": "Guests '+' to 3 -> sheet shows Jan 24 - 27, 3 guests",
+      "evidence": "11-change-search-sheet-jan24-27-3-guests.png",
+      "time": "2026-12-11T10:03:33Z"
+    },
+    {
+      "step": "Search hotels -> results updated in place: stub 'Belize City, Sun, Jan 24 to Wed, Jan 27, 3 guests', both chips still selected, '7 stays · Totals for 3 nights', Pier Studio first, tier 'USD 25.00 fee until Sat, Jan 23, 2027 · 15:00 (Belize time)'",
+      "evidence": "12-results-updated-jan24-27-3-guests-3-nights-filters-kept.png",
+      "time": "2026-12-11T10:03:43Z"
+    },
+    {
+      "step": "Edit search > destination cleared, 'Atlantis' typed > Search -> 'Stays in Atlantis', '0 stays', 'No stays match. Change the destination or remove the filter.' with 'Change search' and 'Show all stays'",
+      "evidence": "13-empty-results-atlantis.png",
+      "time": "2026-12-11T10:04:12Z"
+    },
+    {
+      "step": "Back to Explore > Flights: One way, YYZ -> BZE, Depart Sat Mar 13 2027 (dates sheet), passengers sheet '−' to 1",
+      "evidence": "14-explore-flights-one-way-yyz-bze-sat-mar13-2027-1-passenger.png",
+      "time": "2026-12-11T10:05:28Z"
+    },
+    {
+      "step": "Hold GET /v1/flights 4000 ms; Search flights -> at 1 s the flight results page is pushed with the real stub ('YYZ → BZE', 'Sat, Mar 13 · 1 passenger'), title and chips over three flight skeletons with the dashed route line",
+      "evidence": "15-flights-delayed-load-4s-hold-skeletons-at-1s.png",
+      "time": "2026-12-11T10:05:33Z"
+    },
+    {
+      "step": "'Flights from YYZ to BZE', 7 fares: Air Meridian 22:30 Sat Mar 13 YYZ -> 06:15 Sun Mar 14 BZE, 'Next day', 1 stop · MIA, 8 h 45 min, USD 438.50 trip total; nonstop Coastal Airways USD 481.50",
+      "evidence": "16-flight-results-7-fares-mar13-overnight-next-day-mia-layover.png",
+      "time": "2026-12-11T10:05:44Z"
+    },
+    {
+      "step": "Air Meridian fare details: 'Depart Sat, Mar 13, 2027 · 22:30, Toronto time'; '1 stop · MIA. Layover in MIA · 1 h 35 min'; 'Arrive Sun, Mar 14, 2027 · 06:15 · Next day, Belize time' (the US/Canada DST change is early on Mar 14; the 8 h 45 min elapsed time is consistent with Toronto UTC-5 at departure and Belize UTC-6)",
+      "evidence": "17-fare-details-mar13-2230-toronto-time-to-mar14-0615-belize-time-layover-mia.png",
+      "time": "2026-12-11T10:05:58Z"
+    },
+    {
+      "step": "System Back -> results, the opened card in view",
+      "evidence": "18-back-from-fare-details-results-card-in-view.png",
+      "time": "2026-12-11T10:06:07Z"
+    },
+    {
+      "step": "Nonstop (client filter, 6 fares) + Lowest total -> Island Connector USD 447.00 first, then North Atlantic Air USD 448.00",
+      "evidence": "19-flights-nonstop-and-lowest-total.png",
+      "time": "2026-12-11T10:06:25Z"
+    },
+    {
+      "step": "System Back from flight results -> Explore Flights ticket keeps One way, YYZ -> BZE, Sat Mar 13 2027, 1 passenger",
+      "evidence": "20-back-from-flight-results-explore-ticket-keeps-search.png",
+      "time": "2026-12-11T10:06:33Z"
+    },
+    {
+      "step": "Proxy log extract (searches and holds; no quote or purchase)",
+      "evidence": "21-proxy-log-searches-and-holds-sanitized.txt"
+    }
+  ],
+  "expected": "State and focus survive navigation, every price identifies currency and basis, valid dates remain local, empty and delayed states are clear, long names and missing photos lay out cleanly, and screenshots cover both product types.",
+  "observed": "As expected. Both delayed first searches opened the results page at once on skeletons. Filters and sort survived the detail push, Back and an edited search; the scroll position was restored. Prices name USD with a stay or trip total basis. The empty state offered 'Change search' and 'Show all stays'. The long name wrapped on whole words with the photo placeholder. The overnight Air Meridian on Sat Mar 13 showed the next-day marker and local times on both ends. Explore kept the flight ticket after Back. 'Focus' is recorded as the scroll position and selected chips (TalkBack focus not observed).",
+  "result": "pass",
+  "sanitization": "Every booking reference is covered by a black box before the PNG is written (dump-node boxes plus an OCR pass for UUID-like tokens, plus manual boxes for references under a sheet scrim, and a fixed box over the reference position in every frame of a strip); the unmasked screenshot or recording is deleted at once, and each kept PNG was viewed. UI dumps are redacted on disk. API read-backs keep statuses and amounts only, ids replaced by [id]. Trip ids for the cross-client lane are only in b3c/android-trips.local.json (mode 600, never published). No session material, token, cookie or personal data in any file.",
+  "evidence": [
+    "01-explore-hotels-belize-city-jan23-25-2-guests.png",
+    "02-delayed-load-4s-hold-results-pushed-at-once-on-skeletons-0.6s-and-1.8s-d121.png",
+    "03-results-8-stays-missing-photo-placeholder-2-guests.png",
+    "04-refundable-only-re-search-held-updating-results.png",
+    "05-refundable-only-and-lowest-total-7-stays.png",
+    "06-long-name-garden-residences-card-wraps-whole-words-missing-photo.png",
+    "07-long-name-hotel-detail-title-whole-words.png",
+    "08-back-from-detail-results-state-kept-card-in-view.png",
+    "09-results-scrolled-up-refundable-and-lowest-total-still-on-7-stays.png",
+    "10-change-search-dates-sheet-sun-jan24-wed-jan27-3-nights.png",
+    "11-change-search-sheet-jan24-27-3-guests.png",
+    "12-results-updated-jan24-27-3-guests-3-nights-filters-kept.png",
+    "13-empty-results-atlantis.png",
+    "14-explore-flights-one-way-yyz-bze-sat-mar13-2027-1-passenger.png",
+    "15-flights-delayed-load-4s-hold-skeletons-at-1s.png",
+    "16-flight-results-7-fares-mar13-overnight-next-day-mia-layover.png",
+    "17-fare-details-mar13-2230-toronto-time-to-mar14-0615-belize-time-layover-mia.png",
+    "18-back-from-fare-details-results-card-in-view.png",
+    "19-flights-nonstop-and-lowest-total.png",
+    "20-back-from-flight-results-explore-ticket-keeps-search.png",
+    "21-proxy-log-searches-and-holds-sanitized.txt"
+  ]
+}

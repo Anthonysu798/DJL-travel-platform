@@ -1,0 +1,31 @@
+{
+  "buildIdentifier": "mock-994c166416d1ebc0 (infra/local/build-id.py; matches test-runs/20261207T184807Z) + DJL Travel 0.1.0 debug",
+  "contract": "v1.2.2 (packages/contracts, Dart djl_contracts 1.2.2)",
+  "fixtureAndClock": "Live local stack on contract 1.2.2 with the deterministic mock travel/payment providers (seeded synthetic catalog). Real wall clock, no clock pinning: runs between 2026-12-07T18:59Z and 19:40Z (13:59-14:40 Toronto time, EST). Device time zone America/New_York on both targets.",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro (emulator-5554), 1280x2856",
+    "api": "http://10.0.2.2:4300 (host loopback to the live shared stack)",
+    "appBinary": "app-debug.apk sha256 dc859254dfb84bdc362ea50e59ec28c85f3794c313f42faeb74681054d2c45e6"
+  },
+  "surface": "Native Flutter Android app (app-debug.apk) driven with adb shell input tap/text/swipe, uiautomator dump and exec-out screencap",
+  "roleAlias": "traveler-android (fresh synthetic account native-android-<hex>@example.invalid created in-app; credentials only in credentials.local.json)",
+  "journey": "PM decision 1 live check: a page left open across the free-cancellation deadline (extra journey)",
+  "steps": [
+    "Explore > Cars; pick-up YYZ Tue Dec 8 2026 14:30 so the free deadline is Mon Dec 7 2026 14:30 Toronto (19:30Z), about 10 minutes after opening",
+    "Open the Kia Rio detail (iOS) / detail then Review final quote (Android) before 14:30 Toronto",
+    "Leave the page open without reloading until after 19:30:00Z and screenshot again"
+  ],
+  "expected": "At the deadline the dated free step is replaced with 'Free cancellation ended at Mon, Dec 7, 2026 · 14:30 (Toronto time). Get a fresh quote to see the current terms.'; on checkout the quote shows the expired-quote state and requires a fresh quote before payment.",
+  "observed": "Pick-up Tue Dec 8 2026 14:30. Detail before the deadline: 'Free cancellation / Until Mon, Dec 7, 2026 · 14:30 (Toronto time)'. Checkout opened at 19:19:57Z showed 'Quote expires Mon, Dec 7, 2026 · 14:30' (bounded at the deadline) and 'Free until Mon, Dec 7, 2026 · 14:30 (Toronto time)'. Left open without reload; at 19:30:53Z it showed 'This offer expired. Request a fresh quote or choose another offer.', 'Free cancellation ended at Mon, Dec 7, 2026 · 14:30 (Toronto time). Get a fresh quote to see the current terms.' and only a 'Request fresh quote' button (no Pay). Request fresh quote -> late tier 'USD 15.00 fee until pick-up at Tue, Dec 8, 2026 · 14:30 (Toronto time)', 'Free cancellation has ended.', expiry 14:46. Back on the detail (open across the deadline): ended sentence correct, but the generic 'Free cancellation until 24 hours before pick-up...' sentence is still shown under Price and terms.",
+  "result": "pass",
+  "evidence": [
+    "01-search-pickup-dec8-1430.png",
+    "02-detail-free-until-1430.png",
+    "03-checkout-before-deadline.png",
+    "04-checkout-after-deadline-expired.png",
+    "05-fresh-quote-late-tier.png",
+    "06-detail-after-deadline-generic-terms-still-shown.png"
+  ],
+  "sanitization": "Booking references blacked out on every receipt image; no email, password or session material visible in any image."
+}

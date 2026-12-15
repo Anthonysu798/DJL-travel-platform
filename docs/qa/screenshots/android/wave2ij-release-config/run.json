@@ -1,0 +1,30 @@
+{
+  "buildIdentifier": "mock-961ee296a04a26f1 (python3 infra/local/build-id.py at 2026-12-09T13:38Z and again 13:58Z) + DJL Travel 0.1.0 (versionName 0.1.0, versionCode 1) debug, contract v1.2.2, Flutter 3.38.5; app-debug.apk sha256 33c2a17949a181485399ba461bfdde4d6f11286d9f16e6f1e68c0f477fb52ae3; control release APK (throwaway key) sha256 439d292ef2f056d0718f2ed551a0a383934a1ba99ee49aad12dfacae70c82bb2; mutated-copy release APK sha256 555d2a27380b4bde49605bfb2e4bc92e1e6899edee6b1427a534afb0bca7e141 (both deleted after inspection)",
+  "fixtureAndClock": "No stack or clock dependency (build and static inspection only), 2026-12-09T13:38Z-14:02Z.",
+  "environment": {
+    "platform": "release-config",
+    "device": "macOS host build only (Flutter 3.38.5, Android build-tools 36.0.0 aapt2/aapt/apksigner)",
+    "sources": "apps/mobile at build mock-961ee296a04a26f1, copied with rsync (without build/, .dart_tool/, android/.gradle, android/key.properties) into scratch copies; packages/ symlinked"
+  },
+  "surface": "flutter build apk (Gradle), aapt2 dump xmltree, aapt dump badging, apksigner verify --print-certs, tool/verify_release_config.dart",
+  "roleAlias": "none (build configuration)",
+  "journey": "V11-MOB.3 on Android: a release build without signing inputs is refused (never debug-signed); usesCleartextTraffic exists only in the debug variant",
+  "steps": [
+    "Scratch copy without android/key.properties, DJL_ANDROID_KEYSTORE_PATH/PASSWORD and DJL_ANDROID_KEY_ALIAS/PASSWORD unset: flutter build apk --release (13:38:43Z) (01)",
+    "aapt2 dump xmltree of the wave2ij debug APK; grep every source-set manifest; apksigner on the debug APK (02)",
+    "Control: separate scratch copy with a throwaway keystore (keytool, 2-day validity) in key.properties: flutter build apk --release --dart-define=DJL_API_URL=https://api.example.invalid; aapt2/aapt/apksigner on app-release.apk; throwaway key and key.properties deleted afterwards (03)",
+    "Mutation: third scratch copy with signingConfig falling back to signingConfigs.getByName(\"debug\") and the task-graph guard disabled: flutter build apk --release without signing inputs; apksigner; plus tool/verify_release_config.dart on the real tree, the no-key copy and the mutated copy (04)"
+  ],
+  "expected": "Without signing inputs the release build fails with the GradleException naming key.properties / DJL_ANDROID_* and 'Release builds are never signed with the debug key.' and produces no release APK; the debug APK manifest has usesCleartextTraffic=true (from src/debug), the release APK has no usesCleartextTraffic, no networkSecurityConfig and is not debuggable; removing the guard would let a debug-signed release through (so the guard is what protects it).",
+  "observed": "01: 'FAILURE: Build failed with an exception. * What went wrong: Release signing is not configured. Provide android/key.properties with storeFile, storePassword, keyAlias and keyPassword, or set DJL_ANDROID_KEYSTORE_PATH, DJL_ANDROID_KEYSTORE_PASSWORD, DJL_ANDROID_KEY_ALIAS and DJL_ANDROID_KEY_PASSWORD. Release builds are never signed with the debug key.' BUILD FAILED in 2s, exit 1, no app-release.apk. 02: debug APK <application> has debuggable=true and usesCleartextTraffic=true; only src/debug/AndroidManifest.xml:6 sets it (main and profile: 0 matches; no res/xml network config); debug signer 'C=US, O=Android, CN=Android Debug'. 03: release APK <application> has no usesCleartextTraffic, networkSecurityConfig or debuggable (0 matches), aapt badging not debuggable, signer 'CN=Throwaway QA Release Key, O=Synthetic'. 04: mutated copy built a release APK signed 'C=US, O=Android, CN=Android Debug' (exit 0), showing the guard matters; verify_release_config.dart passes on apps/mobile and on the no-key copy and fails on the mutated copy ('refers to the debug signing config', exit 1).",
+  "result": "pass",
+  "notes": "iOS half of V11-MOB.3 (Release/Profile Info.plist without NSAppTransportSecurity) belongs to the native-iOS package. The verify script did not separately report the neutered guard (`if (false && ...)`) in the mutated copy; it failed on the debug signingConfig reference, which is the change that causes debug signing (with the guard alone disabled and no fallback, Gradle would emit an unsigned release, not a debug-signed one).",
+  "sanitization": "Scratch paths shown as <scratch>; the throwaway keystore password was generated, never printed, and the keystore and key.properties were deleted. No personal data.",
+  "evidence": [
+    "01-flutter-build-apk-release-without-key-properties.log",
+    "02-debug-apk-manifest-and-source-sets.txt",
+    "03-release-apk-with-throwaway-key-manifest-and-signer.txt",
+    "04-mutation-debug-fallback-and-static-check.txt"
+  ],
+  "evidenceDir": "artifacts/local/native-evidence/wave2ij/release-config/android"
+}

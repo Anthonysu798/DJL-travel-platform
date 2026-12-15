@@ -1,0 +1,26 @@
+/* Generated from traveler-colors.json by generate.py. Loaded after theme.css by apps/web and apps/staff. */
+@theme static {
+  --color-foreground: #0E0E10;
+  --color-background: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-secondary: #5C5E66;
+  --color-line: #E8E8E5;
+  --color-control-line: #8B8D94;
+  --color-muted: #F4F4F2;
+  --color-accent: #0E0E10;
+  --color-accent-foreground: #FFFFFF;
+  --color-accent-hover: #2B2B30;
+  --color-tint: #F3EF6B;
+  --color-on-tint: #0E0E10;
+  --color-harbor: #0E0E10;
+  --color-on-harbor: #FFFFFF;
+  --color-seafoam: #F3EF6B;
+  --color-focus: #0E0E10;
+  --color-danger: #BE1E3A;
+  --color-danger-surface: #FDEDEF;
+  --color-danger-line: #EFA6B2;
+  --color-success: #0B7347;
+  --color-success-surface: #E5F4EC;
+  --color-warning: #8A5800;
+  --color-warning-surface: #FFF2D6;
+}

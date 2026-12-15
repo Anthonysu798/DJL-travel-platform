@@ -1,0 +1,30 @@
+# Mutation check (scratch copy only; apps/mobile untouched): give the release build type a debug fallback and disable the task-graph guard, then build release without key.properties.
+# diff apps/mobile/android/app/build.gradle.kts <scratch>/relmut/apps/mobile/android/app/build.gradle.kts
+71c71
+<             signingConfig = if (releaseSigningReady) signingConfigs.getByName("release") else null
+---
+>             signingConfig = if (releaseSigningReady) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
+82c82
+<     if (buildsRelease && !releaseSigningReady) {
+---
+>     if (false && buildsRelease && !releaseSigningReady) {
+
+# flutter build apk --release (DJL_ANDROID_* unset, no key.properties) on the mutated copy:
+Running Gradle task 'assembleRelease'...                           42.2s
+✓ Built build/app/outputs/flutter-apk/app-release.apk (54.3MB)
+exit=0
+2026-12-09T14:01:58Z
+mutated app-release.apk signer: Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+=> without the guard the release APK would be signed with the Android debug key; the real configuration refuses the build (01).
+
+# Static check (mobile package's tool/verify_release_config.dart, decision 41) run read-only by this package:
+== real apps/mobile
+Release configuration check passed: no debug signing fallback, cleartext only in the debug source set, ATS exception only in Debug.
+exit=0
+== scratch copy without key.properties
+Release configuration check passed: no debug signing fallback, cleartext only in the debug source set, ATS exception only in Debug.
+exit=0
+== mutated scratch copy (debug signing fallback, guard disabled)
+FAIL android/app/build.gradle.kts: refers to the debug signing config
+Release configuration check failed (1 findings).
+exit=1

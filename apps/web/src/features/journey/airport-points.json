@@ -1,0 +1,57 @@
+{
+  "YYZ": {
+    "x": 47,
+    "y": 28.58,
+    "city": "Toronto"
+  },
+  "BZE": {
+    "x": 42.5,
+    "y": 45.03,
+    "city": "Belize City"
+  },
+  "LGA": {
+    "x": 50,
+    "y": 30.31,
+    "city": "New York"
+  },
+  "JFK": {
+    "x": 50,
+    "y": 30.31,
+    "city": "New York"
+  },
+  "MIA": {
+    "x": 46.5,
+    "y": 39.84,
+    "city": "Miami"
+  },
+  "YUL": {
+    "x": 50,
+    "y": 26.85,
+    "city": "Montréal"
+  },
+  "YVR": {
+    "x": 23.5,
+    "y": 24.25,
+    "city": "Vancouver"
+  },
+  "YYC": {
+    "x": 28.5,
+    "y": 22.52,
+    "city": "Calgary"
+  },
+  "LHR": {
+    "x": 88.5,
+    "y": 22.52,
+    "city": "London"
+  },
+  "CDG": {
+    "x": 90.5,
+    "y": 24.25,
+    "city": "Paris"
+  },
+  "HND": {
+    "x": 163,
+    "y": 33.77,
+    "city": "Tokyo"
+  }
+}

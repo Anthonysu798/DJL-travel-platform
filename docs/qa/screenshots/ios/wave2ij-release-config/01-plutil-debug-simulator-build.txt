@@ -1,0 +1,91 @@
+# Debug build installed on the iPhone 17 Pro simulator for the wave2ij journeys (xcodebuild -configuration Debug -sdk iphonesimulator ARCHS=arm64 ONLY_ACTIVE_ARCH=YES, BUILD SUCCEEDED 2026-12-09T13:38:20Z)
+$ plutil -p <home>/Library/Developer/Xcode/DerivedData/Runner-*/Build/Products/Debug-iphonesimulator/Runner.app/Info.plist
+{
+  "BuildMachineOSBuild" => "25G83"
+  "CADisableMinimumFrameDurationOnPhone" => true
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleDisplayName" => "DJL Travel"
+  "CFBundleExecutable" => "Runner"
+  "CFBundleIcons" => {
+    "CFBundlePrimaryIcon" => {
+      "CFBundleIconFiles" => [
+        0 => "AppIcon60x60"
+      ]
+      "CFBundleIconName" => "AppIcon"
+    }
+  }
+  "CFBundleIcons~ipad" => {
+    "CFBundlePrimaryIcon" => {
+      "CFBundleIconFiles" => [
+        0 => "AppIcon60x60"
+        1 => "AppIcon76x76"
+      ]
+      "CFBundleIconName" => "AppIcon"
+    }
+  }
+  "CFBundleIdentifier" => "com.djltravel.djlTravel"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "djl_travel"
+  "CFBundlePackageType" => "APPL"
+  "CFBundleShortVersionString" => "0.1.0"
+  "CFBundleSignature" => "????"
+  "CFBundleSupportedPlatforms" => [
+    0 => "iPhoneSimulator"
+  ]
+  "CFBundleVersion" => "0.1.0"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => "24A430"
+  "DTPlatformName" => "iphonesimulator"
+  "DTPlatformVersion" => "27.0"
+  "DTSDKBuild" => "24A430"
+  "DTSDKName" => "iphonesimulator27.0"
+  "DTXcode" => "2700"
+  "DTXcodeBuild" => "27A266a"
+  "LSRequiresIPhoneOS" => true
+  "MinimumOSVersion" => "15.0"
+  "NSAppTransportSecurity" => {
+    "NSAllowsLocalNetworking" => true
+  }
+  "NSBonjourServices" => [
+    0 => "_dartVmService._tcp"
+  ]
+  "NSLocalNetworkUsageDescription" => "Allow Flutter tools on your computer to connect and debug your application. This prompt will not appear on release builds."
+  "UIApplicationSceneManifest" => {
+    "UIApplicationSupportsMultipleScenes" => false
+    "UISceneConfigurations" => {
+      "UIWindowSceneSessionRoleApplication" => [
+        0 => {
+          "UISceneClassName" => "UIWindowScene"
+          "UISceneConfigurationName" => "flutter"
+          "UISceneDelegateClassName" => "FlutterSceneDelegate"
+          "UISceneStoryboardFile" => "Main"
+        }
+      ]
+    }
+  }
+  "UIApplicationSupportsIndirectInputEvents" => true
+  "UIDeviceFamily" => [
+    0 => 1
+    1 => 2
+  ]
+  "UILaunchStoryboardName" => "LaunchScreen"
+  "UISupportedInterfaceOrientations" => [
+    0 => "UIInterfaceOrientationPortrait"
+    1 => "UIInterfaceOrientationLandscapeLeft"
+    2 => "UIInterfaceOrientationLandscapeRight"
+  ]
+  "UISupportedInterfaceOrientations~ipad" => [
+    0 => "UIInterfaceOrientationPortrait"
+    1 => "UIInterfaceOrientationPortraitUpsideDown"
+    2 => "UIInterfaceOrientationLandscapeLeft"
+    3 => "UIInterfaceOrientationLandscapeRight"
+  ]
+  "UIUserInterfaceStyle" => "Light"
+}
+
+$ plutil -extract NSAppTransportSecurity.NSAllowsLocalNetworking raw .../Debug-iphonesimulator/Runner.app/Info.plist
+true
+
+$ shasum -a 256 Runner App.framework/App
+1ec7182b91de97225ef3f92503970997f1a7cb3472034c03e56c28d4a5ed8aee  Runner
+7c1f546c1658ef17aa6ef4201921133f0ce2896d2fccc0045554c4475abf5120  Frameworks/App.framework/App

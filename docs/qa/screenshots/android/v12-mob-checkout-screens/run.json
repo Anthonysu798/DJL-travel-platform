@@ -1,0 +1,318 @@
+{
+  "buildIdentifier": "build mock-4340659d46079523 (python3 infra/local/build-id.py --json); repo mobile fingerprint 1b504a5f94fac950; frozen snapshot b3c/src lib+test sha256 digest 1d145126f83764f1905866dae635273cd1c3079650c76af0aba15e8c225fa099; binary app-debug.apk sha256 e0e96c5afc5efadf511a4399cc4e8a266f2f799ded0c9a891dbab6f8bee94e64 (package com.djltravel.djl_travel)",
+  "fixtureAndClock": "Shared live local stack (API 4300, PostgreSQL 55439) with the seeded synthetic catalogue and mock providers; never started, restarted or reset by the capture lane. Traveler A through the debug 'Sign in as Traveler A' button only. Device and host clock, no pinning: captures 2026-12-11 05:20Z-07:15Z (00:20-02:15 America/Toronto).",
+  "environment": {
+    "platform": "android",
+    "device": "Pixel_9_Pro AVD emulator-5554, Android 16 (API 36), gesture navigation, 1280x2856 @480 dpi",
+    "api": "http://10.0.2.2:4398 = python3 infra/local/qa-delay-proxy.py --port 4398 (pass-through except while a fault or hold was captured) in front of the shared API on 4300",
+    "appBinary": "app-debug.apk built from a private rsync copy of the frozen snapshot (scratchpad/b3c/android-build), installed fresh",
+    "build": [
+      "flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4398"
+    ]
+  },
+  "surface": "Native Flutter Android app on the emulator, driven with adb and uiautomator; stills from adb screencap",
+  "roleAlias": "traveler_A (debug Sign in as Traveler A) and signed out",
+  "textScales": "100% = font_scale 1.0; 150% = 1.5; 175% = 1.75; 200% = font_scale 2.0; -rm = Remove animations (the three animator scales at 0; API 36 has no separate reduce-motion flag)",
+  "sourceLane": "artifacts/local/native-final-r9/android/screens (index.json, run.json, proxy-4398.log, rules-history.log)",
+  "criterion": "V12-MOB-CHECKOUT.1 (checkout for hotel, flight and car: quote document, traveler details, test payment, consent, price stub, stub moving into the page at 150 percent). The terminal QUOTE_USED / IDEMPOTENCY_CONFLICT states of V12-MOB-CHECKOUT.2 are in v12-plat-mobile-copy. Contributes to V12-MOB-QA.3.",
+  "journey": "Screens and states for this task captured from the running app (20 stills; counts by text scale and reduced motion: {\"1.0\": 11, \"2.0\": 6, \"rm 1.0\": 1, \"1.5\": 2}). Steps list each capture in index order with its state, text scale and proxy rule.",
+  "steps": [
+    {
+      "evidence": "32-checkout-signed-out-text100.png",
+      "screen": "checkout",
+      "state": "Review final quote while signed out: Checkout shows the offer summary with 'Sign in to book' (Sign in, Create account); no quote requested",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T06:52:13Z",
+      "specSection": "6.10, 6.2",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "49-checkout-other-offer-while-purchase-pending-text100.png",
+      "screen": "checkout",
+      "state": "with a pending purchase for The Harbourfront, Review final quote on Yorkville Court quotes normally (decision 132 (5))",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T06:55:01Z",
+      "specSection": "6.10 (decision 132 (5))",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "49-checkout-quote-expired-text100.png",
+      "screen": "checkout",
+      "state": "the checkout quote expired while open (left about 15 min): 'This offer expired. Request a fresh quote or choose another offer.' with Request fresh quote",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T07:10:08Z",
+      "specSection": "6.10",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "49-checkout-quote-expiry-text200.png",
+      "screen": "checkout",
+      "state": "200%: quote expiry and cancellation tier",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T06:14:11Z",
+      "specSection": "6.10, 7.2",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "49-checkout-quoted-text100-rm.png",
+      "screen": "checkout",
+      "state": "Remove animations: checkout quoted",
+      "textScale": 1.0,
+      "reducedMotion": true,
+      "proxyRule": null,
+      "time": "2026-12-11T06:47:17Z",
+      "specSection": "6.10, 4.6",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "49-checkout-quoted-text100.png",
+      "screen": "checkout",
+      "state": "quoted: quote document, Approved test payment preselected, two-part dock",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:40:55Z",
+      "specSection": "6.10",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "49-checkout-quoted-text150.png",
+      "screen": "checkout",
+      "state": "150%: checkout quoted",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T06:38:19Z",
+      "specSection": "6.10, 7.2",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "49-checkout-quoted-text200.png",
+      "screen": "checkout",
+      "state": "200%: checkout quoted: Final total stacks 'USD' over a whole figure (decision 132 (2)); quote expiry",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T06:14:08Z",
+      "specSection": "6.10, 7.2 (decision 132 (2))",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "50-checkout-requesting-final-quote-text100.png",
+      "screen": "checkout",
+      "state": "requesting the final quote (POST /v1/quotes held 3 s)",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "POST",
+        "path": "/v1/quotes",
+        "holdResponseMs": 3000,
+        "times": 1
+      },
+      "time": "2026-12-11T05:40:48Z",
+      "specSection": "6.10",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "51-checkout-form-text100.png",
+      "screen": "checkout",
+      "state": "traveler details and payment choices",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:41:05Z",
+      "specSection": "6.10",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "51-checkout-form-text200.png",
+      "screen": "checkout",
+      "state": "200%: traveler details (section heading not smaller than labels, decision 132 (19))",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T06:14:13Z",
+      "specSection": "6.10, 7.2 (decision 132 (19))",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "51-checkout-payment-text200.png",
+      "screen": "checkout",
+      "state": "200%: payment choices",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T06:14:16Z",
+      "specSection": "6.10, 7.2",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "52-checkout-consent-pay-ready-text100.png",
+      "screen": "checkout",
+      "state": "consent ticked: Pay USD 486.00 enabled",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:42:08Z",
+      "specSection": "6.10",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "52-checkout-consent-pay-ready-text150.png",
+      "screen": "checkout",
+      "state": "150%: consent ticked, stacked dock with Pay",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T06:38:33Z",
+      "specSection": "6.10, 7.2",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "52-checkout-consent-pay-ready-text200.png",
+      "screen": "checkout",
+      "state": "200%: consent ticked, Pay enabled in the stacked dock",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T06:14:29Z",
+      "specSection": "6.10, 7.2",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "53-checkout-field-error-text100.png",
+      "screen": "checkout",
+      "state": "Pay with an invalid contact email: inline field error, nothing sent",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:42:11Z",
+      "specSection": "6.10",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "54-checkout-use-saved-details-offer-text100.png",
+      "screen": "checkout",
+      "state": "Traveler details with 'Use saved details' offer",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:41:01Z",
+      "specSection": "6.10",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "54-checkout-use-saved-details-text100.png",
+      "screen": "checkout",
+      "state": "Use saved details filled the traveler fields (synthetic values)",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:42:26Z",
+      "specSection": "6.10",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "58-checkout-processing-checking-payment-text100.png",
+      "screen": "checkout",
+      "state": "Pay held: 'Checking payment' with the progress line centred under the label inside the pill, form intact (decisions 106, 126 (4))",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "POST",
+        "path": "/v1/bookings",
+        "holdResponseMs": 3500,
+        "times": 1
+      },
+      "time": "2026-12-11T05:43:43Z",
+      "specSection": "6.10 (decisions 106, 126 (4))",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "58-checkout-processing-checking-payment-text200.png",
+      "screen": "checkout",
+      "state": "200%: 'Checking payment' with the progress line clear of the label (decision 132 (16))",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "POST",
+        "path": "/v1/bookings",
+        "holdResponseMs": 3500,
+        "times": 1
+      },
+      "time": "2026-12-11T06:14:31Z",
+      "specSection": "6.10, 7.2 (decision 132 (16))",
+      "bookingReferenceMasked": false
+    }
+  ],
+  "expected": "Every reachable screen and state of the task in docs/design/mobile.md section 6 at 100% text, at the 200% state, and with reduced motion, matching the spec, PM decisions 60 to 133 and the approved comps; no overflow stripe, mid-word break, clipped capsule, line starting with ' · ' (decision 112) or selected vertical out of view; money and status text exact.",
+  "observed": {
+    "reviewerVerdicts": "No independent reviewer verdict exists for this build: in this workflow run the impeccable finish reviewer (review:finish) and the impeccable motion reviewer (review:motion) both ended as 'failed' and returned no output. The verdicts below are the capture lane's own checks (its findings and its recheck of the R4, R6 and b3b findings), not an independent review.",
+    "laneFindings": [],
+    "laneRecheckedFindings": [
+      "b3b Android 5 ('Checking payment' line touching the label at 200%): FIXED, with about 15 px of clear space (58-checkout-processing-checking-payment-text200.png; 100%: -text100.png centred).",
+      "b3b Android stale recovery (checkout opening in the retry state of another stored purchase, decision 132 (5)): FIXED. With a pending Harbourfront purchase, Yorkville Court quoted normally with Pay (49-checkout-other-offer-while-purchase-pending-text100.png), and My Trips kept the panel (72-my-trips-pending-purchase-panel-text100.png, 72-my-trips-pending-purchase-panel-kept-text100.png).",
+      "FIN2 (iOS Final total split): iOS only. Android 200%: 'USD 486.00' whole at checkout (49-checkout-quoted-text200.png) and 'USD 1,754.00' whole in My Trips (72-my-trips-upcoming-text200.png). A total of 5 or more digits at checkout at 200% was not exercised.",
+      "RM-1 (driver-age draft leak, iOS motion): not checkable from Android stills. Statically, swipe, scrim and Back each left the ticket at 25–69 after picking 21–24 (dump checks; no file).",
+      "R4 F9 / MF3 (checkout reset): motion, not checkable from stills; the held 'Checking payment' frame shows the form intact (58-checkout-processing-checking-payment-text100.png).",
+      "R6 NF6 (dock): Android 100% dock shows 'The Harbourfront' whole with Pay sized to its label (49-checkout-quoted-text100.png). NF8 (Android 200%): no line starts with ' · ', 'YYZ → BZE' whole (85-flights-results-text200.png).",
+      "R6 open questions: the cars re-search shows 'Updating results' with the line above the count, FIXED (108-cars-results-updating-free-cancellation-text100.png); booking times struck at cancellation, FIXED (68-cancelled-in-place-refund-pending-text100.png); the price-details stub rests where the page stub rests, FIXED at 100% (both bottom edges at y 2716 for hotel, flight and car); checkout still preselects 'Approved test payment' (49-checkout-quoted-text100.png).",
+      "Decision 132 still items: (2) PASS for 6-character totals; (3) PASS; (4) PASS statically (X, swipe, Back and scrim discard the car and driver-age drafts: 104-cars-ticket-close-after-fix-keeps-rule-text100.png); (5) PASS; (6) PASS during the countdown; (7) PASS; (8) PASS; (9) PARTLY; (10)/(11) PASS; (13) Flights ticket dashes at 100% PASS (06-explore-flights-top-text100.png); (16) PASS; (17) PARTLY; (18) PASS (Sort then an immediate Filters tap: 110-cars-filters-sheet-text100/200.png); (19) PASS (51-checkout-form-text200.png); (20) signed-out My Trips title aligns with Account PASS (37-/33- -text100-rm); (14)/(15) skeletons are present in stills at 0.8 s, but first-frame and draw timing are for the motion lane."
+    ],
+    "notCaptured": [
+      "Checkout Declined, Step-up, Repriced, Price changed and Retry-After on Pay: would create more bookings or need server price changes.",
+      "UnsupportedKindNotice (6.16): needs a server-side new offer kind.",
+      "Checkout quote expiry at 150%/200% and cancellation quote expiry at 100%: each needs 5-15 minutes; captured once each (49-checkout-quote-expired-text100; 67-cancellation-quote-sheet-expired-text200).",
+      "Accessibility reduce-motion flag: API 36 has no separate setting; Remove animations (three scales 0) used for all -rm captures.",
+      "360 dp phone checks: only the Pixel_9_Pro (about 427 dp) was used."
+    ],
+    "qaOnSameBuild": "QA strict run on the same build (mock-4340659d46079523): not green. mobile-flutter row failed 5 of 4340 tests in the test-all.py runner (PathNotFoundException: the runner copies only lib, test, integration_test, assets and pubspec, while 4 test files read android/ and ios/ files); tool/check.sh on a full snapshot copy passed 4340/4340. clean-check --mobile was blocked by a full disk (ENOSPC). V12-MOB-QA.2 is therefore not met."
+  },
+  "result": "blocked",
+  "resultReason": "Captures are complete as listed and the capture lane reported no release-blocking defect for these screens, but the independent finish review that judges them against the spec failed and returned no verdict, so the criterion is not marked pass. Next step: rerun the impeccable finish review on artifacts/local/native-final-r9 (build mock-4340659d46079523) and record its verdict against this folder.",
+  "sanitization": "Copied from the capture lane, whose booking references were masked with a black box before each PNG was kept (unmasked originals deleted). The publish step OCR-scanned every PNG here for reference-like hex strings, known trip ids and email addresses, and viewed every image (receipt, checkout, trips, account and saved-details images individually, the rest as contact sheets). 1 additional black box(es) were added in this published copy (listed in publishMasks); the artifacts/local originals are unchanged. Synthetic data only; no session material, tokens, credentials or unredacted payloads.",
+  "publishMasks": [
+    {
+      "platform": "android",
+      "folder": "v12-mob-checkout-screens",
+      "file": "54-checkout-use-saved-details-text100.png",
+      "boxPx": [
+        105,
+        1192,
+        1000,
+        1262
+      ],
+      "reason": "synthetic contact email (traveler.a@example.com or qa.traveler@example.invalid) visible in a field; masked in the published copy only"
+    }
+  ],
+  "evidence": [
+    "32-checkout-signed-out-text100.png",
+    "49-checkout-other-offer-while-purchase-pending-text100.png",
+    "49-checkout-quote-expired-text100.png",
+    "49-checkout-quote-expiry-text200.png",
+    "49-checkout-quoted-text100-rm.png",
+    "49-checkout-quoted-text100.png",
+    "49-checkout-quoted-text150.png",
+    "49-checkout-quoted-text200.png",
+    "50-checkout-requesting-final-quote-text100.png",
+    "51-checkout-form-text100.png",
+    "51-checkout-form-text200.png",
+    "51-checkout-payment-text200.png",
+    "52-checkout-consent-pay-ready-text100.png",
+    "52-checkout-consent-pay-ready-text150.png",
+    "52-checkout-consent-pay-ready-text200.png",
+    "53-checkout-field-error-text100.png",
+    "54-checkout-use-saved-details-offer-text100.png",
+    "54-checkout-use-saved-details-text100.png",
+    "58-checkout-processing-checking-payment-text100.png",
+    "58-checkout-processing-checking-payment-text200.png"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "buildIdentifier": "final (R11) build mock-ebdf40e564b9031c (mobile fingerprint b368570c12d6c448, api f8c0a4836518e4ae, contracts 2349afcfbb4ca9aa; frozen snapshot b3f/final/src lib+test digest 039c8172b3f63458dd362f8648bd5925f53eb5ead5f7407446ed051842383953); app-debug.apk (com.djltravel.djl_travel 0.1.0) sha256 ae07e66d4eda7c20d3f8744eb13d8feadb7c658515e50c66bdc55fa55c922ca6 (equal to the installed base.apk); the test runner binary was built by flutter test from a private rsync copy of the same frozen snapshot (digest re-checked) and removed after the run",
+  "fixtureAndClock": "in-memory synthetic backend inside the tests (no network); host clock 2026-12-11T20:25:13Z to 2026-12-11T20:27:27Z",
+  "environment": {
+    "platform": "android",
+    "device": "Pixel_9_Pro AVD emulator-5554, Android 16 (API 36), gesture navigation, 1280x2856 @480 dpi (about 427 dp); files named -360dp use wm size 1080x2400 (360 dp)",
+    "command": "flutter test integration_test/booking_journey_test.dart integration_test/picker_close_test.dart integration_test/install_check_test.dart integration_test/predictive_back_test.dart -d emulator-5554 --reporter expanded"
+  },
+  "surface": "Flutter integration_test on the Android emulator",
+  "roleAlias": "synthetic in-memory traveler",
+  "criterion": "V12-MOB-QA.1 / decision 135 (8): the device integration tests pass on the final (R11) build",
+  "steps": [
+    {
+      "file": "booking_journey_test.dart",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "tests": [
+        "sign in, book a hotel and a flight, see both in My Trips",
+        "sign in, book a car, cancel it and see it in My Trips"
+      ]
+    },
+    {
+      "file": "picker_close_test.dart",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "tests": [
+        "the airport pickers close once and the app keeps answering, with the text size changed mid-session",
+        "the counter picker closes once and the app keeps answering, with the text size changed mid-session"
+      ]
+    },
+    {
+      "file": "install_check_test.dart",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "tests": [
+        "the install marker has a place on this device, and the check clears on a fresh install and keeps on a relaunch"
+      ]
+    },
+    {
+      "file": "predictive_back_test.dart",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "tests": [
+        "predictive Back from hotel detail: the preview shows the results, the commit lands on them with the card in view",
+        "a cancelled predictive Back keeps hotel detail open",
+        "predictive Back from fare detail: the preview shows the results, the commit lands on them with the card in view",
+        "a cancelled predictive Back keeps fare detail open",
+        "predictive Back from vehicle detail: the preview shows the results, the commit lands on them with the card in view",
+        "a cancelled predictive Back keeps vehicle detail open"
+      ]
+    }
+  ],
+  "expected": "every test in the listed files passes",
+  "observed": "+11 -0: All tests passed!",
+  "result": "pass",
+  "sourceLogs": [
+    "artifacts/local/native-final-r10/android/itest/integration_test-r11.log",
+    "run-r11.json"
+  ],
+  "sanitization": "Summary only: test names and counts. The raw log (absolute build paths, tool output) stays in artifacts/local.",
+  "evidence": [
+    "integration-test-summary.txt"
+  ]
+}

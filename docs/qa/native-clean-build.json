@@ -1,0 +1,26 @@
+{
+  "startedUTC": "2026-12-04T08:59:08+00:00",
+  "source": {
+    "build": "mock-0be8c374b0c8aec4",
+    "api": "f751881183d428da",
+    "web": "efb1164d29e5b6b8",
+    "staff": "5e270bca0ea48291",
+    "mobile": "25407f9d944bcfcc",
+    "contracts": "ee002f3c8c450387"
+  },
+  "simulator": "DD13F204-E2A3-4E34-8650-00EDC1A7BD02",
+  "fixture": "Fresh mobile and Dart contract source copy; host toolchain and downloaded dependency caches reused.",
+  "platforms": {
+    "android": {
+      "status": "pass",
+      "apkSha256": "0792714f800e59d8a66ae8e0a5866738f8e42c74613c62d85a756e37a19080d2",
+      "bytes": 150605911
+    },
+    "ios": {
+      "status": "pass",
+      "binarySha256": "973ef33a166efa91e32132f58198ae8404899bd6320601631f4020dabd63cad3",
+      "bytes": 58496
+    }
+  },
+  "completedUTC": "2026-12-04T09:00:42+00:00"
+}

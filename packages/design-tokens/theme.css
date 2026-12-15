@@ -1,0 +1,22 @@
+/* Generated from web-colors.json by generate.py. */
+@theme static {
+  --color-foreground: #242336;
+  --color-background: #FCFAF6;
+  --color-surface: #FFFFFF;
+  --color-secondary: #5B5863;
+  --color-line: #DEDAD6;
+  --color-control-line: #89838A;
+  --color-muted: #F2EEE9;
+  --color-accent: #AE3A1B;
+  --color-accent-foreground: #FFFFFF;
+  --color-accent-hover: #872B17;
+  --color-tint: #FAE8DB;
+  --color-on-tint: #74351D;
+  --color-harbor: #28283F;
+  --color-on-harbor: #FFFAF4;
+  --color-seafoam: #FFD8BB;
+  --color-focus: #424785;
+  --color-danger: #98283E;
+  --color-danger-surface: #FBECEF;
+  --color-danger-line: #C38591;
+}

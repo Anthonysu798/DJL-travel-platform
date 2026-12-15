@@ -1,0 +1,28 @@
+# v12r13-flight-book-cancel read-back (2026-12-12T20:03:47Z); read-only SQL on the shared database (BEGIN READ ONLY); trip id withheld
+## traveler_A bookings created since the journey mark (kind|status|count)
+flight|cancelled|1
+## this journey's trip (identified from the on-screen reference by whose.py)
+{"kind" : "flight", "status" : "cancelled", "supplier" : "cancelled", "payment" : "captured", "risk" : "allow", "currency" : "USD", "totalMinor" : 87700, "scenario" : "overnight_roundtrip", "orders" : 1, "captures" : 1, "refunds" : 1, "refundedMinor" : 80200}
+## proxy log for the journey window (ids as [id]; no query strings)
+2026-12-12T19:57:03.542Z GET /v1/trips/[id] pass: 200 (13 ms)
+2026-12-12T19:57:13.617Z GET /v1/trips pass: 200 (39 ms)
+2026-12-12T19:59:48.042Z GET /v1/flights pass: 200 (35 ms)
+2026-12-12T20:00:35.239Z POST /v1/quotes pass: 201 (24 ms)
+2026-12-12T20:00:35.250Z GET /v1/account pass: 200 (5 ms)
+2026-12-12T20:01:12.517Z rules loaded: 1 rule(s), use counts reset; 1: GET /v1/trips/* -> hold-answer 4000ms x1
+2026-12-12T20:01:12.551Z POST /v1/bookings pass: 202 (35 ms)
+2026-12-12T20:01:16.635Z GET /v1/trips/[id] hold-answer 4000ms: 200 (4008 ms)
+2026-12-12T20:01:20.656Z GET /v1/trips/[id] pass: 200 (7 ms)
+2026-12-12T20:02:01.894Z rules loaded: 0 rule(s), use counts reset
+2026-12-12T20:02:01.943Z GET /v1/trips pass: 200 (50 ms)
+2026-12-12T20:02:11.542Z GET /v1/trips pass: 200 (29 ms)
+2026-12-12T20:02:12.380Z GET /v1/trips pass: 200 (28 ms)
+2026-12-12T20:02:20.921Z GET /v1/trips/[id] pass: 200 (9 ms)
+2026-12-12T20:02:38.290Z POST /v1/trips/[id]/cancellation-quote pass: 201 (17 ms)
+2026-12-12T20:03:00.346Z rules loaded: 1 rule(s), use counts reset; 1: GET /v1/trips/* -> hold-answer 7000ms x1
+2026-12-12T20:03:00.380Z POST /v1/trips/[id]/cancel pass: 202 (36 ms)
+2026-12-12T20:03:11.414Z GET /v1/trips/[id] hold-answer 7000ms: 200 (7006 ms)
+2026-12-12T20:03:34.872Z rules loaded: 0 rule(s), use counts reset
+2026-12-12T20:03:34.914Z GET /v1/trips pass: 200 (43 ms)
+2026-12-12T20:03:39.878Z GET /v1/trips pass: 200 (30 ms)
+2026-12-12T20:03:40.657Z GET /v1/trips pass: 200 (12 ms)

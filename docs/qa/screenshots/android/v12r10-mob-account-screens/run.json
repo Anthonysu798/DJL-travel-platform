@@ -1,0 +1,481 @@
+{
+  "buildIdentifier": "stills ending -r10: R10 build mock-554f833db79a00c8 (mobile fingerprint 7f97d93da2832980; frozen snapshot b3f/src lib+test digest 28013a9836879a6b579213bd6149545f94c00bc7872684804bcc1067b2f2a5ea, lib 5eccab1a2d700db0390bde64a4b4d381411592e6961befda11f08d4525768b82); app-debug.apk (com.djltravel.djl_travel 0.1.0) sha256 51dce8d4b80ca72e7120307ec1c6ce9f5852a608d54fb3d9b13050872f09b473",
+  "fixtureAndClock": "Shared live local stack (API 4300, PostgreSQL 55439) with the seeded synthetic catalogue and mock providers; never started, restarted, migrated or reset by the capture lanes. Traveler A through the debug \"Sign in as Traveler A\" button only (no password, no account creation). Synthetic traveler details \"Sam Example\" were saved for the checkout and saved-details steps and removed at the end. Every booking a lane made was cancelled with its refund settled. R10: device and host clock, no pinning; captures 2026-12-11 15:14Z-16:37Z (10:14-11:37 Toronto)",
+  "environment": {
+    "platform": "android",
+    "device": "Pixel_9_Pro AVD emulator-5554, Android 16 (API 36), gesture navigation, 1280x2856 @480 dpi (about 427 dp); files named -360dp use wm size 1080x2400 (360 dp)",
+    "api": "http://10.0.2.2:4398 = python3 infra/local/qa-delay-proxy.py --port 4398 (pass-through except while a listed proxyRule was captured) in front of the shared API on 4300",
+    "appBinary": "app-debug.apk built from a private rsync copy of the frozen snapshot of each round",
+    "build": [
+      "flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4398"
+    ]
+  },
+  "surface": "Native Flutter app on the Android emulator, stills from adb screencap",
+  "roleAlias": "traveler_A (debug Sign in as Traveler A) and signed out",
+  "textScales": "100% = font_scale 1.0; 150% = 1.5; 175% = 1.75; 200% = 2.0 (text310 = 3.1 where named); -rm = Remove animations (the three animator scales at 0)",
+  "sourceLane": "artifacts/local/native-final-r10/android/screens (index-r10.json)",
+  "criterion": "V12-MOB-ACCOUNT.1 and V12-MOB-ACCOUNT.2, delta items of decision 134: sign-in sheet with the debug test-traveler shortcut answered 429 (Retry-After) and 401, saved traveler details load/remove failures with countdowns, the details editor Save countdown, masked and shown details, sign-out confirmation with a pending purchase. Contributes to V12-MOB-QA.3.",
+  "journey": "Delta stills for this task from the V12 R10 round (build mock-554f833db79a00c8) and R11 round (final build mock-ebdf40e564b9031c), 14 stills; counts by round, reduced motion and text scale: {\"R10 1.0\": 14}. Each step names the build its still came from, its state, text scale, proxy rule and the paired previous (b3c/r9) file.",
+  "steps": [
+    {
+      "evidence": "35-sign-in-sheet-429-held-primary-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "sign-in-sheet",
+      "state": "Sign in as Traveler A (debug button) answered 429 Retry-After 15: 'Too many attempts.' above the primary 'Sign in with email'; no 'Try again in N seconds.' line and neither the debug buttons nor the primary are held",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "POST",
+        "path": "/v1/*",
+        "status": 429,
+        "retryAfter": 15,
+        "times": 1
+      },
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:48:37Z",
+      "specSection": "6.2, 6.15",
+      "deltaItem": "RetryWait on sign-in (C-5 surface): during the wait",
+      "laneVerdict": "FINDING (low, debug path): Retry-After is ignored on the debug sign-in; spec 6.15 says every request answered with Retry-After holds its action. The email primary itself cannot be exercised (no password entry allowed).",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "35-sign-in-sheet-429-ended-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "sign-in-sheet",
+      "state": "15 s later: unchanged notice, no countdown room existed",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "POST",
+        "path": "/v1/*",
+        "status": 429,
+        "retryAfter": 15,
+        "times": 1
+      },
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:48:53Z",
+      "specSection": "6.2, 6.15",
+      "deltaItem": "FAB-2 ended keeps the room",
+      "laneVerdict": "not applicable (no countdown shown)",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "35-sign-in-sheet-401-after-wait-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "sign-in-sheet",
+      "state": "after the 429, the debug sign-in answered 401 (injected): 'This action could not be completed. Try again.' replaces the notice",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "POST",
+        "path": "/v1/session",
+        "status": 401,
+        "times": 1
+      },
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:49:11Z",
+      "specSection": "6.2, 6.15",
+      "deltaItem": "RetryWait on sign-in: new failure after the wait",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "41-saved-details-load-429-countdown-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "saved-details",
+      "state": "saved details read answered 429 Retry-After 15: load notice with the countdown, Retry paused",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/*",
+        "status": 429,
+        "retryAfter": 15,
+        "times": 1
+      },
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:49:32Z",
+      "specSection": "6.14, 6.15",
+      "deltaItem": "saved_details_page.dart, RetryWait: during the wait",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "41-saved-details-load-429-ended-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "saved-details",
+      "state": "countdown ended: the line keeps its room empty, Retry enabled",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/*",
+        "status": 429,
+        "retryAfter": 15,
+        "times": 1
+      },
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:49:48Z",
+      "specSection": "6.14, 6.15",
+      "deltaItem": "FAB-2 ended keeps the room",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "45-saved-details-masked-after-retry-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "saved-details",
+      "state": "Retry after the wait: the saved document (values masked with Show) and its 'Traveler details' heading; the notice and its room gone",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "pairedPrevious": "native-final-r9/android/screens/45-saved-details-masked-text100.png",
+      "time": "2026-12-11T15:50:01Z",
+      "specSection": "6.14",
+      "deltaItem": "saved_details_page.dart: Retry, room gone; Traveler details heading",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "42-saved-details-editor-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "saved-details-editor",
+      "state": "editor sheet with the saved synthetic details",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": [
+        {
+          "method": "PUT",
+          "path": "/v1/*",
+          "status": 429,
+          "retryAfter": 15,
+          "times": 1
+        },
+        {
+          "method": "POST",
+          "path": "/v1/*",
+          "status": 429,
+          "retryAfter": 15,
+          "times": 1
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/*",
+          "status": 429,
+          "retryAfter": 15,
+          "times": 1
+        }
+      ],
+      "pairedPrevious": "native-final-r9/android/screens/43-saved-details-editor-filled-text100.png",
+      "time": "2026-12-11T15:50:37Z",
+      "specSection": "6.14",
+      "deltaItem": "saved_details_page.dart editor",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false,
+      "publishMask": true
+    },
+    {
+      "evidence": "43-saved-details-editor-save-429-countdown-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "saved-details-editor",
+      "state": "Save traveler details answered 429 Retry-After 15 (injected, never forwarded): Save held with the countdown",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": [
+        {
+          "method": "PUT",
+          "path": "/v1/*",
+          "status": 429,
+          "retryAfter": 15,
+          "times": 1
+        },
+        {
+          "method": "POST",
+          "path": "/v1/*",
+          "status": 429,
+          "retryAfter": 15,
+          "times": 1
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/*",
+          "status": 429,
+          "retryAfter": 15,
+          "times": 1
+        }
+      ],
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:50:39Z",
+      "specSection": "6.14, 6.15",
+      "deltaItem": "saved_details_page.dart editor Save, RetryWait: during the wait",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false,
+      "publishMask": true
+    },
+    {
+      "evidence": "43-saved-details-editor-save-429-ended-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "saved-details-editor",
+      "state": "countdown ended: Save enabled, the line keeps its room empty",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": [
+        {
+          "method": "PUT",
+          "path": "/v1/*",
+          "status": 429,
+          "retryAfter": 15,
+          "times": 1
+        },
+        {
+          "method": "POST",
+          "path": "/v1/*",
+          "status": 429,
+          "retryAfter": 15,
+          "times": 1
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/*",
+          "status": 429,
+          "retryAfter": 15,
+          "times": 1
+        }
+      ],
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:50:54Z",
+      "specSection": "6.14, 6.15",
+      "deltaItem": "FAB-2 ended keeps the room",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false,
+      "publishMask": true
+    },
+    {
+      "evidence": "76-saved-details-remove-429-countdown-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "saved-details",
+      "state": "Remove answered 429 Retry-After 15 (injected, never forwarded): remove notice with the countdown, details kept",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": [
+        {
+          "method": "DELETE",
+          "path": "/v1/*",
+          "status": 429,
+          "retryAfter": 15,
+          "times": 1
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/*",
+          "status": 429,
+          "retryAfter": 15,
+          "times": 1
+        },
+        {
+          "method": "POST",
+          "path": "/v1/*",
+          "status": 429,
+          "retryAfter": 15,
+          "times": 1
+        }
+      ],
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:51:24Z",
+      "specSection": "6.14, 6.15",
+      "deltaItem": "saved_details_page.dart remove notice, RetryWait: during the wait",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "76-saved-details-remove-429-ended-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "saved-details",
+      "state": "countdown ended: the remove notice keeps its room empty",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": [
+        {
+          "method": "DELETE",
+          "path": "/v1/*",
+          "status": 429,
+          "retryAfter": 15,
+          "times": 1
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/*",
+          "status": 429,
+          "retryAfter": 15,
+          "times": 1
+        },
+        {
+          "method": "POST",
+          "path": "/v1/*",
+          "status": 429,
+          "retryAfter": 15,
+          "times": 1
+        }
+      ],
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:51:39Z",
+      "specSection": "6.14, 6.15",
+      "deltaItem": "FAB-2 ended keeps the room",
+      "laneVerdict": "pass with limit: nothing sits below the remove notice, so a kept room cannot be seen; nothing jumped",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "72-my-trips-session-ended-sign-in-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "sign-in-sheet",
+      "state": "GET /v1/trips answered 401 (injected session end): sign-in sheet opens with the session-ended message",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/trips",
+        "status": 401,
+        "times": 1
+      },
+      "pairedPrevious": "native-final-r9/android/screens/72-my-trips-session-ended-sign-in-text100.png",
+      "time": "2026-12-11T16:29:47Z",
+      "specSection": "6.3, 6.12",
+      "deltaItem": "traveler_session.dart session end",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "48-account-sign-out-confirmation-pending-purchase-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "account",
+      "state": "sign-out confirmation while a pending purchase is stored",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "pairedPrevious": "native-final-r9/android/screens/48-account-sign-out-confirmation-text100.png",
+      "time": "2026-12-11T16:30:38Z",
+      "specSection": "6.14",
+      "deltaItem": "traveler_session.dart explicit sign-out clears the pending purchase (134 (4))",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "78-account-signed-out-after-sign-out-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "account",
+      "state": "after the explicit sign-out",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "pairedPrevious": "native-final-r9/android/screens/33-account-signed-out-text100.png",
+      "time": "2026-12-11T16:30:51Z",
+      "specSection": "6.14",
+      "deltaItem": "traveler_session.dart sign-out",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    }
+  ],
+  "expected": "Every delta state renders whole at the listed text sizes and with reduced motion, matching docs/design/mobile.md section 6, PM decisions 134 and 135 and the approved comps: no clipping or overlap in reserved rooms, ended countdowns keep their room empty until the notice leaves, money and status text exact.",
+  "observed": {
+    "reviewerVerdicts": [
+      "Scope: R11 index has no money-slice screens (pickers only). Money slice = R10 delta (screens/index-r10.json) + R11 journeys + itest (11/11 pass).",
+      "Not captured (R10): FIOS-M1 repriced notice (no fixture), 135(4) staff refund/recovery_required receipts, 150% for checkout/receipts/sheets/saved/MyTrips, second traveler 134(4), sign-in email primary hold. CU03 not run on android (surfaces mobile_web+iOS).",
+      "H (35 sign-in 429 debug): only 'Too many attempts.', no hold; code: _demo() in sign_in_page.dart never calls _retry.holdFor / _rememberWait; _submit (email) does. Debug-only path -> low/open question.",
+      "K (65 docked refresh 429 200%): docked Error notice, countdown, greyed Retry; ended: room kept, Retry enabled; Refresh status link greyed during wait. FAB-2 fixed.",
+      "M (72 list 429 200%): countdown + greyed Retry, ended room kept. ok.",
+      "N (41 load 429 / 43 editor save ended 100%): ok.",
+      "W (72 kept after session end / cleared after explicit sign-out 100%): 134(4) same-traveler keep + sign-out clear confirmed on device; second traveler not exercised on device.",
+      "Code: sign_in_page.dart _demo() ignores Retry-After (debug-only test travelers).",
+      "Tests: test/features/r11_t_test.dart covers 135(7) C-5 surfaces + WaitLine source scan (not run by me)."
+    ],
+    "reviewerSource": "Independent impeccable finish review of this round, money slice on android (working notes scratchpad/b3f/rev/finish-android-money-notes.md, read from the stills and both source trees)",
+    "laneItemsChecked": [],
+    "laneFindings": [],
+    "notCaptured": [
+      "[R10] {\"state\": \"Sign-in held email primary (and a 401 on it)\", \"reason\": \"The email primary needs a password, which this lane may not enter. The debug Traveler A button was held instead (429 with Retry-After shows no countdown: finding).\"}",
+      "[R10] {\"state\": \"A second traveler signing in does not see the pending purchase (134 (4))\", \"reason\": \"Only the Sign in as Traveler A button may be used.\"}",
+      "[R10] {\"state\": \"Pending purchase panel: Retry same purchase succeeding after the wait (room gone)\", \"reason\": \"Would create a booking; the panel was instead cleared by the explicit sign-out check. Room-gone-after-success is shown on results, Explore tickets, checkout, receipt, My Trips and saved details.\"}",
+      "[R10] {\"state\": \"Saved details: Show (unmasked values) and a successful remove / editor Save\", \"reason\": \"Shared Traveler A profile; the lane never forwards a change to it (all failures injected, never forwarded). The editor itself shows the synthetic values. The details were later cleared by another party (not this lane: no PUT/DELETE forwarded in proxy-4398.log).\"}",
+      "[R10] {\"state\": \"150% for checkout, receipts, sheets, saved details and My Trips; 175% for hotel Updating results\", \"reason\": \"Time: 150% covered for results (all three), Explore tickets, hotel countdown, car Sort/Filters. Others at 100% and 200%.\"}",
+      "[R10] {\"state\": \"iOS AX5 and a separate reduce-motion flag\", \"reason\": \"iOS only / API 36 has no separate flag; -rm = the three animator scales at 0.\"}",
+      "[R10] {\"state\": \"360 dp phone\", \"reason\": \"Only the Pixel_9_Pro AVD (about 427 dp) was used.\"}"
+    ]
+  },
+  "result": "pass",
+  "resultReason": "No material item; the debug sign-in Retry-After finding is low (debug path only).",
+  "sanitization": "Copied from the capture lanes, which masked every visible booking reference with a black box before keeping each PNG (unmasked originals deleted). The publish step OCR-scanned every PNG for reference-shaped hex strings, known trip ids, emails and token words, viewed every receipt, checkout, trips, account and saved-details still individually (downscaled to 1200 px) and every other still in 18-image contact sheets. 3 still(s) showed a synthetic contact email in a field and were masked with a black box in this published copy (publishMasks); the artifacts/local originals are unchanged. Masked display values (s•••••@example.com) are the app's own masking and were kept. Synthetic data only; no session material, credentials, logs with headers or raw videos.",
+  "publishMasks": [
+    {
+      "platform": "android",
+      "folder": "v12r10-mob-account-screens",
+      "file": "42-saved-details-editor-text100-r10.png",
+      "boxPx": [
+        [
+          98,
+          1009,
+          1190,
+          1087
+        ]
+      ],
+      "reason": "synthetic contact email (sam.example@example.com or qa.traveler@example.invalid) visible in a field; black box added in the published copy only, the artifacts/local original is unchanged"
+    },
+    {
+      "platform": "android",
+      "folder": "v12r10-mob-account-screens",
+      "file": "43-saved-details-editor-save-429-countdown-text100-r10.png",
+      "boxPx": [
+        [
+          98,
+          1009,
+          1190,
+          1087
+        ]
+      ],
+      "reason": "synthetic contact email (sam.example@example.com or qa.traveler@example.invalid) visible in a field; black box added in the published copy only, the artifacts/local original is unchanged"
+    },
+    {
+      "platform": "android",
+      "folder": "v12r10-mob-account-screens",
+      "file": "43-saved-details-editor-save-429-ended-text100-r10.png",
+      "boxPx": [
+        [
+          98,
+          1009,
+          1190,
+          1087
+        ]
+      ],
+      "reason": "synthetic contact email (sam.example@example.com or qa.traveler@example.invalid) visible in a field; black box added in the published copy only, the artifacts/local original is unchanged"
+    }
+  ],
+  "evidence": [
+    "35-sign-in-sheet-401-after-wait-text100-r10.png",
+    "35-sign-in-sheet-429-ended-text100-r10.png",
+    "35-sign-in-sheet-429-held-primary-text100-r10.png",
+    "41-saved-details-load-429-countdown-text100-r10.png",
+    "41-saved-details-load-429-ended-text100-r10.png",
+    "42-saved-details-editor-text100-r10.png",
+    "43-saved-details-editor-save-429-countdown-text100-r10.png",
+    "43-saved-details-editor-save-429-ended-text100-r10.png",
+    "45-saved-details-masked-after-retry-text100-r10.png",
+    "48-account-sign-out-confirmation-pending-purchase-text100-r10.png",
+    "72-my-trips-session-ended-sign-in-text100-r10.png",
+    "76-saved-details-remove-429-countdown-text100-r10.png",
+    "76-saved-details-remove-429-ended-text100-r10.png",
+    "78-account-signed-out-after-sign-out-text100-r10.png"
+  ]
+}

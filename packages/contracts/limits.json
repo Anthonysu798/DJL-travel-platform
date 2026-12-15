@@ -1,0 +1,19 @@
+{
+  "$comment": "Field limits shared by the contract, the API and every client. build-contract.py publishes them in openapi.json; tests/contract/limits-parity.test.mjs checks the API, web and mobile constants against this file. Lengths count UTF-16 code units after trimming unless noted. hotelDestination is counted on the value as sent (the API does not trim it), and a destination with a control or format character (Unicode Cc or Cf) is refused before its length is counted; clients trim before sending (contract v1.2.4).",
+  "passengerName": { "min": 2, "max": 90 },
+  "leadDriverName": { "min": 1, "max": 80 },
+  "contactEmail": { "max": 254 },
+  "accountName": { "max": 254 },
+  "accountEmail": { "max": 254 },
+  "password": { "min": 15, "max": 128, "rawMax": 512 },
+  "quantity": { "min": 1, "max": 9 },
+  "pageSize": { "min": 1, "max": 50 },
+  "carSeats": { "min": 2, "max": 9 },
+  "rentalDays": { "min": 1, "max": 30 },
+  "counterHours": { "open": "07:00", "close": "23:00" },
+  "ignoredQuoteField": { "max": 120 },
+  "bookingHorizonDays": { "max": 550 },
+  "hotelDestination": { "max": 100 },
+  "travelerNamePart": { "min": 1, "max": 60 },
+  "contactPhone": { "min": 8, "max": 16 }
+}

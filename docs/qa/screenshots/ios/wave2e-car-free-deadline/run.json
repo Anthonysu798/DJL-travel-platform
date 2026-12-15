@@ -1,0 +1,39 @@
+{
+  "buildIdentifier": "mock-994c166416d1ebc0 (infra/local/build-id.py; matches test-runs/20261207T184807Z) + DJL Travel 0.1.0 debug",
+  "contract": "v1.2.2 (packages/contracts, Dart djl_contracts 1.2.2)",
+  "fixtureAndClock": "Live local stack on contract 1.2.2 with the deterministic mock travel/payment providers (seeded synthetic catalog). Real wall clock, no clock pinning: runs between 2026-12-07T18:59Z and 19:40Z (13:59-14:40 Toronto time, EST). Device time zone America/New_York on both targets.",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator, iOS 26.5 (SIMULATOR-UDID-REDACTED)",
+    "api": "http://127.0.0.1:4300 (live shared stack, /readyz ready)",
+    "appBinary": "Runner sha256 bee5104872fb3ca05a979395c479d32d4590db7cd982c0143ea6b231570fe7da"
+  },
+  "surface": "Native Flutter iOS app (Runner.app, Debug, arm64 simulator) driven through the iOS Simulator tool (tap/swipe/text/screenshot)",
+  "roleAlias": "traveler-ios (fresh synthetic account native-ios-<hex>@example.invalid created in-app; credentials only in credentials.local.json)",
+  "journey": "Car search YYZ 10 days ahead -> detail -> checkout -> confirmed trip",
+  "steps": [
+    "Sign up in-app (Account > Create account) with a fresh synthetic email and generated test password",
+    "Explore > Cars; pick-up YYZ Toronto Pearson, pick-up Thu Dec 17 2026 10:00, drop-off Sun Dec 20 2026 10:00, driver 25-69",
+    "Search cars; open Kia Rio or similar (Maple Drive)",
+    "Read the Cancellation timeline and Price and terms on the detail",
+    "Review final quote; enter synthetic lead driver name; accept total; Pay with Approved test payment",
+    "Receipt shows pending, refresh until Booking confirmed"
+  ],
+  "expected": "Detail shows free cancellation until a human date and HH:MM with (Toronto time), USD amounts throughout; checkout summary repeats the free deadline; payment produces a confirmed trip.",
+  "observed": "Signed up a fresh synthetic traveler in-app. YYZ search Dec 17-20 2026 returned 13 cars in USD. Kia Rio detail Cancellation timeline: 'Free cancellation' / 'Until Wed, Dec 16, 2026 · 10:00 (Toronto time)', then 'USD 15.00 fee' until pick-up Thu, Dec 17, 2026 · 10:00 (Toronto time), then 'No refund'. All prices USD (USD 132.21 total; counter deposit CAD 200.00, labelled as held at the counter). Checkout summary: 'Cancellation: Free until Wed, Dec 16, 2026 · 10:00 (Toronto time)'. Approved test payment -> 'Rental confirmation pending' -> refresh -> 'Booking confirmed', Payment Paid. Minor: checkout 'Quote expires Mon, Dec 7, 2026 · 14:17' has no zone label (device-local time).",
+  "result": "pass",
+  "evidence": [
+    "01-signed-up-account.png",
+    "02-search-yyz-dec17.png",
+    "03-results-usd.png",
+    "04-detail-top.png",
+    "05-detail-cancellation-free-until.png",
+    "06-detail-price-terms-usd.png",
+    "07-checkout-summary-free-until.png",
+    "08-checkout-ready-to-pay.png",
+    "09-receipt-pending.png",
+    "10-receipt-confirmed.png",
+    "11-receipt-cancellation-terms.png"
+  ],
+  "sanitization": "Booking references blacked out on every receipt image; no email, password or session material visible in any image."
+}

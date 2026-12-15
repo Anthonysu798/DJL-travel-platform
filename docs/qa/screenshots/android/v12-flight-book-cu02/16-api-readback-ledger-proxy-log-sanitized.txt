@@ -1,0 +1,43 @@
+# v12-flight-book-cu02 read-back (read-only, traveler_A; ids replaced by [id]) at 2026-12-11T09:24:36Z
+## new trips since the pre-pay snapshot
+v12-flight-book-cu02 {"kind": "flight", "title": "Air Meridian", "status": "ticketed", "supplierStatus": "accepted", "paymentStatus": "captured", "currency": "USD", "totalMinor": 175400, "refundedMinor": 0, "version": 2, "details.startDate": "2027-01-24", "details.endDate": "2027-01-31", "details.passengers": 2, "details.origin": "YYZ", "details.destination": "BZE", "details.cabin": "Economy", "details.carrier": "Air Meridian"}
+count 1
+## GET /v1/trips/[id]
+GET /v1/trips/[id] 200
+{
+ "kind": "flight",
+ "title": "Air Meridian",
+ "status": "ticketed",
+ "supplierStatus": "accepted",
+ "paymentStatus": "captured",
+ "currency": "USD",
+ "totalMinor": 175400,
+ "refundedMinor": 0,
+ "version": 2,
+ "details.startDate": "2027-01-24",
+ "details.endDate": "2027-01-31",
+ "details.passengers": 2,
+ "details.origin": "YYZ",
+ "details.destination": "BZE",
+ "details.cabin": "Economy",
+ "details.carrier": "Air Meridian",
+ "details.cancellation": {
+  "tier": "fee",
+  "feeMinor": 7500,
+  "deadlineAt": "2027-01-24T03:30:00.000Z"
+ }
+}
+## read-only ledger
+{"status" : "ticketed", "supplier" : "accepted", "payment" : "captured", "risk" : "allow", "currency" : "USD", "totalMinor" : 175400, "orders" : 1, "captures" : 1, "refunds" : 0, "refundedMinor" : 0, "auditEvents" : 1}
+## proxy log 09:21:40Z-09:24:30Z
+2026-12-11T09:21:46.693Z rules loaded: 1 rule(s), use counts reset; 1: GET /v1/flights -> hold-answer 2500ms x1
+2026-12-11T09:21:49.201Z GET /v1/flights hold-answer 2500ms: 200 (2509 ms)
+2026-12-11T09:22:46.557Z rules loaded: 0 rule(s), use counts reset
+2026-12-11T09:22:46.561Z POST /v1/quotes pass: 201 (5 ms)
+2026-12-11T09:22:46.603Z GET /v1/account pass: 200 (3 ms)
+2026-12-11T09:23:13.425Z rules loaded: 1 rule(s), use counts reset; 1: GET /v1/trips/* -> hold-answer 5000ms x1
+2026-12-11T09:23:13.435Z POST /v1/bookings pass: 202 (11 ms)
+2026-12-11T09:23:18.507Z GET /v1/trips/[id] hold-answer 5000ms: 200 (5009 ms)
+2026-12-11T09:23:22.528Z GET /v1/trips/[id] pass: 200 (5 ms)
+2026-12-11T09:24:27.346Z rules loaded: 0 rule(s), use counts reset
+2026-12-11T09:24:27.358Z GET /v1/trips pass: 200 (12 ms)

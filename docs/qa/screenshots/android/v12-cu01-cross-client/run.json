@@ -1,0 +1,89 @@
+{
+  "buildIdentifier": {
+    "repoBuildId": "mock-4340659d46079523 (python3 infra/local/build-id.py --json at 2026-12-11T10:13Z: build mock-4340659d46079523, api f8c0a4836518e4ae, web 93a45bc79d00af40, staff 916ac7490e39dc7a, mobile 1b504a5f94fac950, contracts 2349afcfbb4ca9aa)",
+    "snapshotDigest": "1d145126f83764f1905866dae635273cd1c3079650c76af0aba15e8c225fa099 (sha256 of the LC_ALL=C-sorted sha256 list of apps/mobile lib and test; recomputed equal at 10:13Z on the frozen snapshot b3c/src and on the private copies b3c/android-build and b3c/ios-build)",
+    "mobileFingerprint": "1b504a5f94fac950",
+    "binarySha256": "app-debug.apk e0e96c5afc5efadf511a4399cc4e8a266f2f799ded0c9a891dbab6f8bee94e64 (installed base.apk hashed equal at 10:13Z)"
+  },
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, web http://localhost:3000, PostgreSQL 55439; not started, restarted, migrated or reset by this lane) with the deterministic mock travel and payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning; run window 2026-12-11T10:13Z to 10:22Z (the devices show Toronto time, 05:13 to 05:22 on Dec 11). Traveler A is shared with every lane, so My Trips also holds other rounds' trips (162 in the listing). Nothing was quoted, bought or cancelled by this lane.",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro (emulator-5554), 1280x2856 at 480 dpi, gesture navigation, light, time zone America/Toronto; font_scale 1.0 and animator scales 1 (checked before and after, not changed)",
+    "os": "Android 16 (API 36)",
+    "api": "http://10.0.2.2:4398 (DJL_API_URL baked into the APK) -> python3 infra/local/qa-delay-proxy.py --port 4398 --upstream http://127.0.0.1:4300 --rules b3c/android-rules.json --log b3c/aj/proxy.log (pid 77600, started by the Android journey lane; left running in pass-through {\"rules\": []}, never changed by this lane) -> shared API 127.0.0.1:4300",
+    "appBinary": "com.djltravel.djl_travel 0.1.0 debug, app-debug.apk sha256 e0e96c5afc5efadf511a4399cc4e8a266f2f799ded0c9a891dbab6f8bee94e64. The installed base.apk hashed equal on the emulator (sha256sum) at 10:13Z. Built from the private snapshot copy b3c/android-build by an earlier B3c Android lane (log b3c/aw/build.log); not rebuilt or reinstalled by this lane.",
+    "build": "rsync of the frozen snapshot b3c/src to the private copy b3c/android-build; in apps/mobile: flutter pub get; flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4398 (exit 0, b3c/aw/build.log)"
+  },
+  "surface": "Native Flutter Android app on the emulator, driven through its UI with adb input (tap, swipe, keyevent) and read with uiautomator dumps; evidence PNGs from adb exec-out screencap -p, masked before keeping",
+  "roleAlias": "traveler_A through the debug 'Sign in as Traveler A' button on each device (no password, no account creation). The read-backs use the same synthetic alias session (POST session with alias traveler_A), each its own short session closed at the end.",
+  "criterion": "Android half of CU01 (v12-cu01-cross-client): on Android, open My Trips and the hotel the iOS lane booked and cancelled (ios/journeys/v12-hotel-book-cancel). Same title, dates, cancellation fee, refund and currency as iOS; cancelled once; refund settled; Refresh status works; matches a read-only API read as the same traveler, which is what the web receipt renders (statuses and amounts only).",
+  "journey": "Android: Account > debug Sign in as Traveler A > My Trips > scroll to the Coal Harbour House Jan 10-12 card > receipt (top, refund tracker, Booking help) > Refresh status > Back > Account > Sign out > Explore. Then a read-only read of the same trip through the web gateway and the API.",
+  "steps": [
+    {
+      "time": "2026-12-11T10:14:27.316Z",
+      "step": "Account > Sign in > debug Sign in as Traveler A: Account shows Traveler A (POST /v1/session 200 through the proxy)",
+      "evidence": "01-android-signed-in-traveler-a-account.png"
+    },
+    {
+      "time": "2026-12-11T10:14:41.430Z",
+      "step": "My Trips, page one top: Upcoming Air Meridian Jan 24 (the Android lane flight); Cancelled and declined starts with a different Coal Harbour House, Feb 6 to Feb 8 (another lane's booking, not this case)",
+      "evidence": "02-my-trips-page-one-top.png"
+    },
+    {
+      "time": "2026-12-11T10:15:35.526Z",
+      "step": "Scrolled: one Coal Harbour House card for Jan 10 to Jan 12 on page one: struck Jan 10, 2 nights, Jan 12; Booking cancelled; Refund settled; Vancouver, Harbour View Queen; USD 542.00",
+      "evidence": "03-my-trips-cancelled-coal-harbour-house-jan10-12-refund-settled-usd-542.png"
+    },
+    {
+      "time": "2026-12-11T10:15:53.956Z",
+      "step": "Opened the card: the receipt reference equals the iOS lane's recorded trip id (1 of 1 ids on screen, counted from the dump without printing). Receipt: Booking cancelled pill, Payment · Paid, Booking cancelled, Updated 05:15, Coal Harbour House, Harbour View Queen · Vancouver, reference masked, struck 15:00 Sun, Jan 10, 2027 to 11:00 Tue, Jan 12, 2027, 2 nights, Vancouver time, 1 guest, Payment Paid, Accepted total USD 542.00",
+      "evidence": "04-receipt-top-coal-harbour-house-booking-cancelled-paid-jan10-12-reference-masked.png"
+    },
+    {
+      "time": "2026-12-11T10:16:04.064Z",
+      "step": "Scrolled: refund tracker Refund settled (Booking cancelled, Refund pending, Refund settled), Refunded USD 517.00; Cancellation: This booking is cancelled. No further changes can be made. (decision 130)",
+      "evidence": "05-receipt-refund-tracker-refunded-usd-517-cancelled-sentence-d130.png"
+    },
+    {
+      "time": "2026-12-11T10:16:19.761Z",
+      "step": "Booking help opened: help text and the reference (masked)",
+      "evidence": "06-receipt-booking-help-open-reference-masked.png"
+    },
+    {
+      "time": "2026-12-11T10:17:21.668Z",
+      "step": "Back to the top (the second downward swipe at the top was a pull to refresh: one GET /v1/trips/[id] at 10:16:25Z). Waited for the minute to turn, tapped Refresh status: exactly one GET /v1/trips/[id] (10:17:14Z, 200); Updated 05:16 -> 05:17; still Booking cancelled, Payment Paid, USD 542.00, Refund settled, Refunded USD 517.00; nothing else changed",
+      "evidence": "07-after-refresh-status-updated-still-cancelled-refund-settled.png"
+    },
+    {
+      "time": "2026-12-11T10:17:34.586Z",
+      "step": "System Back: My Trips at the same scroll position with the Coal Harbour House Jan 10-12 card in view (one GET /v1/trips reload)",
+      "evidence": "08-back-from-receipt-my-trips-coal-harbour-listed-once-in-view.png"
+    },
+    {
+      "time": "2026-12-11T10:18:50Z",
+      "step": "Read-only read of the same trip through the web gateway http://localhost:3000/backend/v1/trips/[id] (what the web receipt renders) and the API, plus the full listing, the ledger and this case's proxy lines",
+      "evidence": "09-api-and-web-gateway-readback-sanitized.txt"
+    },
+    {
+      "time": "2026-12-11T10:18:34.320Z",
+      "step": "Account > Sign out > Sign out (DELETE /v1/session 200 at 10:18:25Z) > Explore tab: signed out, left on Explore",
+      "evidence": "10-signed-out-left-on-explore.png"
+    }
+  ],
+  "expected": "The Android receipt shows the iOS lane's Coal Harbour House booking with the same title, room, dates (Jan 10 to Jan 12 2027, Vancouver time, 2 nights, 1 guest), total USD 542.00, refund USD 517.00 (USD 542.00 less the USD 25.00 fee), currency USD, status Booking cancelled with Refund settled; it is listed once; Refresh status re-reads and changes nothing else; the web/API read agrees.",
+  "observed": "As expected. My Trips page one lists one Coal Harbour House card for Jan 10 to Jan 12: struck dates, 2 nights, Booking cancelled, Refund settled, USD 542.00 (03). There is a second Coal Harbour House card on page one, for Feb 6 to Feb 8, from another lane; it is not this booking. The receipt is the iOS lane's trip: 1 of 1 references on screen equals the recorded id. It reads Booking cancelled, Payment · Paid, Harbour View Queen · Vancouver, struck 15:00 Sun, Jan 10, 2027 to 11:00 Tue, Jan 12, 2027, 2 nights, Vancouver time, 1 guest, Accepted total USD 542.00 (04). The tracker reads Refund settled, Refunded USD 517.00, and the Cancellation document has the decision 130 sentence (05). Refresh status sent exactly one GET /v1/trips/[id]; Updated went from 05:16 to 05:17 and nothing else changed (07). Back returned to My Trips at the same place (08). Every value equals the iOS lane's receipt (ios/journeys/v12-hotel-book-cancel/16, 17 and quote sheet 15: fee USD 25.00, refund USD 517.00). The cancelled receipt shows no fee line on either platform; the USD 25.00 fee is only on the iOS quote sheet, implied here by 542.00 - 517.00, and stated in the trip terms ('refund less a USD 25.00 fee'). Web gateway read and API read agree (09): cancelled, supplier cancelled, payment captured, USD 54200 total, 51700 refunded, refundStatus settled, 2027-01-10 to 2027-01-12, 1 guest, 2 nights. The recorded id occurs once in the 162-trip listing. Ledger: 1 order, 1 capture, 1 refund. Signed out, left on Explore (10).",
+  "result": "pass",
+  "sanitization": "Every booking reference was covered with a black box before the PNG was written: Android by the uiautomator node bounds of the reference plus an OCR pass, iOS by a fixed box over the reference block plus an OCR pass. The unmasked capture went to a mode-700 scratch folder and was deleted at once, and every kept PNG was viewed afterwards. A tesseract scan (psm 11 and 6) of all kept PNGs found no id fragment. UI dumps were redacted on disk. Trip identity was checked against the local trip files (b3c/ios-trips.local.json, b3c/android-trips.local.json, never published) and reported only as counts or edit distances. The read-back .txt holds statuses, dates and amounts only, with ids replaced by [id]; the proxies replace ids in their own logs. No token, cookie, session material or personal data was written anywhere.",
+  "evidence": [
+    "01-android-signed-in-traveler-a-account.png",
+    "02-my-trips-page-one-top.png",
+    "03-my-trips-cancelled-coal-harbour-house-jan10-12-refund-settled-usd-542.png",
+    "04-receipt-top-coal-harbour-house-booking-cancelled-paid-jan10-12-reference-masked.png",
+    "05-receipt-refund-tracker-refunded-usd-517-cancelled-sentence-d130.png",
+    "06-receipt-booking-help-open-reference-masked.png",
+    "07-after-refresh-status-updated-still-cancelled-refund-settled.png",
+    "08-back-from-receipt-my-trips-coal-harbour-listed-once-in-view.png",
+    "09-api-and-web-gateway-readback-sanitized.txt",
+    "10-signed-out-left-on-explore.png"
+  ]
+}

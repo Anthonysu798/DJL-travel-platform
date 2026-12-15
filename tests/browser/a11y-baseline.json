@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "about": "Reviewed, temporarily accepted accessibility findings for tests/browser/a11y.mjs. Each entry needs route (or *), rule (axe rule id or probe-*), reason, reviewedBy and reviewedOn (YYYY-MM-DD); viewport, target and expires are optional. Candidates from a run are written to the run folder, never here. Add an entry only with the owning task id in reason.",
+  "entries": []
+}

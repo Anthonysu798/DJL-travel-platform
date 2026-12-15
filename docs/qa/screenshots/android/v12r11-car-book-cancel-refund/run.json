@@ -1,0 +1,160 @@
+{
+  "buildIdentifier": {
+    "repoBuildId": "mock-ebdf40e564b9031c (b3f/final/build-id.json, frozen by b3f/freeze_final.sh: build mock-ebdf40e564b9031c, api f8c0a4836518e4ae, web d20d7afbd7284506, staff 916ac7490e39dc7a, mobile b368570c12d6c448, contracts 2349afcfbb4ca9aa)",
+    "snapshotDigest": "039c8172b3f63458dd362f8648bd5925f53eb5ead5f7407446ed051842383953 (b3f/final/digest.txt, sha256 of apps/mobile lib and test in the frozen snapshot; re-computed equal in the private copy b3f/build-b/android before and after the build)",
+    "mobileFingerprint": "b368570c12d6c448",
+    "binarySha256": "ae07e66d4eda7c20d3f8744eb13d8feadb7c658515e50c66bdc55fa55c922ca6 (app-debug.apk in b3f/build-b/android; the installed base.apk hashed equal with sha256sum at 18:32Z and again after the integration-test run reinstall at 20:27Z)"
+  },
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439; not started, restarted, migrated or reset by this lane) with the deterministic mock travel and payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning (journeys 2026-12-11T20:28Z-21:07Z; host and emulator time zone America/Toronto). Traveler A is shared with other lanes, so My Trips and the API also hold earlier rounds' trips.",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro (emulator-5554), 1280x2856 at 480 dpi, gesture navigation, time zone America/Toronto, light mode",
+    "os": "Android 16 (API 36)",
+    "api": "http://10.0.2.2:4398 (DJL_API_URL baked into the APK) -> python3 infra/local/qa-delay-proxy.py --port 4398 --upstream http://127.0.0.1:4300 --rules b3f/android-rules.json --log b3f/ar/proxy.log (this platform's proxy, left running from the R10 Android lane, pid 70632; pass-through {\"rules\": []} except where a step says otherwise) -> shared API 127.0.0.1:4300",
+    "appBinary": "com.djltravel.djl_travel 0.1.0 debug, build/app/outputs/flutter-apk/app-debug.apk from the R11 snapshot copy, sha256 ae07e66d4eda7c20d3f8744eb13d8feadb7c658515e50c66bdc55fa55c922ca6",
+    "build": "rsync -a b3f/final/src/ b3f/build-b/android/; in apps/mobile: flutter pub get; flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4398 (exit 0, log b3f/build-b/android-build.log)"
+  },
+  "surface": "Native Flutter Android app on the emulator, driven through the UI with adb input (tap, swipe, keyevent, text) and read with uiautomator dumps (every UUID redacted on disk); evidence PNGs from adb exec-out screencap -p, masked before keeping",
+  "roleAlias": "traveler_A through the debug 'Sign in as Traveler A' button (no password, no account creation); shared seeded synthetic traveler",
+  "criterion": "V11-CAR-MOB.1 on the final (R11) build: dates and times sheet day taps (135 (1)), car search held, results, vehicle detail, Review final quote, empty lead driver refused inline with no request (decision 40), Pay, receipt pending then confirmed, HOME and resume, Back from the receipt lands on vehicle detail (125 (4)), My Trips once, cancellation quote, confirm, refund settled, My Trips no longer upcoming",
+  "journey": "Explore > Cars YYZ: dates sheet taps Sun Jan 24 and Wed Jan 27 2027 10:00 > Search cars (held) > Kia Rio > Review final quote > empty lead driver refused > QA Driver > Pay > receipt > HOME/resume > Back > Back > My Trips > trip > Review cancellation > Confirm > refund settled > My Trips",
+  "steps": [
+    {
+      "step": "Cars ticket: Pick-up date opens 'Dates and times' (header, both time rails, counter-hours sentence, calendar; '3 days' and Done pinned)",
+      "evidence": "01-dates-and-times-sheet-opened-from-pick-up-date.png",
+      "time": "2026-12-11T20:42:55Z"
+    },
+    {
+      "step": "Tap Sun Jan 24 2027 (pick-up): the tapped day keeps its bounds [42,1557][213,1728] (dump check moved 0); drop-off follows to Jan 25, '1 day'",
+      "evidence": "02-dates-sheet-pick-up-day-tap-jan24.png",
+      "time": "2026-12-11T20:43:07Z"
+    },
+    {
+      "step": "Tap Wed Jan 27 2027 (drop-off): moved 0; '3 days'",
+      "evidence": "03-dates-sheet-drop-off-day-tap-jan27-3-days.png",
+      "time": "2026-12-11T20:43:17Z"
+    },
+    {
+      "step": "Done -> ticket Sun, Jan 24 10:00 to Wed, Jan 27 10:00, 3 days, counter-hours sentence once",
+      "evidence": "04-explore-cars-ticket-yyz-jan24-27-3-days.png",
+      "time": "2026-12-11T20:43:29Z"
+    },
+    {
+      "step": "Proxy GET /v1/cars hold-answer 2500 ms x1; Search cars -> results pushed on skeletons",
+      "evidence": "05-search-cars-held-2500ms-skeletons.png",
+      "time": "2026-12-11T20:43:40Z"
+    },
+    {
+      "step": "Answer -> 'Rental cars at Toronto Pearson Airport', Any class first, '13 cars · YYZ · 3 days', Kia Rio USD 132.21",
+      "evidence": "06-car-results-13-cars-kia-rio.png",
+      "time": "2026-12-11T20:43:50Z"
+    },
+    {
+      "step": "Open Kia Rio -> Rental details, stub USD 132.21 Rental total · 3 days",
+      "evidence": "07-rental-details-kia-rio.png",
+      "time": "2026-12-11T20:44:05Z"
+    },
+    {
+      "step": "Review final quote (POST /v1/quotes 201 20:44:07Z) -> Checkout: deposit CAD 200.00, Final total USD 132.21",
+      "evidence": "08-checkout-final-total.png",
+      "time": "2026-12-11T20:44:17Z"
+    },
+    {
+      "step": "Lead driver empty, consent ticked, Pay USD 132.21 -> \"Enter the lead driver's name as it appears on their licence.\" under the field, field focused with the keyboard up; POST /v1/bookings count unchanged (11 before and after in the proxy log)",
+      "evidence": "09-empty-lead-driver-refused-inline-d40.png",
+      "time": "2026-12-11T20:44:43Z"
+    },
+    {
+      "step": "Typed 'QA Driver' (synthetic) -> error cleared; Back closed the keyboard and left checkout",
+      "evidence": "10-lead-driver-filled-error-cleared.png",
+      "time": "2026-12-11T20:44:57Z"
+    },
+    {
+      "step": "Proxy GET /v1/trips/* hold-answer 4000 ms x1; Pay (single POST /v1/bookings 202 20:45:10.011Z) -> 'Rental confirmation pending', Payment · Authorized",
+      "evidence": "11-receipt-rental-confirmation-pending-authorized.png",
+      "time": "2026-12-11T20:45:16Z"
+    },
+    {
+      "step": "-> 'Booking confirmed', Payment · Paid, header unchanged",
+      "evidence": "12-receipt-booking-confirmed-paid.png",
+      "time": "2026-12-11T20:45:25Z"
+    },
+    {
+      "step": "HOME -> launcher",
+      "evidence": "13-home-launcher-app-in-background.png",
+      "time": "2026-12-11T20:45:36Z"
+    },
+    {
+      "step": "About 8 s later relaunched from the launcher intent: the receipt is still shown",
+      "evidence": "14-resumed-receipt-still-shown.png",
+      "time": "2026-12-11T20:45:54Z"
+    },
+    {
+      "step": "System Back -> Rental details with Review final quote (no checkout; no POST /v1/quotes after 20:44:07Z)",
+      "evidence": "15-back-from-receipt-lands-on-rental-details-not-checkout.png",
+      "time": "2026-12-11T20:46:02Z"
+    },
+    {
+      "step": "System Back -> car results with the Kia Rio card in view",
+      "evidence": "16-back-again-lands-on-car-results-kia-in-view.png",
+      "time": "2026-12-11T20:46:11Z"
+    },
+    {
+      "step": "My Trips: Upcoming 'Kia Rio or similar, Booking confirmed, YYZ to YYZ' once",
+      "evidence": "17-my-trips-upcoming-kia-rio-confirmed-listed-once.png",
+      "time": "2026-12-11T20:47:13Z"
+    },
+    {
+      "step": "Open the trip (whose.sh: 'car') > Review cancellation -> Fee tier Free cancellation, Fee USD 0.00, Refund USD 132.21",
+      "evidence": "18-cancellation-quote-free-fee-usd-0-refund-usd-132.21.png",
+      "time": "2026-12-11T20:47:41Z"
+    },
+    {
+      "step": "Proxy GET /v1/trips/* hold-answer 7000 ms x1; Confirm (POST cancel 202) -> 'Cancellation requested', times struck, Refunded USD 0.00",
+      "evidence": "19-tracker-cancellation-requested-times-struck.png",
+      "time": "2026-12-11T20:47:59Z"
+    },
+    {
+      "step": "-> Refund settled, Refunded USD 132.21, Payment Refunded, same tracker bounds [108,1431..2025]",
+      "evidence": "20-refund-settled-refunded-usd-132.21.png",
+      "time": "2026-12-11T20:48:09Z"
+    },
+    {
+      "step": "Back -> My Trips: the Kia Rio is under Cancelled and declined, not Upcoming",
+      "evidence": "21-my-trips-kia-no-longer-upcoming.png",
+      "time": "2026-12-11T20:48:20Z"
+    },
+    {
+      "step": "API read-back and ledger: one new trip; cancelled, refunded 13221; 1 order, 1 capture, 1 refund; proxy log shows no booking request at the refused tap",
+      "evidence": "22-api-readback-ledger-proxy-log-sanitized.txt"
+    }
+  ],
+  "expected": "Day taps never move the tapped day; empty lead driver refused inline with no request; one booking; Back from the receipt (also after HOME and resume) lands on Rental details; free cancellation refunds USD 132.21 and settles.",
+  "observed": "As expected. Both day taps moved 0; refusal inline with exact wording and no POST /v1/bookings; one booking; Back paths correct; refund 13221 settled; ledger 1 order, 1 capture, 1 refund.",
+  "result": "pass",
+  "sanitization": "Every booking reference is covered by a black box before the PNG is written (dump-node boxes plus an OCR pass for UUID-like tokens); where a reference showed dimmed behind a sheet scrim a manual box was added (the hotel cancellation quote sheet: a partial reference showed behind the scrim in the first masked write and was blacked out at once; the CU12 quote sheet had the box applied at capture); the unmasked screenshot is deleted at once, and each kept PNG was viewed; final OCR scan of every journey PNG found no reference-like string. UI dumps are redacted on disk. API read-backs keep statuses and amounts only, ids replaced by [id]. Trip ids only in b3f/android-trips-r11.local.json (mode 600, never published). No session material, token, cookie or personal data in any file; names and email typed are synthetic (QA Driver, QA Traveler, qa.traveler@example.invalid).",
+  "evidence": [
+    "01-dates-and-times-sheet-opened-from-pick-up-date.png",
+    "02-dates-sheet-pick-up-day-tap-jan24.png",
+    "03-dates-sheet-drop-off-day-tap-jan27-3-days.png",
+    "04-explore-cars-ticket-yyz-jan24-27-3-days.png",
+    "05-search-cars-held-2500ms-skeletons.png",
+    "06-car-results-13-cars-kia-rio.png",
+    "07-rental-details-kia-rio.png",
+    "08-checkout-final-total.png",
+    "09-empty-lead-driver-refused-inline-d40.png",
+    "10-lead-driver-filled-error-cleared.png",
+    "11-receipt-rental-confirmation-pending-authorized.png",
+    "12-receipt-booking-confirmed-paid.png",
+    "13-home-launcher-app-in-background.png",
+    "14-resumed-receipt-still-shown.png",
+    "15-back-from-receipt-lands-on-rental-details-not-checkout.png",
+    "16-back-again-lands-on-car-results-kia-in-view.png",
+    "17-my-trips-upcoming-kia-rio-confirmed-listed-once.png",
+    "18-cancellation-quote-free-fee-usd-0-refund-usd-132.21.png",
+    "19-tracker-cancellation-requested-times-struck.png",
+    "20-refund-settled-refunded-usd-132.21.png",
+    "21-my-trips-kia-no-longer-upcoming.png",
+    "22-api-readback-ledger-proxy-log-sanitized.txt"
+  ]
+}

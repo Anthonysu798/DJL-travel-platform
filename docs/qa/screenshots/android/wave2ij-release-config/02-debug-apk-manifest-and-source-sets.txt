@@ -1,0 +1,27 @@
+# aapt2 dump xmltree --file AndroidManifest.xml app-debug.apk (wave2ij evidence build, sha256 33c2a17949a181485399ba461bfdde4d6f11286d9f16e6f1e68c0f477fb52ae3)
+# application attributes (debuggable and usesCleartextTraffic come from src/debug/AndroidManifest.xml merged into the debug variant):
+      E: application (line=37)
+        A: http://schemas.android.com/apk/res/android:label(0x01010001)="DJL Travel" (Raw: "DJL Travel")
+        A: http://schemas.android.com/apk/res/android:icon(0x01010002)=@0x7f0a0000
+        A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.app.Application" (Raw: "android.app.Application")
+        A: http://schemas.android.com/apk/res/android:debuggable(0x0101000f)=true
+        A: http://schemas.android.com/apk/res/android:allowBackup(0x01010280)=false
+        A: http://schemas.android.com/apk/res/android:extractNativeLibs(0x010104ea)=false
+        A: http://schemas.android.com/apk/res/android:usesCleartextTraffic(0x010104ec)=true
+        A: http://schemas.android.com/apk/res/android:appComponentFactory(0x0101057a)="androidx.core.app.CoreComponentFactory" (Raw: "androidx.core.app.CoreComponentFactory")
+          E: activity (line=46)
+            A: http://schemas.android.com/apk/res/android:theme(0x01010000)=@0x7f0c0000
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.djltravel.djl_travel.MainActivity" (Raw: "com.djltravel.djl_travel.MainActivity")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=true
+            A: http://schemas.android.com/apk/res/android:taskAffinity(0x01010012)=""
+            A: http://schemas.android.com/apk/res/android:launchMode(0x0101001d)=1
+
+# grep in every source set manifest and res/xml (apps/mobile/android/app/src):
+debug/AndroidManifest.xml: 1 match(es)
+    6:    <application android:usesCleartextTraffic="true"/>
+main/AndroidManifest.xml: 0 match(es)
+profile/AndroidManifest.xml: 0 match(es)
+res/xml network security config files: 0
+
+# apksigner verify --print-certs app-debug.apk (debug variant is signed with the Android debug key, as expected for debug):
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug

@@ -1,0 +1,321 @@
+{
+  "buildIdentifier": "stills ending -r10: R10 build mock-554f833db79a00c8 (scratchpad/b3f/build-id.json; mobile fingerprint 7f97d93da2832980; frozen snapshot b3f/src lib+test digest 28013a9836879a6b579213bd6149545f94c00bc7872684804bcc1067b2f2a5ea, lib 5eccab1a2d700db0390bde64a4b4d381411592e6961befda11f08d4525768b82); Runner.app Debug arm64-simulator bundle digest cdb1c312106878ab76f453b74e29017b6417241ac2fdfa50eab688288adc6fdc (Runner d6ed2bdb5ed7c44eca2602d7eed2f779dae2159ae47c660e762ece56645d3b55, App.framework 26d55939f36ff70ab69fbc624f4ef018edacb953371c8ae6f1aac37d6c641357)",
+  "fixtureAndClock": "Shared live local stack (API 4300, PostgreSQL 55439) with the seeded synthetic catalogue and mock providers; never started, restarted, migrated or reset by the capture lanes. Traveler A through the debug \"Sign in as Traveler A\" button only (no password, no account creation). Synthetic traveler details \"Sam Example\" were saved for the checkout and saved-details steps and removed at the end. Every booking a lane made was cancelled with its refund settled. R10: host clock, no pinning; captures 2026-12-11T15:14Z-16:09Z (10:14-11:09 Toronto); the simulator status bar shows 9:41",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator, iOS 26.5, 402x874 pt, screenshots 1206x2622",
+    "api": "http://127.0.0.1:4397 = python3 infra/local/qa-delay-proxy.py --port 4397 (pass-through except while a listed proxyRule was captured) in front of the shared API on 4300",
+    "appBinary": "Runner.app Debug arm64-simulator built from a private rsync copy of the frozen snapshot of each round, installed fresh",
+    "build": [
+      "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4397 (exits at the known lipo check)",
+      "xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build"
+    ]
+  },
+  "surface": "Native Flutter app on the iOS simulator, stills from xcrun simctl io screenshot",
+  "roleAlias": "traveler_A (debug Sign in as Traveler A) and signed out",
+  "textScales": "100% = content size large; 150% state = AX1 (accessibility-medium, about 165%); 175% items = AX2 (about 194%); 200% state = AX5 (accessibility-extra-extra-extra-large, about 312%); -rm = Reduce Motion on",
+  "sourceLane": "artifacts/local/native-final-r10/ios/screens (index-r10.json)",
+  "criterion": "V12-MOB-CHECKOUT.1 and V12-MOB-CHECKOUT.2, delta items of decision 134: quote refused (429) and Request fresh quote, held Pay with its countdown and ended room (FAB-2/FAM-4), the price details sheet with Pay held, amounts kept together in sentences (134 (3)), the pending purchase after a dropped Pay. Contributes to V12-MOB-QA.3.",
+  "journey": "Delta stills for this task from the V12 R10 round (build mock-554f833db79a00c8) and R11 round (final build mock-ebdf40e564b9031c), 11 stills; counts by round, reduced motion and text scale: {\"R10 1.0\": 8, \"R10 3.118\": 3}. Each step names the build its still came from, its state, text scale, proxy rule and the paired previous (b3c/r9) file.",
+  "steps": [
+    {
+      "evidence": "05-checkout-consent-pay-enabled-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "Checkout (car)",
+      "state": "Lead driver filled from saved details, consent checked, Pay USD 132.21 enabled",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": false,
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/ios/screens/05-checkout-consent-pay-enabled-text100.png",
+      "time": "2026-12-11T15:28:44.447Z",
+      "specSection": "6.10",
+      "deltaItem": "checkout_page.dart",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false,
+      "publishMask": true
+    },
+    {
+      "evidence": "05-checkout-pay-429-countdown-price-stub-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "Checkout (car)",
+      "state": "Pay answered 429 Retry-After 15: \"Too many attempts.\" notice, Pay greyed, \"Try again in 14 seconds.\" under the price stub",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": false,
+      "proxyRule": "POST /v1/bookings 429 Retry-After 15 x1",
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:28:46.716Z",
+      "specSection": "6.10",
+      "deltaItem": "Pay with a countdown",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false,
+      "publishMask": true
+    },
+    {
+      "evidence": "05-checkout-pay-429-countdown-price-stub-text200-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "Checkout (hotel)",
+      "state": "AX5 (stub unpinned at the end of the page): Pay answered 429 Retry-After 15; greyed Pay with \"Try again in 1 second.\" inside the stub (captured at the end of the wait after scrolling)",
+      "textScale": 3.118,
+      "contentSizeCategory": "accessibility-extra-extra-extra-large (AX5, used as 200%)",
+      "reducedMotion": false,
+      "proxyRule": "POST /v1/bookings 429 Retry-After 15 x1",
+      "pairedPrevious": null,
+      "time": "2026-12-11T16:06:42.112Z",
+      "specSection": "6.10 / 7.2",
+      "deltaItem": "Pay with a countdown at 200%",
+      "laneVerdict": "pass: no clipping",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "05-checkout-pay-countdown-ended-room-kept-price-stub-text200-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "Checkout (hotel)",
+      "state": "AX5 ended: Pay enabled, the stub keeps its height (empty room)",
+      "textScale": 3.118,
+      "contentSizeCategory": "accessibility-extra-extra-extra-large (AX5, used as 200%)",
+      "reducedMotion": false,
+      "proxyRule": "spent",
+      "pairedPrevious": null,
+      "time": "2026-12-11T16:06:48.628Z",
+      "specSection": "6.15",
+      "deltaItem": "FAB-2/FAM-4 at 200%",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "05-checkout-pending-retry-same-purchase-after-drop-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "Checkout (hotel)",
+      "state": "Pay connection dropped (nothing reached the API): Warning card \"Payment confirmation is pending. Retry to check the same purchase.\" with \"Connection interrupted...\" and the stub action Retry same purchase",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": false,
+      "proxyRule": "POST /v1/bookings drop x1",
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:40:55.645Z",
+      "specSection": "6.10",
+      "deltaItem": "same-purchase retry; checkout_page.dart, traveler_session.dart",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "05-checkout-price-details-sheet-held-pay-countdown-ended-room-kept-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "Price details sheet",
+      "state": "Countdown ended: Pay enabled, room kept under the stub (stub unmoved at y=741 pt)",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": false,
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:29:06.367Z",
+      "specSection": "6.10 / 6.15",
+      "deltaItem": "FAB-2/FAM-4",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false,
+      "publishMask": true
+    },
+    {
+      "evidence": "05-checkout-price-details-sheet-held-pay-countdown-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "Price details sheet",
+      "state": "Price details opened during the wait: the sheet's Pay held with \"Try again in 12 seconds.\" under the stub",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": false,
+      "proxyRule": "spent",
+      "pairedPrevious": "artifacts/local/native-final-r9/ios/screens/05-checkout-processing-checking-payment-text100.png",
+      "time": "2026-12-11T15:28:48.634Z",
+      "specSection": "6.10",
+      "deltaItem": "price details sheet held Pay",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false,
+      "publishMask": true
+    },
+    {
+      "evidence": "05-checkout-price-details-sheet-text200-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "Price details sheet",
+      "state": "AX5 price details: Final total USD 486.00, cancellation tier; \"Price details\" title smaller than \"Final total\"",
+      "textScale": 3.118,
+      "contentSizeCategory": "accessibility-extra-extra-extra-large (AX5, used as 200%)",
+      "reducedMotion": false,
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/ios/screens/02-hotels-price-details-sheet-text200.png",
+      "time": "2026-12-11T16:06:54.886Z",
+      "specSection": "6.10 / 7.2",
+      "deltaItem": "price details sheet at 200%",
+      "laneVerdict": "pass; title-size observation recorded",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "05-checkout-quote-refused-429-countdown-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "Checkout (car)",
+      "state": "Review final quote answered 429 Retry-After 15: quote stage with \"Too many attempts.\" in the document, stub action \"Request fresh quote\" greyed, \"Try again in 14 seconds.\" under the stub",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": false,
+      "proxyRule": "POST /v1/quotes 429 Retry-After 15 x1",
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:27:49.425Z",
+      "specSection": "6.10",
+      "deltaItem": "checkout_page.dart quote refused",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "05-checkout-quote-refused-countdown-ended-room-kept-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "Checkout (car)",
+      "state": "Countdown ended: Request fresh quote enabled (Lemon), the stub stays at y=741 pt with the empty room under it",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": false,
+      "proxyRule": "spent",
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:28:07.300Z",
+      "specSection": "6.10 / 6.15",
+      "deltaItem": "FAB-2/FAM-4",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "05-checkout-quoted-after-fresh-quote-room-gone-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "Checkout (car)",
+      "state": "Fresh quote: Final total USD 132.21, quote expiry, cancellation; the stub moves down to y=768 pt (no empty line under Pay)",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": false,
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/ios/screens/05-checkout-quoted-text100.png",
+      "time": "2026-12-11T15:28:14.745Z",
+      "specSection": "6.10",
+      "deltaItem": "\"no empty line under Pay\" after Request fresh quote",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    }
+  ],
+  "expected": "Every delta state renders whole at the listed text sizes and with reduced motion, matching docs/design/mobile.md section 6, PM decisions 134 and 135 and the approved comps: no clipping or overlap in reserved rooms, ended countdowns keep their room empty until the notice leaves, money and status text exact.",
+  "observed": {
+    "reviewerVerdicts": [
+      "R11 captures (index-r11) are all picker sheets (02-04 sections), not money slice. Money slice = R10 captures 05/06/07 + R11 journeys.",
+      "img3 p03: checkout Pay held AX5 'Try again in 1 second.' under grey Pay USD 486.00 inside ticket stub; ended: Lemon Pay, empty room kept. FAB-2/FAM-4 pass on checkout. No clipping.",
+      "img6 p06: quote sheet AX5 late fee: sheet title 'Cancellation quote' at title cap, clearly smaller than 'Fee' label and 'Refund to original payment'. PickerTitle.capFor (ui/shell/sheets.dart) applies only to picker sheets; cancellation quote + price details sheet titles don't use it -> 134(1) 'every section heading followed by scaled labels' not applied to money sheets. End actions AX5: Confirm/Keep, large empty reserve (135(6) accepted), no clip.",
+      "img11 p11: price details sheet w/ held Pay (100%): stub inside sheet, greyed Pay USD 132.21, countdown under stub. AX5: 'Price details' title smaller than 'Final total' (same as quote sheet title issue). Stub at scroll viewport bottom shows partial 'The' glyphs (scroll edge, normal).",
+      "img12 p12: quote refused 429: notice in card, greyed 'Request fresh quote' in stub, countdown under stub; ended: room kept, Lemon button. Pass.",
+      "img16 p16: CU03 R11: 'New quote. The previous total was USD 360.00.' -> USD + figure together: FIOS-M1 fixed (100%). Sold-out: 'This offer is unavailable. Go back to choose another.' + Choose another room. Pass.",
+      "img17 p17: CU10 AX5 decline notice readable; AX5 rm receipt confirmed, Payment · Paid. Pass.",
+      "Coverage gaps (index notCaptured): FAM-3 expired at 200% not captured; FAM-2 only widget test r10_m_test; FAB-3 keyboard ring not driven; 134(4) other traveler not run; 135(4) staff/compensation refund not run; 150/200% for quote refused, docked refresh notice, pending panel, sign-in, trips list 150/194; RM stills for checkout/saved details/trips failure.",
+      "img22 p21: checkout pending after dropped Pay: 'Payment confirmation is pending. Retry to check the same purchase.' + Accepted online total USD 486.00 + Lemon Retry same purchase. After explicit sign-out + sign-in: pending panel gone (134(4) sign-out branch pass).",
+      "No 150% stills for any 05/06/07 money screen in R10 index (134(7) asks 100/150/200|AX5)."
+    ],
+    "reviewerSource": "Independent impeccable finish review of this round, money slice on ios (working notes scratchpad/b3f/rev/finish-ios-money-notes.md, read from the stills and both source trees)",
+    "laneItemsChecked": [
+      "[R10] 134 (1) FIOS-M1 repriced notice keeps 'USD' with '360.00': not checkable (no reprice fixture in this lane)",
+      "[R10] 134 (1) FAB-2/FAM-4 ended countdown keeps an empty room until the notice leaves, no new sentence: pass on every surface captured",
+      "[R10] 134 (3) amounts in sentences keep code and figure together: pass where seen (consent 'USD 486.00' and 'a USD 25.00 fee.' at AX5)",
+      "[R10] 135 (6) reserved rooms at large text show no clipping or overlap: pass (count lines, Updating captions and countdown rooms at AX1, AX2, AX5)",
+      "[R11] R11-REV-2 car: a 31-day rule shown and then cleared at the end of the months keeps the months and the tapped day (0 pt at 100%, 165%, 194%, 312%)."
+    ],
+    "laneFindings": [
+      "Observation for the PM: at AX5 the titles of non-picker sheets stay at title size, smaller than their content ('Filters', 'Price details'); decision 134 (1) names only picker sheet titles. Files: 04-cars-filters-sheet-text200-r10.png, 05-checkout-price-details-sheet-text200-r10.png"
+    ],
+    "notCaptured": [
+      "[R10] {\"state\": \"Every picker sheet (hotel, flight and car dates and times sheets, guests, passengers and cabin, driver age, destination picker, airport and counter pickers), FAB-5 'Places could not load' line, and the booking journeys (hotel, flight, car with cancellation, CU03, CU10, CU12)\", \"reason\": \"Excluded from this lane by the task: R11 is changing them and they are captured on the R11 build. The destination picker was only used to choose Toronto (not captured).\"}",
+      "[R10] {\"state\": \"Checkout repriced notice (USD with six-digit totals, FIOS-M1)\", \"reason\": \"No fixture reaches a reprice in this flow without the rate_changes scenarios used by the CU03 journey, which belongs to the R11 journey lane.\"}",
+      "[R10] {\"state\": \"Checkout quote refused + Request fresh quote at 150%/200%, price details sheet held Pay at 150%, receipt docked refresh notice at 150%/200%, pending purchase panel at 150%/200%, sign-in sheet at 150%/200%, trips list at 150%/194%\", \"reason\": \"Time; these surfaces were captured at 100% (and several at AX5) only.\"}",
+      "[R10] {\"state\": \"Reduce Motion stills for Explore tickets, checkout, saved details, trips list failure and the car results countdown\", \"reason\": \"Time; Reduce Motion was covered by the three first-search hand-offs, the flight countdown, a flight purchase, its cancellation quote expiry and the tracker.\"}",
+      "[R10] {\"state\": \"Session ended inside checkout (6.3)\", \"reason\": \"The session end was induced on the trips read only.\"}",
+      "[R11] {\"state\": \"Android rows of the R11 list (360 dp, font scales, animator scales)\", \"reason\": \"Android lane; not this task's platform.\"}"
+    ]
+  },
+  "result": "fail",
+  "resultReason": "The iOS finish review (money) reports one material finding (medium, non-blocking): at AX5 the money sheet titles (\"Price details\", \"Cancellation quote\") stay smaller than their labels; PickerTitle.capFor applies only to picker sheets. All countdown and room states on checkout pass. Next step: PM ruling on 134 (1) for non-picker sheet titles, then fix or accept.",
+  "sanitization": "Copied from the capture lanes, which masked every visible booking reference with a black box before keeping each PNG (unmasked originals deleted). The publish step OCR-scanned every PNG for reference-shaped hex strings, known trip ids, emails and token words, viewed every receipt, checkout, trips, account and saved-details still individually (downscaled to 1200 px) and every other still in 18-image contact sheets. 4 still(s) showed a synthetic contact email in a field and were masked with a black box in this published copy (publishMasks); the artifacts/local originals are unchanged. Masked display values (s•••••@example.com) are the app's own masking and were kept. Synthetic data only; no session material, credentials, logs with headers or raw videos.",
+  "publishMasks": [
+    {
+      "platform": "ios",
+      "folder": "v12r10-mob-checkout-screens",
+      "file": "05-checkout-consent-pay-enabled-text100-r10.png",
+      "boxPx": [
+        [
+          98,
+          1075,
+          1116,
+          1153
+        ]
+      ],
+      "reason": "synthetic contact email (sam.example@example.com or qa.traveler@example.invalid) visible in a field; black box added in the published copy only, the artifacts/local original is unchanged"
+    },
+    {
+      "platform": "ios",
+      "folder": "v12r10-mob-checkout-screens",
+      "file": "05-checkout-pay-429-countdown-price-stub-text100-r10.png",
+      "boxPx": [
+        [
+          98,
+          1075,
+          1116,
+          1153
+        ]
+      ],
+      "reason": "synthetic contact email (sam.example@example.com or qa.traveler@example.invalid) visible in a field; black box added in the published copy only, the artifacts/local original is unchanged"
+    },
+    {
+      "platform": "ios",
+      "folder": "v12r10-mob-checkout-screens",
+      "file": "05-checkout-price-details-sheet-held-pay-countdown-ended-room-kept-text100-r10.png",
+      "boxPx": [
+        [
+          98,
+          1071,
+          1116,
+          1158
+        ]
+      ],
+      "reason": "synthetic contact email (sam.example@example.com or qa.traveler@example.invalid) visible in a field; black box added in the published copy only, the artifacts/local original is unchanged"
+    },
+    {
+      "platform": "ios",
+      "folder": "v12r10-mob-checkout-screens",
+      "file": "05-checkout-price-details-sheet-held-pay-countdown-text100-r10.png",
+      "boxPx": [
+        [
+          98,
+          1071,
+          1116,
+          1157
+        ]
+      ],
+      "reason": "synthetic contact email (sam.example@example.com or qa.traveler@example.invalid) visible in a field; black box added in the published copy only, the artifacts/local original is unchanged"
+    }
+  ],
+  "evidence": [
+    "05-checkout-consent-pay-enabled-text100-r10.png",
+    "05-checkout-pay-429-countdown-price-stub-text100-r10.png",
+    "05-checkout-pay-429-countdown-price-stub-text200-r10.png",
+    "05-checkout-pay-countdown-ended-room-kept-price-stub-text200-r10.png",
+    "05-checkout-pending-retry-same-purchase-after-drop-text100-r10.png",
+    "05-checkout-price-details-sheet-held-pay-countdown-ended-room-kept-text100-r10.png",
+    "05-checkout-price-details-sheet-held-pay-countdown-text100-r10.png",
+    "05-checkout-price-details-sheet-text200-r10.png",
+    "05-checkout-quote-refused-429-countdown-text100-r10.png",
+    "05-checkout-quote-refused-countdown-ended-room-kept-text100-r10.png",
+    "05-checkout-quoted-after-fresh-quote-room-gone-text100-r10.png"
+  ]
+}

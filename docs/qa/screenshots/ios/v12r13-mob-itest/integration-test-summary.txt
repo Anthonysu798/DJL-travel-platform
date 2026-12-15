@@ -1,0 +1,15 @@
+V12 R13 device integration tests (ios), R13 build mock-ce1f85fe6ab72ec7 (mobile 5b2ee653bdb73a8f, api f8c0a4836518e4ae, contracts 2349afcfbb4ca9aa; apps/mobile lib+test digest b05b2db0f70b5a71fb975d7fc6cbed0f9eade2331981f721fd4b40b7827975b7)
+started 2026-12-12T05:20:51Z  finished 2026-12-12T05:23:45Z  exit 0
+total: 5 passed, 0 failed, 0 skipped (booking_journey_test.dart, picker_close_test.dart, install_check_test.dart in one run)
+
+booking_journey_test.dart: 2 passed, 0 failed, 0 skipped
+  - sign in, book a hotel and a flight, see both in My Trips
+  - sign in, book a car, cancel it and see it in My Trips
+picker_close_test.dart: 2 passed, 0 failed, 0 skipped
+  - the airport pickers close once and the app keeps answering, with the text size changed mid-session
+  - the counter picker closes once and the app keeps answering, with the text size changed mid-session
+install_check_test.dart: 1 passed, 0 failed, 0 skipped
+  - the install marker has a place on this device, and the check clears on a fresh install and keeps on a relaunch
+
+extra run (same private copy and simulator, 2026-12-12T05:23:5xZ-05:24:22Z):
+predictive_back_test.dart: 0 passed, 0 failed, 6 skipped (Android-only by design: every case is skipped off Android; 'All tests skipped.', exit 0)

@@ -1,0 +1,160 @@
+{
+  "buildIdentifier": "build mock-4340659d46079523 (python3 infra/local/build-id.py --json); repo mobile fingerprint 1b504a5f94fac950; frozen snapshot b3c/src lib+test sha256 digest 1d145126f83764f1905866dae635273cd1c3079650c76af0aba15e8c225fa099; binary Runner.app Debug arm64-simulator: Runner sha256 494e3b586e6072911ff00864d01d1b716ef92554ec554fa759a07aec5f6c2ef3, app bundle digest sha256 1c08dad9786d70ef590241e321648cf684f81fc1c7f737e83d9418e3ee00c4a8",
+  "fixtureAndClock": "Shared live local stack (API http://127.0.0.1:4300, PostgreSQL 55439) with the seeded synthetic catalog and mock providers; never started, restarted, migrated or reset by the capture lane. Traveler A through the debug 'Sign in as Traveler A' button only. Host clock, no pinning: captures 2026-12-11T05:19Z-06:14Z (Dec 11 00:19-01:14 Toronto); the simulator status bar shows 9:41.",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator F6430619-030A-4DF2-A738-1A1FFDAAAD62, iOS 26.5",
+    "api": "http://127.0.0.1:4397 = python3 infra/local/qa-delay-proxy.py --port 4397 (pass-through except while a fault or hold was captured) in front of the shared API on 4300",
+    "appBinary": "Runner.app Debug arm64-simulator, built from a private rsync copy of the frozen snapshot (scratchpad/b3c/ios-build), installed fresh",
+    "build": [
+      "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4397 (exits at the known lipo check)",
+      "xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build"
+    ]
+  },
+  "surface": "Native Flutter iOS app on the simulator, driven with the iOS Simulator tool; stills from xcrun simctl io screenshot",
+  "roleAlias": "traveler_A (debug Sign in as Traveler A) and signed out",
+  "textScales": "100% = content size large; 150% state = AX1 (accessibility-medium, about 165%); AX2 about 194%; 200% state = AX5 (accessibility-extra-extra-extra-large, about 312%, the largest size); -rm = Reduce Motion on",
+  "sourceLane": "artifacts/local/native-final-r9/ios/screens (index.json, run.json, proxy-4397.log)",
+  "criterion": "V12-MOB-SHELL.1 and V12-MOB-SHELL.2 (native stills): tab shell and chrome, status-bar tap to top, Back from detail and edge swipe / Back key landing on results, Back from the receipt landing on detail (receipt replaces checkout). Contributes to V12-MOB-QA.3.",
+  "journey": "Screens and states for this task captured from the running app (8 stills; counts by text scale and reduced motion: {\"1.0\": 6, \"rm 1.0\": 1, \"3.118\": 1}). Steps list each capture in index order with its state, text scale and proxy rule.",
+  "steps": [
+    {
+      "evidence": "01-explore-after-back-from-flight-results-statusbar-tap-text100.png",
+      "screen": "Explore",
+      "state": "Back from flight results after the status-bar tap on the results: Explore kept its own scroll position (decision 123) and now shows the flights recent row below the ticket (decision 132 (20): place kept)",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:35:07.234Z",
+      "specSection": "6.4 / decisions 123, 132 (20)",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "02-hotels-detail-edge-swipe-back-to-results-text100.png",
+      "screen": "Hotel results",
+      "state": "Completed edge swipe Back from hotel detail: lands on Stays in Toronto with the opened card in view, never on Explore (decision 105)",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:33:32.734Z",
+      "specSection": "6.6 / decision 105",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "03-flights-fare-detail-edge-swipe-back-to-results-text100.png",
+      "screen": "Flight results",
+      "state": "Completed edge swipe Back from fare detail: lands on the flight results with the opened card in view (decision 105)",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:34:44.768Z",
+      "specSection": "6.8 / decision 105",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "03-flights-results-statusbar-tap-top-text100.png",
+      "screen": "Flight results",
+      "state": "Flight results scrolled down, then one tap on the status bar: the results scroll to the top on the first tap (decisions 111, 123)",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:34:58.137Z",
+      "specSection": "6.8 / decisions 111, 123",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "04-cars-vehicle-detail-edge-swipe-back-to-results-text100.png",
+      "screen": "Car results",
+      "state": "Completed edge swipe Back from vehicle detail: lands on the car results with the opened card in view, not Explore (decision 105)",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:29:46.709Z",
+      "specSection": "6.9 / decision 105",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "04-cars-vehicle-detail-edge-swipe-back-to-results-text100-rm.png",
+      "screen": "Car results",
+      "state": "Reduce Motion: the edge swipe still goes back from vehicle detail and lands on the car results with the card in view (decisions 104, 105)",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": true,
+      "proxyRule": null,
+      "time": "2026-12-11T06:07:41.198Z",
+      "specSection": "6.9 / 4.6 / decisions 104, 105",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "05-receipt-back-lands-on-detail-text100.png",
+      "screen": "Hotel detail",
+      "state": "Back from the purchase receipt (after cancelling on it): lands on Hotel details, never a new Checkout; no POST /v1/quotes sent (decision 125)",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:44:03.269Z",
+      "specSection": "6.11 / decision 125",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "05-receipt-back-lands-on-detail-text200.png",
+      "screen": "Hotel detail",
+      "state": "AX5: Back from the cancelled purchase receipt lands on Hotel details, not a new Checkout (decision 125)",
+      "textScale": 3.118,
+      "contentSizeCategory": "accessibility-extra-extra-extra-large",
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:57:48.297Z",
+      "specSection": "6.11 / decision 125",
+      "bookingReferenceMasked": false
+    }
+  ],
+  "expected": "Every reachable screen and state of the task in docs/design/mobile.md section 6 at 100% text, at the 200% state, and with reduced motion, matching the spec, PM decisions 60 to 133 and the approved comps; no overflow stripe, mid-word break, clipped capsule, line starting with ' · ' (decision 112) or selected vertical out of view; money and status text exact.",
+  "observed": {
+    "reviewerVerdicts": "No independent reviewer verdict exists for this build: in this workflow run the impeccable finish reviewer (review:finish) and the impeccable motion reviewer (review:motion) both ended as 'failed' and returned no output. The verdicts below are the capture lane's own checks (its findings and its recheck of the R4, R6 and b3b findings), not an independent review.",
+    "laneFindings": [],
+    "laneRecheckedFindings": [
+      "b3b Android stale recovery and other Android items: not applicable on iOS.",
+      "R4 F1, MF1, MF6 (Android predictive Back): not applicable on iOS.",
+      "R4 F11: Android only.",
+      "R4 F12 (chip rows): FIXED for the toggle row, which is one sideways row at a fixed height, toggles then Sort then Filters. The class rail remains, as noted in the observations.",
+      "R4 F17 (iOS status-bar tap): FIXED. The first tap scrolled Explore at 100% and AX5, pushed flight results (03-flights-results-statusbar-tap-top-text100.png, and the Explore page underneath stayed in place, 01-explore-after-back-from-flight-results-statusbar-tap-text100.png), My Trips at AX5 and the receipt.",
+      "R4 MF7 / MF8: not checkable from stills.",
+      "R6 NF2 / M2: FIXED (see MF5).",
+      "R6 NF3 / M1: FIXED (see MF4).",
+      "R6 NF5 / M5: Android only.",
+      "R6 NF7: FIXED (see F17).",
+      "Checklist d106 / d120 / 127 (9) (pending to confirmed, AX5 header): PASS in stills at 100%, AX5 and with Reduce Motion.",
+      "Checklist d125 grouped money: PASS ('USD 1,856.00', 'USD 1,754.00').",
+      "Checklist d125 Back from receipt lands on detail: PASS at 100% and AX5, after cancelling on the receipt, with no new POST /v1/quotes.",
+      "Checklist d132 (15) skeletons in the pushed page: PASS in stills. Frame-level continuity is in the motion lane.",
+      "Checklist d132 (20) title alignment and place kept: PASS. The other 132 (20) items are motion or tablet items and were not checked.",
+      "Checklist d101 / d111 / d107 / d108 (reference, toasts, arrow, chip rows): PASS, as listed above.",
+      "Checklist items not reachable or not observable from stills: d104 / d115 / Waterfront ride-in, d105 edge swipe (end states captured as PASS for hotel, fare and vehicle, and vehicle with Reduce Motion), 129 (15) Back circle, VoiceOver, Bold Text, 375 pt SE width, integration tests, 132 (5), 132 (14) route line draw."
+    ],
+    "notCaptured": [
+      "Decision 129 (9): opening a page-two trip and returning."
+    ],
+    "qaOnSameBuild": "QA strict run on the same build (mock-4340659d46079523): not green. mobile-flutter row failed 5 of 4340 tests in the test-all.py runner (PathNotFoundException: the runner copies only lib, test, integration_test, assets and pubspec, while 4 test files read android/ and ios/ files); tool/check.sh on a full snapshot copy passed 4340/4340. clean-check --mobile was blocked by a full disk (ENOSPC). V12-MOB-QA.2 is therefore not met."
+  },
+  "result": "blocked",
+  "resultReason": "Captures are complete as listed and the capture lane reported no release-blocking defect for these screens, but the independent finish review that judges them against the spec failed and returned no verdict, so the criterion is not marked pass. Next step: rerun the impeccable finish review on artifacts/local/native-final-r9 (build mock-4340659d46079523) and record its verdict against this folder.",
+  "sanitization": "Copied from the capture lane, whose booking references were masked with a black box before each PNG was kept (unmasked originals deleted). The publish step OCR-scanned every PNG here for reference-like hex strings, known trip ids and email addresses, and viewed every image (receipt, checkout, trips, account and saved-details images individually, the rest as contact sheets). No additional masking was needed. Synthetic data only; no session material, tokens, credentials or unredacted payloads.",
+  "publishMasks": [],
+  "evidence": [
+    "01-explore-after-back-from-flight-results-statusbar-tap-text100.png",
+    "02-hotels-detail-edge-swipe-back-to-results-text100.png",
+    "03-flights-fare-detail-edge-swipe-back-to-results-text100.png",
+    "03-flights-results-statusbar-tap-top-text100.png",
+    "04-cars-vehicle-detail-edge-swipe-back-to-results-text100-rm.png",
+    "04-cars-vehicle-detail-edge-swipe-back-to-results-text100.png",
+    "05-receipt-back-lands-on-detail-text100.png",
+    "05-receipt-back-lands-on-detail-text200.png"
+  ]
+}

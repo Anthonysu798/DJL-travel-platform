@@ -1,0 +1,33 @@
+{
+  "buildIdentifier": "mock-8f2e034885d168eb (python3 infra/local/build-id.py at 2026-12-08T00:21Z) + DJL Travel 0.1.0 (build 0.1.0) debug, contract v1.2.2",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439) with deterministic mock travel/payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning; runs 2026-12-08T00:20Z onward (Mon Dec 7 2026 19:20 Toronto, EST onward). Device time zone America/New_York (iOS, same offset as Toronto) / America/Toronto (Android).",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro (emulator-5554), 1280x2856, tz America/Toronto",
+    "api": "http://10.0.2.2:4300 (--dart-define=DJL_API_URL=http://10.0.2.2:4300, host loopback to the live stack)",
+    "appBinary": "app-debug.apk sha256 9b851ecc6cfb6c9c6970437399149ff0b7f06f851e56429dc700dd6eeb868b45 (package com.djltravel.djl_travel)",
+    "build": "flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4300 (2026-12-08T00:21Z); adb install -r -t"
+  },
+  "surface": "Native Flutter Android app (app-debug.apk) driven with adb shell input tap/text/swipe/keyevent, uiautomator dump and adb exec-out screencap",
+  "roleAlias": "traveler-android (fresh synthetic account native-android-<hex>@example.invalid created by in-app Create account; credentials only in wave2g/credentials.local.json, mode 600)",
+  "journey": "PM decision 19 on Android: a car result list fetched before the free deadline and kept open across it reads 'Free cancellation has ended.'; detail then back",
+  "steps": [
+    "Attempt 1 (pick-up Tue Dec 8 2026 20:00, deadline 01:00Z) was lost: at ~01:00Z the emulator's System UI raised 'System UI isn't responding' and the app process was killed (pidof empty, launcher focused); an emulator/host-resource failure, not an app defect. Its partial screenshots were moved out of evidence.",
+    "Relaunched; session had idled out -> signed in again in place",
+    "Explore > Cars: pick-up YYZ Tue Dec 8 2026 20:30, drop-off Fri Dec 11 2026 10:00 (free deadline Mon Dec 7 20:30 Toronto = 01:30Z) (01)",
+    "Search at 01:06Z: Kia Rio 'Free cancellation', Toyota Corolla 'Prepaid, nonrefundable' (02)",
+    "Leave the list open and untouched until 01:30:34Z; screenshot + uiautomator (03)",
+    "Open Kia Rio detail, scroll to Cancellation (04); Back (05)"
+  ],
+  "expected": "After 01:30Z the free-tier card reads 'Free cancellation has ended.' with no date or fee; the prepaid card is unchanged; the detail shows the ended sentence.",
+  "observed": "01:30:34Z (pid unchanged, no reload): uiautomator content-desc of the Kia Rio card '... Unlimited mileage | Free cancellation has ended. | USD 132.21 total · 3 days'; Corolla '... Prepaid, nonrefundable ...' (03). Detail Cancellation: 'Free cancellation ended at Mon, Dec 7, 2026 · 20:30 (Toronto time). Get a fresh quote to see the current terms.', 'USD 15.00 fee / From then until pick-up at Tue, Dec 8, 2026 · 20:30 (Toronto time)', 'No refund / After the pick-up time' (04). After Back: Kia Rio still 'Free cancellation has ended.' (05). Fee-tier ended wording not producible on mobile (car tiers free/late/none; hotel and flight cards show no cancellation line).",
+  "result": "pass",
+  "sanitization": "No booking references, emails or session material in images (no purchase in this run).",
+  "evidence": [
+    "01-search-pickup-dec8-2030.png",
+    "02-results-before-deadline-free-cancellation.png",
+    "03-results-after-deadline-still-open.png",
+    "04-detail-after-deadline-ended.png",
+    "05-results-after-detail-and-back-free-cancellation-has-ended.png"
+  ]
+}

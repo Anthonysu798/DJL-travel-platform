@@ -1,0 +1,127 @@
+{
+  "buildIdentifier": "mock-4340659d46079523 (python3 infra/local/build-id.py --json at 2026-12-11T06:58Z and again 07:36:39Z, unchanged; mobile fingerprint 1b504a5f94fac950, api f8c0a4836518e4ae, contracts 2349afcfbb4ca9aa) + frozen snapshot scratchpad/b3c/src, sha256 of apps/mobile lib+test 1d145126f83764f1905866dae635273cd1c3079650c76af0aba15e8c225fa099 (re-verified on src and on the private build copy scratchpad/b3c/ios-build at start and end) + DJL Travel 0.1.0 Debug, binary sha256 (installed bundle, hashed at start and end, equal to the build output): Runner 494e3b586e6072911ff00864d01d1b716ef92554ec554fa759a07aec5f6c2ef3, Runner.debug.dylib e96ccddd5c55a87fa84aff250bb01ee367b71a8029b75096b1faa4689580fb1c, App.framework/App e709d6bf1dcbc746e66969c78c9226bda2e2127fe68988a6b4f9878d34216947, flutter_assets/kernel_blob.bin 3df4bdc3eef6a415118a6b1bbac1024397256c96983517db753a5bb6d5f46b8d, Runner.app bundle digest 1c08dad9786d70ef590241e321648cf684f81fc1c7f737e83d9418e3ee00c4a8 (sha256 of the LC_ALL=C-sorted 'sha256  ./path' lines)",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300 serving build mock-4340659d46079523, PostgreSQL 55439) with the deterministic mock travel and payment providers and the seeded synthetic catalog, reached only through python3 infra/local/qa-delay-proxy.py --port 4397 --upstream http://127.0.0.1:4300 --rules scratchpad/b3c/ios-rules.json (pass-through {\"rules\": []} except while a hold or fault was being captured; the log is proxy-4397.log next to the case folders). Real wall clock, no clock pinning; this lane ran 2026-12-11T06:58Z-07:37Z (Dec 11 01:58-02:37 Toronto). Host and simulator time zone America/Toronto; the simulator status bar is overridden to 9:41. The stack and synthetic traveler_A were shared with other lanes at the same time (the Android lane), so read-backs filter on this lane's own trips (start snapshots taken before each case). The stack was never started, restarted, migrated or reset by this lane.",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator F6430619-030A-4DF2-A738-1A1FFDAAAD62, iOS 26.5, 402x874 pt, screenshots 1206x2622, light appearance",
+    "os": "iOS 26.5 (simulator)",
+    "api": "http://127.0.0.1:4397 (dart-define DJL_API_URL) -> iOS lane proxy -> http://127.0.0.1:4300",
+    "appBinary": "Runner.app Debug arm64-simulator, bundle com.djltravel.djlTravel 0.1.0, built by the iOS screens lane in scratchpad/b3c/ios-screens/dd/Build/Products/Debug-iphonesimulator from the private copy scratchpad/b3c/ios-build of the snapshot; the installed bundle was hashed at 06:58Z and 07:36Z and equals that build output, so it was not rebuilt or reinstalled (only relaunched for the Reduce Motion changes)",
+    "build": [
+      "rsync scratchpad/b3c/src -> scratchpad/b3c/ios-build (private copy; lib+test digest equal to the snapshot)",
+      "flutter pub get",
+      "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4397 (exit 1 at the known Flutter.framework lipo check, see scratchpad/wave2k/native-ios/build.sh)",
+      "xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator -destination id=F6430619-030A-4DF2-A738-1A1FFDAAAD62 ARCHS=arm64 ONLY_ACTIVE_ARCH=YES -derivedDataPath scratchpad/b3c/ios-screens/dd build (BUILD SUCCEEDED 2026-12-11T05:20:06Z)"
+    ],
+    "flutter": "3.38.5 stable",
+    "settings": "Text size 'large' (100%), Reduce Motion off, light appearance, hardware keyboard unless the run says otherwise; every change is in device-settings-changes.log and was restored before the lane ended"
+  },
+  "surface": "Native Flutter iOS app driven through the iOS Simulator tool (tap, swipe, text, button, set_keyboard); evidence PNGs from xcrun simctl io screenshot; short xcrun simctl io recordVideo clips only for frame measurements (deleted after the check; only a frame sheet with no reference on screen was kept where named)",
+  "roleAlias": "traveler_A (synthetic; signed in only with the debug 'Sign in as Traveler A' button; no password, no account creation)",
+  "criterion": "V12 native iOS one-way flight purchase with a fee tier, issuance pending -> ticketed, cancellation and refund (MOB-AIR / MOB-BUY) on the final build; device checklist d101, d103, d105, d111, d120, d125, d130",
+  "journey": "Explore Flights one way YYZ -> BZE Mon Jan 11 2027, 1 passenger -> 7 fares -> Air Meridian fare details (fee tier USD 75) -> Review final quote -> checkout -> Pay -> Ticket issuance pending -> Ticket issued -> Back -> fare details -> edge swipe -> results -> My Trips -> receipt -> Review cancellation -> Confirm -> refund settled -> My Trips cancelled",
+  "steps": [
+    {
+      "time": "2026-12-11T07:04:54.231Z",
+      "evidence": "01-explore-flights-one-way-yyz-bze-mon-jan-11-1-passenger.png",
+      "step": "Explore > Flights ticket: One way, YYZ Toronto Pearson -> BZE Belize City (route line with dashes and the plane disc), Depart Mon, Jan 11 2027, 1 passenger, Any cabin."
+    },
+    {
+      "time": "2026-12-11T07:05:01.637Z",
+      "evidence": "02-results-7-fares-air-meridian-usd-438.50-next-day.png",
+      "step": "Search flights -> 'Flights from YYZ to BZE', 7 fares; chips in one row (Refundable only, Nonstop, Lowest total). Air Meridian 22:30 Mon Jan 11 -> 06:15 Tue Jan 12, 1 stop MIA, 'Next day', USD 438.50 trip total."
+    },
+    {
+      "time": "2026-12-11T07:05:09.678Z",
+      "evidence": "03-fare-details-air-meridian-layover-mia-1h35-next-day.png",
+      "step": "Card -> Fare details: Economy, 1 passenger, Outbound 22:30 Mon Jan 11 (Toronto time), 8 h 45 min, 'Layover in MIA · 1 h 35 min' whole, Next day, 06:15 Tue Jan 12 (Belize time)."
+    },
+    {
+      "time": "2026-12-11T07:05:17.601Z",
+      "evidence": "04-fare-cancellation-fee-usd-75-price-details-trip-total.png",
+      "step": "Scrolled: Cancellation 'USD 75.00 fee until Sun, Jan 10, 2027 · 22:30 (Toronto time)'; Price details Per passenger per segment USD 438.50, Base USD 382.00, Taxes USD 56.50, Trip total USD 438.50."
+    },
+    {
+      "time": "2026-12-11T07:05:25.045Z",
+      "evidence": "05-checkout-final-total-usd-438.50-fee-75.png",
+      "step": "Review final quote (POST /v1/quotes 201 07:05:18Z) -> Checkout: Final total USD 438.50, quote expires Fri Dec 11 2026 02:20 (Toronto time), fee USD 75.00 until Jan 10 22:30."
+    },
+    {
+      "time": "2026-12-11T07:05:36.107Z",
+      "evidence": "06-checkout-consent-ticked-approved-pay-enabled.png",
+      "step": "Approved test payment preselected; consent ticked; Pay USD 438.50 enabled. GET /v1/trips/* held 2500 ms x2 at the proxy."
+    },
+    {
+      "time": "2026-12-11T07:05:38.158Z",
+      "evidence": "07-receipt-ticket-issuance-pending-authorized.png",
+      "step": "Pay -> POST /v1/bookings 202 (07:05:36.818Z) -> receipt 'Ticket issuance pending', Payment · Authorized, 'Updated 02:05' laid out (reference masked)."
+    },
+    {
+      "time": "2026-12-11T07:05:53.921Z",
+      "evidence": "08-receipt-ticket-issued-paid-header-same-height.png",
+      "step": "Second held read (07:05:45.911Z) -> 'Ticket issued', Payment · Paid: the title, reference block, booking details and Passengers/Baggage rows keep their y (compare 07)."
+    },
+    {
+      "time": "2026-12-11T07:06:12.703Z",
+      "evidence": "09-back-from-receipt-lands-on-fare-details.png",
+      "step": "Back from the receipt -> Fare details (scroll position kept), not a checkout; no POST /v1/quotes (d125)."
+    },
+    {
+      "time": "2026-12-11T07:06:19.567Z",
+      "evidence": "10-edge-swipe-from-fare-details-lands-on-results-card-in-view-d105.png",
+      "step": "Edge swipe from x=8 pt on Fare details -> the results with the Air Meridian card in view (d105, completed swipe)."
+    },
+    {
+      "time": "2026-12-11T07:06:49.824Z",
+      "evidence": "11-my-trips-after-status-bar-tap-air-meridian-jan-11-listed-once.png",
+      "step": "My Trips (kept scrolled down from the hotel case); a 0.15 s tap on the status bar scrolled it to the top (a first default-length tap at y=18 pt did not; see findings). Upcoming 'Air Meridian · Mon Jan 11 · Ticket issued · USD 438.50' listed once."
+    },
+    {
+      "time": "2026-12-11T07:07:01.128Z",
+      "evidence": "12-cancellation-quote-fee-75-refund-363.50.png",
+      "step": "Opened the trip, scrolled to Cancellation ('Cancelling now', USD 75.00 fee until Jan 10 22:30), Review cancellation -> quote: Fee USD 75.00, Refund to original payment USD 363.50."
+    },
+    {
+      "time": "2026-12-11T07:07:07.115Z",
+      "evidence": "13-after-confirm-refund-pending-refunded-usd-0.png",
+      "step": "Confirm cancellation (POST cancel 202 07:07:05.965Z) -> 'Booking cancelled' / 'Refund pending', Refunded USD 0.00 already present, times struck, d130 pending sentence."
+    },
+    {
+      "time": "2026-12-11T07:07:13.640Z",
+      "evidence": "14-refund-settled-usd-363.50-cancellation-card-same-y.png",
+      "step": "4 s refresh (07:07:09.983Z) -> 'Refund settled', Refunded USD 363.50; the Cancellation card keeps its y; d130 cancelled sentence."
+    },
+    {
+      "time": "2026-12-11T07:07:35.629Z",
+      "evidence": "15-my-trips-air-meridian-jan-11-cancelled-refund-settled-listed-once.png",
+      "step": "Back -> My Trips: Air Meridian Mon Jan 11 under 'Cancelled and declined', Booking cancelled, Refund settled, USD 438.50, listed once."
+    },
+    {
+      "time": "2026-12-11T07:07:36.000Z",
+      "evidence": "16-api-trip-state-sanitized.txt",
+      "step": "API read-back and ledger: cancelled, captured, totalMinor 43850, refundedMinor 36350, settled; orders 1, captures 1, refunds 1."
+    }
+  ],
+  "expected": "A one-way fare with a fee tier books once; the receipt goes from issuance pending to ticketed without the header moving; Back from the receipt lands on fare details and the edge swipe on the results; the tier allows cancellation: fee USD 75, refund USD 363.50 settles; My Trips lists it once before and after.",
+  "observed": "All as expected: Air Meridian YYZ->BZE Jan 11 22:30 -> Jan 12 06:15 (next day, MIA 1 h 35 min), USD 438.50, one POST /v1/bookings 202; 'Ticket issuance pending' -> 'Ticket issued' at the second held read with the title and rows fixed; Back -> Fare details; edge swipe -> results with the card in view; cancellation fee USD 75.00, refund USD 363.50 pending -> settled with the tracker and Cancellation card fixed; My Trips listed it once each time. API and ledger agree (1 order, 1 capture, 1 refund).",
+  "result": "pass",
+  "sanitization": "Every screenshot that showed the booking reference (the trip id) was taken to scratch, masked with a black box over the value (manual box in points, with a tesseract OCR pass as a backup), written here and the unmasked original deleted; each masked file was viewed after masking, and a tesseract scan of every kept PNG found no reference-shaped text. Clips were deleted after measuring. The trip ids live only in scratchpad/b3c/ios-trips.local.json (mode 600, never published). Read-backs print statuses and amounts only, ids replaced by [id]; the read-back session token was never printed or stored. The simulator pasteboard was overwritten after the Copy test. Typed values are synthetic ('QA Driver', 'QA Traveler', 'qa.traveler@example.invalid').",
+  "evidence": [
+    "01-explore-flights-one-way-yyz-bze-mon-jan-11-1-passenger.png",
+    "02-results-7-fares-air-meridian-usd-438.50-next-day.png",
+    "03-fare-details-air-meridian-layover-mia-1h35-next-day.png",
+    "04-fare-cancellation-fee-usd-75-price-details-trip-total.png",
+    "05-checkout-final-total-usd-438.50-fee-75.png",
+    "06-checkout-consent-ticked-approved-pay-enabled.png",
+    "07-receipt-ticket-issuance-pending-authorized.png",
+    "08-receipt-ticket-issued-paid-header-same-height.png",
+    "09-back-from-receipt-lands-on-fare-details.png",
+    "10-edge-swipe-from-fare-details-lands-on-results-card-in-view-d105.png",
+    "11-my-trips-after-status-bar-tap-air-meridian-jan-11-listed-once.png",
+    "12-cancellation-quote-fee-75-refund-363.50.png",
+    "13-after-confirm-refund-pending-refunded-usd-0.png",
+    "14-refund-settled-usd-363.50-cancellation-card-same-y.png",
+    "15-my-trips-air-meridian-jan-11-cancelled-refund-settled-listed-once.png",
+    "16-api-trip-state-sanitized.txt"
+  ]
+}

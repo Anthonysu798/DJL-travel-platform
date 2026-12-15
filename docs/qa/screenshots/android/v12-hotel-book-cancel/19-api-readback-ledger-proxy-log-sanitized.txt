@@ -1,0 +1,50 @@
+# v12-hotel-book-cancel read-back (read-only, traveler_A; ids replaced by [id]) at 2026-12-11T09:19:38Z
+## new trips since the pre-pay snapshot
+v12-hotel-book-cancel {"kind": "hotel", "title": "The Harbourfront", "status": "cancelled", "supplierStatus": "cancelled", "paymentStatus": "captured", "currency": "USD", "totalMinor": 48600, "refundedMinor": 46100, "version": 5, "details.refundStatus": "settled", "details.startDate": "2027-01-23", "details.endDate": "2027-01-25", "details.guests": 1, "details.nights": 2, "details.room": "Lake View King", "details.destination": "Toronto", "details.stayTotalMinor": 48600, "details.propertyFeeMinor": 0}
+count 1
+## GET /v1/trips/[id]
+GET /v1/trips/[id] 200
+{
+ "kind": "hotel",
+ "title": "The Harbourfront",
+ "status": "cancelled",
+ "supplierStatus": "cancelled",
+ "paymentStatus": "captured",
+ "currency": "USD",
+ "totalMinor": 48600,
+ "refundedMinor": 46100,
+ "version": 5,
+ "details.refundStatus": "settled",
+ "details.startDate": "2027-01-23",
+ "details.endDate": "2027-01-25",
+ "details.guests": 1,
+ "details.nights": 2,
+ "details.room": "Lake View King",
+ "details.destination": "Toronto",
+ "details.stayTotalMinor": 48600,
+ "details.propertyFeeMinor": 0,
+ "details.cancellation": {
+  "tier": "none"
+ }
+}
+## read-only ledger
+{"status" : "cancelled", "supplier" : "cancelled", "payment" : "captured", "risk" : "allow", "currency" : "USD", "totalMinor" : 48600, "orders" : 1, "captures" : 1, "refunds" : 1, "refundedMinor" : 46100, "auditEvents" : 2}
+## proxy log 09:15:00Z-09:19:30Z
+2026-12-11T09:15:05.310Z POST /v1/quotes pass: 201 (6 ms)
+2026-12-11T09:15:05.322Z GET /v1/account pass: 200 (3 ms)
+2026-12-11T09:15:38.964Z rules loaded: 1 rule(s), use counts reset; 1: GET /v1/trips/* -> hold-answer 2500ms x2
+2026-12-11T09:15:38.975Z POST /v1/bookings pass: 202 (16 ms)
+2026-12-11T09:15:41.626Z GET /v1/trips/[id] hold-answer 2500ms: 200 (2509 ms)
+2026-12-11T09:15:48.152Z GET /v1/trips/[id] hold-answer 2500ms: 200 (2508 ms)
+2026-12-11T09:16:59.556Z rules loaded: 1 rule(s), use counts reset; 1: GET /v1/trips/* -> inject 503 x1
+2026-12-11T09:16:59.557Z GET /v1/trips/[id] inject 503: answered 503 (injected; not forwarded) (1 ms)
+2026-12-11T09:17:14.521Z rules loaded: 0 rule(s), use counts reset
+2026-12-11T09:17:14.525Z GET /v1/trips/[id] pass: 200 (4 ms)
+2026-12-11T09:17:41.982Z GET /v1/trips pass: 200 (10 ms)
+2026-12-11T09:17:57.386Z GET /v1/trips/[id] pass: 200 (4 ms)
+2026-12-11T09:18:09.777Z POST /v1/trips/[id]/cancellation-quote pass: 201 (4 ms)
+2026-12-11T09:18:31.746Z rules loaded: 1 rule(s), use counts reset; 1: GET /v1/trips/* -> hold-answer 3000ms x2
+2026-12-11T09:18:31.752Z POST /v1/trips/[id]/cancel pass: 202 (6 ms)
+2026-12-11T09:18:38.776Z GET /v1/trips/[id] hold-answer 3000ms: 200 (3007 ms)
+2026-12-11T09:19:25.532Z rules loaded: 0 rule(s), use counts reset
+2026-12-11T09:19:25.542Z GET /v1/trips pass: 200 (10 ms)

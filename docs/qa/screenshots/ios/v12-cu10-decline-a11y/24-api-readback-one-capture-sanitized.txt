@@ -1,0 +1,45 @@
+Read-only checks as traveler_A (own short synthetic session, closed afterwards), 2026-12-11T07:27:46Z. Ids replaced by [id].
+
+New trips since the CU10 start snapshot (07:20:55Z), all clients (the declined attempt must have created none):
+[this case] {"kind": "hotel", "title": "Grand Resort & Residences", "status": "cancelled", "supplierStatus": "cancelled", "paymentStatus": "captured", "currency": "USD", "totalMinor": 31600, "refundedMinor": 29100, "version": 5, "details.refundStatus": "settled", "details.startDate": "2027-01-10", "details.endDate": "2027-01-12", "details.guests": 2, "details.nights": 2, "details.room": "Bay View King", "details.destination": "Belize City", "details.stayTotalMinor": 31600, "details.propertyFeeMinor": 0}
+count 1
+
+This case's trip:
+GET /v1/trips/[id] 200
+{
+ "kind": "hotel",
+ "title": "Grand Resort & Residences",
+ "status": "cancelled",
+ "supplierStatus": "cancelled",
+ "paymentStatus": "captured",
+ "currency": "USD",
+ "totalMinor": 31600,
+ "refundedMinor": 29100,
+ "version": 5,
+ "details.refundStatus": "settled",
+ "details.startDate": "2027-01-10",
+ "details.endDate": "2027-01-12",
+ "details.guests": 2,
+ "details.nights": 2,
+ "details.room": "Bay View King",
+ "details.destination": "Belize City",
+ "details.stayTotalMinor": 31600,
+ "details.propertyFeeMinor": 0,
+ "details.cancellation": {
+  "tier": "none"
+ }
+}
+
+Ledger (read-only): exactly one capture for the purchase
+{"status" : "cancelled", "supplier" : "cancelled", "payment" : "captured", "risk" : "allow", "currency" : "USD", "totalMinor" : 31600, "orders" : 1, "captures" : 1, "refunds" : 1, "refundedMinor" : 29100, "auditEvents" : 2}
+
+Proxy log 07:22:40Z-07:27:35Z (iOS lane proxy 4397): one 402 (declined), one 202 (approved retry)
+2026-12-11T07:22:47.345Z POST /v1/quotes pass: 201 (4 ms)
+2026-12-11T07:22:47.349Z GET /v1/account pass: 200 (2 ms)
+2026-12-11T07:24:29.050Z POST /v1/bookings pass: 402 (5 ms)
+2026-12-11T07:25:34.319Z GET /v1/account pass: 200 (3 ms)
+2026-12-11T07:25:52.249Z rules loaded: 2 rule(s), use counts reset; 1: POST /v1/bookings -> hold-answer 2500ms x1; 2: GET /v1/trips/* -> hold-answer 2500ms x2
+2026-12-11T07:25:54.765Z POST /v1/bookings hold-answer 2500ms: 202 (2516 ms)
+2026-12-11T07:26:46.053Z rules loaded: 0 rule(s), use counts reset
+2026-12-11T07:27:08.306Z POST /v1/trips/[id]/cancellation-quote pass: 201 (3 ms)
+2026-12-11T07:27:27.294Z POST /v1/trips/[id]/cancel pass: 202 (9 ms)

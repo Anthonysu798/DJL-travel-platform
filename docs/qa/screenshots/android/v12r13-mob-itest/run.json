@@ -1,0 +1,87 @@
+{
+  "buildIdentifier": "R13 build mock-ce1f85fe6ab72ec7 (r13/final/build-id.json; mobile fingerprint 5b2ee653bdb73a8f, api f8c0a4836518e4ae, web d20d7afbd7284506, staff 916ac7490e39dc7a, contracts 2349afcfbb4ca9aa; frozen snapshot r13/final/src, apps/mobile lib+test digest b05b2db0f70b5a71fb975d7fc6cbed0f9eade2331981f721fd4b40b7827975b7, re-computed equal at the end in r13/final/src, r13/build/android and r13/build/itest-android); app-debug.apk (com.djltravel.djl_travel 0.1.0) sha256 e12f27ef9af64b79bf7c5d60569b2a5a5a4427351b2d45689765d74dbdc51bdb (the installed base.apk hashed equal at 15:10Z, 16:35Z, 17:12Z, 17:49Z, 20:32Z and 22:05Z). flutter test builds and installs its own test APK per file from a private rsync copy (r13/build/itest-android, lib+test digest equal to the snapshot) and uninstalls it afterwards; the capture build was reinstalled at 20:32Z and hashed equal.",
+  "fixtureAndClock": "in-memory synthetic backend inside the tests (no network); host clock 2026-12-12T20:27:37Z to 2026-12-12T20:31:59Z",
+  "environment": {
+    "platform": "android",
+    "device": "Pixel_9_Pro AVD emulator-5554, Android 16 (API 36), headless, gesture navigation, 100% text",
+    "command": "flutter test integration_test/<file>.dart -d emulator-5554 --dart-define=DJL_API_URL=http://10.0.2.2:4300 -r expanded (one file at a time)"
+  },
+  "surface": "Flutter integration_test on the Android emulator",
+  "roleAlias": "synthetic in-memory traveler",
+  "criterion": "V12-MOB-QA.1 and decision 137 (1) as applied to the R13 build by decision 138 (3): the device integration tests pass on the build the V12 gate is recorded on",
+  "steps": [
+    {
+      "file": "booking_journey_test.dart",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "tests": [
+        "sign in, book a car, cancel it and see it in My Trips",
+        "sign in, book a hotel and a flight, see both in My Trips"
+      ],
+      "start": "2026-12-12T20:27:37Z",
+      "end": "2026-12-12T20:28:46Z",
+      "exitCode": 0,
+      "logSha256": "1b042ffa4ca5df609beb5f023eee7982b3ef2d08c028e7d512e725ca8a0f6627"
+    },
+    {
+      "file": "picker_close_test.dart",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "tests": [
+        "the airport pickers close once and the app keeps answering, with the text size changed mid-session",
+        "the counter picker closes once and the app keeps answering, with the text size changed mid-session"
+      ],
+      "start": "2026-12-12T20:28:46Z",
+      "end": "2026-12-12T20:30:00Z",
+      "exitCode": 0,
+      "logSha256": "05cd6992e2c0cf8028862e87bdd33d6c42506be123d8267e2113fb1e6e73e5e0"
+    },
+    {
+      "file": "install_check_test.dart",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "tests": [
+        "the install marker has a place on this device, and the check clears on a fresh install and keeps on a relaunch"
+      ],
+      "start": "2026-12-12T20:30:00Z",
+      "end": "2026-12-12T20:30:49Z",
+      "exitCode": 0,
+      "logSha256": "575165e17c044a853c8c3359043bac8464de831959f2799a20d5e499ef3c94d1"
+    },
+    {
+      "file": "predictive_back_test.dart",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "tests": [
+        "a cancelled predictive Back keeps fare detail open",
+        "a cancelled predictive Back keeps hotel detail open",
+        "a cancelled predictive Back keeps vehicle detail open",
+        "predictive Back from fare detail: the preview shows the results, the commit lands on them with the card in view",
+        "predictive Back from hotel detail: the preview shows the results, the commit lands on them with the card in view",
+        "predictive Back from vehicle detail: the preview shows the results, the commit lands on them with the card in view"
+      ],
+      "start": "2026-12-12T20:30:49Z",
+      "end": "2026-12-12T20:31:59Z",
+      "exitCode": 0,
+      "logSha256": "039c76542e3975342c2ebca3f296ad5b41f03b32a8616c9a0d3eaaeff2b503d4"
+    }
+  ],
+  "expected": "every test in the listed files passes",
+  "observed": "+11 -0: All tests passed! (booking_journey 2/2, picker_close 2/2, install_check 1/1, predictive_back 6/6; every file exit 0)",
+  "result": "pass",
+  "sourceLogs": [
+    "artifacts/local/native-final-r13/android/itest/booking_journey_test.log",
+    "artifacts/local/native-final-r13/android/itest/picker_close_test.log",
+    "artifacts/local/native-final-r13/android/itest/install_check_test.log",
+    "artifacts/local/native-final-r13/android/itest/predictive_back_test.log",
+    "artifacts/local/native-final-r13/android/itest/index-r13.json"
+  ],
+  "sanitization": "Summary only: test names and counts. The raw logs (absolute build paths, tool output) stay in artifacts/local.",
+  "evidence": [
+    "integration-test-summary.txt"
+  ]
+}

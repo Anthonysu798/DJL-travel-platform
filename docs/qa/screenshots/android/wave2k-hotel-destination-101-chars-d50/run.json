@@ -1,0 +1,41 @@
+{
+  "buildIdentifier": "python3 infra/local/build-id.py: mock-af1107123d57249f at 2026-12-09T15:40:59Z (before the APK builds; the id of QA's rebuild) and mock-fa3fb08459cb0bd2 at 16:16Z (moved only by QA edits to infra/local/db-suites.py, test-all.py (15:51:14Z), infra/local/qa-delay-proxy.py and tests/browser/lib/qa-delay-proxy.test.mjs (15:58:05Z); no apps/mobile or packages/contracts file changed after 15:40Z; build-id --json mobile fingerprint a63460c8f998e457; sha256 digest of apps/mobile lib+pubspec+android and contracts/generated/dart/lib d0945dc37c2455848ec4c4b1466251d3970c15a42bb47582725206fe6130b0dc at build time and again at 16:16Z) + DJL Travel 0.1.0 (versionName 0.1.0, versionCode 1) debug, contract v1.2.2, Flutter 3.38.5; main app-debug.apk (DJL_API_URL=http://10.0.2.2:4300) sha256 df233c16ff921ed2e5753abc026bfdd8cc0f40da76eada7905423851cb021a7a; proxy app-debug.apk (same source copy, only DJL_API_URL=http://10.0.2.2:4399 differs; unzip listing differs only in assets/flutter_assets/kernel_blob.bin, +24 bytes) sha256 efef6c1e4833d869a672dac96623a3e7fa6198c1c41524771a1d4cc15cba8ce0",
+  "fixtureAndClock": "Live shared local stack rebuilt by QA (API http://127.0.0.1:4300, process started 2026-12-09T14:59:58Z, PostgreSQL 55439); deterministic mock travel/payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning; Android runs 2026-12-09T15:42Z-16:15Z (Wed Dec 9 2026 10:42-11:15 Toronto). Device time zone America/Toronto. The API served other clients (iOS native agent on its own proxy 4398, QA suites) at the same time; the 4399 proxy carried only this emulator's proxy-APK traffic.",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro, Android 16 (API 36, google_apis_playstore arm64-v8a), 1280x2856, tz America/Toronto; booted with -no-snapshot-save -no-boot-anim -no-audio and shut down with adb emu kill at the end",
+    "api": "Main APK -> http://10.0.2.2:4300 (items 01-07); proxy APK -> http://10.0.2.2:4399 -> qa-delay-proxy (no rules) -> 127.0.0.1:4300 (items 08-13)",
+    "build": "Scratch copy of apps/mobile + packages/contracts/generated/dart (rsync without build/.dart_tool/coverage, like infra/local/native-build.py); flutter pub get --offline; flutter build apk --debug --no-pub --dart-define=DJL_API_URL=http://10.0.2.2:4300 (15:41:13Z-15:41:42Z), then the same with http://10.0.2.2:4399 (15:41:48Z-15:42:06Z). Main APK: adb uninstall of the old package, adb install -r -t at 15:42:24Z. Proxy APK: adb install -r -t over it at 15:50:24Z (session is stored per API origin, so the traveler signed in again). Main APK reinstalled at 16:14:58Z before shutdown.",
+    "appBinary": "main df233c16ff921ed2e5753abc026bfdd8cc0f40da76eada7905423851cb021a7a; proxy efef6c1e4833d869a672dac96623a3e7fa6198c1c41524771a1d4cc15cba8ce0"
+  },
+  "surface": "Native Flutter Android app driven with adb shell input tap/text/swipe/keyevent, uiautomator dump and adb exec-out screencap, each under a perl alarm time limit. Text typed in 4-character chunks: a single long adb input text caused an input-dispatch ANR on the debug build under host load (load average ~15).",
+  "roleAlias": "traveler-android-w2k: fresh synthetic account native-android-<10 hex> at example.invalid created by in-app Account > Create account at 2026-12-09T15:47:17Z on the main APK; credentials generated into wave2k/android/credentials.local.json (mode 600), typed with adb input text, never shown in images, dumps or logs; signed in again on the proxy APK at 15:52:00Z.",
+  "journey": "PM decision 50 on Android hotel search: a 101-character destination shows the API's sentence inline and sends no search; 100 characters searches",
+  "steps": [
+    "Main APK: Explore > Hotels; type 'QaSyntheticPlace' repeated to 101 characters (field length 101 confirmed in the dump) (01)",
+    "Tap Search hotels at 15:49:04.508Z; screenshot (02) and dump (03)",
+    "Delete one character (length 100): the message clears (04); Search hotels at 15:49:38.628Z (05, 06); api.log excerpt (07)",
+    "Proxy APK: the same 101-character text (08); Search hotels at 15:53:44.665Z (09, 10); 100 characters and Search at 15:54:10.232Z (11, 12); proxy log (13)"
+  ],
+  "expected": "101 characters: inline 'Enter a destination of up to 100 characters.' under the field, focus back in the field, no GET /v1/hotels. 100 characters: the search is sent and answered 200.",
+  "observed": "Both APKs: after Search the field shows the error border and 'Enter a destination of up to 100 characters.' (dump: 'Error: Enter a destination of up to 100 characters.' at [108,885][1172,942]); focus in the field. Main APK: api.log has no /v1/hotels request after the 101-character tap; the 100-character tap at 15:49:38.628Z is followed by GET /v1/hotels 200 at 15:49:39.502Z and the page shows '0 stays' / 'No stays match...'. Proxy APK (only this device uses 4399): nothing at all reached the proxy in the 25 s after the 101-character tap; the 100-character tap produced exactly one 'GET /v1/hotels pass: 200' at 15:54:10.487Z.",
+  "result": "pass",
+  "notes": "The destination field has no maxLength, so 101 characters can be typed and the rule is the one that refuses it. Flight and car location inputs were not part of this native run (decision 50's check of those is a source task).",
+  "sanitization": "Every XML/TXT in this folder scanned for '@' and UUIDs: 0 matches. Booking references in receipt dumps replaced by [masked-reference]; receipt screenshots have the reference row painted over and were viewed after masking. No session material, query strings or bodies are logged by the proxy.",
+  "evidence": [
+    "01-main-apk-101-char-destination-typed.png",
+    "02-main-apk-after-search-inline-100-char-message.png",
+    "03-main-apk-uiautomator-after-search.xml",
+    "04-main-apk-100-chars-message-cleared.png",
+    "05-main-apk-100-chars-searched.png",
+    "06-main-apk-uiautomator-after-100-char-search.xml",
+    "07-main-apk-api-log-excerpt.txt",
+    "08-proxy-apk-101-char-destination-typed.png",
+    "09-proxy-apk-after-search-inline-100-char-message.png",
+    "10-proxy-apk-uiautomator-after-search.xml",
+    "11-proxy-apk-100-chars-searched-request-sent.png",
+    "12-proxy-apk-uiautomator-after-100-char-search.xml",
+    "13-proxy-log.txt"
+  ],
+  "evidenceDir": "artifacts/local/native-evidence/wave2k/android/hotel-destination-101-chars-d50"
+}

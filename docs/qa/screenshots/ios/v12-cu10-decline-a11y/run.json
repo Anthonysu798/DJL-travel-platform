@@ -1,0 +1,175 @@
+{
+  "buildIdentifier": "mock-4340659d46079523 (python3 infra/local/build-id.py --json at 2026-12-11T06:58Z and again 07:36:39Z, unchanged; mobile fingerprint 1b504a5f94fac950, api f8c0a4836518e4ae, contracts 2349afcfbb4ca9aa) + frozen snapshot scratchpad/b3c/src, sha256 of apps/mobile lib+test 1d145126f83764f1905866dae635273cd1c3079650c76af0aba15e8c225fa099 (re-verified on src and on the private build copy scratchpad/b3c/ios-build at start and end) + DJL Travel 0.1.0 Debug, binary sha256 (installed bundle, hashed at start and end, equal to the build output): Runner 494e3b586e6072911ff00864d01d1b716ef92554ec554fa759a07aec5f6c2ef3, Runner.debug.dylib e96ccddd5c55a87fa84aff250bb01ee367b71a8029b75096b1faa4689580fb1c, App.framework/App e709d6bf1dcbc746e66969c78c9226bda2e2127fe68988a6b4f9878d34216947, flutter_assets/kernel_blob.bin 3df4bdc3eef6a415118a6b1bbac1024397256c96983517db753a5bb6d5f46b8d, Runner.app bundle digest 1c08dad9786d70ef590241e321648cf684f81fc1c7f737e83d9418e3ee00c4a8 (sha256 of the LC_ALL=C-sorted 'sha256  ./path' lines)",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300 serving build mock-4340659d46079523, PostgreSQL 55439) with the deterministic mock travel and payment providers and the seeded synthetic catalog, reached only through python3 infra/local/qa-delay-proxy.py --port 4397 --upstream http://127.0.0.1:4300 --rules scratchpad/b3c/ios-rules.json (pass-through {\"rules\": []} except while a hold or fault was being captured; the log is proxy-4397.log next to the case folders). Real wall clock, no clock pinning; this lane ran 2026-12-11T06:58Z-07:37Z (Dec 11 01:58-02:37 Toronto). Host and simulator time zone America/Toronto; the simulator status bar is overridden to 9:41. The stack and synthetic traveler_A were shared with other lanes at the same time (the Android lane), so read-backs filter on this lane's own trips (start snapshots taken before each case). The stack was never started, restarted, migrated or reset by this lane.",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator F6430619-030A-4DF2-A738-1A1FFDAAAD62, iOS 26.5, 402x874 pt, screenshots 1206x2622, light appearance",
+    "os": "iOS 26.5 (simulator)",
+    "api": "http://127.0.0.1:4397 (dart-define DJL_API_URL) -> iOS lane proxy -> http://127.0.0.1:4300",
+    "appBinary": "Runner.app Debug arm64-simulator, bundle com.djltravel.djlTravel 0.1.0, built by the iOS screens lane in scratchpad/b3c/ios-screens/dd/Build/Products/Debug-iphonesimulator from the private copy scratchpad/b3c/ios-build of the snapshot; the installed bundle was hashed at 06:58Z and 07:36Z and equals that build output, so it was not rebuilt or reinstalled (only relaunched for the Reduce Motion changes)",
+    "build": [
+      "rsync scratchpad/b3c/src -> scratchpad/b3c/ios-build (private copy; lib+test digest equal to the snapshot)",
+      "flutter pub get",
+      "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4397 (exit 1 at the known Flutter.framework lipo check, see scratchpad/wave2k/native-ios/build.sh)",
+      "xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator -destination id=F6430619-030A-4DF2-A738-1A1FFDAAAD62 ARCHS=arm64 ONLY_ACTIVE_ARCH=YES -derivedDataPath scratchpad/b3c/ios-screens/dd build (BUILD SUCCEEDED 2026-12-11T05:20:06Z)"
+    ],
+    "flutter": "3.38.5 stable",
+    "settings": "Text size 'large' (100%), Reduce Motion off, light appearance, hardware keyboard unless the run says otherwise; every change is in device-settings-changes.log and was restored before the lane ended"
+  },
+  "surface": "Native Flutter iOS app driven through the iOS Simulator tool (tap, swipe, text, button, set_keyboard); evidence PNGs from xcrun simctl io screenshot; short xcrun simctl io recordVideo clips only for frame measurements (deleted after the check; only a frame sheet with no reference on screen was kept where named)",
+  "roleAlias": "traveler_A (synthetic; signed in only with the debug 'Sign in as Traveler A' button; no password, no account creation)",
+  "criterion": "CU10 on iOS (Decline, interrupted checkout and accessibility; fixture decline_then_authorize) at the largest text size (AX5, accessibility-extra-extra-extra-large) with Reduce Motion on: errors actionable and visible, sensitive fields cleared after the decline (decisions 61 item 9 and 125 (1): payment choice, name, email and consent), background/resume, exactly one capture. Also 132 (2), 132 (8), 132 (16), 132 (19), d100, d125, d127 (9) at AX5.",
+  "journey": "AX5 + Reduce Motion (app relaunched to pick it up) -> Explore 'Continue your search' Belize City row restores the ticket -> Search -> Grand Resort detail -> price details -> Review final quote -> checkout: name and email typed, Declined test payment, consent, Pay -> 402 -> fields and choices cleared -> Approved + consent -> HOME -> reopen from the icon (same process) -> Pay -> receipt pending -> confirmed -> Back -> detail -> edge swipe -> results -> My Trips -> cancel -> refund settled",
+  "steps": [
+    {
+      "time": "2026-12-11T07:21:21.328Z",
+      "evidence": "01-ax5-rm-continue-your-search-vancouver-whole-no-line-starts-with-dot.png",
+      "step": "Text size AX5 and Reduce Motion on (xcrun simctl ui content_size accessibility-extra-extra-extra-large; defaults ReduceMotionEnabled true + notify; app relaunched; still signed in as Traveler A). Explore 'Continue your search': 'Vancouver' whole on its own line (132 (8)), no line starts with ' · ' (lines end with ' ·'); the board basis keeps 'Feb 6, 2027' whole."
+    },
+    {
+      "time": "2026-12-11T07:21:59.437Z",
+      "evidence": "02-ax5-results-belize-city-capsule-words-whole.png",
+      "step": "Tapped the Belize City recent row (restores Belize City, Jan 10-12, 2 guests into the ticket), Search hotels -> 'Stays in Belize City' with the capsule words whole; 8 stays."
+    },
+    {
+      "time": "2026-12-11T07:22:32.233Z",
+      "evidence": "03-ax5-detail-stub-unpinned-usd-over-316.00-review-final-quote.png",
+      "step": "Grand Resort & Residences detail: the stub is unpinned at the end of the page at AX5, 'USD' stacked over a whole '316.00', Review final quote."
+    },
+    {
+      "time": "2026-12-11T07:22:46.640Z",
+      "evidence": "04-ax5-price-details-sheet-actions-after-money-rows-d100.png",
+      "step": "Price details sheet at AX5: money rows first, the stub with Review final quote after them (d100); '(Belize time)' whole."
+    },
+    {
+      "time": "2026-12-11T07:23:03.007Z",
+      "evidence": "05-ax5-checkout-final-total-usd-stacked-over-whole-316.00-132-2.png",
+      "step": "Review final quote (POST /v1/quotes 201 07:22:47Z) -> Checkout Final total at AX5: 'USD' stacked over a whole '316.00' (132 (2), FIN1 fixed)."
+    },
+    {
+      "time": "2026-12-11T07:23:21.237Z",
+      "evidence": "06-ax5-traveler-details-heading-not-smaller-than-labels-132-19.png",
+      "step": "Traveler details: the section heading renders at least as large as the field labels (132 (19))."
+    },
+    {
+      "time": "2026-12-11T07:24:21.027Z",
+      "evidence": "07-ax5-declined-test-payment-selected-consent-ticked.png",
+      "step": "Typed 'QA Traveler' and 'qa.traveler@example.invalid' (synthetic); chose 'Declined test payment'; ticked consent ('USD 316.00' whole on one line). The on-screen keyboard could not be shown on this simulator (set_keyboard show accepted but no keyboard was drawn), so 'controls stay above the keyboard' was not observable."
+    },
+    {
+      "time": "2026-12-11T07:24:30.697Z",
+      "evidence": "08-ax5-decline-402-error-at-payment-group.png",
+      "step": "Pay -> POST /v1/bookings 402 (07:24:29Z) -> the page scrolled to the payment group, which shows 'The test payment was declined. Choose another test payment and try again.' in Danger at its top."
+    },
+    {
+      "time": "2026-12-11T07:24:45.370Z",
+      "evidence": "09-ax5-after-decline-consent-cleared-declined-not-selected-125-1.png",
+      "step": "Below: 'Declined test payment' no longer selected and the consent box cleared (125 (1))."
+    },
+    {
+      "time": "2026-12-11T07:25:02.080Z",
+      "evidence": "10-ax5-after-decline-name-and-email-cleared-61-9.png",
+      "step": "Above: Traveler name and Contact email cleared (61 item 9)."
+    },
+    {
+      "time": "2026-12-11T07:25:11.892Z",
+      "evidence": "11-ax5-after-decline-no-payment-selected-consent-unticked.png",
+      "step": "No payment row selected, consent unticked."
+    },
+    {
+      "time": "2026-12-11T07:25:22.496Z",
+      "evidence": "12-ax5-retry-approved-selected-consent-ticked.png",
+      "step": "Chose 'Approved test payment' and ticked consent again (name and email left empty; both optional)."
+    },
+    {
+      "time": "2026-12-11T07:25:26.199Z",
+      "evidence": "13-home-app-in-background.png",
+      "step": "HOME: the app is in the background (process alive)."
+    },
+    {
+      "time": "2026-12-11T07:25:36.549Z",
+      "evidence": "14-resumed-from-icon-checkout-state-kept-same-process.png",
+      "step": "Reopened from the DJL Travel icon: the same process (launchctl pid unchanged), checkout shows Approved selected and consent ticked; only GET /v1/account on resume."
+    },
+    {
+      "time": "2026-12-11T07:25:53.283Z",
+      "evidence": "15-ax5-rm-checking-payment-line-clear-of-label-132-16.png",
+      "step": "POST /v1/bookings held 2500 ms, GET /v1/trips/* held 2500 ms x2. Pay -> 'Checking payment' at AX5: the label is whole in the pill and the thin progress line sits under it, clear of the text (132 (16))."
+    },
+    {
+      "time": "2026-12-11T07:25:56.144Z",
+      "evidence": "16-ax5-rm-receipt-pending.png",
+      "step": "POST /v1/bookings 202 (07:25:54.765Z) -> receipt at AX5 with Reduce Motion: 'Booking confirmation pending' pill, Refresh status, Payment · Authorized, Booking confirmation pending, 'Updated 02:25'."
+    },
+    {
+      "time": "2026-12-11T07:26:05.620Z",
+      "evidence": "17-ax5-rm-receipt-confirmed-header-same.png",
+      "step": "Held read (07:25:57Z) -> 'Booking confirmed': Refresh status, Payment · Paid, Booking confirmed and Updated keep their y (127 (9)); the pill's own height shrinks inside its reserved slot."
+    },
+    {
+      "time": "2026-12-11T07:26:30.873Z",
+      "evidence": "18-ax5-rm-back-from-receipt-lands-on-hotel-details.png",
+      "step": "Back from the receipt -> Hotel details at the stub (scroll kept), no new quote (d125 at AX5)."
+    },
+    {
+      "time": "2026-12-11T07:26:38.835Z",
+      "evidence": "19-ax5-rm-edge-swipe-from-detail-lands-on-results.png",
+      "step": "Edge swipe under Reduce Motion -> the results with the Grand Resort card in view."
+    },
+    {
+      "time": "2026-12-11T07:26:58.584Z",
+      "evidence": "20-ax5-my-trips-grand-resort-jan-10-listed-once.png",
+      "step": "My Trips (status-bar tap to top): Upcoming Sun, Jan 10 'Grand Resort & Residences' listed once."
+    },
+    {
+      "time": "2026-12-11T07:27:17.202Z",
+      "evidence": "21-ax5-cancellation-quote-sheet-money-rows-first.png",
+      "step": "Opened the trip, Review cancellation -> Cancellation quote at AX5: Fee 'USD' '25.00', Refund to original payment with 'USD' over the figure (money rows first)."
+    },
+    {
+      "time": "2026-12-11T07:27:26.651Z",
+      "evidence": "22-ax5-cancellation-quote-actions-after-money-rows-d100.png",
+      "step": "Scrolled: expiry then Confirm cancellation and Keep booking after the money rows (d100)."
+    },
+    {
+      "time": "2026-12-11T07:27:34.426Z",
+      "evidence": "23-ax5-rm-cancelled-refund-settled.png",
+      "step": "Confirm (POST cancel 202 07:27:27Z) -> Refund settled, Refunded 'USD' over '291.00'; 'Cancellation' heading whole."
+    },
+    {
+      "time": "2026-12-11T07:27:46.000Z",
+      "evidence": "24-api-readback-one-capture-sanitized.txt",
+      "step": "Read-back: one new trip since the CU10 snapshot (the decline created none); ledger orders 1, captures 1, refunds 1 (exactly one capture); proxy log: one 402 then one 202 on the same quote (no second POST /v1/quotes)."
+    }
+  ],
+  "expected": "Errors are announced and actionable, controls remain visible above the keyboard, sensitive fields are cleared and exactly one capture succeeds.",
+  "observed": "Decline answered 402 and the page moved to the payment group with the actionable sentence; payment choice, name, email and consent were all cleared; Approved + consent, HOME and reopen kept the state in the same process; the retry paid once (202) and confirmed with the receipt header fixed at AX5 under Reduce Motion; exactly one capture in the ledger; then cancelled with a settled USD 291.00 refund. Not observable here: VoiceOver speech (the simulator gives no audio and VoiceOver was not run; only the visible error and its position are recorded) and the on-screen keyboard (it could not be made to draw on this simulator, so 'controls above the keyboard' is not captured).",
+  "result": "pass",
+  "sanitization": "Every screenshot that showed the booking reference (the trip id) was taken to scratch, masked with a black box over the value (manual box in points, with a tesseract OCR pass as a backup), written here and the unmasked original deleted; each masked file was viewed after masking, and a tesseract scan of every kept PNG found no reference-shaped text. Clips were deleted after measuring. The trip ids live only in scratchpad/b3c/ios-trips.local.json (mode 600, never published). Read-backs print statuses and amounts only, ids replaced by [id]; the read-back session token was never printed or stored. The simulator pasteboard was overwritten after the Copy test. Typed values are synthetic ('QA Driver', 'QA Traveler', 'qa.traveler@example.invalid').",
+  "evidence": [
+    "01-ax5-rm-continue-your-search-vancouver-whole-no-line-starts-with-dot.png",
+    "02-ax5-results-belize-city-capsule-words-whole.png",
+    "03-ax5-detail-stub-unpinned-usd-over-316.00-review-final-quote.png",
+    "04-ax5-price-details-sheet-actions-after-money-rows-d100.png",
+    "05-ax5-checkout-final-total-usd-stacked-over-whole-316.00-132-2.png",
+    "06-ax5-traveler-details-heading-not-smaller-than-labels-132-19.png",
+    "07-ax5-declined-test-payment-selected-consent-ticked.png",
+    "08-ax5-decline-402-error-at-payment-group.png",
+    "09-ax5-after-decline-consent-cleared-declined-not-selected-125-1.png",
+    "10-ax5-after-decline-name-and-email-cleared-61-9.png",
+    "11-ax5-after-decline-no-payment-selected-consent-unticked.png",
+    "12-ax5-retry-approved-selected-consent-ticked.png",
+    "13-home-app-in-background.png",
+    "14-resumed-from-icon-checkout-state-kept-same-process.png",
+    "15-ax5-rm-checking-payment-line-clear-of-label-132-16.png",
+    "16-ax5-rm-receipt-pending.png",
+    "17-ax5-rm-receipt-confirmed-header-same.png",
+    "18-ax5-rm-back-from-receipt-lands-on-hotel-details.png",
+    "19-ax5-rm-edge-swipe-from-detail-lands-on-results.png",
+    "20-ax5-my-trips-grand-resort-jan-10-listed-once.png",
+    "21-ax5-cancellation-quote-sheet-money-rows-first.png",
+    "22-ax5-cancellation-quote-actions-after-money-rows-d100.png",
+    "23-ax5-rm-cancelled-refund-settled.png",
+    "24-api-readback-one-capture-sanitized.txt"
+  ]
+}

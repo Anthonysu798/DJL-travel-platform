@@ -1,0 +1,30 @@
+{
+  "buildIdentifier": "mock-8194cf5c30ba4361 (python3 infra/local/build-id.py at 2026-12-07T21:35Z) + DJL Travel 0.1.0 (build 0.1.0) debug, contract v1.2.2 / djl_contracts 1.2.2",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439) with the deterministic mock travel/payment providers and seeded synthetic catalog. Real wall clock, no clock pinning; runs 2026-12-07T21:38Z-23:15Z (16:38-18:15 Toronto, EST). Device time zone America/New_York (iOS) / America/Toronto (Android).",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator, iOS 26.5 (SIMULATOR-UDID-REDACTED)",
+    "api": "http://127.0.0.1:4300 (Debug default + --dart-define=DJL_API_URL=http://127.0.0.1:4300)",
+    "appBinary": "Runner.app Debug arm64-simulator; Runner sha256 deec34e12782fe29233998b9fd965e90315e68ab90d91b42d7185e1e79451d35; App.framework/App sha256 a62b14ce0120f693896cdaef44a6f4ffa3f40d2fcba7218a307c4c41f028afd8",
+    "build": "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4300 (fails on Flutter.framework fat-binary check, as documented), then xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator -destination id=SIMULATOR-UDID-REDACTED ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build"
+  },
+  "surface": "Native Flutter iOS app (Runner.app) driven through the iOS Simulator tool (tap/swipe/touch_path/text/screenshot)",
+  "roleAlias": "traveler-ios (fresh synthetic account native-ios-<hex>@example.invalid created by in-app Create account; credentials only in credentials.local.json)",
+  "journey": "Decision 10 on device: car detail opened before a free deadline, app backgrounded/locked across the deadline, resumed after it",
+  "steps": [
+    "Explore > Cars: pick-up YYZ Tue Dec 8 2026 18:00, drop-off Fri Dec 11 10:00 (free deadline Mon Dec 7 18:00 Toronto = 23:00Z); Search ('Free cancellation' cards)",
+    "22:54:52Z open Kia Rio detail: 'Free cancellation / Until Mon, Dec 7, 2026 \u00b7 18:00 (Toronto time)' + generic sentence",
+    "22:57Z press HOME (app backgrounded; home screen captured)",
+    "23:00:30Z tap the DJL Travel icon to resume the same process (no relaunch) and screenshot immediately"
+  ],
+  "expected": "On resume after 18:00 Toronto the detail shows 'Free cancellation ended at Mon, Dec 7, 2026 \u00b7 18:00 (Toronto time). Get a fresh quote to see the current terms.' at once, with the generic terms sentence hidden (re-check on AppLifecycleState.resumed).",
+  "observed": "First frame after resume (23:00:40Z): timeline 'Free cancellation ended at Mon, Dec 7, 2026 \u00b7 18:00 (Toronto time).' + 'Get a fresh quote to see the current terms.'; the generic 'Free cancellation until 24 hours before pick-up...' sentence under Rental total is gone (04). No stale free promise was visible after resume.",
+  "result": "pass",
+  "evidence": [
+    "01-search-pickup-dec8-1800.png",
+    "02-detail-before-deadline-free-until-1800.png",
+    "03-backgrounded-home-screen.png",
+    "04-resumed-after-deadline-ended-at-once.png"
+  ],
+  "sanitization": "Booking references blacked out on every receipt image (verified by viewing); no email, password or session material in any image; the sign-up screens were not captured."
+}

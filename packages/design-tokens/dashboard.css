@@ -1,0 +1,36 @@
+/* Shared semantic colors for the traveler account and staff console. */
+:root {
+  --desk-ink: #132f29;
+  --desk-pine: #153e34;
+  --desk-muted: #526962;
+  --desk-text: #3e544e;
+  --desk-line: #e2e9e5;
+  --desk-field: #788e85;
+  --desk-canvas: #f5f7f6;
+  --desk-hover: #eff5f2;
+  --desk-sun: #f5ee68;
+  --desk-sun-soft: #fff49a;
+  --desk-passport: #d8ece8;
+  --desk-test: #fff7c8;
+  --desk-active: #136450;
+  --desk-active-soft: #def4ed;
+  --desk-warning: #854511;
+  --desk-warning-soft: #ffefd5;
+  --desk-danger: #a23123;
+  --desk-danger-soft: #fff0ed;
+  --desk-closed: #775049;
+  --desk-closed-soft: #f9efea;
+  --desk-info: #37558f;
+  --desk-info-soft: #e6edff;
+  --desk-scrim: #0a261f66;
+  --desk-veil: #0c2f2aec;
+  --desk-shadow: #0a261f03;
+  --desk-count: #153d3310;
+  --desk-track: #e5ebe8;
+  --desk-gold: #e7b437;
+  --desk-blue: #7498cf;
+  --desk-slate: #a5b6cb;
+  --desk-clay: #bd755c;
+  --desk-iris: #8d83bf;
+  --desk-fold: #d3cc30;
+}

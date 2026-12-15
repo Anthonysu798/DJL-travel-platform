@@ -1,0 +1,160 @@
+{
+  "buildIdentifier": {
+    "repoBuildId": "mock-4340659d46079523 (python3 infra/local/build-id.py --json at 2026-12-11T09:11Z: build mock-4340659d46079523, api f8c0a4836518e4ae, web 93a45bc79d00af40, staff 916ac7490e39dc7a, mobile 1b504a5f94fac950, contracts 2349afcfbb4ca9aa)",
+    "snapshotDigest": "1d145126f83764f1905866dae635273cd1c3079650c76af0aba15e8c225fa099 (sha256 of apps/mobile lib and test in the frozen snapshot b3c/src; re-computed equal in the private copy b3c/android-build at 09:11Z)",
+    "mobileFingerprint": "1b504a5f94fac950",
+    "binarySha256": "e0e96c5afc5efadf511a4399cc4e8a266f2f799ded0c9a891dbab6f8bee94e64 (app-debug.apk in b3c/android-build; the installed base.apk on the emulator hashed equal with sha256sum at 09:11Z)"
+  },
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439; not started, restarted, migrated or reset by this lane) with the deterministic mock travel and payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning (run window 2026-12-11T09:11Z onward; host and emulator time zone America/Toronto, so the app shows Dec 11 early morning). Traveler A is shared with the other lanes, so My Trips and the API also hold earlier rounds' trips.",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro (emulator-5554), 1280x2856 at 480 dpi, gesture navigation, time zone America/Toronto, light mode",
+    "os": "Android 16 (API 36)",
+    "api": "http://10.0.2.2:4398 (DJL_API_URL baked into the APK) -> python3 infra/local/qa-delay-proxy.py --port 4398 --upstream http://127.0.0.1:4300 --rules b3c/android-rules.json --log b3c/aj/proxy.log (restarted by this lane at 09:12:30Z; pass-through {\"rules\": []} except where a step says otherwise) -> shared API 127.0.0.1:4300",
+    "appBinary": "com.djltravel.djl_travel 0.1.0 debug, build/app/outputs/flutter-apk/app-debug.apk, sha256 e0e96c5afc5efadf511a4399cc4e8a266f2f799ded0c9a891dbab6f8bee94e64 (built and installed from the private snapshot copy by an earlier B3c Android lane at 05:19Z (log b3c/aw/build.log, hash b3c/aw/apk.sha256); not rebuilt or reinstalled by this lane after its hash matched)",
+    "build": "rsync of the frozen snapshot b3c/src to the private copy b3c/android-build; in apps/mobile: flutter pub get; flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4398 (exit 0, log b3c/aw/build.log)"
+  },
+  "surface": "Native Flutter Android app on the emulator, driven through the UI with adb input (tap, swipe, keyevent) and read with uiautomator dumps (every UUID redacted on disk); evidence PNGs from adb exec-out screencap -p, masked before keeping; frame strips from adb shell screenrecord, masked, with the recording deleted",
+  "roleAlias": "traveler_A through the debug 'Sign in as Traveler A' button (no password, no account creation); shared seeded synthetic traveler",
+  "criterion": "V11-CAR-MOB.1 on the new UI (Android, final build): car search, results (decisions 108, 129: 'Any class' first, count 'YYZ · 3 days'), vehicle detail with one Price details ledger (decision 98), Review final quote, empty lead driver refused inline with no request (decision 40), Pay, receipt pending then confirmed, Back from the receipt (also after HOME and resume) lands on the vehicle detail (decision 125 (4)), My Trips once, cancellation quote, confirm, refund pending then settled (decisions 103, 120, 127 (8), 130), My Trips no longer lists it as upcoming",
+  "journey": "Explore > Cars > YYZ Sat Jan 23 10:00 - Tue Jan 26 10:00 2027 > results > Kia Rio > Review final quote > empty lead driver refused > lead driver > Pay > receipt > HOME/resume > Back > Back > My Trips > trip > Review cancellation > Confirm > refund settled > My Trips",
+  "steps": [
+    {
+      "step": "Explore > Cars ticket: Pick-up YYZ Toronto Pearson Airport; dates and times sheet (order: header, pick-up and drop-off time rails, the counter-hours sentence, then the calendar; time slots and days at least 48 dp: slot 144 px tall, day 171 px at 480 dpi) Sat Jan 23 10:00 -> Tue Jan 26 10:00; ticket shows the '3 days' capsule and the counter-hours sentence once beneath both anchors",
+      "evidence": "01-explore-cars-ticket-yyz-jan23-26-3-days-counter-hours-once.png",
+      "time": "2026-12-11T09:25:39Z"
+    },
+    {
+      "step": "Proxy GET /v1/cars hold-answer 2500 ms x1; Search cars -> 0.7 s after the tap the results page is pushed with the real stub, title, class rail and chips over card-shaped skeletons with inner blocks",
+      "evidence": "02-search-cars-held-2500ms-results-pushed-at-once-skeletons-inner-blocks.png",
+      "time": "2026-12-11T09:25:43Z"
+    },
+    {
+      "step": "Answer -> 'Rental cars at Toronto Pearson Airport', class rail with 'Any class' first and selected, toggle chips Free cancellation only, Automatic, Manual; count '13 cars · YYZ · 3 days' (decision 129); Kia Rio USD 132.21 Rental total, 3 days · USD 39.00 a day",
+      "evidence": "03-car-results-any-class-first-count-yyz-3-days.png",
+      "time": "2026-12-11T09:25:52Z"
+    },
+    {
+      "step": "Chip row scrolled sideways: Automatic, Manual, then Sort, then Filters last; row keeps y 816-960, count line stays at y 1062 (decision 108)",
+      "evidence": "04-car-results-chip-row-scrolled-sort-filters-last-fixed-height.png",
+      "time": "2026-12-11T09:26:03Z"
+    },
+    {
+      "step": "Open Kia Rio -> 'Rental details': pick-up and drop-off Toronto Pearson Airport (YYZ) Sat, Jan 23, 2027 · 10:00 and Tue, Jan 26, 2027 · 10:00 (Toronto time), '3 days'; stub 'USD 132.21, Rental total · 3 days'",
+      "evidence": "05-rental-details-kia-rio.png",
+      "time": "2026-12-11T09:26:17Z"
+    },
+    {
+      "step": "Scroll: 'At the counter' with the CAD 200.00 deposit on its own; cancellation timeline: Free until Fri, Jan 22, 2027 · 10:00, USD 15.00 fee until pick-up, No refund after pick-up",
+      "evidence": "06-rental-details-at-the-counter-deposit-cancellation-timeline.png",
+      "time": "2026-12-11T09:26:25Z"
+    },
+    {
+      "step": "One Price details ledger: Daily rate USD 39.00, Rental, 3 days USD 117.00, Taxes USD 15.21, 'Rental total' with caption '3 days' USD 132.21 (decision 98)",
+      "evidence": "07-rental-details-one-price-details-ledger-rental-total-3-days.png",
+      "time": "2026-12-11T09:26:33Z"
+    },
+    {
+      "step": "Review final quote (POST /v1/quotes 201 09:26:36Z) -> Checkout: deposit, Final total USD 132.21, Quote expires 04:41 (Toronto time), Cancellation Free until Fri, Jan 22, 2027 · 10:00",
+      "evidence": "08-checkout-final-total-usd-132.21-free-cancellation.png",
+      "time": "2026-12-11T09:26:46Z"
+    },
+    {
+      "step": "Lead driver name left empty; consent ticked; Pay USD 132.21 -> inline error under the field 'Enter the lead driver's name as it appears on their licence.', the field focused (EditText focused=true) with the keyboard up; no POST /v1/bookings (proxy log) (decision 40)",
+      "evidence": "09-empty-lead-driver-refused-inline-d40.png",
+      "time": "2026-12-11T09:27:02Z"
+    },
+    {
+      "step": "Typed 'QA Driver' (synthetic) -> error cleared; system Back closed the keyboard first (mInputShown false) and left checkout in place with 'Pay USD 132.21'",
+      "evidence": "10-lead-driver-filled-error-cleared-back-closed-keyboard-first.png",
+      "time": "2026-12-11T09:27:20Z"
+    },
+    {
+      "step": "Proxy GET /v1/trips/* hold-answer 5000 ms x1; Pay (single POST /v1/bookings 202 at 09:27:24.886Z) -> receipt 'Rental confirmation pending', Payment · Authorized, 'Updated 04:27', title y 858; reference masked",
+      "evidence": "11-receipt-rental-confirmation-pending-authorized.png",
+      "time": "2026-12-11T09:27:33Z"
+    },
+    {
+      "step": "Held read answered (09:27:29.9Z) -> 'Booking confirmed', Payment · Paid; a pixel diff against the pending capture changes only the pill and the two status rows (y 458-736); title, reference, Booking details unchanged (decision 120)",
+      "evidence": "12-receipt-booking-confirmed-paid-header-unchanged.png",
+      "time": "2026-12-11T09:27:44Z"
+    },
+    {
+      "step": "Receipt body: deposit, Lead driver QA Driver, Payment Paid, Accepted total USD 132.21",
+      "evidence": "13-receipt-lead-driver-paid-usd-132.21-review-cancellation.png",
+      "time": "2026-12-11T09:28:02Z"
+    },
+    {
+      "step": "HOME -> launcher (app in background)",
+      "evidence": "14a-home-launcher-app-in-background.png",
+      "time": "2026-12-11T09:28:13Z"
+    },
+    {
+      "step": "About 7 s later relaunched from the launcher intent: same pid, the receipt is still shown (one GET /v1/trips/[id] on resume); system Back -> Rental details with 'Review final quote' (not checkout; no POST /v1/quotes) (decision 125 (4))",
+      "evidence": "14-home-resume-then-back-from-receipt-lands-on-rental-details.png",
+      "time": "2026-12-11T09:28:32Z"
+    },
+    {
+      "step": "System Back -> car results with the Kia Rio card in view",
+      "evidence": "15-back-again-lands-on-car-results-kia-in-view.png",
+      "time": "2026-12-11T09:28:41Z"
+    },
+    {
+      "step": "My Trips: Upcoming lists 'Kia Rio or similar, Booking confirmed, YYZ to YYZ' once (with the CU02 flight); trip id recorded locally",
+      "evidence": "16-my-trips-upcoming-kia-rio-confirmed-listed-once.png",
+      "time": "2026-12-11T09:28:53Z"
+    },
+    {
+      "step": "Open the trip > Review cancellation (POST cancellation-quote 201) -> sheet: Fee tier Free cancellation, Fee USD 0.00, Refund to original payment USD 132.21, 'Free until Fri, Jan 22, 2027 · 10:00 (Toronto time)', Quote expires 04:34; actions after the money rows",
+      "evidence": "17-cancellation-quote-free-fee-usd-0-refund-usd-132.21.png",
+      "time": "2026-12-11T09:29:19Z"
+    },
+    {
+      "step": "Proxy GET /v1/trips/* hold-answer 8000 ms x1; Confirm cancellation (POST cancel 202 09:29:24.696Z) -> tracker 'Booking cancelled, Refund pending, Refunded USD 0.00' at [108,1431..2025], Payment still Paid, Cancellation card at y 2133 'Cancellation requested. This receipt updates when the supplier confirms.' (decision 130)",
+      "evidence": "18-pending-cancellation-tracker-refunded-usd-0-times-struck-cancellation-requested.png",
+      "time": "2026-12-11T09:29:33Z"
+    },
+    {
+      "step": "Held read answered (09:29:36.8Z) -> 'Refund settled', Refunded USD 132.21, Payment Refunded; tracker bounds unchanged [108,1431..2025], Cancellation card still at y 2133 now 'This booking is cancelled. No further changes can be made.'",
+      "evidence": "19-refund-settled-refunded-usd-132.21-tracker-same-bounds.png",
+      "time": "2026-12-11T09:29:47Z"
+    },
+    {
+      "step": "Back to My Trips: Upcoming lists only the CU02 flight; the Kia Rio is no longer upcoming",
+      "evidence": "20-my-trips-kia-no-longer-upcoming.png",
+      "time": "2026-12-11T09:30:05Z"
+    },
+    {
+      "step": "API read-back and read-only ledger: one new trip since the pre-pay snapshot; cancelled, payment refunded, USD 132.21, refunded 13221, refundStatus settled; 1 order, 1 capture, 1 refund; proxy log shows no booking request at the refused tap",
+      "evidence": "21-api-readback-ledger-proxy-log-sanitized.txt"
+    }
+  ],
+  "expected": "Car results and detail as decided; the empty lead driver is refused inline with no request; pay; receipt pending then confirmed without movement; Back from the receipt lands on the vehicle detail (also after HOME and resume); listed once; free cancellation refunds the total; tracker shows Refunded USD 0.00 then the refund in the same bounds; no longer upcoming; one order, one capture, one refund.",
+  "observed": "As expected. The refusal sent no request and focused the field; Back closed the keyboard first. One POST /v1/bookings; pending 5 s then confirmed with only the pill and status rows changing. After HOME and relaunch (same process) Back went to Rental details, then results, with no quote sent. Free cancellation: fee USD 0.00, refund USD 132.21; tracker [108,1431..2025] identical in both states; Payment turned Refunded after the full refund. Ledger 1 order, 1 capture, 1 refund 13221.",
+  "result": "pass",
+  "sanitization": "Every booking reference is covered by a black box before the PNG is written (dump-node boxes plus an OCR pass for UUID-like tokens, plus manual boxes for references under a sheet scrim, and a fixed box over the reference position in every frame of a strip); the unmasked screenshot or recording is deleted at once, and each kept PNG was viewed. UI dumps are redacted on disk. API read-backs keep statuses and amounts only, ids replaced by [id]. Trip ids for the cross-client lane are only in b3c/android-trips.local.json (mode 600, never published). No session material, token, cookie or personal data in any file.",
+  "evidence": [
+    "01-explore-cars-ticket-yyz-jan23-26-3-days-counter-hours-once.png",
+    "02-search-cars-held-2500ms-results-pushed-at-once-skeletons-inner-blocks.png",
+    "03-car-results-any-class-first-count-yyz-3-days.png",
+    "04-car-results-chip-row-scrolled-sort-filters-last-fixed-height.png",
+    "05-rental-details-kia-rio.png",
+    "06-rental-details-at-the-counter-deposit-cancellation-timeline.png",
+    "07-rental-details-one-price-details-ledger-rental-total-3-days.png",
+    "08-checkout-final-total-usd-132.21-free-cancellation.png",
+    "09-empty-lead-driver-refused-inline-d40.png",
+    "10-lead-driver-filled-error-cleared-back-closed-keyboard-first.png",
+    "11-receipt-rental-confirmation-pending-authorized.png",
+    "12-receipt-booking-confirmed-paid-header-unchanged.png",
+    "13-receipt-lead-driver-paid-usd-132.21-review-cancellation.png",
+    "14-home-resume-then-back-from-receipt-lands-on-rental-details.png",
+    "14a-home-launcher-app-in-background.png",
+    "15-back-again-lands-on-car-results-kia-in-view.png",
+    "16-my-trips-upcoming-kia-rio-confirmed-listed-once.png",
+    "17-cancellation-quote-free-fee-usd-0-refund-usd-132.21.png",
+    "18-pending-cancellation-tracker-refunded-usd-0-times-struck-cancellation-requested.png",
+    "19-refund-settled-refunded-usd-132.21-tracker-same-bounds.png",
+    "20-my-trips-kia-no-longer-upcoming.png",
+    "21-api-readback-ledger-proxy-log-sanitized.txt"
+  ]
+}

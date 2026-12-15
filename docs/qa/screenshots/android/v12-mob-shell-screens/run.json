@@ -1,0 +1,144 @@
+{
+  "buildIdentifier": "build mock-4340659d46079523 (python3 infra/local/build-id.py --json); repo mobile fingerprint 1b504a5f94fac950; frozen snapshot b3c/src lib+test sha256 digest 1d145126f83764f1905866dae635273cd1c3079650c76af0aba15e8c225fa099; binary app-debug.apk sha256 e0e96c5afc5efadf511a4399cc4e8a266f2f799ded0c9a891dbab6f8bee94e64 (package com.djltravel.djl_travel)",
+  "fixtureAndClock": "Shared live local stack (API 4300, PostgreSQL 55439) with the seeded synthetic catalogue and mock providers; never started, restarted or reset by the capture lane. Traveler A through the debug 'Sign in as Traveler A' button only. Device and host clock, no pinning: captures 2026-12-11 05:20Z-07:15Z (00:20-02:15 America/Toronto).",
+  "environment": {
+    "platform": "android",
+    "device": "Pixel_9_Pro AVD emulator-5554, Android 16 (API 36), gesture navigation, 1280x2856 @480 dpi",
+    "api": "http://10.0.2.2:4398 = python3 infra/local/qa-delay-proxy.py --port 4398 (pass-through except while a fault or hold was captured) in front of the shared API on 4300",
+    "appBinary": "app-debug.apk built from a private rsync copy of the frozen snapshot (scratchpad/b3c/android-build), installed fresh",
+    "build": [
+      "flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4398"
+    ]
+  },
+  "surface": "Native Flutter Android app on the emulator, driven with adb and uiautomator; stills from adb screencap",
+  "roleAlias": "traveler_A (debug Sign in as Traveler A) and signed out",
+  "textScales": "100% = font_scale 1.0; 150% = 1.5; 175% = 1.75; 200% = font_scale 2.0; -rm = Remove animations (the three animator scales at 0; API 36 has no separate reduce-motion flag)",
+  "sourceLane": "artifacts/local/native-final-r9/android/screens (index.json, run.json, proxy-4398.log, rules-history.log)",
+  "criterion": "V12-MOB-SHELL.1 and V12-MOB-SHELL.2 (native stills): tab shell and chrome, status-bar tap to top, Back from detail and edge swipe / Back key landing on results, Back from the receipt landing on detail (receipt replaces checkout). Contributes to V12-MOB-QA.3.",
+  "journey": "Screens and states for this task captured from the running app (8 stills; counts by text scale and reduced motion: {\"1.0\": 5, \"2.0\": 3}). Steps list each capture in index order with its state, text scale and proxy rule.",
+  "steps": [
+    {
+      "evidence": "03-explore-scrolled-statusbar-text100.png",
+      "screen": "explore",
+      "state": "scrolled: content fades under a clear status bar (decision 97)",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:21:48Z",
+      "specSection": "6.4 (decision 97)",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "29-hotel-detail-back-key-lands-on-results-text100.png",
+      "screen": "hotel-results",
+      "state": "system Back key from hotel detail lands on results with the opened card in view (decision 105)",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:46:28Z",
+      "specSection": "6.7 (decision 105)",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "64-receipt-back-lands-on-detail-text100.png",
+      "screen": "hotel-detail",
+      "state": "system Back from the purchase receipt lands on Hotel details, not on a new Checkout (decision 125 (4))",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:45:57Z",
+      "specSection": "6.11 (decision 125 (4))",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "64-receipt-back-lands-on-detail-text200.png",
+      "screen": "hotel-detail",
+      "state": "200%: Back from the purchase receipt lands on Hotel details, no new quote",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T06:22:35Z",
+      "specSection": "6.11 (decision 125 (4))",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "91-flights-fare-detail-back-key-lands-on-results-text100.png",
+      "screen": "flight-results",
+      "state": "system Back from fare detail lands on results with the opened card in view (decision 105)",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:55:20Z",
+      "specSection": "6.8 (decision 105)",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "91-flights-fare-detail-back-key-lands-on-results-text200.png",
+      "screen": "flight-results",
+      "state": "200%: Back from fare detail lands on results with the card in view; the capsule scrolled with the list",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T06:27:41Z",
+      "specSection": "6.8, 7.2 (decision 105)",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "114-cars-vehicle-detail-back-key-lands-on-results-text100.png",
+      "screen": "car-results",
+      "state": "system Back from vehicle detail lands on results with the opened card in view (decision 105)",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T06:03:28Z",
+      "specSection": "6.9 (decision 105)",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "114-cars-vehicle-detail-back-key-lands-on-results-text200.png",
+      "screen": "car-results",
+      "state": "200%: Back from vehicle detail lands on results with the opened card in view",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T06:32:39Z",
+      "specSection": "6.9, 7.2 (decision 105)",
+      "bookingReferenceMasked": false
+    }
+  ],
+  "expected": "Every reachable screen and state of the task in docs/design/mobile.md section 6 at 100% text, at the 200% state, and with reduced motion, matching the spec, PM decisions 60 to 133 and the approved comps; no overflow stripe, mid-word break, clipped capsule, line starting with ' · ' (decision 112) or selected vertical out of view; money and status text exact.",
+  "observed": {
+    "reviewerVerdicts": "No independent reviewer verdict exists for this build: in this workflow run the impeccable finish reviewer (review:finish) and the impeccable motion reviewer (review:motion) both ended as 'failed' and returned no output. The verdicts below are the capture lane's own checks (its findings and its recheck of the R4, R6 and b3b findings), not an independent review.",
+    "laneFindings": [
+      "LOW (decision 132 (17) partly fixed): a touch Retry shows no ring, but the chip keeps keyboard focus (uiautomator 'focused'). The next hardware Back key event (adb keyevent 4; the 3-button nav Back key is expected to do the same, not tested) switches Flutter to keyboard highlight mode. The selected 'Free cancellation only' chip is then drawn white with a dark ring instead of its Lemon fill on the results the Back lands on. File: screens/114-cars-vehicle-detail-back-key-lands-on-results-text100.png (no ring after touch Retry: 23-hotels-results-after-retry-no-focus-ring-text100.png)."
+    ],
+    "laneRecheckedFindings": [
+      "b3b Android 6 (focus ring after Retry): PARTLY FIXED. No ring after a touch Retry (23-hotels-results-after-retry-no-focus-ring-text100.png), but focus stays on the chip and shows after a Back key (114-cars-vehicle-detail-back-key-lands-on-results-text100.png).",
+      "RM-1 (driver-age draft leak, iOS motion): not checkable from Android stills. Statically, swipe, scrim and Back each left the ticket at 25–69 after picking 21–24 (dump checks; no file).",
+      "R4 F1 (Android predictive Back to Explore): gesture not checkable from stills. The Back key lands on results with the card in view (29-hotel-detail-back-key-lands-on-results-text100.png, 91-flights-fare-detail-back-key-lands-on-results-text100.png/-text200.png, 114-cars-vehicle-detail-back-key-lands-on-results-text100.png/-text200.png).",
+      "R4 F17, MF1, MF6: predictive Back and sheet previews are motion, not checkable from stills.",
+      "device_checklist still items, Android: picker sheets keep Done pinned at 150, 175 and 200% PASS (14-, 17-, 82-, 83-, 102-, 106- at text150/175/200); money sheets PASS; car sheet order PASS (102-cars-dates-times-sheet-top-text150/200.png); car rule one whole sentence from 150% PASS for the drop-off rule (the pick-up rule was not reachable); 200% Explore header and capsules PASS; reference PASS; toasts PASS (44-saved-details-saved-toast-text100.png, 77-saved-details-cleared-toast-text200.png); chip rows PASS; car ledger PASS; decision 124 at 200% PASS (no ' · ' line start, units together, '(Toronto time)' whole, chips one line, capsule scrolls with the list: 91-flights-fare-detail-back-key-lands-on-results-text200.png)."
+    ],
+    "notCaptured": [
+      "UnsupportedKindNotice (6.16): needs a server-side new offer kind.",
+      "Accessibility reduce-motion flag: API 36 has no separate setting; Remove animations (three scales 0) used for all -rm captures.",
+      "360 dp phone checks: only the Pixel_9_Pro (about 427 dp) was used.",
+      "Motion clips, predictive Back, integration tests, API 35 and the uninstall/reinstall recents step: owned by the motion lane; recordings 0."
+    ],
+    "qaOnSameBuild": "QA strict run on the same build (mock-4340659d46079523): not green. mobile-flutter row failed 5 of 4340 tests in the test-all.py runner (PathNotFoundException: the runner copies only lib, test, integration_test, assets and pubspec, while 4 test files read android/ and ios/ files); tool/check.sh on a full snapshot copy passed 4340/4340. clean-check --mobile was blocked by a full disk (ENOSPC). V12-MOB-QA.2 is therefore not met."
+  },
+  "result": "blocked",
+  "resultReason": "Captures are complete as listed and the capture lane reported no release-blocking defect for these screens, but the independent finish review that judges them against the spec failed and returned no verdict, so the criterion is not marked pass. Next step: rerun the impeccable finish review on artifacts/local/native-final-r9 (build mock-4340659d46079523) and record its verdict against this folder.",
+  "sanitization": "Copied from the capture lane, whose booking references were masked with a black box before each PNG was kept (unmasked originals deleted). The publish step OCR-scanned every PNG here for reference-like hex strings, known trip ids and email addresses, and viewed every image (receipt, checkout, trips, account and saved-details images individually, the rest as contact sheets). No additional masking was needed. Synthetic data only; no session material, tokens, credentials or unredacted payloads.",
+  "publishMasks": [],
+  "evidence": [
+    "03-explore-scrolled-statusbar-text100.png",
+    "114-cars-vehicle-detail-back-key-lands-on-results-text100.png",
+    "114-cars-vehicle-detail-back-key-lands-on-results-text200.png",
+    "29-hotel-detail-back-key-lands-on-results-text100.png",
+    "64-receipt-back-lands-on-detail-text100.png",
+    "64-receipt-back-lands-on-detail-text200.png",
+    "91-flights-fare-detail-back-key-lands-on-results-text100.png",
+    "91-flights-fare-detail-back-key-lands-on-results-text200.png"
+  ]
+}

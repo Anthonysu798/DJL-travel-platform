@@ -1,0 +1,581 @@
+{
+  "photo-text-original": {
+    "build": "mock-4dd930dd69368739",
+    "total": 92,
+    "flagged": 17,
+    "groups": [
+      {
+        "locale": "en",
+        "width": 390,
+        "measurements": 46,
+        "flagged": 11,
+        "clipped": 0,
+        "smallMinimum": 1.861,
+        "largeMinimum": 1.136
+      },
+      {
+        "locale": "en",
+        "width": 1440,
+        "measurements": 46,
+        "flagged": 6,
+        "clipped": 0,
+        "smallMinimum": 3.514,
+        "largeMinimum": 2.823
+      }
+    ]
+  },
+  "photo-text-4": {
+    "build": "mock-efcdedee1afaa323",
+    "total": 708,
+    "flagged": 0,
+    "groups": [
+      {
+        "locale": "en",
+        "width": 320,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.024,
+        "largeMinimum": 6.416
+      },
+      {
+        "locale": "en",
+        "width": 375,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.041,
+        "largeMinimum": 6.43
+      },
+      {
+        "locale": "en",
+        "width": 390,
+        "measurements": 46,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.018,
+        "largeMinimum": 4.14
+      },
+      {
+        "locale": "en",
+        "width": 768,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.417,
+        "largeMinimum": 5.34
+      },
+      {
+        "locale": "en",
+        "width": 1024,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.949,
+        "largeMinimum": 6.699
+      },
+      {
+        "locale": "en",
+        "width": 1440,
+        "measurements": 46,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 7.101,
+        "largeMinimum": 5.342
+      },
+      {
+        "locale": "es",
+        "width": 320,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 5.934,
+        "largeMinimum": 6.489
+      },
+      {
+        "locale": "es",
+        "width": 375,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.018,
+        "largeMinimum": 6.497
+      },
+      {
+        "locale": "es",
+        "width": 390,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 5.934,
+        "largeMinimum": 6.398
+      },
+      {
+        "locale": "es",
+        "width": 768,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.261,
+        "largeMinimum": 6.024
+      },
+      {
+        "locale": "es",
+        "width": 1024,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 7.041,
+        "largeMinimum": 6.22
+      },
+      {
+        "locale": "es",
+        "width": 1440,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 7.275,
+        "largeMinimum": 6.286
+      },
+      {
+        "locale": "fr",
+        "width": 320,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 5.95,
+        "largeMinimum": 6.489
+      },
+      {
+        "locale": "fr",
+        "width": 375,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 5.934,
+        "largeMinimum": 6.43
+      },
+      {
+        "locale": "fr",
+        "width": 390,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.041,
+        "largeMinimum": 6.537
+      },
+      {
+        "locale": "fr",
+        "width": 768,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.261,
+        "largeMinimum": 5.858
+      },
+      {
+        "locale": "fr",
+        "width": 1024,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.967,
+        "largeMinimum": 5.26
+      },
+      {
+        "locale": "fr",
+        "width": 1440,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 7.101,
+        "largeMinimum": 4.95
+      },
+      {
+        "locale": "zh-Hans",
+        "width": 320,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.024,
+        "largeMinimum": 6.624
+      },
+      {
+        "locale": "zh-Hans",
+        "width": 375,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.024,
+        "largeMinimum": 6.43
+      },
+      {
+        "locale": "zh-Hans",
+        "width": 390,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.024,
+        "largeMinimum": 6.516
+      },
+      {
+        "locale": "zh-Hans",
+        "width": 768,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.561,
+        "largeMinimum": 6.316
+      },
+      {
+        "locale": "zh-Hans",
+        "width": 1024,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 7.082,
+        "largeMinimum": 6.898
+      },
+      {
+        "locale": "zh-Hans",
+        "width": 1440,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 7.273,
+        "largeMinimum": 6.861
+      },
+      {
+        "locale": "zh-Hant",
+        "width": 320,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.001,
+        "largeMinimum": 6.617
+      },
+      {
+        "locale": "zh-Hant",
+        "width": 375,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.018,
+        "largeMinimum": 6.43
+      },
+      {
+        "locale": "zh-Hant",
+        "width": 390,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.024,
+        "largeMinimum": 6.516
+      },
+      {
+        "locale": "zh-Hant",
+        "width": 768,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.561,
+        "largeMinimum": 6.316
+      },
+      {
+        "locale": "zh-Hant",
+        "width": 1024,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 7.082,
+        "largeMinimum": 6.898
+      },
+      {
+        "locale": "zh-Hant",
+        "width": 1440,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 7.193,
+        "largeMinimum": 6.861
+      }
+    ]
+  },
+  "photo-text-7b": {
+    "build": "mock-710466d979c1c6ea",
+    "total": 708,
+    "flagged": 0,
+    "groups": [
+      {
+        "locale": "en",
+        "width": 320,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.024,
+        "largeMinimum": 6.416
+      },
+      {
+        "locale": "en",
+        "width": 375,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.041,
+        "largeMinimum": 6.43
+      },
+      {
+        "locale": "en",
+        "width": 390,
+        "measurements": 46,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.018,
+        "largeMinimum": 4.152
+      },
+      {
+        "locale": "en",
+        "width": 768,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.417,
+        "largeMinimum": 5.34
+      },
+      {
+        "locale": "en",
+        "width": 1024,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.949,
+        "largeMinimum": 6.699
+      },
+      {
+        "locale": "en",
+        "width": 1440,
+        "measurements": 46,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 7.101,
+        "largeMinimum": 5.342
+      },
+      {
+        "locale": "es",
+        "width": 320,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 5.934,
+        "largeMinimum": 6.489
+      },
+      {
+        "locale": "es",
+        "width": 375,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.018,
+        "largeMinimum": 6.497
+      },
+      {
+        "locale": "es",
+        "width": 390,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 5.934,
+        "largeMinimum": 6.398
+      },
+      {
+        "locale": "es",
+        "width": 768,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.261,
+        "largeMinimum": 6.024
+      },
+      {
+        "locale": "es",
+        "width": 1024,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 7.041,
+        "largeMinimum": 6.22
+      },
+      {
+        "locale": "es",
+        "width": 1440,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 7.275,
+        "largeMinimum": 6.286
+      },
+      {
+        "locale": "fr",
+        "width": 320,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 5.95,
+        "largeMinimum": 6.489
+      },
+      {
+        "locale": "fr",
+        "width": 375,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 5.934,
+        "largeMinimum": 6.43
+      },
+      {
+        "locale": "fr",
+        "width": 390,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.041,
+        "largeMinimum": 6.537
+      },
+      {
+        "locale": "fr",
+        "width": 768,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.261,
+        "largeMinimum": 5.858
+      },
+      {
+        "locale": "fr",
+        "width": 1024,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.967,
+        "largeMinimum": 5.26
+      },
+      {
+        "locale": "fr",
+        "width": 1440,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 7.101,
+        "largeMinimum": 4.95
+      },
+      {
+        "locale": "zh-Hans",
+        "width": 320,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.024,
+        "largeMinimum": 6.624
+      },
+      {
+        "locale": "zh-Hans",
+        "width": 375,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.024,
+        "largeMinimum": 6.43
+      },
+      {
+        "locale": "zh-Hans",
+        "width": 390,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.024,
+        "largeMinimum": 6.516
+      },
+      {
+        "locale": "zh-Hans",
+        "width": 768,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.561,
+        "largeMinimum": 6.316
+      },
+      {
+        "locale": "zh-Hans",
+        "width": 1024,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 7.082,
+        "largeMinimum": 6.841
+      },
+      {
+        "locale": "zh-Hans",
+        "width": 1440,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 7.273,
+        "largeMinimum": 6.841
+      },
+      {
+        "locale": "zh-Hant",
+        "width": 320,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.001,
+        "largeMinimum": 6.617
+      },
+      {
+        "locale": "zh-Hant",
+        "width": 375,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.018,
+        "largeMinimum": 6.43
+      },
+      {
+        "locale": "zh-Hant",
+        "width": 390,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.024,
+        "largeMinimum": 6.516
+      },
+      {
+        "locale": "zh-Hant",
+        "width": 768,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 6.561,
+        "largeMinimum": 6.316
+      },
+      {
+        "locale": "zh-Hant",
+        "width": 1024,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 7.082,
+        "largeMinimum": 6.841
+      },
+      {
+        "locale": "zh-Hant",
+        "width": 1440,
+        "measurements": 22,
+        "flagged": 0,
+        "clipped": 0,
+        "smallMinimum": 7.193,
+        "largeMinimum": 6.633
+      }
+    ]
+  }
+}

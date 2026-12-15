@@ -1,0 +1,151 @@
+# DJL synthetic stack in containers (vendor neutral). Synthetic data and mock providers only.
+#
+#   cp infra/compose/.env.example infra/compose/.env   # then fill every value (see README.md)
+#   docker compose -f infra/compose/compose.yaml --env-file infra/compose/.env up --build --wait
+#
+# Every service shares the postgres service's network namespace, so the API, database and
+# gateways talk over loopback exactly as the local stack does and the synthetic guards (loopback
+# djl_mock database, loopback Host allowlist, localhost passkeys) stay intact. Only the traveler
+# and staff gateways are published, and only on the host's loopback interface. Nothing secret is
+# committed: compose refuses to start until the .env values are set.
+name: djl-synthetic
+
+x-api-image: &api-build
+  context: ../..
+  dockerfile: services/api/Dockerfile
+
+x-synthetic-env: &synthetic-env
+  DJL_ENVIRONMENT: local
+  NODE_ENV: ""
+  DJL_LOCAL_MODE: synthetic
+  DATABASE_URL: postgresql://djl_local:${DJL_COMPOSE_DB_PASSWORD:?set DJL_COMPOSE_DB_PASSWORD in infra/compose/.env}@127.0.0.1:5432/djl_mock
+  DJL_MOCK_KEY: ${DJL_COMPOSE_MOCK_KEY:?set DJL_COMPOSE_MOCK_KEY in infra/compose/.env}
+  DJL_LOCAL_IDENTITY_KEY: ${DJL_COMPOSE_IDENTITY_KEY:?set DJL_COMPOSE_IDENTITY_KEY in infra/compose/.env}
+  DJL_IDEMPOTENCY_KEY: ${DJL_COMPOSE_IDEMPOTENCY_KEY:?set DJL_COMPOSE_IDEMPOTENCY_KEY in infra/compose/.env}
+  DJL_WEBHOOK_KEY: ${DJL_COMPOSE_WEBHOOK_KEY:?set DJL_COMPOSE_WEBHOOK_KEY in infra/compose/.env}
+  DJL_LOOKUP_KEY: ${DJL_COMPOSE_LOOKUP_KEY:?set DJL_COMPOSE_LOOKUP_KEY in infra/compose/.env}
+  DJL_STAFF_ORIGIN: http://localhost:3001
+  DJL_BUILD_ID: ${DJL_BUILD_ID:-compose-local}
+  PGCONNECT_TIMEOUT: "4"
+
+services:
+  postgres:
+    image: postgres:16.14-bookworm@sha256:64154d0babcb1741988719e703419af0382b19953706149f9872fbd0f438efa8
+    command: ["postgres", "-c", "listen_addresses=127.0.0.1"]
+    environment:
+      POSTGRES_USER: djl_local
+      POSTGRES_DB: djl_mock
+      POSTGRES_PASSWORD: ${DJL_COMPOSE_DB_PASSWORD:?set DJL_COMPOSE_DB_PASSWORD in infra/compose/.env}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256 --encoding=UTF8 --no-locale
+    volumes:
+      - djl-synthetic-db:/var/lib/postgresql/data
+    # The shared namespace's published ports: traveler and staff gateways on host loopback only.
+    ports:
+      - "127.0.0.1:${DJL_COMPOSE_WEB_PORT:-3000}:3000"
+      - "127.0.0.1:${DJL_COMPOSE_STAFF_PORT:-3001}:3001"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "djl_local", "-d", "djl_mock"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  migrate:
+    build:
+      <<: *api-build
+      target: local-tools
+    network_mode: service:postgres
+    environment: *synthetic-env
+    command: ["sh", "-c", "node src/migrate.mjs && node /app/infra/local/seed.mjs"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    build:
+      <<: *api-build
+      target: runtime
+    init: true
+    network_mode: service:postgres
+    environment:
+      <<: *synthetic-env
+      PORT: "4300"
+      DJL_LISTEN_HOST: 127.0.0.1
+      # false when the split-worker profile runs the background loops in the worker service.
+      DJL_RUN_WORKERS: ${DJL_COMPOSE_API_WORKERS:-true}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  # Separate worker process (inbox, order outbox, audit delivery, operations monitor) without HTTP:
+  #   DJL_COMPOSE_API_WORKERS=false docker compose --profile split-worker ... up --build --wait
+  # SIGTERM drains the tick in flight before exit. The image HEALTHCHECK probes the API's /readyz and
+  # would hit the API in this shared namespace, so it is disabled here.
+  worker:
+    profiles: ["split-worker"]
+    build:
+      <<: *api-build
+      target: runtime
+    init: true
+    network_mode: service:postgres
+    environment: *synthetic-env
+    command: ["node", "src/worker.mjs"]
+    healthcheck:
+      disable: true
+    depends_on:
+      api:
+        condition: service_healthy
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ../..
+      dockerfile: apps/web/Dockerfile
+    init: true
+    network_mode: service:postgres
+    environment:
+      API_ORIGIN: http://127.0.0.1:4300
+      DJL_ENVIRONMENT: local
+      PORT: "3000"
+      HOSTNAME: 0.0.0.0
+    depends_on:
+      api:
+        condition: service_healthy
+    read_only: true
+    tmpfs: ["/tmp", "/app/apps/web/.next/cache"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  staff:
+    build:
+      context: ../..
+      dockerfile: apps/staff/Dockerfile
+    init: true
+    network_mode: service:postgres
+    environment:
+      API_ORIGIN: http://127.0.0.1:4300
+      DJL_ENVIRONMENT: local
+      PORT: "3001"
+      HOSTNAME: 0.0.0.0
+    depends_on:
+      api:
+        condition: service_healthy
+    read_only: true
+    tmpfs: ["/tmp", "/app/apps/staff/.next/cache"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+volumes:
+  djl-synthetic-db:

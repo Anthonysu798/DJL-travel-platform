@@ -1,0 +1,22 @@
+Read-only read-back (BEGIN READ ONLY on PostgreSQL 55439; scratchpad/b3f/ios-r11/readback.py), 2026-12-11T20:03Z. Bookings created since this lane's journeys started (19:38:23Z) that belong to this case; ids and owner omitted.
+
+{"created": "2026-12-11T19:56:02Z", "kind": "hotel", "title": "Grand Resort & Residences", "status": "cancelled", "supplier": "cancelled", "payment": "captured", "fixture": "success", "scenario": "refundable_hotel", "currency": "USD", "totalMinor": 31600, "version": 5, "orders": 1, "captures": 1, "intents": 1, "refunds": 1, "refundedMinor": 29100}
+
+count 1
+
+Proxy log lines for this case (iOS lane proxy 4397; ids replaced by [id]):
+2026-12-11T19:52:39.864Z GET /v1/hotels pass: 200 (2 ms)
+2026-12-11T19:53:03.309Z POST /v1/quotes pass: 201 (5 ms)
+2026-12-11T19:53:03.315Z GET /v1/account pass: 200 (3 ms)
+2026-12-11T19:53:34.264Z GET /v1/trips pass: 200 (14 ms)
+2026-12-11T19:53:34.272Z GET /v1/trips pass: 200 (5 ms)
+2026-12-11T19:55:06.636Z POST /v1/quotes pass: 409 (3 ms)
+2026-12-11T19:55:45.918Z POST /v1/quotes pass: 201 (3 ms)
+2026-12-11T19:55:45.921Z GET /v1/account pass: 200 (2 ms)
+2026-12-11T19:56:02.825Z POST /v1/bookings pass: 202 (10 ms)
+2026-12-11T19:56:02.865Z GET /v1/trips/[id] pass: 200 (3 ms)
+2026-12-11T19:56:06.874Z GET /v1/trips/[id] pass: 200 (4 ms)
+2026-12-11T19:56:20.318Z GET /v1/trips/[id] pass: 200 (3 ms)
+2026-12-11T19:56:40.556Z POST /v1/trips/[id]/cancellation-quote pass: 201 (3 ms)
+2026-12-11T19:56:43.521Z POST /v1/trips/[id]/cancel pass: 202 (5 ms)
+2026-12-11T19:56:47.529Z GET /v1/trips/[id] pass: 200 (3 ms)

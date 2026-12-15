@@ -1,0 +1,1728 @@
+{
+  "destinations": [
+    {
+      "id": "banff",
+      "name": "Banff",
+      "region": "Alberta",
+      "country": "Canada",
+      "code": "YYC",
+      "action": "search_cars",
+      "photo": {
+        "file": "banff.webp",
+        "source": "https://unsplash.com/photos/green-trees-near-lake-under-blue-sky-during-daytime-lCBD3g3FvQU",
+        "credit": "Unsplash / lCBD3g3FvQU",
+        "license": "Unsplash",
+        "alt": "Lake Louise, Banff"
+      },
+      "guide": {
+        "region": "Canada",
+        "nights": 4,
+        "moods": [
+          "Mountains",
+          "Road trips"
+        ],
+        "idea": "Glacial lakes and the open road through the Rockies.",
+        "plan": "Base yourself in Banff. Spend a day at Lake Louise, then follow the Bow Valley Parkway at your own pace.",
+        "gateway": true,
+        "updated": "2026-12-14",
+        "bundled": true
+      }
+    },
+    {
+      "id": "tokyo",
+      "name": "Tokyo",
+      "region": "Tokyo",
+      "country": "Japan",
+      "code": "HND",
+      "action": "search_flights",
+      "photo": {
+        "file": "tokyo.webp",
+        "source": "https://unsplash.com/photos/tokyo-tower-illuminated-at-dusk-with-city-skyline-IocJwyqRv3M",
+        "credit": "Unsplash / IocJwyqRv3M",
+        "license": "Unsplash",
+        "alt": "Tokyo Tower at dusk"
+      },
+      "guide": {
+        "region": "East Asia",
+        "nights": 6,
+        "moods": [
+          "Cities"
+        ],
+        "idea": "Market breakfasts and neon nights in Shinjuku.",
+        "plan": "Start with the stalls at Tsukiji Outer Market. Save an evening for the narrow lanes of Shinjuku.",
+        "gateway": false,
+        "updated": "2026-12-14",
+        "bundled": true
+      }
+    },
+    {
+      "id": "tofino",
+      "name": "Tofino",
+      "region": "British Columbia",
+      "country": "Canada",
+      "code": "YVR",
+      "action": "search_cars",
+      "photo": {
+        "file": "tofino.webp",
+        "source": "https://unsplash.com/photos/the-sun-is-setting-over-the-ocean-with-a-small-island-in-the-distance-RqPHGkj223A",
+        "credit": "Unsplash / RqPHGkj223A",
+        "license": "Unsplash",
+        "alt": "Tofino shore at sunset"
+      },
+      "guide": {
+        "region": "Canada",
+        "nights": 3,
+        "moods": [
+          "Coast",
+          "Road trips"
+        ],
+        "idea": "Pacific surf meets old-growth forest.",
+        "plan": "Plan a ferry crossing to Vancouver Island. Pair a walk on Chesterman Beach with the rainforest trails of Pacific Rim.",
+        "gateway": true,
+        "updated": "2026-12-14",
+        "bundled": true
+      }
+    },
+    {
+      "id": "paris",
+      "name": "Paris",
+      "region": "Île-de-France",
+      "country": "France",
+      "code": "CDG",
+      "action": "search_flights",
+      "photo": {
+        "file": "paris.webp",
+        "source": "https://unsplash.com/photos/eiffel-tower-paris-france-nnzkZNYWHaU",
+        "credit": "Unsplash / nnzkZNYWHaU",
+        "license": "Unsplash",
+        "alt": "Eiffel Tower and the Seine"
+      },
+      "guide": {
+        "region": "Europe",
+        "nights": 4,
+        "moods": [
+          "Cities"
+        ],
+        "idea": "A slow weekend along the Seine.",
+        "plan": "Walk from Île Saint-Louis into the Marais. Leave time for a bakery stop and the riverbanks at dusk.",
+        "gateway": false,
+        "updated": "2026-12-14",
+        "bundled": true
+      }
+    },
+    {
+      "id": "vancouver",
+      "name": "Vancouver",
+      "region": "British Columbia",
+      "country": "Canada",
+      "code": "YVR",
+      "action": "search_flights",
+      "photo": {
+        "file": "vancouver.webp",
+        "source": "https://unsplash.com/photos/white-and-blue-boat-on-dock-near-city-buildings-during-daytime-JY1JAkiPCLI",
+        "credit": "Unsplash / JY1JAkiPCLI",
+        "license": "Unsplash",
+        "alt": "Vancouver marina and towers"
+      },
+      "guide": {
+        "region": "Canada",
+        "nights": 3,
+        "moods": [
+          "Coast",
+          "Cities"
+        ],
+        "idea": "A seawall ride with mountains on the horizon.",
+        "plan": "Cycle around Stanley Park. Spend the next morning at Granville Island Public Market.",
+        "gateway": false,
+        "updated": "2026-12-14",
+        "bundled": true
+      }
+    },
+    {
+      "id": "quebec-city",
+      "name": "Québec City",
+      "region": "Québec",
+      "country": "Canada",
+      "code": "YQB",
+      "action": "search_flights",
+      "photo": {
+        "file": "quebec-city.webp",
+        "source": "https://unsplash.com/photos/white-and-gray-castle-and-buildings-p5XgTYTFEaU",
+        "credit": "Unsplash / p5XgTYTFEaU",
+        "license": "Unsplash",
+        "alt": "Québec City old town"
+      },
+      "guide": {
+        "region": "Canada",
+        "nights": 2,
+        "moods": [
+          "Cities",
+          "Road trips"
+        ],
+        "idea": "Cobblestone lanes above the St. Lawrence.",
+        "plan": "Explore Petit-Champlain on foot and take in the river from Dufferin Terrace.",
+        "gateway": false,
+        "updated": "2026-12-14",
+        "bundled": true
+      }
+    },
+    {
+      "id": "whistler",
+      "name": "Whistler",
+      "region": "British Columbia",
+      "country": "Canada",
+      "code": "YVR",
+      "action": "search_cars",
+      "photo": {
+        "file": "whistler.webp",
+        "source": "https://unsplash.com/photos/mountain-covered-by-snow-under-clear-sky--aqIA061IjM",
+        "credit": "Unsplash / -aqIA061IjM",
+        "license": "Unsplash",
+        "alt": "Snow-covered peaks near Whistler"
+      },
+      "guide": {
+        "region": "Canada",
+        "nights": 3,
+        "moods": [
+          "Mountains",
+          "Road trips"
+        ],
+        "idea": "Take the Sea to Sky Highway to the alpine village.",
+        "plan": "Break the drive at Squamish. Give yourself a full day for the Valley Trail around Whistler.",
+        "gateway": true,
+        "updated": "2026-12-14",
+        "bundled": true
+      }
+    },
+    {
+      "id": "new-york",
+      "name": "New York",
+      "region": "New York",
+      "country": "United States",
+      "code": "JFK",
+      "action": "search_flights",
+      "photo": {
+        "file": "new-york.webp",
+        "source": "https://unsplash.com/photos/landscape-photo-of-new-york-empire-state-building-5omwAMDxmkU",
+        "credit": "Unsplash / 5omwAMDxmkU",
+        "license": "Unsplash",
+        "alt": "Midtown Manhattan at sunset"
+      },
+      "guide": {
+        "region": "United States",
+        "nights": 2,
+        "moods": [
+          "Cities"
+        ],
+        "idea": "Gallery mornings and skyline walks.",
+        "plan": "Pair the galleries of Chelsea with the High Line. Cross the Brooklyn Bridge early the next morning.",
+        "gateway": false,
+        "updated": "2026-12-14",
+        "bundled": true
+      }
+    },
+    {
+      "id": "muskoka",
+      "name": "Muskoka",
+      "region": "Ontario",
+      "country": "Canada",
+      "code": "YYZ",
+      "action": "search_cars",
+      "photo": {
+        "file": "muskoka.webp",
+        "source": "https://unsplash.com/photos/a-dock-with-a-boat-on-it-keG3dVJC0ZE",
+        "credit": "Unsplash / keG3dVJC0ZE",
+        "license": "Unsplash",
+        "alt": "Muskoka dock at sunset"
+      },
+      "guide": {
+        "region": "Canada",
+        "nights": 2,
+        "moods": [
+          "Road trips"
+        ],
+        "idea": "Pine-lined lakes and a quiet dock at sunset.",
+        "plan": "Make Gravenhurst your starting point. Follow the lakeshore toward Bracebridge and stop by the falls.",
+        "gateway": true,
+        "updated": "2026-12-14",
+        "bundled": true
+      }
+    },
+    {
+      "id": "london",
+      "name": "London",
+      "region": "England",
+      "country": "United Kingdom",
+      "code": "LHR",
+      "action": "search_flights",
+      "photo": {
+        "file": "london.webp",
+        "source": "https://unsplash.com/photos/aerial-photography-of-london-skyline-during-daytime-Oja2ty_9ZLM",
+        "credit": "Unsplash / Oja2ty_9ZLM",
+        "license": "Unsplash",
+        "alt": "London and the Thames from above"
+      },
+      "guide": {
+        "region": "Europe",
+        "nights": 4,
+        "moods": [
+          "Cities"
+        ],
+        "idea": "Food stalls and theatre on the South Bank.",
+        "plan": "Start at Borough Market, walk west along the Thames and finish with an evening at the theatre.",
+        "gateway": false,
+        "updated": "2026-12-14",
+        "bundled": true
+      }
+    },
+    {
+      "id": "montreal",
+      "name": "Montréal",
+      "region": "Québec",
+      "country": "Canada",
+      "code": "YUL",
+      "action": "search_flights",
+      "photo": {
+        "file": "montreal.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Montreal_Skyline_from_Mont_Royal.jpg",
+        "credit": "Wilfredor",
+        "license": "CC0-1.0",
+        "alt": "Montréal skyline from Mount Royal"
+      },
+      "guide": {
+        "region": "Canada",
+        "nights": 2,
+        "moods": [
+          "Cities",
+          "Road trips"
+        ],
+        "idea": "Bagels in Mile End and views from Mount Royal.",
+        "plan": "Pick up bagels in Mile End. Walk through the Plateau and finish at the Kondiaronk lookout.",
+        "gateway": false,
+        "updated": "2026-12-14",
+        "bundled": true
+      }
+    },
+    {
+      "id": "toronto",
+      "name": "Toronto",
+      "region": "Ontario",
+      "country": "Canada",
+      "code": "YYZ",
+      "action": "search_flights",
+      "photo": {
+        "file": "toronto.webp",
+        "source": "https://unsplash.com/photos/toronto-skyline-and-cn-tower-hRg1KL4-AUE",
+        "credit": "Unsplash / hRg1KL4-AUE",
+        "license": "Unsplash",
+        "alt": "Toronto skyline across Lake Ontario"
+      },
+      "guide": {
+        "region": "Canada",
+        "nights": 2,
+        "moods": [
+          "Cities"
+        ],
+        "idea": "Neighbourhood markets and a lakeside skyline.",
+        "plan": "Start at St. Lawrence Market, then head to the waterfront for a view from the Toronto Islands.",
+        "gateway": false,
+        "updated": "2026-12-14",
+        "bundled": true
+      }
+    },
+    {
+      "id": "amsterdam",
+      "name": "Amsterdam",
+      "region": "Europe",
+      "country": "Netherlands",
+      "code": "AMS",
+      "photo": {
+        "license": "CC BY-SA 4.0",
+        "credit": "Andrés Barrios",
+        "source": "https://commons.wikimedia.org/wiki/File:Imagen_de_los_canales_conc%C3%A9ntricos_en_%C3%81msterdam.png",
+        "file": "amsterdam.webp",
+        "alt": "Amsterdam",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 3,
+        "moods": [
+          "Cities"
+        ],
+        "idea": "Walk the canals of the Jordaan and visit Museumplein.",
+        "plan": "Walk the canals of the Jordaan and visit Museumplein.",
+        "gateway": false,
+        "region": "Europe",
+        "coordinates": {
+          "lat": 52.37277778,
+          "lon": 4.89361111
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "athens",
+      "name": "Athens",
+      "region": "Europe",
+      "country": "Greece",
+      "code": "ATH",
+      "photo": {
+        "license": "CC BY 4.0",
+        "credit": "Andrew Parlette",
+        "source": "https://commons.wikimedia.org/wiki/File:Athens_Acropolis_at_Daybreak.jpg",
+        "file": "athens.webp",
+        "alt": "Athens",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 3,
+        "moods": [
+          "Cities"
+        ],
+        "idea": "Explore Plaka on foot below the Acropolis.",
+        "plan": "Explore Plaka on foot below the Acropolis.",
+        "gateway": false,
+        "region": "Europe",
+        "coordinates": {
+          "lat": 37.98416667,
+          "lon": 23.72805556
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "auckland",
+      "name": "Auckland",
+      "region": "New Zealand",
+      "country": "New Zealand",
+      "code": "AKL",
+      "photo": {
+        "license": "CC BY-SA 2.0",
+        "credit": "elpinto007",
+        "source": "https://commons.wikimedia.org/wiki/File:Auckland_skyline_-_May_2024_(2).jpg",
+        "file": "auckland.webp",
+        "alt": "Auckland",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 3,
+        "moods": [
+          "Coast"
+        ],
+        "idea": "Take a ferry across the harbour and explore Devonport.",
+        "plan": "Take a ferry across the harbour and explore Devonport.",
+        "gateway": false,
+        "region": "New Zealand",
+        "coordinates": {
+          "lat": -36.8492,
+          "lon": 174.7653
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "bangkok",
+      "name": "Bangkok",
+      "region": "Southeast Asia",
+      "country": "Thailand",
+      "code": "BKK",
+      "photo": {
+        "license": "CC BY 2.0",
+        "credit": "Ninara from Helsinki, Finland",
+        "source": "https://commons.wikimedia.org/wiki/File:4Y1A1159_Bangkok_(33536795515).jpg",
+        "file": "bangkok.webp",
+        "alt": "Bangkok",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 4,
+        "moods": [
+          "Cities"
+        ],
+        "idea": "Cross the Chao Phraya for a visit to Wat Arun.",
+        "plan": "Cross the Chao Phraya for a visit to Wat Arun.",
+        "gateway": false,
+        "region": "Southeast Asia",
+        "coordinates": {
+          "lat": 13.7525,
+          "lon": 100.49416667
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "barcelona",
+      "name": "Barcelona",
+      "region": "Europe",
+      "country": "Spain",
+      "code": "BCN",
+      "photo": {
+        "license": "CC BY 2.0",
+        "credit": "M McBey",
+        "source": "https://commons.wikimedia.org/wiki/File:Evening_light_over_Barcelona.jpg",
+        "file": "barcelona.webp",
+        "alt": "Barcelona",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 4,
+        "moods": [
+          "Coast"
+        ],
+        "idea": "Pair the Gothic Quarter with a walk along Barceloneta.",
+        "plan": "Pair the Gothic Quarter with a walk along Barceloneta.",
+        "gateway": false,
+        "region": "Europe",
+        "coordinates": {
+          "lat": 41.38277778,
+          "lon": 2.17694444
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "bridgetown",
+      "name": "Bridgetown",
+      "region": "Caribbean",
+      "country": "Barbados",
+      "code": "BGI",
+      "photo": {
+        "license": "CC0",
+        "credit": "P.Lechien",
+        "source": "https://commons.wikimedia.org/wiki/File:Bridgetown_aerial.JPG",
+        "file": "bridgetown.webp",
+        "alt": "Bridgetown",
+        "terms": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 4,
+        "moods": [
+          "Coast"
+        ],
+        "idea": "Explore the historic centre and Carlisle Bay.",
+        "plan": "Explore the historic centre and Carlisle Bay.",
+        "gateway": false,
+        "region": "Caribbean",
+        "coordinates": {
+          "lat": 13.09694444,
+          "lon": -59.61305556
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "buenos-aires",
+      "name": "Buenos Aires",
+      "region": "South America",
+      "country": "Argentina",
+      "code": "EZE",
+      "photo": {
+        "license": "CC BY 2.0",
+        "credit": "Deensel",
+        "source": "https://commons.wikimedia.org/wiki/File:Puerto_Madero,_Buenos_Aires_(40689219792)_(cropped).jpg",
+        "file": "buenos-aires.webp",
+        "alt": "Buenos Aires",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 4,
+        "moods": [
+          "Cities"
+        ],
+        "idea": "Walk through San Telmo and the parks of Palermo.",
+        "plan": "Walk through San Telmo and the parks of Palermo.",
+        "gateway": false,
+        "region": "South America",
+        "coordinates": {
+          "lat": -34.60388889,
+          "lon": -58.38138889
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "cairns",
+      "name": "Cairns",
+      "region": "Australia",
+      "country": "Australia",
+      "code": "CNS",
+      "photo": {
+        "license": "CC BY-SA 4.0",
+        "credit": "Bernard Gagnon",
+        "source": "https://commons.wikimedia.org/wiki/File:Cairns_(Queensland)_(cropped).jpg",
+        "file": "cairns.webp",
+        "alt": "Cairns",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 4,
+        "moods": [
+          "Road trips"
+        ],
+        "idea": "Follow the coastal road toward the Daintree rainforest.",
+        "plan": "Follow the coastal road toward the Daintree rainforest.",
+        "gateway": false,
+        "region": "Australia",
+        "coordinates": {
+          "lat": -16.92,
+          "lon": 145.78
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "cairo",
+      "name": "Cairo",
+      "region": "Africa",
+      "country": "Egypt",
+      "code": "CAI",
+      "photo": {
+        "license": "CC BY-SA 3.0",
+        "credit": "Wael El Sisi",
+        "source": "https://commons.wikimedia.org/wiki/File:Cairo_From_Tower_(cropped).jpg",
+        "file": "cairo.webp",
+        "alt": "Cairo",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 4,
+        "moods": [
+          "Cities"
+        ],
+        "idea": "Explore the banks of the Nile and the Giza Plateau.",
+        "plan": "Explore the banks of the Nile and the Giza Plateau.",
+        "gateway": false,
+        "region": "Africa",
+        "coordinates": {
+          "lat": 30.04444444,
+          "lon": 31.23583333
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "cancun",
+      "name": "Cancún",
+      "region": "Mexico",
+      "country": "Mexico",
+      "code": "CUN",
+      "photo": {
+        "license": "CC BY 2.0",
+        "credit": "dronepicr",
+        "source": "https://commons.wikimedia.org/wiki/File:Cancun_Strand_Luftbild_(22143397586).jpg",
+        "file": "cancun.webp",
+        "alt": "Cancún",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 4,
+        "moods": [
+          "Coast"
+        ],
+        "idea": "Pair the Caribbean shoreline with a day on Isla Mujeres.",
+        "plan": "Pair the Caribbean shoreline with a day on Isla Mujeres.",
+        "gateway": false,
+        "region": "Mexico",
+        "coordinates": {
+          "lat": 21.16055556,
+          "lon": -86.8475
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "cusco",
+      "name": "Cusco",
+      "region": "South America",
+      "country": "Peru",
+      "code": "CUZ",
+      "photo": {
+        "license": "CC BY 2.0",
+        "credit": "tomscoffin",
+        "source": "https://commons.wikimedia.org/wiki/File:Vista_Calle_Suecia.jpg",
+        "file": "cusco.webp",
+        "alt": "Cusco",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 4,
+        "moods": [
+          "Mountains"
+        ],
+        "idea": "Leave time to acclimatize before exploring the Sacred Valley.",
+        "plan": "Leave time to acclimatize before exploring the Sacred Valley.",
+        "gateway": false,
+        "region": "South America",
+        "coordinates": {
+          "lat": -13.5169,
+          "lon": -71.9786
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "edinburgh",
+      "name": "Edinburgh",
+      "region": "Europe",
+      "country": "United Kingdom",
+      "code": "EDI",
+      "photo": {
+        "license": "CC BY 2.0",
+        "credit": "Andrew Colin",
+        "source": "https://commons.wikimedia.org/wiki/File:Skyline_of_Edinburgh.jpg",
+        "file": "edinburgh.webp",
+        "alt": "Edinburgh",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 3,
+        "moods": [
+          "Cities"
+        ],
+        "idea": "Follow the Royal Mile and climb Calton Hill.",
+        "plan": "Follow the Royal Mile and climb Calton Hill.",
+        "gateway": false,
+        "region": "Europe",
+        "coordinates": {
+          "lat": 55.95333333,
+          "lon": -3.18916667
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "halifax",
+      "name": "Halifax",
+      "region": "Canada",
+      "country": "Canada",
+      "code": "YHZ",
+      "photo": {
+        "license": "CC BY-SA 2.0",
+        "credit": "Tony Webster from Minneapolis, Minnesota",
+        "source": "https://commons.wikimedia.org/wiki/File:Halifax_Harbour_Sunset_Skyline,_Nova_Scotia_(24237034620).jpg",
+        "file": "halifax.webp",
+        "alt": "Halifax",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 2,
+        "moods": [
+          "Coast"
+        ],
+        "idea": "Follow the boardwalk and visit the Citadel.",
+        "plan": "Follow the boardwalk and visit the Citadel.",
+        "gateway": false,
+        "region": "Canada",
+        "coordinates": {
+          "lat": 44.6475,
+          "lon": -63.59055556
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "hanoi",
+      "name": "Hanoi",
+      "region": "Southeast Asia",
+      "country": "Vietnam",
+      "code": "HAN",
+      "photo": {
+        "license": "CC0",
+        "credit": "Quangnlnhe182394",
+        "source": "https://commons.wikimedia.org/wiki/File:Hanoi_skyline_with_Ba_Vi_Mountain.jpg",
+        "file": "hanoi.webp",
+        "alt": "Hanoi",
+        "terms": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 3,
+        "moods": [
+          "Cities"
+        ],
+        "idea": "Circle Hoàn Kiếm Lake and explore the Old Quarter.",
+        "plan": "Circle Hoàn Kiếm Lake and explore the Old Quarter.",
+        "gateway": false,
+        "region": "Southeast Asia",
+        "coordinates": {
+          "lat": 21,
+          "lon": 105.85
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "havana",
+      "name": "Havana",
+      "region": "Caribbean",
+      "country": "Cuba",
+      "code": "HAV",
+      "photo": {
+        "license": "CC BY-SA 4.0",
+        "credit": "RenaatPeeters",
+        "source": "https://commons.wikimedia.org/wiki/File:DJI_0197_crp_wiki.jpg",
+        "file": "havana.webp",
+        "alt": "Havana",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 3,
+        "moods": [
+          "Cities"
+        ],
+        "idea": "Stroll along the Malecón and through Old Havana.",
+        "plan": "Stroll along the Malecón and through Old Havana.",
+        "gateway": false,
+        "region": "Caribbean",
+        "coordinates": {
+          "lat": 23.13666667,
+          "lon": -82.35888889
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "honolulu",
+      "name": "Honolulu",
+      "region": "Pacific islands",
+      "country": "United States",
+      "code": "HNL",
+      "photo": {
+        "license": "CC BY-SA 4.0",
+        "credit": "Farragutful",
+        "source": "https://commons.wikimedia.org/wiki/File:2022_Views_from_Diamond_Head_02.jpg",
+        "file": "honolulu.webp",
+        "alt": "Honolulu",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 4,
+        "moods": [
+          "Coast"
+        ],
+        "idea": "Walk Waikiki and look toward Diamond Head.",
+        "plan": "Walk Waikiki and look toward Diamond Head.",
+        "gateway": false,
+        "region": "Pacific islands",
+        "coordinates": {
+          "lat": 21.3,
+          "lon": -157.85
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "istanbul",
+      "name": "Istanbul",
+      "region": "Europe",
+      "country": "Türkiye",
+      "code": "IST",
+      "photo": {
+        "license": "CC0",
+        "credit": "Hunanuk",
+        "source": "https://commons.wikimedia.org/wiki/File:Historical_peninsula_and_modern_skyline_of_Istanbul.jpg",
+        "file": "istanbul.webp",
+        "alt": "Istanbul",
+        "terms": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 4,
+        "moods": [
+          "Cities"
+        ],
+        "idea": "Take a Bosphorus ferry and explore Kadıköy on foot.",
+        "plan": "Take a Bosphorus ferry and explore Kadıköy on foot.",
+        "gateway": false,
+        "region": "Europe",
+        "coordinates": {
+          "lat": 41.01361111,
+          "lon": 28.955
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "jaipur",
+      "name": "Jaipur",
+      "region": "South Asia",
+      "country": "India",
+      "code": "JAI",
+      "photo": {
+        "license": "CC BY-SA 4.0",
+        "credit": "Chainwit.",
+        "source": "https://commons.wikimedia.org/wiki/File:East_facade_Hawa_Mahal_Jaipur_from_ground_level_(July_2022)_-_img_01.jpg",
+        "file": "jaipur.webp",
+        "alt": "Jaipur",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 3,
+        "moods": [
+          "Cities"
+        ],
+        "idea": "Explore the Pink City and the courtyards of Amber Fort.",
+        "plan": "Explore the Pink City and the courtyards of Amber Fort.",
+        "gateway": false,
+        "region": "South Asia",
+        "coordinates": {
+          "lat": 26.915,
+          "lon": 75.82
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "kathmandu",
+      "name": "Kathmandu",
+      "region": "South Asia",
+      "country": "Nepal",
+      "code": "KTM",
+      "photo": {
+        "license": "CC BY-SA 4.0",
+        "credit": "Gerd Eichmann",
+        "source": "https://commons.wikimedia.org/wiki/File:Kathmandu-Durbar_Square-06-Mahavishnu-Kuh-Vishnu-Pratapamalla-Jagannath-2007-gje.jpg",
+        "file": "kathmandu.webp",
+        "alt": "Kathmandu",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 4,
+        "moods": [
+          "Mountains"
+        ],
+        "idea": "Explore the temple squares of the Kathmandu Valley.",
+        "plan": "Explore the temple squares of the Kathmandu Valley.",
+        "gateway": false,
+        "region": "South Asia",
+        "coordinates": {
+          "lat": 27.71,
+          "lon": 85.32
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "kyoto",
+      "name": "Kyoto",
+      "region": "East Asia",
+      "country": "Japan",
+      "code": "KIX",
+      "photo": {
+        "license": "CC BY-SA 4.0",
+        "credit": "Martin Falbisoner",
+        "source": "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera,_Kyoto,_November_2016_-02.jpg",
+        "file": "kyoto.webp",
+        "alt": "Kyoto",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 4,
+        "moods": [
+          "Cities"
+        ],
+        "idea": "Make time for the gates of Fushimi Inari and the Kamo River.",
+        "plan": "Make time for the gates of Fushimi Inari and the Kamo River.",
+        "gateway": true,
+        "region": "East Asia",
+        "coordinates": {
+          "lat": 35.01161,
+          "lon": 135.76811
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "lima",
+      "name": "Lima",
+      "region": "South America",
+      "country": "Peru",
+      "code": "LIM",
+      "photo": {
+        "license": "CC BY-SA 4.0",
+        "credit": "David Felipe Ruiz Hoyos",
+        "source": "https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_Catedral_Metropolitana_de_Lima_(cropped).jpg",
+        "file": "lima.webp",
+        "alt": "Lima",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 3,
+        "moods": [
+          "Coast"
+        ],
+        "idea": "Walk the Miraflores cliffs and explore Barranco.",
+        "plan": "Walk the Miraflores cliffs and explore Barranco.",
+        "gateway": false,
+        "region": "South America",
+        "coordinates": {
+          "lat": -12.06,
+          "lon": -77.0375
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "lisbon",
+      "name": "Lisbon",
+      "region": "Europe",
+      "country": "Portugal",
+      "code": "LIS",
+      "photo": {
+        "license": "CC BY 2.0",
+        "credit": "Deensel",
+        "source": "https://commons.wikimedia.org/wiki/File:Lisbon_(36831596786)_(cropped).jpg",
+        "file": "lisbon.webp",
+        "alt": "Lisbon",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 3,
+        "moods": [
+          "Cities"
+        ],
+        "idea": "Ride the hills between Alfama and the Tagus waterfront.",
+        "plan": "Ride the hills between Alfama and the Tagus waterfront.",
+        "gateway": false,
+        "region": "Europe",
+        "coordinates": {
+          "lat": 38.72527778,
+          "lon": -9.15
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "male",
+      "name": "Malé",
+      "region": "South Asia",
+      "country": "Maldives",
+      "code": "MLE",
+      "photo": {
+        "license": "CC BY-SA 3.0",
+        "credit": "Shahee Ilyas",
+        "source": "https://commons.wikimedia.org/wiki/File:Mal%C3%A9.jpg",
+        "file": "male.webp",
+        "alt": "Malé",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 3,
+        "moods": [
+          "Coast"
+        ],
+        "idea": "Walk the harbour and plan onward travel to nearby islands.",
+        "plan": "Walk the harbour and plan onward travel to nearby islands.",
+        "gateway": false,
+        "region": "South Asia",
+        "coordinates": {
+          "lat": 4.17527778,
+          "lon": 73.50888889
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "marrakesh",
+      "name": "Marrakesh",
+      "region": "Africa",
+      "country": "Morocco",
+      "code": "RAK",
+      "photo": {
+        "license": "CC BY-SA 4.0",
+        "credit": "Holger Uwe Schmitt",
+        "source": "https://commons.wikimedia.org/wiki/File:%22Ein_lebendiger_Ort,_der_von_Touristen_und_Einheimischen_gleicherma%C3%9Fen_gesch%C3%A4tzt_wird%22._08.jpg",
+        "file": "marrakesh.webp",
+        "alt": "Marrakesh",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 3,
+        "moods": [
+          "Cities"
+        ],
+        "idea": "Explore the medina and the gardens around the city.",
+        "plan": "Explore the medina and the gardens around the city.",
+        "gateway": false,
+        "region": "Africa",
+        "coordinates": {
+          "lat": 31.63,
+          "lon": -8.00888889
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "melbourne",
+      "name": "Melbourne",
+      "region": "Australia",
+      "country": "Australia",
+      "code": "MEL",
+      "photo": {
+        "license": "CC BY-SA 4.0",
+        "credit": "Melbpal",
+        "source": "https://commons.wikimedia.org/wiki/File:Melbourne_skyline_sor.jpg",
+        "file": "melbourne.webp",
+        "alt": "Melbourne",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 3,
+        "moods": [
+          "Cities"
+        ],
+        "idea": "Follow the laneways to the Yarra and browse Queen Victoria Market.",
+        "plan": "Follow the laneways to the Yarra and browse Queen Victoria Market.",
+        "gateway": false,
+        "region": "Australia",
+        "coordinates": {
+          "lat": -37.81416667,
+          "lon": 144.96305556
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "mexico-city",
+      "name": "Mexico City",
+      "region": "Mexico",
+      "country": "Mexico",
+      "code": "MEX",
+      "photo": {
+        "license": "CC0",
+        "credit": "Gobierno CDMX",
+        "source": "https://commons.wikimedia.org/wiki/File:Sobrevuelos_CDMX_HJ2A4913_(25514321687)_(cropped).jpg",
+        "file": "mexico-city.webp",
+        "alt": "Mexico City",
+        "terms": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 4,
+        "moods": [
+          "Cities"
+        ],
+        "idea": "Explore Coyoacán and the paths of Chapultepec.",
+        "plan": "Explore Coyoacán and the paths of Chapultepec.",
+        "gateway": false,
+        "region": "Mexico",
+        "coordinates": {
+          "lat": 19.43333333,
+          "lon": -99.13333333
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "mumbai",
+      "name": "Mumbai",
+      "region": "South Asia",
+      "country": "India",
+      "code": "BOM",
+      "photo": {
+        "license": "CC BY-SA 4.0",
+        "credit": "Rutiknatekar",
+        "source": "https://commons.wikimedia.org/wiki/File:Mumbai_Bandra-Worli_Sea_Link.jpg",
+        "file": "mumbai.webp",
+        "alt": "Mumbai",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 3,
+        "moods": [
+          "Cities"
+        ],
+        "idea": "Walk Marine Drive and visit the art district of Kala Ghoda.",
+        "plan": "Walk Marine Drive and visit the art district of Kala Ghoda.",
+        "gateway": false,
+        "region": "South Asia",
+        "coordinates": {
+          "lat": 19.07611111,
+          "lon": 72.8775
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "muscat",
+      "name": "Muscat",
+      "region": "Middle East",
+      "country": "Oman",
+      "code": "MCT",
+      "photo": {
+        "license": "CC BY 2.0",
+        "credit": "Tristan",
+        "source": "https://commons.wikimedia.org/wiki/File:Al_Alam_Palace.jpg",
+        "file": "muscat.webp",
+        "alt": "Muscat",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 4,
+        "moods": [
+          "Road trips"
+        ],
+        "idea": "Follow the Mutrah Corniche before a drive along the coast.",
+        "plan": "Follow the Mutrah Corniche before a drive along the coast.",
+        "gateway": false,
+        "region": "Middle East",
+        "coordinates": {
+          "lat": 23.58888889,
+          "lon": 58.40833333
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "nairobi",
+      "name": "Nairobi",
+      "region": "Africa",
+      "country": "Kenya",
+      "code": "NBO",
+      "photo": {
+        "license": "CC BY-SA 4.0",
+        "credit": "Daniel Case",
+        "source": "https://commons.wikimedia.org/wiki/File:Nairobi_skyline_from_Gem_Hotel.jpg",
+        "file": "nairobi.webp",
+        "alt": "Nairobi",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 3,
+        "moods": [
+          "Road trips"
+        ],
+        "idea": "Plan a visit to Nairobi National Park on the edge of the city.",
+        "plan": "Plan a visit to Nairobi National Park on the edge of the city.",
+        "gateway": false,
+        "region": "Africa",
+        "coordinates": {
+          "lat": -1.28638889,
+          "lon": 36.81722222
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "papeete",
+      "name": "Papeete",
+      "region": "Pacific islands",
+      "country": "French Polynesia",
+      "code": "PPT",
+      "photo": {
+        "license": "CC BY-SA 3.0",
+        "credit": "Remi Jouan",
+        "source": "https://commons.wikimedia.org/wiki/File:Papeete_-_Marina_Taina.JPG",
+        "file": "papeete.webp",
+        "alt": "Papeete",
+        "terms": "http://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 3,
+        "moods": [
+          "Coast"
+        ],
+        "idea": "Explore the waterfront market and plan a ferry to Moorea.",
+        "plan": "Explore the waterfront market and plan a ferry to Moorea.",
+        "gateway": false,
+        "region": "Pacific islands",
+        "coordinates": {
+          "lat": -17.535,
+          "lon": -149.5696
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "phuket",
+      "name": "Phuket",
+      "region": "Southeast Asia",
+      "country": "Thailand",
+      "code": "HKT",
+      "photo": {
+        "license": "CC BY-SA 4.0",
+        "credit": "Bennypc",
+        "source": "https://commons.wikimedia.org/wiki/File:Phuket_Aerial.jpg",
+        "file": "phuket.webp",
+        "alt": "Phuket",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 4,
+        "moods": [
+          "Coast"
+        ],
+        "idea": "Explore the shophouses of Old Phuket Town before the west coast.",
+        "plan": "Explore the shophouses of Old Phuket Town before the west coast.",
+        "gateway": false,
+        "region": "Southeast Asia",
+        "coordinates": {
+          "lat": 7.89,
+          "lon": 98.39833333
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "queenstown",
+      "name": "Queenstown",
+      "region": "New Zealand",
+      "country": "New Zealand",
+      "code": "ZQN",
+      "photo": {
+        "license": "CC0",
+        "credit": "Bernard Spragg. NZ from Christchurch, New Zealand",
+        "source": "https://commons.wikimedia.org/wiki/File:Queenstown_1_(8168013172).jpg",
+        "file": "queenstown.webp",
+        "alt": "Queenstown",
+        "terms": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 4,
+        "moods": [
+          "Mountains"
+        ],
+        "idea": "Follow Lake Wakatipu toward the mountain views of Glenorchy.",
+        "plan": "Follow Lake Wakatipu toward the mountain views of Glenorchy.",
+        "gateway": false,
+        "region": "New Zealand",
+        "coordinates": {
+          "lat": -45.03111111,
+          "lon": 168.6625
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "reykjavik",
+      "name": "Reykjavík",
+      "region": "Europe",
+      "country": "Iceland",
+      "code": "KEF",
+      "photo": {
+        "license": "CC BY-SA 4.0",
+        "credit": "Olga Ernst",
+        "source": "https://commons.wikimedia.org/wiki/File:Reykjav%C3%ADk,_view_from_Hallgr%C3%ADmskirkja_(2).jpg",
+        "file": "reykjavik.webp",
+        "alt": "Reykjavík",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 4,
+        "moods": [
+          "Road trips"
+        ],
+        "idea": "Start at the old harbour before driving the Golden Circle.",
+        "plan": "Start at the old harbour before driving the Golden Circle.",
+        "gateway": true,
+        "region": "Europe",
+        "coordinates": {
+          "lat": 64.14583333,
+          "lon": -21.9425
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "rome",
+      "name": "Rome",
+      "region": "Europe",
+      "country": "Italy",
+      "code": "FCO",
+      "photo": {
+        "license": "CC BY-SA 4.0",
+        "credit": "FeaturedPics",
+        "source": "https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg",
+        "file": "rome.webp",
+        "alt": "Rome",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 4,
+        "moods": [
+          "Cities"
+        ],
+        "idea": "Walk from the Pantheon to the lanes of Trastevere.",
+        "plan": "Walk from the Pantheon to the lanes of Trastevere.",
+        "gateway": false,
+        "region": "Europe",
+        "coordinates": {
+          "lat": 41.89333333,
+          "lon": 12.48277778
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "san-francisco",
+      "name": "San Francisco",
+      "region": "United States",
+      "country": "United States",
+      "code": "SFO",
+      "photo": {
+        "license": "CC BY 2.0",
+        "credit": "Craig Howell from San Carlos, CA, USA",
+        "source": "https://commons.wikimedia.org/wiki/File:Zeppelin-ride-020100925-195_(5029394846).jpg",
+        "file": "san-francisco.webp",
+        "alt": "San Francisco",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 3,
+        "moods": [
+          "Cities"
+        ],
+        "idea": "Ride a cable car and walk the Embarcadero.",
+        "plan": "Ride a cable car and walk the Embarcadero.",
+        "gateway": false,
+        "region": "United States",
+        "coordinates": {
+          "lat": 37.7775,
+          "lon": -122.41638889
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "san-juan",
+      "name": "San Juan",
+      "region": "Caribbean",
+      "country": "Puerto Rico",
+      "code": "SJU",
+      "photo": {
+        "license": "CC BY-SA 3.0",
+        "credit": "Farragutful",
+        "source": "https://commons.wikimedia.org/wiki/File:2013_Old_San_Juan_01.JPG",
+        "file": "san-juan.webp",
+        "alt": "San Juan",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 3,
+        "moods": [
+          "Coast"
+        ],
+        "idea": "Walk the walls of Old San Juan overlooking the Atlantic.",
+        "plan": "Walk the walls of Old San Juan overlooking the Atlantic.",
+        "gateway": false,
+        "region": "Caribbean",
+        "coordinates": {
+          "lat": 18.40638889,
+          "lon": -66.06388889
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "seattle",
+      "name": "Seattle",
+      "region": "United States",
+      "country": "United States",
+      "code": "SEA",
+      "photo": {
+        "license": "CC BY-SA 3.0",
+        "credit": "Jeffery Hayes",
+        "source": "https://commons.wikimedia.org/wiki/File:Seattle_Center_as_night_falls.jpg",
+        "file": "seattle.webp",
+        "alt": "Seattle",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 2,
+        "moods": [
+          "Cities"
+        ],
+        "idea": "Start at Pike Place Market and follow the waterfront.",
+        "plan": "Start at Pike Place Market and follow the waterfront.",
+        "gateway": false,
+        "region": "United States",
+        "coordinates": {
+          "lat": 47.60388889,
+          "lon": -122.33
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "seoul",
+      "name": "Seoul",
+      "region": "East Asia",
+      "country": "South Korea",
+      "code": "ICN",
+      "photo": {
+        "license": "CC BY-SA 4.0",
+        "credit": "Eunmi Park",
+        "source": "https://commons.wikimedia.org/wiki/File:%EC%A4%91%ED%99%94%EC%A0%84%EC%9D%98_%EB%82%AE.jpg",
+        "file": "seoul.webp",
+        "alt": "Seoul",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 4,
+        "moods": [
+          "Cities"
+        ],
+        "idea": "Walk from Gyeongbokgung Palace to the lanes of Bukchon.",
+        "plan": "Walk from Gyeongbokgung Palace to the lanes of Bukchon.",
+        "gateway": true,
+        "region": "East Asia",
+        "coordinates": {
+          "lat": 37.56,
+          "lon": 126.99
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "sydney",
+      "name": "Sydney",
+      "region": "Australia",
+      "country": "Australia",
+      "code": "SYD",
+      "photo": {
+        "license": "CC BY-SA 4.0",
+        "credit": "Benh LIEU SONG (Flickr)",
+        "source": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_and_Harbour_Bridge_Dusk_(2)_2019-06-21.jpg",
+        "file": "sydney.webp",
+        "alt": "Sydney",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 4,
+        "moods": [
+          "Coast"
+        ],
+        "idea": "Take the ferry to Manly and follow the harbour foreshore.",
+        "plan": "Take the ferry to Manly and follow the harbour foreshore.",
+        "gateway": false,
+        "region": "Australia",
+        "coordinates": {
+          "lat": -33.86777778,
+          "lon": 151.21
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "taipei",
+      "name": "Taipei",
+      "region": "East Asia",
+      "country": "Taiwan",
+      "code": "TPE",
+      "photo": {
+        "license": "CC BY-SA 2.0",
+        "credit": "毛貓大少爺",
+        "source": "https://commons.wikimedia.org/wiki/File:Taipei_Skyline_2022.06.29.jpg",
+        "file": "taipei.webp",
+        "alt": "Taipei",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 3,
+        "moods": [
+          "Cities"
+        ],
+        "idea": "Explore Dadaocheng and a night market after dusk.",
+        "plan": "Explore Dadaocheng and a night market after dusk.",
+        "gateway": false,
+        "region": "East Asia",
+        "coordinates": {
+          "lat": 25.0375,
+          "lon": 121.5625
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "victoria",
+      "name": "Victoria",
+      "region": "Canada",
+      "country": "Canada",
+      "code": "YYJ",
+      "photo": {
+        "license": "CC BY 3.0",
+        "credit": "MARELBU",
+        "source": "https://commons.wikimedia.org/wiki/File:Victoria_BC,_Canada_(Johnson_Street)_-_panoramio.jpg",
+        "file": "victoria.webp",
+        "alt": "Victoria",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 2,
+        "moods": [
+          "Coast"
+        ],
+        "idea": "Walk the Inner Harbour and explore Beacon Hill Park.",
+        "plan": "Walk the Inner Harbour and explore Beacon Hill Park.",
+        "gateway": false,
+        "region": "Canada",
+        "coordinates": {
+          "lat": 48.42833333,
+          "lon": -123.36472222
+        },
+        "updated": "2026-12-14"
+      }
+    },
+    {
+      "id": "yosemite-national-park",
+      "name": "Yosemite National Park",
+      "region": "United States",
+      "country": "United States",
+      "code": "FAT",
+      "photo": {
+        "license": "CC BY-SA 3.0",
+        "credit": "Thomas Wolf, www.foto-tw.de",
+        "source": "https://commons.wikimedia.org/wiki/File:Half_Dome_with_Eastern_Yosemite_Valley_(50MP).jpg",
+        "file": "yosemite-national-park.webp",
+        "alt": "Yosemite National Park",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "action": "search_flights",
+      "guide": {
+        "nights": 4,
+        "moods": [
+          "Mountains"
+        ],
+        "idea": "Allow time for the drive from Fresno into Yosemite Valley.",
+        "plan": "Allow time for the drive from Fresno into Yosemite Valley.",
+        "gateway": true,
+        "region": "United States",
+        "coordinates": {
+          "lat": 37.85,
+          "lon": -119.51666667
+        },
+        "updated": "2026-12-14"
+      }
+    }
+  ],
+  "collections": {
+    "popular": [
+      "banff",
+      "toronto",
+      "montreal",
+      "vancouver",
+      "quebec-city",
+      "london",
+      "paris",
+      "tokyo",
+      "new-york",
+      "whistler",
+      "muskoka",
+      "tofino"
+    ],
+    "canada": [
+      "banff",
+      "toronto",
+      "montreal",
+      "vancouver",
+      "quebec-city",
+      "whistler",
+      "muskoka",
+      "tofino"
+    ]
+  },
+  "routes": [
+    [
+      "YYZ",
+      "vancouver"
+    ],
+    [
+      "YYZ",
+      "london"
+    ],
+    [
+      "YUL",
+      "paris"
+    ],
+    [
+      "YVR",
+      "tokyo"
+    ],
+    [
+      "YYZ",
+      "new-york"
+    ],
+    [
+      "YVR",
+      "toronto"
+    ],
+    [
+      "YYZ",
+      "montreal"
+    ]
+  ],
+  "drives": [
+    [
+      "Calgary",
+      "banff"
+    ],
+    [
+      "Vancouver",
+      "whistler"
+    ],
+    [
+      "Toronto",
+      "muskoka"
+    ]
+  ],
+  "plans": [
+    [
+      "vancouver",
+      31,
+      2
+    ],
+    [
+      "quebec-city",
+      54,
+      3
+    ]
+  ],
+  "defaults": {
+    "origin": "YYZ",
+    "destination": "YVR",
+    "pickup": "YYC",
+    "flightLead": 35,
+    "stayLead": 31,
+    "nights": 2,
+    "guests": 2,
+    "weekendCount": 4
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "cancellationQuote": {
+    "id": "synthetic-cancellation-quote",
+    "tripId": "synthetic-car-trip",
+    "currency": "USD",
+    "feeMinor": 1500,
+    "refundMinor": 28671,
+    "expiresAt": "2027-02-06T03:05:00.000Z",
+    "tier": "late",
+    "deadlineAt": "2027-02-06T15:00:00.000Z",
+    "lateFeeMinor": 1500
+  },
+  "cancellationStatus": {
+    "tier": "late",
+    "feeMinor": 1500,
+    "deadlineAt": "2027-02-06T15:00:00.000Z",
+    "lateFeeMinor": 1500
+  }
+}

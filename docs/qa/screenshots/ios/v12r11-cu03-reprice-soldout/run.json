@@ -1,0 +1,128 @@
+{
+  "buildIdentifier": "mock-ebdf40e564b9031c (scratchpad/b3f/final/build-id.json; mobile fingerprint b368570c12d6c448, api f8c0a4836518e4ae, web d20d7afbd7284506, staff 916ac7490e39dc7a, contracts 2349afcfbb4ca9aa) + frozen snapshot scratchpad/b3f/final/src, sha256 of apps/mobile lib+test 039c8172b3f63458dd362f8648bd5925f53eb5ead5f7407446ed051842383953 (scratchpad/b3f/final/digest.txt; re-verified on src and on the private build copy scratchpad/b3f/build-b/ios at start and end) + DJL Travel 0.1.0 Debug, binary sha256 (installed bundle hashed at 18:33Z and 20:03Z, equal to the build output): Runner.app bundle digest b7976af76833760e1b8801c8975d6e6c3a506190d72c9c25b1d9c220798ba40a, Runner 635a52a91fd8d4d1fe23f453841958c1add193174e8d60a7ab43ca2ab7278a25, Runner.debug.dylib 158fb2fae1eeaabdca1a7127445dec97c451114d6c4a8576f6afa8a1a9185c33, App.framework/App bd306c3f0885b5cc867b80de19600a99a0e7201abef5d1a32446a739724c7d75, flutter_assets/kernel_blob.bin f759b93f44d50023365af718abf16bf392531a02c0e8d61af0eb83faa5c68983",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300 serving build mock-ebdf40e564b9031c, PostgreSQL 55439) with the deterministic mock travel and payment providers and the seeded synthetic catalog, reached only through python3 infra/local/qa-delay-proxy.py --port 4397 --upstream http://127.0.0.1:4300 --rules scratchpad/b3f/ios-rules.json (pass-through {\"rules\": []} except while a listed hold was armed; proxy-4397-r11.log next to the case folders). Real wall clock, no clock pinning; journeys ran 2026-12-11T19:38Z-20:02Z (Dec 11 14:38-15:02 Toronto). Host and simulator time zone America/Toronto; status bar overridden to 9:41. The stack and traveler_A were shared with other lanes (the Android lane), so read-backs list only bookings created since this lane's journeys started (19:38:23Z); every row listed is this lane's. The stack was never started, restarted, migrated, reset or swept.",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator F6430619-030A-4DF2-A738-1A1FFDAAAD62, iOS 26.5, 402x874 pt, screenshots 1206x2622, light appearance",
+    "os": "iOS 26.5 (simulator)",
+    "api": "http://127.0.0.1:4397 (dart-define DJL_API_URL) -> iOS lane proxy -> http://127.0.0.1:4300",
+    "appBinary": "Runner.app Debug arm64-simulator, bundle com.djltravel.djlTravel 0.1.0, built by this lane in scratchpad/b3f/ios-r11/dd/Build/Products/Debug-iphonesimulator from the private copy scratchpad/b3f/build-b/ios of the R11 snapshot; reinstalled after the device integration tests",
+    "build": [
+      "rsync -a scratchpad/b3f/final/src/ scratchpad/b3f/build-b/ios/ (lib+test digest equal to the snapshot)",
+      "flutter pub get",
+      "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4397 (exit 1 at the known Flutter.framework lipo check)",
+      "xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator -destination id=F6430619-030A-4DF2-A738-1A1FFDAAAD62 ARCHS=arm64 ONLY_ACTIVE_ARCH=YES -derivedDataPath scratchpad/b3f/ios-r11/dd build (BUILD SUCCEEDED 2026-12-11T18:32:22Z)"
+    ],
+    "flutter": "3.38.5 stable",
+    "settings": "Text size 'large' (100%), Reduce Motion off, light appearance, hardware keyboard unless the run says otherwise; every change is in device-settings-changes-r11.log and was restored before the lane ended"
+  },
+  "surface": "Native Flutter iOS app driven through the iOS Simulator tool (tap, swipe, text, HOME button) - Computer Use on the running simulator; evidence PNGs from xcrun simctl io screenshot; receipts showing the booking reference were captured to scratch, masked with a black box over the value, the unmasked original deleted, and each masked file viewed",
+  "roleAlias": "traveler_A (synthetic; signed in only with the debug 'Sign in as Traveler A' button at 19:38:06Z, signed out at 20:02:15Z; no password, no account creation; traveler name and email left empty (optional) except the synthetic lead driver 'QA Driver' on the car checkout)",
+  "criterion": "CU03 (Reprice, sold-out and recovery) on iOS on the R11 build",
+  "journey": "Hotels: Belize City (typed), Jan 10-12 2027, 2 guests -> The Palms Waterfront (rate_changes_then_expires) -> Review final quote: new total USD 372.00, previous USD 360.00, Pay disabled until consent -> leave without accepting -> My Trips has no Palms trip -> Caye House (sold_out) -> Review final quote 409: 'This offer is unavailable. Go back to choose another.' -> Choose another room -> results with Jan 10-12 and 2 guests kept -> Grand Resort & Residences -> fresh quote USD 316.00 -> accept -> Pay -> receipt pending -> confirmed -> cancel (refundable) -> settled",
+  "steps": [
+    {
+      "time": "2026-12-11T19:52:30.609Z",
+      "evidence": "01-explore-hotels-belize-city-jan-10-12-2-guests.png",
+      "step": "Explore > Hotels: Belize City (typed), Sun Jan 10 - Tue Jan 12 2027, 2 nights, 2 guests"
+    },
+    {
+      "time": "2026-12-11T19:52:43.117Z",
+      "evidence": "02-results-stays-in-belize-city-2-guests.png",
+      "step": "Search -> 'Stays in Belize City' results for 2 guests"
+    },
+    {
+      "time": "2026-12-11T19:53:03.010Z",
+      "evidence": "03-palms-waterfront-detail-usd-360-2-guests.png",
+      "step": "The Palms Waterfront detail: Terrace King, 2 guests, Jan 10-12, dock USD 360.00 with Review final quote"
+    },
+    {
+      "time": "2026-12-11T19:53:06.488Z",
+      "evidence": "04-palms-changed-final-quote-usd-372-previous-usd-360-pay-disabled.png",
+      "step": "Review final quote (POST /v1/quotes 201) -> Checkout: Final total USD 372.00 with 'New quote. The previous total was USD 360.00.' ('USD' and '360.00' together, FIOS-M1), consent unticked so Pay USD 372.00 stays disabled"
+    },
+    {
+      "time": "2026-12-11T19:53:23.865Z",
+      "evidence": "05-left-checkout-back-to-results-palms-card-in-view.png",
+      "step": "Left the repriced checkout without accepting (Back to the detail, Back to the results): results with The Palms Waterfront card (USD 360.00) in view, Jan 10-12, 2 guests kept"
+    },
+    {
+      "time": "2026-12-11T19:53:37.394Z",
+      "evidence": "06-my-trips-after-leaving-palms-no-palms-trip.png",
+      "step": "My Trips after leaving the repriced checkout: Upcoming has no The Palms Waterfront trip"
+    },
+    {
+      "time": "2026-12-11T19:55:09.733Z",
+      "evidence": "07-caye-house-sold-out-offer-unavailable-choose-another-room.png",
+      "step": "Caye House (sold-out fixture) -> Review final quote: the offer is unavailable, with the recovery action to choose another room"
+    },
+    {
+      "time": "2026-12-11T19:55:19.251Z",
+      "evidence": "08-choose-another-room-returns-to-results-jan-10-12-2-guests-kept.png",
+      "step": "Choose another room -> back on the Belize City results with Sun Jan 10 - Tue Jan 12 and 2 guests kept in the search stub"
+    },
+    {
+      "time": "2026-12-11T19:55:49.209Z",
+      "evidence": "09-grand-resort-fresh-quote-usd-316-2-guests-jan-10-12.png",
+      "step": "Grand Resort & Residences (alternate room, same dates and 2 guests) -> Review final quote (POST /v1/quotes 201) -> Checkout: Final total USD 316.00, Bay View King, 2 guests, Jan 10-12"
+    },
+    {
+      "time": "2026-12-11T19:56:02.526Z",
+      "evidence": "10-grand-resort-consent-accepted-usd-316-pay-enabled.png",
+      "step": "Consent 'I accept the total of USD 316.00 and the booking terms.' ticked, Approved test payment, Pay USD 316.00 enabled"
+    },
+    {
+      "time": "2026-12-11T19:56:05.889Z",
+      "evidence": "11-receipt-booking-confirmation-pending-2-guests-usd-316.png",
+      "step": "Pay (POST /v1/bookings 202 19:56:02Z) -> Trip receipt 'Booking confirmation pending', Payment \u00b7 Authorized, Grand Resort & Residences, Bay View King, Jan 10-12, 2 guests, Accepted total USD 316.00 (the newly accepted terms); booking reference masked"
+    },
+    {
+      "time": "2026-12-11T19:56:22.916Z",
+      "evidence": "12-receipt-booking-confirmed-same-layout.png",
+      "step": "Refresh status -> 'Booking confirmed', Payment \u00b7 Paid, same layout; booking reference masked"
+    },
+    {
+      "time": "2026-12-11T19:56:43.235Z",
+      "evidence": "13-cancellation-quote-fee-25-refund-291.png",
+      "step": "Review cancellation (POST cancellation-quote 201) -> quote: Fee USD 25.00, Refund to original payment USD 291.00, Confirm cancellation / Keep booking"
+    },
+    {
+      "time": "2026-12-11T19:56:53.148Z",
+      "evidence": "14-cancelled-refund-settled-refunded-usd-291.png",
+      "step": "Confirm cancellation (POST cancel 202 19:56:43Z) and the 4 s refresh -> 'Refund settled', Booking cancelled, Refunded USD 291.00, times struck, 'This booking is cancelled. No further changes can be made.' (no reference on screen)"
+    },
+    {
+      "time": "2026-12-11T19:57:13.096Z",
+      "evidence": "15-back-from-cancelled-receipt-lands-on-grand-resort-detail.png",
+      "step": "Back from the cancelled receipt lands on the Grand Resort & Residences detail, 2 guests and Jan 10-12 kept (no new quote)"
+    }
+  ],
+  "expected": "No stale total is charged. Dates/occupancy persist and the successful booking matches the newly accepted terms.",
+  "observed": "As expected. Palms repriced to USD 372.00 with 'New quote. The previous total was USD 360.00.' ('USD' and '360.00' together), Pay disabled while unconsented; left without accepting; My Trips showed no Palms trip and the read-back has no Palms booking. Caye House answered POST /v1/quotes 409 with the unavailable sentence and the 'Choose another room' action, which returned to the results with Sun Jan 10 - Tue Jan 12 and 2 guests in the stub. Grand Resort & Residences Bay View King quoted USD 316.00, booked once (POST /v1/bookings 202 19:56:02Z) and the receipt shows 2 guests, Jan 10-12, USD 316.00 (the accepted terms). Cancelled afterwards (fee USD 25.00, refund USD 291.00 settled). Read-back: one booking (Grand Resort, 31600 total, captured, cancelled, 29100 refunded, orders 1, captures 1, refunds 1); no Palms or Caye House booking.",
+  "result": "pass",
+  "sanitization": {
+    "references": "Booking references and trip ids appear in no file name, log or unmasked image; receipts with the reference block on screen were masked (black box) and viewed after masking; a tesseract pass over every journey PNG found no reference-shaped text",
+    "proxyLog": "ids replaced by [id]; no query, header, cookie, token or body",
+    "readback": "read-only PostgreSQL transaction (BEGIN READ ONLY) printing kind, title, states, amounts and counts only; no ids, owner ids or traveler fields"
+  },
+  "evidence": [
+    "01-explore-hotels-belize-city-jan-10-12-2-guests.png",
+    "02-results-stays-in-belize-city-2-guests.png",
+    "03-palms-waterfront-detail-usd-360-2-guests.png",
+    "04-palms-changed-final-quote-usd-372-previous-usd-360-pay-disabled.png",
+    "05-left-checkout-back-to-results-palms-card-in-view.png",
+    "06-my-trips-after-leaving-palms-no-palms-trip.png",
+    "07-caye-house-sold-out-offer-unavailable-choose-another-room.png",
+    "08-choose-another-room-returns-to-results-jan-10-12-2-guests-kept.png",
+    "09-grand-resort-fresh-quote-usd-316-2-guests-jan-10-12.png",
+    "10-grand-resort-consent-accepted-usd-316-pay-enabled.png",
+    "11-receipt-booking-confirmation-pending-2-guests-usd-316.png",
+    "12-receipt-booking-confirmed-same-layout.png",
+    "13-cancellation-quote-fee-25-refund-291.png",
+    "14-cancelled-refund-settled-refunded-usd-291.png",
+    "15-back-from-cancelled-receipt-lands-on-grand-resort-detail.png",
+    "zz-api-readback-sanitized.txt"
+  ],
+  "case": "v12r11-cu03-reprice-soldout",
+  "previousRun": "artifacts/local/native-final-r9/ios/journeys/v12-cu03-reprice-soldout"
+}

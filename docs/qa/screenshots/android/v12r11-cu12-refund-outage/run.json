@@ -1,0 +1,112 @@
+{
+  "buildIdentifier": {
+    "repoBuildId": "mock-ebdf40e564b9031c (b3f/final/build-id.json, frozen by b3f/freeze_final.sh: build mock-ebdf40e564b9031c, api f8c0a4836518e4ae, web d20d7afbd7284506, staff 916ac7490e39dc7a, mobile b368570c12d6c448, contracts 2349afcfbb4ca9aa)",
+    "snapshotDigest": "039c8172b3f63458dd362f8648bd5925f53eb5ead5f7407446ed051842383953 (b3f/final/digest.txt, sha256 of apps/mobile lib and test in the frozen snapshot; re-computed equal in the private copy b3f/build-b/android before and after the build)",
+    "mobileFingerprint": "b368570c12d6c448",
+    "binarySha256": "ae07e66d4eda7c20d3f8744eb13d8feadb7c658515e50c66bdc55fa55c922ca6 (app-debug.apk in b3f/build-b/android; the installed base.apk hashed equal with sha256sum at 18:32Z and again after the integration-test run reinstall at 20:27Z)"
+  },
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439; not started, restarted, migrated or reset by this lane) with the deterministic mock travel and payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning (journeys 2026-12-11T20:28Z-21:07Z; host and emulator time zone America/Toronto). Traveler A is shared with other lanes, so My Trips and the API also hold earlier rounds' trips. python3 infra/local/scenario.py refund-outage <trip id> with the cancellation quote sheet open, before Confirm (21:00:0xZ; Reef Lodge is the hotel-refund-outage item, whose refund processor is down by default; the scenario arms the per-booking fault explicitly); python3 infra/local/scenario.py restore-refunds <trip id> about 4 minutes after cancelling (21:05:01Z). The trip id was read from the local mode-600 file by a wrapper and never printed.",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro (emulator-5554), 1280x2856 at 480 dpi, gesture navigation, time zone America/Toronto, light mode",
+    "os": "Android 16 (API 36)",
+    "api": "http://10.0.2.2:4398 (DJL_API_URL baked into the APK) -> python3 infra/local/qa-delay-proxy.py --port 4398 --upstream http://127.0.0.1:4300 --rules b3f/android-rules.json --log b3f/ar/proxy.log (this platform's proxy, left running from the R10 Android lane, pid 70632; pass-through {\"rules\": []} except where a step says otherwise) -> shared API 127.0.0.1:4300",
+    "appBinary": "com.djltravel.djl_travel 0.1.0 debug, build/app/outputs/flutter-apk/app-debug.apk from the R11 snapshot copy, sha256 ae07e66d4eda7c20d3f8744eb13d8feadb7c658515e50c66bdc55fa55c922ca6",
+    "build": "rsync -a b3f/final/src/ b3f/build-b/android/; in apps/mobile: flutter pub get; flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4398 (exit 0, log b3f/build-b/android-build.log)"
+  },
+  "surface": "Native Flutter Android app on the emulator, driven through the UI with adb input (tap, swipe, keyevent, text) and read with uiautomator dumps (every UUID redacted on disk); evidence PNGs from adb exec-out screencap -p, masked before keeping",
+  "roleAlias": "traveler_A through the debug 'Sign in as Traveler A' button (no password, no account creation); shared seeded synthetic traveler",
+  "criterion": "CU12, the Android half (refund_processor_unavailable fixture), final (R11) build: book a refundable item, cancel with the per-trip refund outage set before the refund settles, the trip stays Refund pending through the worker retries, restore-refunds, it settles; exactly one refund (read-back). The staff finance half is not part of this native run",
+  "journey": "Explore > Hotels Belize City Sun Jan 24 - Tue Jan 26 2027 > Reef Lodge > checkout > Pay > confirmed > Review cancellation > scenario.py refund-outage > Confirm > Refund pending (+60 s, +130 s) > Back > My Trips > reopen > scenario.py restore-refunds > Refund settled > My Trips",
+  "steps": [
+    {
+      "step": "Belize City (free text) Sun Jan 24 - Tue Jan 26 2027, 1 guest: Reef Lodge, USD 25.00 fee tier",
+      "evidence": "01-results-belize-city-reef-lodge-refundable.png",
+      "time": "2026-12-11T20:59:52Z"
+    },
+    {
+      "step": "Review final quote -> Checkout Final total USD 324.00",
+      "evidence": "02-checkout-reef-lodge-final-total.png",
+      "time": "2026-12-11T21:00:09Z"
+    },
+    {
+      "step": "Approved test payment, consent ticked, Pay USD 324.00",
+      "evidence": "03-checkout-consent-ticked-pay-usd-324.png",
+      "time": "2026-12-11T21:00:46Z"
+    },
+    {
+      "step": "Pay (POST /v1/bookings 202) -> Booking confirmed, Payment · Paid",
+      "evidence": "04-receipt-reef-lodge-booking-confirmed-paid.png",
+      "time": "2026-12-11T21:01:01Z"
+    },
+    {
+      "step": "Review cancellation -> Fee USD 25.00, Refund USD 299.00 (receipt area behind the scrim boxed); scenario refund-outage -> 'Completed refund-outage on the synthetic fixture.'; ledger 0 refunds",
+      "evidence": "05-cancellation-quote-fee-usd-25-refund-usd-299.png",
+      "time": "2026-12-11T21:01:26Z"
+    },
+    {
+      "step": "Confirm cancellation -> Booking cancelled, Refund pending (current), Refunded USD 0.00",
+      "evidence": "06-after-confirm-refund-pending.png",
+      "time": "2026-12-11T21:01:39Z"
+    },
+    {
+      "step": "About 60 s later, Refresh status -> still Refund pending, Refunded USD 0.00; ledger 0 refunds",
+      "evidence": "07-at-about-plus-60s-still-refund-pending-refunded-usd-0.png",
+      "time": "2026-12-11T21:03:00Z"
+    },
+    {
+      "step": "About 130 s after cancelling (past the worker retries): still Refund pending; ledger 1 order, 1 capture, 0 refunds",
+      "evidence": "08-at-about-plus-130s-after-worker-retries-still-refund-pending.png",
+      "time": "2026-12-11T21:04:12Z"
+    },
+    {
+      "step": "System Back -> Hotel details with Review final quote (not checkout)",
+      "evidence": "09-back-from-cancelled-receipt-lands-on-hotel-details-not-checkout.png",
+      "time": "2026-12-11T21:04:26Z"
+    },
+    {
+      "step": "My Trips: 'Reef Lodge, Booking cancelled, Refund pending, Jan 24 to Jan 26'",
+      "evidence": "10-my-trips-reef-lodge-cancelled-refund-pending.png",
+      "time": "2026-12-11T21:04:47Z"
+    },
+    {
+      "step": "Reopen the trip (whose.sh: 'cu12'): still Refund pending",
+      "evidence": "11-reopened-receipt-refund-pending.png",
+      "time": "2026-12-11T21:05:01Z"
+    },
+    {
+      "step": "scenario restore-refunds -> 'Completed restore-refunds on the synthetic fixture.'; within 8 s the open receipt read again -> Refund settled, Refunded USD 299.00",
+      "evidence": "12-after-restore-refunds-refund-settled-refunded-usd-299.png",
+      "time": "2026-12-11T21:05:23Z"
+    },
+    {
+      "step": "Back -> My Trips: 'Reef Lodge, Booking cancelled, Refund settled, Jan 24 to Jan 26'",
+      "evidence": "13-my-trips-reef-lodge-refund-settled.png",
+      "time": "2026-12-11T21:05:34Z"
+    },
+    {
+      "step": "API read-back and ledger: one new trip; cancelled, refunded 29900, refundStatus settled; 1 order, 1 capture, exactly 1 refund",
+      "evidence": "14-api-readback-ledger-proxy-log-sanitized.txt"
+    }
+  ],
+  "expected": "The traveler sees Refund pending until settlement, through the worker retries; after restore-refunds the refund settles; exactly one refund posts.",
+  "observed": "As expected for the Android half: Refund pending with Refunded USD 0.00 for about 4 minutes (ledger 0 refunds at +60 s and +130 s); after restore-refunds one refund of 29900 posted and the open receipt settled on its own. Ledger final: 1 order, 1 capture, 1 refund.",
+  "result": "pass",
+  "sanitization": "Every booking reference is covered by a black box before the PNG is written (dump-node boxes plus an OCR pass for UUID-like tokens); where a reference showed dimmed behind a sheet scrim a manual box was added (the hotel cancellation quote sheet: a partial reference showed behind the scrim in the first masked write and was blacked out at once; the CU12 quote sheet had the box applied at capture); the unmasked screenshot is deleted at once, and each kept PNG was viewed; final OCR scan of every journey PNG found no reference-like string. UI dumps are redacted on disk. API read-backs keep statuses and amounts only, ids replaced by [id]. Trip ids only in b3f/android-trips-r11.local.json (mode 600, never published). No session material, token, cookie or personal data in any file; names and email typed are synthetic (QA Driver, QA Traveler, qa.traveler@example.invalid).",
+  "evidence": [
+    "01-results-belize-city-reef-lodge-refundable.png",
+    "02-checkout-reef-lodge-final-total.png",
+    "03-checkout-consent-ticked-pay-usd-324.png",
+    "04-receipt-reef-lodge-booking-confirmed-paid.png",
+    "05-cancellation-quote-fee-usd-25-refund-usd-299.png",
+    "06-after-confirm-refund-pending.png",
+    "07-at-about-plus-60s-still-refund-pending-refunded-usd-0.png",
+    "08-at-about-plus-130s-after-worker-retries-still-refund-pending.png",
+    "09-back-from-cancelled-receipt-lands-on-hotel-details-not-checkout.png",
+    "10-my-trips-reef-lodge-cancelled-refund-pending.png",
+    "11-reopened-receipt-refund-pending.png",
+    "12-after-restore-refunds-refund-settled-refunded-usd-299.png",
+    "13-my-trips-reef-lodge-refund-settled.png",
+    "14-api-readback-ledger-proxy-log-sanitized.txt"
+  ]
+}

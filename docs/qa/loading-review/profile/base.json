@@ -1,0 +1,66 @@
+[
+  {
+    "pass": 0,
+    "distance": 752.417142857143,
+    "frames": 30,
+    "ui": {
+      "medianUs": 814,
+      "p95Us": 16292,
+      "overBudget": 1
+    },
+    "raster": {
+      "medianUs": 76192,
+      "p95Us": 279080,
+      "overBudget": 30
+    },
+    "imageBytes": 31844800
+  },
+  {
+    "pass": 1,
+    "distance": 752.417142857143,
+    "frames": 81,
+    "ui": {
+      "medianUs": 585,
+      "p95Us": 12207,
+      "overBudget": 3
+    },
+    "raster": {
+      "medianUs": 40318,
+      "p95Us": 64760,
+      "overBudget": 74
+    },
+    "imageBytes": 31844800
+  },
+  {
+    "pass": 2,
+    "distance": 752.417142857143,
+    "frames": 81,
+    "ui": {
+      "medianUs": 569,
+      "p95Us": 5905,
+      "overBudget": 1
+    },
+    "raster": {
+      "medianUs": 40221,
+      "p95Us": 68071,
+      "overBudget": 74
+    },
+    "imageBytes": 31844800
+  },
+  {
+    "pass": 3,
+    "distance": 752.417142857143,
+    "frames": 81,
+    "ui": {
+      "medianUs": 550,
+      "p95Us": 3465,
+      "overBudget": 0
+    },
+    "raster": {
+      "medianUs": 40279,
+      "p95Us": 67191,
+      "overBudget": 74
+    },
+    "imageBytes": 31844800
+  }
+]

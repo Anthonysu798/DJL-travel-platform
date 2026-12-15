@@ -1,0 +1,44 @@
+{
+  "buildIdentifier": "mock-af1107123d57249f (python3 infra/local/build-id.py at 2026-12-09T15:41:13Z, when the mirror was cut and both binaries were built; at 15:59:17Z it read mock-fa3fb08459cb0bd2 only because infra/local/qa-delay-proxy.py (15:58Z), db-suites.py and test-all.py (15:51Z) were edited by QA; apps/mobile untouched: mobile fingerprint a63460c8f998e457 from build-id.py --json at 15:59Z, and the apps/mobile source digest (lib, ios/Runner, pbxproj, pubspec.yaml/lock) 7bc33158822f60d6 was identical in the repo and the build mirror at 15:41Z and 15:59Z) + DJL Travel 0.1.0 (build 0.1.0) Debug arm64-simulator, contract v1.2.2; proxy binary (only difference: DJL_API_URL=http://127.0.0.1:4398) sha256: Runner 60442a0fc5a26a9e94de054d6e8cd3237e76394ca5711dceea1615fd7525d5f3, App.framework/App 580deecc69101969b44c7963c06c9a166789d6fba92215bf782f488b5177d5e0, flutter_assets/kernel_blob.bin ac568e0cb6f25bad29cdae85d154e6a5dd6f58a4373c1d0754a512118407e0e7; main binary for comparison: Runner 5c8ab7b652cba85730abeee976c86415d810f70e40fb989e7dfe587e327d8670, App.framework/App ca5a303ea4d8473c1d73f83c8092d56bebe092dbf56a97b1a491b70c6766d5d5, flutter_assets/kernel_blob.bin 3295af68362b01600fa019995fdfb93001e62ed9e265248fd4cbe19f9f7ab61a",
+  "fixtureAndClock": "Live shared local stack after the QA rebuild (API http://127.0.0.1:4300, PostgreSQL 55439) with deterministic mock travel and payment providers and the seeded synthetic catalog; no clock pinning: runs 2026-12-09T15:44Z-15:59Z (10:44-10:59 Toronto). Simulator time zone America/Toronto, en_CA. Hotels Toronto Fri Jan 8 - Sun Jan 10 2027, 1 guest; cars YYZ Fri Jan 8 10:00 - Mon Jan 11 10:00 2027, driver 25-69; flights YYZ-BZE Sat Jan 9 2027 one way, 1 passenger. The stack is shared with the Android native agent and suites at the same time.",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator, iOS 26.5 (Xcode 27.0, 27A266a)",
+    "api": "http://127.0.0.1:4398: python3 infra/local/qa-delay-proxy.py --port 4398 --rules <scratch>/proxy/rules.json (binds 127.0.0.1, forwards to the live API 127.0.0.1:4300; rules edited per step, the proxy re-reads the file; started 15:42:32Z, stopped 15:59:34Z)",
+    "appBinary": "Runner.app Debug arm64-simulator, bundle com.djltravel.djlTravel 0.1.0, proxy variant; sha256 Runner 60442a0fc5a26a9e94de054d6e8cd3237e76394ca5711dceea1615fd7525d5f3, App.framework/App 580deecc69101969b44c7963c06c9a166789d6fba92215bf782f488b5177d5e0, flutter_assets/kernel_blob.bin ac568e0cb6f25bad29cdae85d154e6a5dd6f58a4373c1d0754a512118407e0e7",
+    "build": "Scratch mirror of apps/mobile + packages/contracts + packages/design-tokens (rsync, no build/.dart_tool/Pods symlinks); per variant: flutter build ios --simulator --debug --dart-define=DJL_API_URL=<origin> (stops on the documented Flutter.framework fat-binary check, exit 1, as in wave2h/2ij), then xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator -destination <iPhone 17 Pro> ARCHS=arm64 ONLY_ACTIVE_ARCH=YES -derivedDataPath <scratch>/dd-<variant> build (BUILD SUCCEEDED main 15:42:30Z, proxy 15:43:23Z; tools/build.sh.txt). kernel_blob.bin of each variant contains its own DJL_API_URL and the new strings ('Enter a destination of up to 100 characters.', 'Retry paused', 'Updating results', 'Back to results'). Proxy build installed over the main build with the iOS Simulator tool 'launch' at 15:45:30Z (App.framework hash of the installed app checked); the main build was reinstalled at 15:59:40Z."
+  },
+  "surface": "Native Flutter iOS app on the iOS Simulator, driven with the iOS Simulator tool (tap/swipe/text/screenshot); evidence PNGs from xcrun simctl io screenshot (3x, 1206x2622)",
+  "roleAlias": "traveler-ios: fresh synthetic account native-ios-<hex>@example.invalid created by in-app Account > Create account at 15:44:35Z on the main build (iOS 'Use Strong Password' and 'Save Password' prompts declined); signed in again on the proxy build at 15:52:30Z because the app keys its stored session by API origin (traveler_session.dart:66). Credentials only in wave2k/ios/credentials.local.json, mode 600.",
+  "criterion": "PM decision 47 (hotels): a 429 with Retry-After on the filter re-search holds Retry (and the chip and Search) until the wait passes, with the cars copy; then Retry works",
+  "journey": "Hotels 'Refundable only' answered 429 Retry-After: 20 by the proxy; taps during the wait; Retry after the wait",
+  "steps": [
+    "Hotels Toronto results, chip off -> '2 stays' (01)",
+    "Proxy rule GET /v1/hotels refundable=true status 429 retryAfter 20 times 1; tap the chip (15:48:58.177Z, 429 injected) (02); scrolled down to show the countdown 'Try again in 12 seconds.' (03)",
+    "That first wait ran out while a mis-aimed tap opened Hotel details; back on the results the wait was over: Retry enabled, countdown gone (04)",
+    "Run 2: proxy rules [] then chip off (05); rule re-armed (the file content must change, a byte-identical rewrite does not reset 'times'); tap the chip (15:50:10.594Z, 429 injected) (06)",
+    "During the wait (15:50:17-18Z): tap 'Retry' and tap the chip -> nothing changes and the proxy logs no request (07)",
+    "15:50:28Z: 'Try again in 3 seconds.', Retry still grey (08); 15:50:39Z: Retry enabled, countdown gone (09)",
+    "Proxy rules []; tap 'Retry' (15:50:42.540Z, 200) -> '1 stay', chip selected (10)"
+  ],
+  "expected": "Retry disabled with 'Try again in N seconds.' under it until Retry-After passes; the chip and Search do not send anything during the wait; the copy matches cars; after the wait Retry is enabled and works; the chip does not move.",
+  "observed": "As expected. Notice 'Too many attempts. Wait a few minutes, then try again.', Retry greyed, countdown 'Try again in 20/12/3 seconds.' under it, 'Search hotels' greyed (02, 03, 06-08). Taps on Retry and on the chip during the wait sent no request (proxy log: nothing between 15:50:10.594Z and 15:50:42.540Z) and the chip stayed off (07). At about 20 s the countdown disappears and Retry turns black (09); Retry then sends one GET and shows '1 stay' (10). Chip at the same rectangle in 05-09 (409.3-444.7 pt; 1 pt focus ring in 10). Same notice text as cars (d47-cars-429-copy-parity-proxy). Observer: 'Too many attempts. Wait a few minutes, then try again. Try again in 20 seconds.'",
+  "result": "pass",
+  "notes": "Copy defect reported separately: with a Retry-After the generic 'Wait a few minutes' contradicts the 20-second countdown (screen and VoiceOver text). It is shared with cars, so decision 47's 'same copy as cars' holds.",
+  "sanitization": "No email, password, session material or booking reference in any file: sign-up and sign-in screens were not saved; booking references on receipts are blacked out with tools/mask.py.txt and each masked image was viewed; proxy logs carry time, method, path with ids as [id], action and status only; the observer log carries time and the announced text only.",
+  "evidence": [
+    "01-results-2-stays-chip-off.png",
+    "02-429-retry-disabled-countdown.png",
+    "03-scrolled-countdown-visible-retry-disabled.png",
+    "04-after-20s-wait-retry-enabled-countdown-gone.png",
+    "05-run2-chip-off-2-stays-before-429.png",
+    "06-run2-429-retry-disabled-countdown-running.png",
+    "07-run2-retry-and-chip-tapped-during-wait-ignored.png",
+    "08-run2-wait-nearly-over-retry-still-disabled.png",
+    "09-run2-after-20s-retry-enabled-countdown-gone.png",
+    "10-run2-retry-after-wait-1-stay-chip-selected.png",
+    "chip-rects.txt",
+    "ios-announcements.txt",
+    "proxy-log.txt"
+  ]
+}

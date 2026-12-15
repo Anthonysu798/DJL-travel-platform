@@ -1,0 +1,17 @@
+# Negative control on a scratch mirror (never the repo): the script-phase guard if [ "${CONFIGURATION}" = "Debug" ] replaced with 'if true'.
+$ diff project.pbxproj.orig project.pbxproj (mirror)
+382: -if [ \"${CONFIGURATION}\" = \"Debug\" ]; then   +if true; then
+
+$ dart tool/verify_release_config.dart   (mutated mirror)
+FAIL ios/Runner.xcodeproj/project.pbxproj:382: ATS edit not inside if [ "${CONFIGURATION}" = "Debug" ]
+Release configuration check failed (1 findings).
+mutated mirror exit 1
+
+$ xcodebuild ... -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO (mutated mirror): ** BUILD SUCCEEDED **
+$ plutil -p Runner.app/Info.plist | grep -A2 NSAppTransportSecurity
+  "NSAppTransportSecurity" => {
+    "NSAllowsLocalNetworking" => true
+  }
+
+# Mirror pbxproj restored (diff -q against the repo file: identical); verifier on the restored mirror:
+Release configuration check passed: no debug signing fallback, cleartext only in the debug source set, ATS exception only in Debug.

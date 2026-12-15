@@ -1,0 +1,33 @@
+{
+  "buildIdentifier": "mock-8f2e034885d168eb (python3 infra/local/build-id.py at 2026-12-08T00:21Z) + DJL Travel 0.1.0 (build 0.1.0) debug, contract v1.2.2",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439) with deterministic mock travel/payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning; runs 2026-12-08T00:20Z onward (Mon Dec 7 2026 19:20 Toronto, EST onward). Device time zone America/New_York (iOS, same offset as Toronto) / America/Toronto (Android).",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator, iOS 26.5 (SIMULATOR-UDID-REDACTED)",
+    "api": "http://127.0.0.1:4300 (--dart-define=DJL_API_URL=http://127.0.0.1:4300)",
+    "appBinary": "Runner.app Debug arm64-simulator; Runner sha256 e5d8c333d7a081d4f413137de37ac5baf0bf0c01e06d9d277fc99703e457206f; App.framework/App sha256 146eb85513e696f64fb8d166f9b8af33efd8b4595b6fa59e7953b36dd4beca04; flutter_assets/kernel_blob.bin sha256 4910ccd2d6f92c4ae8a4bc817d62e3fce2a778a2fa5b4bb822319cc437d432d7",
+    "build": "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4300 (fails on the documented Flutter.framework fat-binary check), then xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator -destination id=SIMULATOR-UDID-REDACTED ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build (BUILD SUCCEEDED 2026-12-08T00:22Z); installed and launched with the iOS Simulator tool 'launch'"
+  },
+  "surface": "Native Flutter iOS app (Runner.app) driven through the iOS Simulator tool (tap/swipe/text/screenshot); evidence PNGs from xcrun simctl io screenshot",
+  "roleAlias": "traveler-ios (fresh synthetic account native-ios-<hex>@example.invalid created by in-app Create account; credentials only in wave2g/credentials.local.json, mode 600)",
+  "journey": "PM decision 19: a car result list fetched before the free deadline and still open across it reads 'Free cancellation has ended.' (no date, no fee, no generic promise); detail then back; list shown again after a tab switch",
+  "steps": [
+    "Explore > Cars: pick-up YYZ Tue Dec 8 2026 20:00, drop-off Fri Dec 11 2026 10:00 (free deadline = pick-up - 24 h = Mon Dec 7 20:00 Toronto = 01:00Z) (01)",
+    "Search cars at ~00:25Z; results show 'Free cancellation' on Kia Rio, Hyundai Elantra etc. and 'Prepaid, nonrefundable' on Toyota Corolla (02)",
+    "Leave the results list open, untouched, until 01:00:41Z; screenshot (03)",
+    "Open Kia Rio detail and scroll to Cancellation (04); Back to the list (05)",
+    "Switch to Hotels and back to Cars at 01:08Z; the cached list is shown again (06)"
+  ],
+  "expected": "After 01:00Z the free-tier cards read exactly 'Free cancellation has ended.' with no date and no generic 'Free cancellation until 24 hours before pick-up' line; the prepaid card keeps 'Prepaid, nonrefundable'; the detail shows the ended sentence, not a future free promise.",
+  "observed": "01:00:42Z, list open since 00:25Z, no reload: Kia Rio and Hyundai Elantra cards read 'Free cancellation has ended.' (no date, no fee); Toyota Corolla still 'Prepaid, nonrefundable' (03). Detail: 'Free cancellation ended at Mon, Dec 7, 2026 · 20:00 (Toronto time). Get a fresh quote to see the current terms.', then 'USD 15.00 fee / From then until pick-up at Tue, Dec 8, 2026 · 20:00 (Toronto time)' and 'No refund / After the pick-up time' (04). Back: the same cards still read 'Free cancellation has ended.' (05); Chevrolet Malibu also 'Free cancellation has ended.' after the tab switch (06). Fee-tier wording ('The cancellation deadline has passed.') could not be produced: mobile car tiers are free/late/none only, and mobile hotel and flight result cards render no cancellation line at all (flights checked at 01:10Z), so no card exists that could show it.",
+  "result": "pass",
+  "sanitization": "No booking references, emails or session material in any image (no purchase in this run).",
+  "evidence": [
+    "01-search-pickup-dec8-2000.png",
+    "02-results-before-deadline-free-cancellation.png",
+    "03-results-after-deadline-still-open.png",
+    "04-detail-after-deadline-ended.png",
+    "05-results-after-detail-and-back-free-cancellation-has-ended.png",
+    "06-results-shown-again-after-tab-switch-still-ended.png"
+  ]
+}

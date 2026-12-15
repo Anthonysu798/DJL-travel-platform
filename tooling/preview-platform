@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+export DJL_LOCAL_DB_PORT=55448 DJL_LOCAL_API_PORT=4318 DJL_LOCAL_WEB_PORT=3018 DJL_LOCAL_STAFF_PORT=3019
+exec "$(dirname "$0")/djl-travel" "$@" --instance platform-preview --platform

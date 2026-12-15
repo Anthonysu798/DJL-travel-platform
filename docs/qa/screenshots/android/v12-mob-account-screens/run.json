@@ -1,0 +1,542 @@
+{
+  "buildIdentifier": "build mock-4340659d46079523 (python3 infra/local/build-id.py --json); repo mobile fingerprint 1b504a5f94fac950; frozen snapshot b3c/src lib+test sha256 digest 1d145126f83764f1905866dae635273cd1c3079650c76af0aba15e8c225fa099; binary app-debug.apk sha256 e0e96c5afc5efadf511a4399cc4e8a266f2f799ded0c9a891dbab6f8bee94e64 (package com.djltravel.djl_travel)",
+  "fixtureAndClock": "Shared live local stack (API 4300, PostgreSQL 55439) with the seeded synthetic catalogue and mock providers; never started, restarted or reset by the capture lane. Traveler A through the debug 'Sign in as Traveler A' button only. Device and host clock, no pinning: captures 2026-12-11 05:20Z-07:15Z (00:20-02:15 America/Toronto).",
+  "environment": {
+    "platform": "android",
+    "device": "Pixel_9_Pro AVD emulator-5554, Android 16 (API 36), gesture navigation, 1280x2856 @480 dpi",
+    "api": "http://10.0.2.2:4398 = python3 infra/local/qa-delay-proxy.py --port 4398 (pass-through except while a fault or hold was captured) in front of the shared API on 4300",
+    "appBinary": "app-debug.apk built from a private rsync copy of the frozen snapshot (scratchpad/b3c/android-build), installed fresh",
+    "build": [
+      "flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4398"
+    ]
+  },
+  "surface": "Native Flutter Android app on the emulator, driven with adb and uiautomator; stills from adb screencap",
+  "roleAlias": "traveler_A (debug Sign in as Traveler A) and signed out",
+  "textScales": "100% = font_scale 1.0; 150% = 1.5; 175% = 1.75; 200% = font_scale 2.0; -rm = Remove animations (the three animator scales at 0; API 36 has no separate reduce-motion flag)",
+  "sourceLane": "artifacts/local/native-final-r9/android/screens (index.json, run.json, proxy-4398.log, rules-history.log)",
+  "criterion": "V12-MOB-ACCOUNT.1 (launch, sign-in and create-account sheet, account, saved details masked with Show, Travel support, the Unavailable page) and the visible parts of V12-MOB-ACCOUNT.2. Contributes to V12-MOB-QA.3.",
+  "journey": "Screens and states for this task captured from the running app (37 stills; counts by text scale and reduced motion: {\"1.0\": 17, \"rm 1.0\": 8, \"2.0\": 12}). Steps list each capture in index order with its state, text scale and proxy rule.",
+  "steps": [
+    {
+      "evidence": "01-launch-splash-text100.png",
+      "screen": "launch",
+      "state": "native splash on plain Ink, no mark (frame grabbed 0.25 s into a cold start; the debug build shows it for about 10 s under host load)",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:21:31Z",
+      "specSection": "6.1",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "33-account-signed-out-text100-rm.png",
+      "screen": "account",
+      "state": "Remove animations: Account signed out",
+      "textScale": 1.0,
+      "reducedMotion": true,
+      "proxyRule": null,
+      "time": "2026-12-11T06:50:02Z",
+      "specSection": "6.13, 4.6",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "33-account-signed-out-text100.png",
+      "screen": "account",
+      "state": "signed out",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:23:30Z",
+      "specSection": "6.13",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "33-account-signed-out-text200.png",
+      "screen": "account",
+      "state": "200%: Account signed out",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T06:50:24Z",
+      "specSection": "6.13, 7.2",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "34-travel-support-text100-rm.png",
+      "screen": "account",
+      "state": "Remove animations: travel support",
+      "textScale": 1.0,
+      "reducedMotion": true,
+      "proxyRule": null,
+      "time": "2026-12-11T06:48:47Z",
+      "specSection": "6.13, 4.6",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "34-travel-support-text100.png",
+      "screen": "account",
+      "state": "Help with a booking (travel support page)",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:23:37Z",
+      "specSection": "6.13",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "34-travel-support-text200.png",
+      "screen": "account",
+      "state": "200%: Travel support page",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T06:33:53Z",
+      "specSection": "6.13, 7.2",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "35-sign-in-sheet-sign-in-mode-text100-rm.png",
+      "screen": "sign-in-sheet",
+      "state": "Remove animations: sign-in sheet, Sign in mode",
+      "textScale": 1.0,
+      "reducedMotion": true,
+      "proxyRule": null,
+      "time": "2026-12-11T06:50:08Z",
+      "specSection": "6.2, 4.6",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "35-sign-in-sheet-sign-in-mode-text100.png",
+      "screen": "sign-in-sheet",
+      "state": "Sign in mode (segment switch), debug Sign in as Traveler A button",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:23:42Z",
+      "specSection": "6.2",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "35-sign-in-sheet-sign-in-mode-text200.png",
+      "screen": "sign-in-sheet",
+      "state": "200%: sign-in sheet: title within the 1.5x cap, mode switch readable",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T06:50:34Z",
+      "specSection": "6.2, 7.2",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "36-sign-in-sheet-create-account-mode-text100-rm.png",
+      "screen": "sign-in-sheet",
+      "state": "Remove animations: create-account mode",
+      "textScale": 1.0,
+      "reducedMotion": true,
+      "proxyRule": null,
+      "time": "2026-12-11T06:50:09Z",
+      "specSection": "6.2, 4.6",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "36-sign-in-sheet-create-account-mode-text100.png",
+      "screen": "sign-in-sheet",
+      "state": "Create account mode",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:23:50Z",
+      "specSection": "6.2",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "36-sign-in-sheet-create-account-mode-text200.png",
+      "screen": "sign-in-sheet",
+      "state": "200%: create-account mode",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T06:50:43Z",
+      "specSection": "6.2, 7.2",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "40-account-signed-in-text100-rm.png",
+      "screen": "account",
+      "state": "Remove animations: Account signed in",
+      "textScale": 1.0,
+      "reducedMotion": true,
+      "proxyRule": null,
+      "time": "2026-12-11T06:48:38Z",
+      "specSection": "6.13, 4.6",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "40-account-signed-in-text100.png",
+      "screen": "account",
+      "state": "signed in as Traveler A",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:23:56Z",
+      "specSection": "6.13",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "40-account-signed-in-text200.png",
+      "screen": "account",
+      "state": "200%: Account signed in (title capped 1.5x)",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T06:33:10Z",
+      "specSection": "6.13, 7.2",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "41-saved-details-empty-text100-rm.png",
+      "screen": "saved-details",
+      "state": "Remove animations: saved details (none saved)",
+      "textScale": 1.0,
+      "reducedMotion": true,
+      "proxyRule": null,
+      "time": "2026-12-11T06:48:40Z",
+      "specSection": "6.13, 4.6",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "41-saved-details-empty-text100.png",
+      "screen": "saved-details",
+      "state": "no details saved: Add traveler details",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:24:13Z",
+      "specSection": "6.13",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "41-saved-details-empty-text200.png",
+      "screen": "saved-details",
+      "state": "200%: no details saved",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T06:33:43Z",
+      "specSection": "6.13, 7.2",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "42-saved-details-editor-empty-text100.png",
+      "screen": "saved-details-editor",
+      "state": "editor sheet, empty",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:24:23Z",
+      "specSection": "6.13",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "42-saved-details-editor-text200.png",
+      "screen": "saved-details-editor",
+      "state": "200%: saved details editor (sheet title within the 1.5x cap, decision 129)",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T06:33:28Z",
+      "specSection": "6.13, 7.2",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "43-saved-details-editor-filled-text100.png",
+      "screen": "saved-details-editor",
+      "state": "editor filled with synthetic details and the consent switch on",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:24:51Z",
+      "specSection": "6.13",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "44-saved-details-saved-toast-text100.png",
+      "screen": "saved-details",
+      "state": "Traveler details saved toast (decision 111: Geist, no underline)",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:25:01Z",
+      "specSection": "6.13 (decision 111)",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "45-saved-details-masked-text100.png",
+      "screen": "saved-details",
+      "state": "details saved, values masked with Show",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:25:03Z",
+      "specSection": "6.13",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "45-saved-details-masked-text200.png",
+      "screen": "saved-details",
+      "state": "200%: saved details masked",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T06:33:19Z",
+      "specSection": "6.13, 7.2",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "46-saved-details-shown-text100.png",
+      "screen": "saved-details",
+      "state": "details shown after Show (synthetic values)",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:25:11Z",
+      "specSection": "6.13",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "47-account-signed-in-details-saved-text100.png",
+      "screen": "account",
+      "state": "signed in, Traveler details Saved",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:25:20Z",
+      "specSection": "6.13",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "47-saved-details-edit-opens-on-shown-details-text100.png",
+      "screen": "saved-details-editor",
+      "state": "Edit opens on the shown details (B2)",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:25:13Z",
+      "specSection": "6.13",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "48-account-sign-out-confirmation-text100-rm.png",
+      "screen": "account",
+      "state": "Remove animations: sign-out confirmation",
+      "textScale": 1.0,
+      "reducedMotion": true,
+      "proxyRule": null,
+      "time": "2026-12-11T06:48:44Z",
+      "specSection": "6.13, 4.6",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "48-account-sign-out-confirmation-text100.png",
+      "screen": "account",
+      "state": "sign-out confirmation dialog",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:25:27Z",
+      "specSection": "6.13",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "48-account-sign-out-confirmation-text200.png",
+      "screen": "account",
+      "state": "200%: sign-out confirmation",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T06:33:58Z",
+      "specSection": "6.13, 7.2",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "72-my-trips-session-ended-sign-in-text100.png",
+      "screen": "sign-in-sheet",
+      "state": "My Trips after about 16 minutes idle: the API answered GET /v1/trips 401 (real session expiry, not injected) and the sign-in sheet opened with 'Your session ended. Sign in again.'",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T07:10:23Z",
+      "specSection": "6.3, 6.12",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "75-unavailable-page-text100-rm.png",
+      "screen": "unavailable",
+      "state": "Remove animations: Unavailable page",
+      "textScale": 1.0,
+      "reducedMotion": true,
+      "proxyRule": null,
+      "time": "2026-12-11T06:48:51Z",
+      "specSection": "6.16, 4.6",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "75-unavailable-page-text100.png",
+      "screen": "unavailable",
+      "state": "Unavailable page: 'This screen is unavailable. Go back and try again.'",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T06:08:07Z",
+      "specSection": "6.16",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "75-unavailable-page-text200.png",
+      "screen": "unavailable",
+      "state": "200%: Unavailable page",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T06:34:13Z",
+      "specSection": "6.16, 7.2",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "76-saved-details-remove-confirmation-text200.png",
+      "screen": "saved-details",
+      "state": "200%: remove saved details confirmation dialog",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T06:33:32Z",
+      "specSection": "6.13, 7.2",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "77-saved-details-cleared-toast-text200.png",
+      "screen": "saved-details",
+      "state": "200%: 'Saved traveler details cleared.' toast in Geist, no underline (decision 111)",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T06:33:40Z",
+      "specSection": "6.13, 7.2 (decision 111)",
+      "bookingReferenceMasked": false
+    }
+  ],
+  "expected": "Every reachable screen and state of the task in docs/design/mobile.md section 6 at 100% text, at the 200% state, and with reduced motion, matching the spec, PM decisions 60 to 133 and the approved comps; no overflow stripe, mid-word break, clipped capsule, line starting with ' · ' (decision 112) or selected vertical out of view; money and status text exact.",
+  "observed": {
+    "reviewerVerdicts": "No independent reviewer verdict exists for this build: in this workflow run the impeccable finish reviewer (review:finish) and the impeccable motion reviewer (review:motion) both ended as 'failed' and returned no output. The verdicts below are the capture lane's own checks (its findings and its recheck of the R4, R6 and b3b findings), not an independent review.",
+    "laneFindings": [
+      "OBSERVATION, by design: sign-out clears recents and the hotel ticket (78-explore-after-sign-out-no-recents-text100.png). The API's own idle session expiry (about 16 min) raised 'Your session ended. Sign in again.' over My Trips (72-my-trips-session-ended-sign-in-text100.png). The pending-purchase panel survived that and the re-sign-in (72-my-trips-pending-purchase-panel-kept-text100.png); sign-out clears it (decision 126 (1) contract gap, not a defect)."
+    ],
+    "laneRecheckedFindings": [
+      "RM-1 (driver-age draft leak, iOS motion): not checkable from Android stills. Statically, swipe, scrim and Back each left the ticket at 25–69 after picking 21–24 (dump checks; no file).",
+      "R4 F2, F5, F7, MF2, MF7, MF8, NF1, NF7: iOS only, not applicable here. Android equivalents: capsule full width at 200% (19-hotels-results-list-text200.png), sign-in mode switch readable (35-sign-in-sheet-sign-in-mode-text200.png), toasts in Geist (44-, 77-).",
+      "R4 F11 (Account vs saved details): FIXED, they agree (47-account-signed-in-details-saved-text100.png with 45-saved-details-masked-text100.png; 40-account-signed-in-text100.png 'Not saved' with 41-saved-details-empty-text100.png).",
+      "device_checklist still items, Android: picker sheets keep Done pinned at 150, 175 and 200% PASS (14-, 17-, 82-, 83-, 102-, 106- at text150/175/200); money sheets PASS; car sheet order PASS (102-cars-dates-times-sheet-top-text150/200.png); car rule one whole sentence from 150% PASS for the drop-off rule (the pick-up rule was not reachable); 200% Explore header and capsules PASS; reference PASS; toasts PASS (44-saved-details-saved-toast-text100.png, 77-saved-details-cleared-toast-text200.png); chip rows PASS; car ledger PASS; decision 124 at 200% PASS (no ' · ' line start, units together, '(Toronto time)' whole, chips one line, capsule scrolls with the list: 91-flights-fare-detail-back-key-lands-on-results-text200.png)."
+    ],
+    "notCaptured": [
+      "Launch configuration / secure-storage error card (6.1): no UI path without changing the build or corrupting secure storage.",
+      "Unavailable page through an in-app path: none exists; captured through an explicit VIEW intent (75-unavailable-page-text100/-text200/-text100-rm).",
+      "Sign-in sheet field errors, form error, busy and Retry-After: these need email and password entry, which this lane may not do.",
+      "UnsupportedKindNotice (6.16): needs a server-side new offer kind.",
+      "Accessibility reduce-motion flag: API 36 has no separate setting; Remove animations (three scales 0) used for all -rm captures.",
+      "360 dp phone checks: only the Pixel_9_Pro (about 427 dp) was used."
+    ],
+    "qaOnSameBuild": "QA strict run on the same build (mock-4340659d46079523): not green. mobile-flutter row failed 5 of 4340 tests in the test-all.py runner (PathNotFoundException: the runner copies only lib, test, integration_test, assets and pubspec, while 4 test files read android/ and ios/ files); tool/check.sh on a full snapshot copy passed 4340/4340. clean-check --mobile was blocked by a full disk (ENOSPC). V12-MOB-QA.2 is therefore not met."
+  },
+  "result": "blocked",
+  "resultReason": "Captures are complete as listed and the capture lane reported no release-blocking defect for these screens, but the independent finish review that judges them against the spec failed and returned no verdict, so the criterion is not marked pass. Next step: rerun the impeccable finish review on artifacts/local/native-final-r9 (build mock-4340659d46079523) and record its verdict against this folder.",
+  "sanitization": "Copied from the capture lane, whose booking references were masked with a black box before each PNG was kept (unmasked originals deleted). The publish step OCR-scanned every PNG here for reference-like hex strings, known trip ids and email addresses, and viewed every image (receipt, checkout, trips, account and saved-details images individually, the rest as contact sheets). 4 additional black box(es) were added in this published copy (listed in publishMasks); the artifacts/local originals are unchanged. Synthetic data only; no session material, tokens, credentials or unredacted payloads.",
+  "publishMasks": [
+    {
+      "platform": "android",
+      "folder": "v12-mob-account-screens",
+      "file": "46-saved-details-shown-text100.png",
+      "boxPx": [
+        105,
+        808,
+        1000,
+        880
+      ],
+      "reason": "synthetic contact email (traveler.a@example.com or qa.traveler@example.invalid) visible in a field; masked in the published copy only"
+    },
+    {
+      "platform": "android",
+      "folder": "v12-mob-account-screens",
+      "file": "47-saved-details-edit-opens-on-shown-details-text100.png",
+      "boxPx": [
+        105,
+        1012,
+        1000,
+        1082
+      ],
+      "reason": "synthetic contact email (traveler.a@example.com or qa.traveler@example.invalid) visible in a field; masked in the published copy only"
+    },
+    {
+      "platform": "android",
+      "folder": "v12-mob-account-screens",
+      "file": "42-saved-details-editor-text200.png",
+      "boxPx": [
+        100,
+        1240,
+        1150,
+        1360
+      ],
+      "reason": "synthetic contact email (traveler.a@example.com or qa.traveler@example.invalid) visible in a field; masked in the published copy only"
+    },
+    {
+      "platform": "android",
+      "folder": "v12-mob-account-screens",
+      "file": "43-saved-details-editor-filled-text100.png",
+      "boxPx": [
+        100,
+        1000,
+        1150,
+        1085
+      ],
+      "reason": "synthetic contact email (traveler.a@example.com or qa.traveler@example.invalid) visible in a field; masked in the published copy only"
+    }
+  ],
+  "evidence": [
+    "01-launch-splash-text100.png",
+    "33-account-signed-out-text100-rm.png",
+    "33-account-signed-out-text100.png",
+    "33-account-signed-out-text200.png",
+    "34-travel-support-text100-rm.png",
+    "34-travel-support-text100.png",
+    "34-travel-support-text200.png",
+    "35-sign-in-sheet-sign-in-mode-text100-rm.png",
+    "35-sign-in-sheet-sign-in-mode-text100.png",
+    "35-sign-in-sheet-sign-in-mode-text200.png",
+    "36-sign-in-sheet-create-account-mode-text100-rm.png",
+    "36-sign-in-sheet-create-account-mode-text100.png",
+    "36-sign-in-sheet-create-account-mode-text200.png",
+    "40-account-signed-in-text100-rm.png",
+    "40-account-signed-in-text100.png",
+    "40-account-signed-in-text200.png",
+    "41-saved-details-empty-text100-rm.png",
+    "41-saved-details-empty-text100.png",
+    "41-saved-details-empty-text200.png",
+    "42-saved-details-editor-empty-text100.png",
+    "42-saved-details-editor-text200.png",
+    "43-saved-details-editor-filled-text100.png",
+    "44-saved-details-saved-toast-text100.png",
+    "45-saved-details-masked-text100.png",
+    "45-saved-details-masked-text200.png",
+    "46-saved-details-shown-text100.png",
+    "47-account-signed-in-details-saved-text100.png",
+    "47-saved-details-edit-opens-on-shown-details-text100.png",
+    "48-account-sign-out-confirmation-text100-rm.png",
+    "48-account-sign-out-confirmation-text100.png",
+    "48-account-sign-out-confirmation-text200.png",
+    "72-my-trips-session-ended-sign-in-text100.png",
+    "75-unavailable-page-text100-rm.png",
+    "75-unavailable-page-text100.png",
+    "75-unavailable-page-text200.png",
+    "76-saved-details-remove-confirmation-text200.png",
+    "77-saved-details-cleared-toast-text200.png"
+  ]
+}

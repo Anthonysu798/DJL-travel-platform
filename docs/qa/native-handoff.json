@@ -1,0 +1,26 @@
+{
+  "source": {
+    "build": "mock-7fec13fabbbecf33",
+    "api": "f751881183d428da",
+    "web": "9207fe3ecd5fbd88",
+    "staff": "7ddaaae0bc111d0b",
+    "mobile": "ab8a600feb363ef8",
+    "contracts": "ee002f3c8c450387"
+  },
+  "dateUTC": "2026-12-04T15:06:15+00:00",
+  "android": {
+    "artifact": "artifacts/local/release/djl-travel-debug.apk",
+    "sha256": "3dfe4ca76d7410e939021e32823c72600bb43b1e668810a95d2760d48e773deb",
+    "type": "Flutter debug, installed and tested on Android emulator"
+  },
+  "ios": {
+    "artifact": "artifacts/local/release/Runner.app",
+    "bundleId": "com.djltravel.djlTravel",
+    "version": "0.1.0",
+    "buildNumber": "0.1.0",
+    "architecture": "arm64",
+    "type": "Flutter debug, arm64 Simulator",
+    "signatureVerified": true
+  },
+  "themeEvidence": "docs/qa/coastal-theme.md"
+}

@@ -1,0 +1,34 @@
+{
+  "buildIdentifier": "mock-994c166416d1ebc0 (infra/local/build-id.py; matches test-runs/20261207T184807Z) + DJL Travel 0.1.0 debug",
+  "contract": "v1.2.2 (packages/contracts, Dart djl_contracts 1.2.2)",
+  "fixtureAndClock": "Live local stack on contract 1.2.2 with the deterministic mock travel/payment providers (seeded synthetic catalog). Real wall clock, no clock pinning: runs between 2026-12-07T18:59Z and 19:40Z (13:59-14:40 Toronto time, EST). Device time zone America/New_York on both targets.",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro (emulator-5554), 1280x2856",
+    "api": "http://10.0.2.2:4300 (host loopback to the live shared stack)",
+    "appBinary": "app-debug.apk sha256 dc859254dfb84bdc362ea50e59ec28c85f3794c313f42faeb74681054d2c45e6"
+  },
+  "surface": "Native Flutter Android app (app-debug.apk) driven with adb shell input tap/text/swipe, uiautomator dump and exec-out screencap",
+  "roleAlias": "traveler-android (fresh synthetic account native-android-<hex>@example.invalid created in-app; credentials only in credentials.local.json)",
+  "journey": "Hotel search -> detail -> checkout -> trip",
+  "steps": [
+    "Explore > Hotels; destination Toronto; default dates Wed Jan 6 - Fri Jan 8 2027; 1 guest",
+    "Search hotels; open The Harbourfront",
+    "Review final quote; synthetic traveler name; accept total; Pay with Approved test payment",
+    "Refresh receipt until Booking confirmed; open My Trips"
+  ],
+  "expected": "USD totals, fee-tier cancellation with Toronto-time deadline, booking confirmed and listed in My Trips.",
+  "observed": "Toronto Jan 6-8 2027: 2 stays in USD. The Harbourfront: 'Cancellation / USD 25.00 fee until Tue, Jan 5, 2027 · 15:00 (Toronto time)', USD 486.00 total. Approved test payment -> 'Booking confirmation pending' -> refresh -> 'Booking confirmed'; in My Trips.",
+  "result": "pass",
+  "evidence": [
+    "01-search-toronto.png",
+    "02-results-usd.png",
+    "03-detail-top.png",
+    "04-detail-price-fee-tier.png",
+    "05-checkout-ready.png",
+    "06-receipt-pending.png",
+    "07-receipt-confirmed.png",
+    "08-my-trips.png"
+  ],
+  "sanitization": "Booking references blacked out on every receipt image; no email, password or session material visible in any image."
+}

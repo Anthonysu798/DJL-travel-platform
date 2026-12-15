@@ -1,0 +1,46 @@
+{
+  "buildIdentifier": "mock-961ee296a04a26f1 (python3 infra/local/build-id.py at 2026-12-09T13:38:43Z and again 13:57:36Z) + DJL Travel 0.1.0 (build 0.1.0) Debug, contract v1.2.2; binary sha256: Runner 1ec7182b91de97225ef3f92503970997f1a7cb3472034c03e56c28d4a5ed8aee, App.framework/App 7c1f546c1658ef17aa6ef4201921133f0ce2896d2fccc0045554c4475abf5120, flutter_assets/kernel_blob.bin 049968054ef2303df6d7fe9f52db9dd135b8f414f3e511e7e2fa84191f1cf5b7",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300 serving build mock-961ee296a04a26f1 after the QA rebuild; PostgreSQL 55439) with deterministic mock travel and payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning; runs 2026-12-09T13:38Z-13:57Z (Wed Dec 9 2026 08:38-08:57 Toronto). Host and simulator time zone America/Toronto, locale en_CA. Stack shared with other packages (the Android native agent and suites) at the same time, so api.log contains their traffic too.",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator, iOS 26.5 (Xcode 27.0, 27A266a)",
+    "api": "http://127.0.0.1:4300 (--dart-define=DJL_API_URL=http://127.0.0.1:4300)",
+    "appBinary": "Runner.app Debug arm64-simulator, bundle com.djltravel.djlTravel 0.1.0 (hashes in buildIdentifier); kernel contains the decision-40 and decision-29/30 strings ('...as it appears on their licence.', 'Enter at least 2 characters for the traveler name', 'Updating results', 'Back to results')",
+    "build": "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4300 (fails on the documented Flutter.framework fat-binary check, exit 1, as in wave2h), then xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator -destination <iPhone 17 Pro> ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build (BUILD SUCCEEDED 2026-12-09T13:38:20Z); previous app uninstalled with simctl, installed and launched with the iOS Simulator tool 'launch'. apps/mobile source (lib/, ios/Runner, pbxproj, pubspec.lock) unchanged between this build and the end of the runs."
+  },
+  "surface": "Native Flutter iOS app driven through the iOS Simulator tool (tap/swipe/text/screenshot); evidence PNGs from xcrun simctl io screenshot",
+  "roleAlias": "traveler-ios (fresh synthetic account native-ios-<hex>@example.invalid created by in-app Account > Create account at ~13:39Z; iOS 'Use Strong Password' and 'Save Password' prompts declined; credentials only in wave2ij/ios/credentials.local.json, mode 600)",
+  "criterion": "Purchase regression (decisions 20/24) + PM decision 29 normal path on iOS: a second, different offer can be started and paid with the same account on the same device",
+  "journey": "Buy a hotel (receipt -> Back lands on detail; My Trips once), then start and pay a second different offer with the same account (no purchase_unresolved / conflict state)",
+  "steps": [
+    "Hotels 'Toronto' with 'Refundable only' on -> The Harbourfront 'Hotel details' Lake View King USD 486.00 (01)",
+    "Review final quote -> Checkout Final total USD 486.00, quote expires 08:59 Toronto (02); traveler name 'QA Traveler' after the decision-40 check, acceptance ticked (03)",
+    "Pay USD 486.00 (13:45:36Z) -> Trip receipt 'Booking confirmed', Payment Paid (04, reference masked)",
+    "Back -> 'Hotel details' Lake View King with Review final quote (05); Back -> results '1 stay' with the chip still on, no checkout in between (06)",
+    "My Trips -> 'The Harbourfront · Booking confirmed · USD 486.00' once, plus the cancelled car once (07)",
+    "Explore: toggle 'Refundable only' off -> '2 stays'; open Yorkville Court Studio King USD 427.00, nonrefundable (08)",
+    "Review final quote -> Checkout shows a priced quote (Final total USD 427.00, quote expires 09:01 Toronto) and an enabled Pay after acceptance (09)",
+    "Pay USD 427.00 (13:46:44Z) -> receipt 'Booking confirmation pending' / Payment Authorized, Refresh status -> 'Booking confirmed', Payment Paid, 'Cancelling now: Not available online' (10, reference masked)",
+    "Back, Back, My Trips -> Yorkville Court (confirmed, USD 427.00), The Harbourfront (confirmed, USD 486.00), Kia Rio (cancelled, USD 132.21), each once (11)",
+    "API read-back as the same traveler: exactly three trips, both hotels confirmed/captured, car cancelled/refunded (12)"
+  ],
+  "expected": "Each purchase creates one booking; Back from a receipt shows the offer's details, not a checkout; My Trips lists each booking once; after a completed purchase the same account can start and pay a different offer on the same device without any conflict or 'already has a booking' state.",
+  "observed": "As expected. api.log shows exactly one POST /v1/bookings per pay tap in this run (13:41:17.238Z car, 13:45:36.732Z Harbourfront, 13:46:44.806Z Yorkville Court), each 202 and none 409. Other clients' bookings, including bursts with 409/400 answers at 13:41:38Z, 13:42:28Z and 13:43:14Z, appear in the shared log at times when this app sent nothing and showed no conflict; attribution is by tap time. The second offer's checkout showed a priced quote and Pay, and the purchase confirmed with no conflict message.",
+  "result": "pass",
+  "notes": "Decision 29's conflict path (409 IDEMPOTENCY_CONFLICT / QUOTE_USED releasing the stored key) cannot be forced from the UI without a lost response; it is covered by test/features/purchase_conflict_test.dart in the mobile-flutter row. This run proves the normal path: three purchases by one account on one device, the 2nd and 3rd after earlier completed purchases.",
+  "sanitization": "Booking references blacked out where shown (verified by viewing each masked PNG); sign-up screens with the email or password were not saved; no session material in any file.",
+  "evidence": [
+    "01-hotel-details-harbourfront-usd-486.png",
+    "02-checkout-final-total-usd-486.png",
+    "03-checkout-traveler-name-accepted.png",
+    "04-receipt-hotel-booking-confirmed.png",
+    "05-back-from-receipt-lands-on-hotel-details.png",
+    "06-second-back-lands-on-results-no-checkout.png",
+    "07-my-trips-hotel-listed-once.png",
+    "08-second-offer-yorkville-court-details-usd-427.png",
+    "09-second-offer-checkout-priced-pay-available.png",
+    "10-second-offer-receipt-booking-confirmed-paid.png",
+    "11-my-trips-three-trips-each-once.png",
+    "12-api-trip-state-sanitized.txt"
+  ]
+}

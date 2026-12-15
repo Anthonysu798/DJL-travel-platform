@@ -1,0 +1,51 @@
+# v12r11-cu10-decline-a11y read-back (read-only API as traveler_A through a short alias session closed at once; ids replaced by [id]) at 2026-12-11T20:54:15Z
+## new trips since the pre-checkout snapshot (the declined attempt created none)
+cu10 {"kind": "hotel", "title": "The Harbourfront", "status": "cancelled", "supplierStatus": "cancelled", "paymentStatus": "captured", "currency": "USD", "totalMinor": 48600, "refundedMinor": 46100, "version": 5, "details.refundStatus": "settled", "details.startDate": "2027-01-31", "details.endDate": "2027-02-02", "details.guests": 1, "details.nights": 2, "details.room": "Lake View King", "details.destination": "Toronto", "details.stayTotalMinor": 48600, "details.propertyFeeMinor": 0}
+count 1
+## ledger after the approved purchase, before clean-up
+{"status" : "confirmed", "supplier" : "accepted", "payment" : "captured", "risk" : "allow", "currency" : "USD", "totalMinor" : 48600, "orders" : 1, "captures" : 1, "refunds" : 0, "refundedMinor" : 0, "auditEvents" : 1}
+## GET /v1/trips/[id] after clean-up
+GET /v1/trips/[id] 200
+{
+ "kind": "hotel",
+ "title": "The Harbourfront",
+ "status": "cancelled",
+ "supplierStatus": "cancelled",
+ "paymentStatus": "captured",
+ "currency": "USD",
+ "totalMinor": 48600,
+ "refundedMinor": 46100,
+ "version": 5,
+ "details.refundStatus": "settled",
+ "details.startDate": "2027-01-31",
+ "details.endDate": "2027-02-02",
+ "details.guests": 1,
+ "details.nights": 2,
+ "details.room": "Lake View King",
+ "details.destination": "Toronto",
+ "details.stayTotalMinor": 48600,
+ "details.propertyFeeMinor": 0,
+ "details.cancellation": {
+  "tier": "none"
+ }
+}
+## read-only ledger after clean-up
+{"status" : "cancelled", "supplier" : "cancelled", "payment" : "captured", "risk" : "allow", "currency" : "USD", "totalMinor" : 48600, "orders" : 1, "captures" : 1, "refunds" : 1, "refundedMinor" : 46100, "auditEvents" : 2}
+## device settings
+2026-12-11T20:48:53Z font_scale 2.0
+2026-12-11T20:48:55Z anim 0
+2026-12-11T20:53:38Z font_scale 1.0
+2026-12-11T20:53:40Z anim 1
+## proxy log 20:48:30Z-20:56:00Z
+2026-12-11T20:49:52.281Z GET /v1/hotels pass: 200 (1 ms)
+2026-12-11T20:50:26.211Z POST /v1/quotes pass: 201 (3 ms)
+2026-12-11T20:50:26.217Z GET /v1/account pass: 200 (2 ms)
+2026-12-11T20:51:33.903Z POST /v1/bookings pass: 402 (4 ms)
+2026-12-11T20:52:40.718Z GET /v1/account pass: 200 (3 ms)
+2026-12-11T20:53:05.683Z rules loaded: 2 rule(s), use counts reset; 1: POST /v1/bookings -> hold-answer 3000ms x1; 2: GET /v1/trips/* -> hold-answer 3000ms x1
+2026-12-11T20:53:08.697Z POST /v1/bookings hold-answer 3000ms: 202 (3014 ms)
+2026-12-11T20:53:11.844Z GET /v1/trips/[id] hold-answer 3000ms: 200 (3013 ms)
+2026-12-11T20:53:50.102Z rules loaded: 0 rule(s), use counts reset
+2026-12-11T20:53:50.105Z POST /v1/trips/[id]/cancellation-quote pass: 201 (5 ms)
+2026-12-11T20:53:57.509Z POST /v1/trips/[id]/cancel pass: 202 (7 ms)
+2026-12-11T20:54:01.570Z GET /v1/trips/[id] pass: 200 (3 ms)

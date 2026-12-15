@@ -1,0 +1,35 @@
+{
+  "buildIdentifier": "mock-961ee296a04a26f1 (python3 infra/local/build-id.py at 2026-12-09T13:38:43Z and again 13:57:36Z) + DJL Travel 0.1.0 (build 0.1.0) Debug, contract v1.2.2; binary sha256: Runner 1ec7182b91de97225ef3f92503970997f1a7cb3472034c03e56c28d4a5ed8aee, App.framework/App 7c1f546c1658ef17aa6ef4201921133f0ce2896d2fccc0045554c4475abf5120, flutter_assets/kernel_blob.bin 049968054ef2303df6d7fe9f52db9dd135b8f414f3e511e7e2fa84191f1cf5b7",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300 serving build mock-961ee296a04a26f1 after the QA rebuild; PostgreSQL 55439) with deterministic mock travel and payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning; runs 2026-12-09T13:38Z-13:57Z (Wed Dec 9 2026 08:38-08:57 Toronto). Host and simulator time zone America/Toronto, locale en_CA. Stack shared with other packages (the Android native agent and suites) at the same time, so api.log contains their traffic too.",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator, iOS 26.5 (Xcode 27.0, 27A266a)",
+    "api": "http://127.0.0.1:4300 (--dart-define=DJL_API_URL=http://127.0.0.1:4300)",
+    "appBinary": "Runner.app Debug arm64-simulator, bundle com.djltravel.djlTravel 0.1.0 (hashes in buildIdentifier); kernel contains the decision-40 and decision-29/30 strings ('...as it appears on their licence.', 'Enter at least 2 characters for the traveler name', 'Updating results', 'Back to results')",
+    "build": "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4300 (fails on the documented Flutter.framework fat-binary check, exit 1, as in wave2h), then xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator -destination <iPhone 17 Pro> ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build (BUILD SUCCEEDED 2026-12-09T13:38:20Z); previous app uninstalled with simctl, installed and launched with the iOS Simulator tool 'launch'. apps/mobile source (lib/, ios/Runner, pbxproj, pubspec.lock) unchanged between this build and the end of the runs."
+  },
+  "surface": "Native Flutter iOS app driven through the iOS Simulator tool (tap/swipe/text/screenshot); evidence PNGs from xcrun simctl io screenshot",
+  "roleAlias": "traveler-ios (fresh synthetic account native-ios-<hex>@example.invalid created by in-app Account > Create account at ~13:39Z; iOS 'Use Strong Password' and 'Save Password' prompts declined; credentials only in wave2ij/ios/credentials.local.json, mode 600)",
+  "criterion": "PM decision 30 normal path on hotels (iOS): previous results kept, chip does not move, count changes",
+  "journey": "Hotels results -> tap 'Refundable only': results stay while updating, chip y before/after, count changes",
+  "steps": [
+    "Explore > Hotels, destination 'Toronto', Fri Jan 8 - Sun Jan 10 2027, 1 guest; Search hotels -> '2 stays', chips 'Refundable only' and 'Lowest total' unselected (01)",
+    "Start xcrun simctl io recordVideo, tap 'Refundable only' (~13:43:46Z) -> '1 stay', chip selected with check mark in the same row (02); stop the recording",
+    "Extract every recorded frame (ffmpeg, pass-through timing) and crop the count/chip band of the first 12 frames into a strip (03)",
+    "Measure the chip by scanning the screenshots' pixel column at x=30 pt (script: <scratch>/chipbox.py)",
+    "Sanitized api.log excerpt for GET /v1/hotels (04)",
+    "Tap the chip off again later in the session (13:46:1xZ) -> '2 stays', chip unselected in the same row (05)"
+  ],
+  "expected": "The re-search is a new server request; the chip and the results keep their place (no jump); the count changes 2 -> 1; while the request runs the previous results remain on screen.",
+  "observed": "Chip outline at y 584.3-619.3 pt before (01), filled chip at 584.3-619.3 pt after (02) and outline at 584.3-619.3 pt after toggling off (05); first result card starts at 640.7 pt in all three. Count '2 stays' -> '1 stay' -> '2 stays'. api.log: GET /v1/hotels 200 at 13:43:31.376Z (search) and 13:43:46.528Z (chip) answered in 0.9 ms. The recording's first frame after the tap (4.978 s into the video) already shows '1 stay': against the local mock the updating state lasts less than one frame, so this run cannot show it. The in-flight state is shown natively in the supplementary run hotels-filter-updating-and-failure-d30-proxy (an 8 s delay in front of the same API), where '2 stays' and the previous card stay on screen, dimmed, with a progress bar under the chips.",
+  "result": "pass",
+  "notes": "VoiceOver focus and the polite 'Updating results' announcement could not be inspected with the available iOS tools (no accessibility inspector in this harness); covered by test/features/filter_research_test.dart in the mobile-flutter row.",
+  "sanitization": "No personal data in the images; API excerpt has correlation ids removed; the raw recording stays in the scratch folder (hotel-chip.mp4).",
+  "evidence": [
+    "01-hotel-results-2-stays-chip-unselected.png",
+    "02-after-refundable-only-1-stay-chip-selected-same-row.png",
+    "03-screen-recording-frames-tap-to-settled.png",
+    "04-api-log-hotel-requests.txt",
+    "05-toggle-off-2-stays-chip-same-row.png"
+  ]
+}

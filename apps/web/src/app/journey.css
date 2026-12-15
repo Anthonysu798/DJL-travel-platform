@@ -1,0 +1,2205 @@
+:root {
+  --atlas-ink: var(--journey-ink);
+  --atlas-muted: var(--journey-muted);
+  --atlas-sun: var(--journey-sun);
+  --atlas-line: var(--journey-line);
+  --atlas-wash: var(--journey-wash);
+  --atlas-paper: var(--journey-paper);
+  --atlas-shadow: 0 2px 4px var(--journey-shadow-near), 0 14px 48px -18px var(--journey-shadow-far);
+  --color-foreground: var(--atlas-ink);
+  --color-secondary: var(--atlas-muted);
+  --color-line: var(--atlas-line);
+  --color-accent: var(--atlas-ink);
+  --color-primary: var(--atlas-ink);
+  --color-primary-foreground: white;
+  --color-muted: var(--atlas-wash);
+  --color-harbor: var(--atlas-ink);
+  --radius-card: 16px;
+  --radius-panel: 18px;
+}
+body {
+  background: var(--atlas-paper);
+}
+main {
+  min-height: 0;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+body [data-slot="button"] {
+  border-radius: 12px;
+  font-weight: 620;
+}
+body [data-slot="button"]:active,
+.sign-reserve:active {
+  scale: 0.96;
+}
+:where(.journey, .journey-body, .auth-page, .hero-search)
+  :is(button, a):focus-visible {
+  outline: 3px solid var(--journey-focus);
+  outline-offset: 3px;
+}
+.wordmark {
+  gap: 8px;
+  letter-spacing: -0.04em;
+  font-size: 1.33rem;
+  font-weight: 520;
+}
+.wordmark-text b {
+  font-size: 1.18em;
+  letter-spacing: -0.05em;
+  font-weight: 830;
+}
+.wordmark .brand-mark {
+  border-radius: 0;
+  background: none;
+  color: var(--atlas-ink);
+  overflow: visible;
+  transition: transform 0.36s var(--ease-out);
+}
+.wordmark:hover .brand-mark {
+  transform: translateY(-2px) rotate(-6deg);
+}
+.account-menu {
+  border-radius: 14px;
+}
+/* The same search desk is used for routes, stays and airport rentals. */
+.journey {
+  position: relative;
+}
+.journey-scene {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  margin: 18px auto 0;
+  width: min(calc(100% - 44px), 1660px);
+  border-radius: 22px;
+  min-height: clamp(360px, 31vw, 480px);
+  background: var(--journey-scene);
+  color: white;
+}
+.journey-scene img,
+.journey-scene:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  outline: 0;
+  object-position: center 50%;
+}
+.journey-scene:after {
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(90deg, var(--journey-scene-deep), var(--journey-hero-overlay) 49%, transparent 90%),
+    linear-gradient(0deg, var(--journey-scene-fade), transparent 50%);
+}
+.journey-scene .wrap {
+  width: min(calc(100% - 100px), 1152px);
+  min-height: inherit;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 16px;
+  /* Allow a longer translation to grow above the overlapping search desk. */
+  padding-block: 32px 104px;
+  overflow-wrap: anywhere;
+}
+.journey-scene h1,
+.auth-card .page-title {
+  font-size: clamp(46px, 5.1vw, 78px);
+  font-weight: 690;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  max-width: 14ch;
+  text-wrap: balance;
+}
+.journey-scene p {
+  font-size: clamp(16px, 1.27vw, 20px);
+  font-weight: 450;
+  line-height: 1.45;
+  max-width: min(38ch, 42%);
+  text-wrap: pretty;
+}
+.is-compact .journey-scene {
+  min-height: clamp(290px, 22vw, 356px);
+}
+.is-compact .journey-scene h1 {
+  font-size: clamp(38px, 3.6vw, 53px);
+  max-width: min(30ch, 66%);
+}
+.is-compact .journey-scene p {
+  font-size: 16px;
+  max-width: min(51ch, 51%);
+}
+.is-compact.journey-cars .journey-scene img {
+  object-position: center 52%;
+}
+.journey-desk {
+  position: relative;
+  z-index: 3;
+  margin-top: -94px;
+}
+.journey-body {
+  margin-top: clamp(46px, 4.5vw, 78px);
+}
+.rental-search,
+.journey-desk .search-shell,
+.hero-search .search-shell {
+  background: white;
+  box-shadow: var(--atlas-shadow);
+  border-radius: 18px;
+  padding: 22px 26px;
+}
+.journey-desk .search-shell .search-bar,
+.hero-search .search-bar {
+  box-shadow: none;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  gap: 0;
+  background: transparent;
+}
+.journey-desk .search-bar .search-segment,
+.hero-search .search-bar .search-segment {
+  border-radius: 10px;
+  padding: 10px 15px;
+  gap: 0;
+}
+.search-segment [data-slot="field-label"]:before {
+  display: none;
+}
+.search-segment [data-slot="field-label"] svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+.search-bar .search-segment [data-slot="field-label"],
+.rental-fields [data-slot="field-label"],
+.driver-trigger > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--atlas-muted);
+  font-size: 13px;
+  font-weight: 540;
+  line-height: 1.4;
+}
+.search-segment [data-slot="input"],
+.search-segment [data-slot="native-select"],
+.search-segment .date-display,
+.rental-fields :is([data-slot="input"], [data-slot="native-select"]),
+.driver-trigger strong,
+.rental-date > span {
+  font-size: 16px;
+  letter-spacing: -0.015em;
+  font-weight: 640;
+  color: var(--atlas-ink);
+}
+.search-segment [data-slot="input"]::placeholder {
+  font-weight: 490;
+  color: var(--atlas-muted);
+}
+.journey-desk .trip-type,
+.hero-search .trip-type {
+  margin-bottom: 14px;
+}
+.journey-desk .trip-type select,
+.hero-search .trip-type select {
+  border: 0;
+  background: var(--atlas-wash);
+  min-height: 36px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.journey-desk .search-bar .search-submit,
+.hero-search .search-bar .search-submit,
+.rental-fields .find-car {
+  border: 0;
+  min-height: 64px !important;
+  height: 64px !important;
+  width: auto;
+  min-width: 64px;
+  display: flex;
+  align-self: center;
+  justify-content: center;
+  align-items: center;
+  background: var(--atlas-sun);
+  color: var(--atlas-ink);
+  border-radius: 14px;
+  gap: 10px;
+  padding: 0 24px !important;
+  box-shadow: none;
+  margin: 0;
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+}
+.search-bar .search-submit:hover,
+.rental-fields .find-car:hover {
+  background: var(--journey-sun-hover);
+  transform: translateY(-2px);
+}
+.search-bar .search-submit svg,
+.rental-fields .find-car svg {
+  width: 21px !important;
+  height: 21px !important;
+}
+.search-bar .search-submit-label {
+  clip-path: none;
+  position: static;
+  width: auto;
+  height: auto;
+  font-size: 15px;
+}
+.journey-desk .trip-type + [id] + .search-bar,
+.journey-desk .search-bar.air {
+  border-top: 1px solid var(--atlas-line);
+  padding-top: 15px;
+}
+.journey-desk .search-segment:focus-within,
+.hero-search .search-segment:focus-within {
+  box-shadow: inset 0 0 0 2px var(--atlas-ink);
+}
+.journey-desk .search-bar.air:not(.one-way) .search-submit .search-submit-label {
+  display: none;
+}
+.desk-summary,
+.desk-summary span,
+.sandbox-note,
+.driver-trigger strong,
+.vehicle-spec,
+.vehicle-spec span,
+.vehicle-info > span,
+.rate-tools,
+.rate-tools button,
+.journey-heading {
+  display: flex;
+  align-items: center;
+}
+.desk-summary {
+  gap: 16px;
+  border-bottom: 1px solid var(--atlas-line);
+  padding: 0 0 16px 8px;
+  font-size: 14px;
+  color: var(--atlas-muted);
+  margin-bottom: 12px;
+}
+.desk-summary span:first-child {
+  gap: 8px;
+  font-weight: 650;
+  color: var(--atlas-ink);
+}
+.desk-summary span + span {
+  padding-left: 16px;
+  border-left: 1px solid var(--journey-divider);
+}
+.rental-fields {
+  display: grid;
+  grid-template-columns: 1.27fr 1fr 1fr 0.88fr auto;
+  align-items: center;
+  position: relative;
+}
+.rental-fields > [data-slot="field"],
+.driver-trigger {
+  gap: 6px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  position: relative;
+  padding: 9px 20px;
+  text-align: left;
+  min-height: 75px;
+  min-width: 0;
+  border-radius: 11px;
+}
+.rental-fields > [data-slot="field"]:not(:first-child):before,
+.driver-trigger:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  height: 44px;
+  top: 16px;
+  width: 1px;
+  background: var(--atlas-line);
+}
+.rental-fields > [data-slot="field"]:first-child {
+  padding-left: 8px;
+}
+.rental-fields > [data-slot="field"]:hover,
+.driver-trigger:hover,
+.driver-trigger[data-state="open"] {
+  background: var(--atlas-wash);
+}
+.rental-fields > [data-slot="field"]:focus-within {
+  outline: 2px solid var(--atlas-ink);
+}
+.rental-fields [data-slot="field-label"] svg,
+.driver-trigger > span svg {
+  width: 17px;
+  height: 17px;
+}
+.rental-fields :is([data-slot="input"], [data-slot="native-select"]) {
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  min-height: 26px;
+  height: 26px;
+  outline: none;
+  background: transparent;
+  cursor: pointer;
+}
+.rental-fields [data-slot="native-select"] {
+  padding-right: 22px;
+  text-overflow: ellipsis;
+  border-radius: 0;
+}
+.rental-fields [data-slot="native-select-icon"] {
+  right: 1px;
+}
+.driver-trigger {
+  cursor: pointer;
+  margin-right: 10px;
+}
+.driver-trigger strong {
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 26px;
+}
+.driver-popup {
+  background: white;
+  position: relative;
+  z-index: 60;
+  display: grid;
+  gap: 18px;
+  padding: 22px;
+  width: min(310px, 90vw);
+  border: 1px solid var(--atlas-line);
+  box-shadow: var(--atlas-shadow);
+  border-radius: 16px;
+}
+.driver-popup h3 {
+  font-size: 19px;
+  font-weight: 680;
+}
+.driver-popup small {
+  color: var(--atlas-muted);
+}
+.rental-date {
+  position: relative;
+  min-height: 26px;
+}
+.rental-date > input {
+  position: absolute;
+  width: 100%;
+  inset: 0;
+  opacity: 0;
+}
+.rental-date > input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.rental-date > span {
+  pointer-events: none;
+  white-space: nowrap;
+}
+.sandbox-note {
+  color: var(--atlas-muted);
+  font-size: 13px;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 9px 8px 0;
+}
+.sandbox-note button {
+  color: var(--atlas-ink);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  padding: 6px 0;
+}
+.journey-heading {
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+}
+.journey-heading h2,
+.rental-ticket h3 {
+  font-weight: 680;
+  font-size: clamp(27px, 2.4vw, 36px);
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+.journey-heading p {
+  font-size: 16px;
+  color: var(--atlas-muted);
+  margin: 8px 0 0;
+}
+.airport-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.airport-postcard {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 16px;
+  aspect-ratio: 1.08;
+  color: white;
+  background: var(--atlas-ink);
+}
+.airport-postcard > img,
+.airport-postcard:after {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  z-index: -1;
+  transition: scale 0.75s var(--ease-out);
+}
+.airport-postcard:after {
+  content: "";
+  background: linear-gradient(transparent 16%, var(--journey-postcard-light) 33%, var(--journey-postcard-dark) 100%);
+}
+.airport-postcard > div {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 22px;
+}
+.airport-postcard b,
+.airport-postcard small {
+  display: block;
+}
+.airport-postcard b {
+  font-size: 25px;
+  letter-spacing: -0.03em;
+  font-weight: 640;
+}
+.airport-postcard small {
+  font-size: 13px;
+}
+.airport-postcard svg {
+  flex-shrink: 0;
+}
+.airport-postcard:hover img {
+  scale: 1.065;
+}
+.rate-tools {
+  gap: 10px;
+}
+.rate-tools button:not([data-slot]),
+.rate-tools select {
+  font-size: 14px;
+  font-weight: 570;
+  border: 1px solid var(--atlas-line);
+  border-radius: 12px;
+  background: white;
+  cursor: pointer;
+  min-height: 44px;
+}
+.rate-tools > button {
+  padding-inline: 16px;
+  gap: 8px;
+  white-space: nowrap;
+}
+.rate-tools > button[aria-pressed="true"] {
+  background: var(--atlas-sun);
+}
+.rate-tools [data-slot="native-select-wrapper"] {
+  width: auto;
+}
+.rental-card {
+  background: white;
+  border: 1px solid var(--atlas-line);
+  border-radius: 18px;
+  transition: border-color 0.25s var(--ease-out);
+  margin: 15px 0;
+}
+.rental-card:hover {
+  border-color: var(--journey-trip-hover);
+}
+.rental-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  align-items: center;
+  padding: 20px 30px;
+  gap: 16px 32px;
+}
+.rental-overview,
+.ticket-summary {
+  display: grid;
+  grid-template-columns: clamp(145px, 17vw, 237px) minmax(0, 1fr) auto;
+  gap: 36px;
+  align-items: center;
+}
+.vehicle-art {
+  background-image: url("/images/journey/fleet.webp");
+  background-size: 300% auto;
+  aspect-ratio: 1.56;
+  background-repeat: no-repeat;
+  transition: transform 0.38s var(--ease-out);
+}
+.rental-card:hover .vehicle-art {
+  transform: translateX(-4px);
+}
+.vehicle-info > span,
+.vehicle-info p,
+.vehicle-spec,
+.rate-total > span,
+.ticket-amount > span,
+.ticket-info small {
+  color: var(--atlas-muted);
+  font-size: 14px;
+}
+.vehicle-info > span,
+.vehicle-spec span {
+  gap: 6px;
+}
+.vehicle-info h3 {
+  font-weight: 680;
+  letter-spacing: -0.03em;
+  font-size: 25px;
+  text-transform: capitalize;
+  margin: 2px 0;
+}
+.vehicle-spec {
+  gap: 18px;
+  margin-top: 14px;
+  text-transform: capitalize;
+  flex-wrap: wrap;
+}
+.rate-total,
+.ticket-amount {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.rate-total small,
+.ticket-amount small {
+  font-size: 13px;
+  color: var(--atlas-muted);
+}
+.rate-total > strong,
+.ticket-amount > b {
+  font-size: 23px;
+  line-height: 1.2;
+  font-weight: 690;
+  letter-spacing: -0.03em;
+}
+.reserve-action [data-slot="button"],
+.sign-reserve {
+  width: 100%;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  border-radius: 12px;
+  background: var(--atlas-ink);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+}
+.sign-reserve:hover {
+  background: var(--journey-reserve-hover);
+}
+.compare-only {
+  text-align: center;
+  font-size: 14px;
+  color: var(--atlas-muted);
+}
+.rental-card:has(.reservation-open) .rental-overview {
+  grid-column: 1/-1;
+}
+.rental-card > .reservation-open {
+  grid-column: 1/-1;
+}
+.reservation-open [role="alert"],
+.reserve-action [role="alert"] {
+  margin-top: 12px;
+  color: var(--color-danger);
+}
+
+/* A route and a fare are separate decisions. Keep the route visible beside the filters. */
+.atlas-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--journey-map);
+}
+.route-window {
+  margin: 0;
+  position: relative;
+  background: var(--journey-route);
+  overflow: hidden;
+  border-radius: 14px;
+}
+.route-window figcaption {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  align-items: center;
+  padding: 0 12px 14px;
+  font-size: 16px;
+  letter-spacing: 0.01em;
+}
+.route-window svg:not(.atlas-map),
+.segment-plane {
+  transform: rotate(0deg);
+}
+.details-main > .route-window .atlas-map {
+  max-height: 270px;
+}
+.route-catalog {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+.route-option {
+  display: grid;
+  grid-template-columns: 74px 1fr auto auto;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 18px 11px 11px;
+  border-radius: 15px;
+  border: 1px solid var(--atlas-line);
+  background: white;
+  transition:
+    transform 0.25s var(--ease-out),
+    border-color 0.25s;
+}
+.route-option img {
+  width: 74px;
+  height: 80px;
+  border-radius: 9px;
+  object-fit: cover;
+}
+.route-option span {
+  display: grid;
+  gap: 3px;
+}
+.route-option strong {
+  font-weight: 660;
+  font-size: 18px;
+  letter-spacing: -0.026em;
+}
+.route-option b {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.route-option small {
+  color: var(--atlas-muted);
+  font-size: 13px;
+}
+.route-option:hover {
+  transform: translateY(-3px);
+  border-color: var(--journey-route-hover);
+}
+.journey-body .filter-panel {
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  top: 106px;
+}
+.filter-panel .route-window {
+  margin-bottom: 26px;
+}
+.journey-body .filter-panel h2 {
+  font-size: 21px;
+  letter-spacing: -0.035em;
+}
+.journey-body .filter-fields {
+  gap: 20px;
+}
+.journey-body .filter-panel select {
+  background: white;
+  border-color: var(--journey-filter-line);
+  border-radius: 11px;
+}
+.journey-body .filter-panel [type="submit"] {
+  min-height: 46px;
+}
+.results-collection {
+  min-width: 0;
+}
+.fare-days {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  padding: 5px;
+  background: var(--journey-fare-day);
+  border-radius: 15px;
+  margin-bottom: 26px;
+  font-variant-numeric: tabular-nums;
+}
+.fare-days > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--journey-fare-muted);
+  font-size: 16px;
+  font-weight: 670;
+  letter-spacing: -0.025em;
+  border-radius: 11px;
+  padding: 10px 4px;
+  transition: background-color 0.22s;
+}
+.fare-days small {
+  font-size: 13px;
+  font-weight: 480;
+}
+.fare-days a {
+  color: var(--atlas-ink);
+}
+.fare-days a:hover {
+  background: white;
+}
+.fare-days [aria-current] {
+  background: var(--atlas-sun);
+  color: var(--atlas-ink);
+}
+.journey-body .result-row {
+  border: 1px solid var(--atlas-line);
+  border-radius: 17px;
+  box-shadow: none;
+  background: white;
+  transition:
+    border-color 0.2s,
+    transform 0.3s var(--ease-out);
+}
+.journey-body .result-row:hover {
+  border-color: var(--journey-result-hover);
+  transform: translateY(-2px);
+}
+.journey-body .result-price .price {
+  font-size: 23px;
+  font-weight: 720;
+  letter-spacing: -0.035em;
+}
+.flight-path .flight-line {
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--journey-flight-line) 0 5px, transparent 5px 10px);
+  margin: 8px 0;
+}
+.flight-line .segment-plane {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  color: var(--atlas-ink);
+  background: var(--atlas-sun);
+  border-radius: 100%;
+  width: 32px;
+  height: 32px;
+  padding: 7px;
+}
+.flight-line .stop-dot {
+  left: 25%;
+}
+.flight-path {
+  gap: 8px;
+}
+.journey-body .result-image img {
+  transition: scale 0.6s var(--ease-out);
+}
+.journey-body .result-row:hover .result-image img {
+  scale: 1.035;
+}
+.journey-body .results-empty,
+.no-rates {
+  padding: 28px;
+  border-radius: 16px;
+  background: var(--atlas-wash);
+  border: 0;
+}
+.no-rates {
+  margin: 0 0 26px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.journey-body .results-head h2 {
+  letter-spacing: -0.035em;
+}
+
+/* Reservation overview and the price and pickup details underneath it. */
+.ticket-summary {
+  display: grid;
+  grid-template-columns: 190px 1fr auto;
+  gap: 28px;
+  padding: 24px 30px;
+  align-items: center;
+}
+.ticket-dates,
+.trip-meta,
+.trip-meta > span,
+.driver-facts,
+.rental-detail h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.trip-meta,
+.ticket-dates,
+.driver-facts {
+  font-size: 14px;
+  color: var(--atlas-muted);
+  flex-wrap: wrap;
+}
+.trip-meta {
+  justify-content: flex-start;
+  gap: 12px;
+  margin-bottom: 9px;
+  font-weight: 550;
+}
+.ticket-dates {
+  margin: 7px 0 0;
+}
+.ticket-info svg,
+.rental-detail svg {
+  flex-shrink: 0;
+}
+.ticket-info small {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+}
+.rental-ticket h3 {
+  font-size: 22px;
+}
+.booking-state {
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  background: var(--journey-booked-bg);
+  color: var(--journey-booked-ink);
+  font-weight: 640;
+}
+.rental-ticket:is([data-state="failed"], [data-state="cancelled"]) .booking-state {
+  color: var(--journey-cancelled-ink);
+  background: var(--journey-cancelled-bg);
+}
+.rental-ticket:is([data-state="pending"], [data-state="cancelling"], [data-state="quoted"]) .booking-state {
+  background: var(--journey-quoted-bg);
+  color: var(--journey-quoted-ink);
+}
+.rental-ticket details {
+  border-top: 1px solid var(--atlas-line);
+}
+.rental-ticket summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 30px;
+  min-height: 48px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  list-style: none;
+}
+.rental-ticket summary::-webkit-details-marker {
+  display: none;
+}
+.rental-ticket details[open] summary svg {
+  rotate: 180deg;
+}
+.rental-ticket details[open] summary {
+  background: var(--atlas-wash);
+}
+.rental-ticket summary:hover {
+  color: var(--journey-summary-hover);
+}
+.rental-detail {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 32px 6%;
+  padding: 27px 30px;
+}
+.rental-detail h4 {
+  font-size: 18px;
+  font-weight: 660;
+  margin: 0 0 17px;
+  letter-spacing: -0.025em;
+}
+.rental-timeline > div {
+  padding-left: 28px;
+  position: relative;
+  display: grid;
+  gap: 3px;
+}
+.rental-timeline > div:first-child {
+  padding-bottom: 23px;
+}
+.rental-timeline > div:first-child:before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 9px;
+  width: 1px;
+  height: 100%;
+  border-left: 2px dashed var(--journey-timeline);
+}
+.rental-timeline > div:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--atlas-ink);
+  background: white;
+  border-radius: 50%;
+}
+.rental-timeline > div:last-child:after {
+  background: var(--atlas-sun);
+  border-radius: 4px;
+}
+.rental-timeline b {
+  font-size: 16px;
+  font-weight: 630;
+}
+.rental-timeline p,
+.rental-timeline small,
+.rental-terms p {
+  color: var(--atlas-muted);
+  font-size: 14px;
+}
+.rental-timeline small {
+  font-weight: 560;
+}
+.driver-facts {
+  margin: 22px 0 7px;
+}
+.cost-bar {
+  display: flex;
+  overflow: hidden;
+  height: 18px;
+  border-radius: 6px;
+  gap: 2px;
+  margin: 25px 0 20px;
+}
+.cost-bar span,
+.cost-lines i {
+  background: var(--journey-cost-base);
+}
+.cost-bar span:nth-child(2),
+.cost-lines div:nth-child(2) i {
+  background: var(--journey-cost-fee);
+}
+.cost-bar span:nth-child(3),
+.cost-lines div:nth-child(3) i {
+  background: var(--journey-cost-tax);
+}
+.cost-lines > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  font-size: 15px;
+  margin-bottom: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.cost-lines dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cost-lines i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.cost-lines > div:last-child {
+  border-top: 1px solid var(--atlas-line);
+  padding-top: 16px;
+  font-size: 18px;
+  font-weight: 650;
+}
+.rental-terms {
+  grid-column: 1/-1;
+  border-top: 1px solid var(--atlas-line);
+  padding-top: 20px;
+}
+.rental-terms p {
+  margin-bottom: 8px;
+  max-width: 78ch;
+}
+.rental-terms [data-slot="button"] {
+  margin-top: 15px;
+}
+.rental-card .ticket-summary {
+  display: flex;
+  justify-content: space-between;
+  background: var(--atlas-wash);
+  border-radius: 12px;
+  flex-wrap: wrap;
+}
+.driver-form {
+  padding: 24px 30px;
+  border-top: 1px solid var(--atlas-line);
+}
+.rental-accept {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  grid-column: 1/-1;
+}
+
+/* Guest trips and account access */
+.auth-page {
+  padding-block: 32px 0;
+}
+.auth-page .auth-layout {
+  gap: 7%;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.auth-card {
+  padding: 22px 0 30px;
+  align-self: center;
+}
+.auth-card .page-title {
+  font-size: clamp(34px, 3.4vw, 46px);
+  max-width: 100%;
+  line-height: 1.1;
+}
+.auth-card .title-block .lead {
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 12px 0 22px;
+}
+.auth-card .auth-tabs {
+  border-radius: 13px;
+  background: var(--journey-tab);
+}
+.auth-card .auth-tab {
+  min-height: 43px;
+  border-radius: 10px;
+  font-weight: 610;
+}
+.auth-card .auth-tab-pill {
+  background: white;
+  box-shadow: 0 2px 6px var(--journey-auth-shadow);
+  border-radius: 10px;
+}
+.auth-card input:not([type="checkbox"]),
+.auth-card select {
+  min-height: 50px;
+  border-radius: 11px;
+  background: white;
+}
+.auth-card button[type="submit"] {
+  border-radius: 11px;
+  min-height: 50px;
+}
+.auth-foot {
+  font-size: 13px;
+}
+.auth-layout .auth-visual {
+  order: -1;
+  min-height: 620px;
+  border-radius: 19px;
+  background: var(--atlas-ink);
+}
+.auth-layout .auth-visual img {
+  animation: none;
+}
+.auth-layout .auth-visual figcaption {
+  display: grid;
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  background: linear-gradient(transparent, var(--journey-auth-shade) 22%, var(--journey-scene-deep));
+  color: white;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  gap: 4px;
+  padding: 44px;
+}
+.auth-layout .auth-visual figcaption span {
+  color: inherit;
+  font-size: 17px;
+  font-weight: 510;
+}
+.auth-layout .auth-visual figcaption strong {
+  font-size: clamp(50px, 5vw, 74px);
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+}
+
+/* Home keeps its cove and booking controls. */
+.hero {
+  margin: 18px auto 0;
+  width: min(calc(100% - 44px), 1660px);
+  border-radius: 22px;
+  min-height: clamp(510px, 65vh, 670px);
+  padding-top: clamp(56px, 6vw, 90px);
+}
+.hero .hero-title {
+  font-size: clamp(58px, 6.8vw, 96px);
+  font-weight: 720;
+  letter-spacing: -0.04em;
+}
+.hero-ring {
+  display: none;
+}
+.hero-sub {
+  font-size: 18px;
+}
+.hero .float-card {
+  border-radius: 15px;
+  background: var(--journey-float);
+  box-shadow: var(--atlas-shadow);
+}
+.hero-search {
+  margin-top: -124px;
+}
+.hero-search .mode-tabs {
+  justify-content: flex-start;
+}
+.hero-search .mode-tab {
+  background: var(--atlas-wash);
+}
+.hero-search .mode-tab[aria-pressed="true"] {
+  background: var(--atlas-sun);
+}
+@media (max-width: 1120px) {
+  .route-catalog {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rental-fields > [data-slot="field"],
+  .driver-trigger {
+    padding-inline: 12px;
+  }
+  .rental-fields {
+    grid-template-columns: 1.2fr 1fr 1fr 0.85fr auto;
+  }
+  .rental-date > span,
+  .rental-fields [data-slot="native-select"],
+  .driver-trigger strong {
+    font-size: 14px;
+  }
+  .rental-fields .find-car {
+    padding-inline: 16px !important;
+  }
+  .rental-card {
+    grid-template-columns: 1fr 175px;
+    gap: 18px;
+    padding: 18px;
+  }
+  .rental-overview,
+  .ticket-summary {
+    gap: 20px;
+    grid-template-columns: 160px 1fr auto;
+  }
+  .airport-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .airport-postcard {
+    aspect-ratio: 1.65;
+  }
+  .journey-body .results-layout {
+    grid-template-columns: 225px minmax(0, 1fr);
+    gap: 22px;
+  }
+  .journey-body .result-price .price,
+  .rate-total > strong,
+  .ticket-amount > b {
+    font-size: 20px;
+  }
+}
+@media (max-width: 940px) {
+  .journey-scene .wrap {
+    width: calc(100% - 64px);
+  }
+  .journey-scene p {
+    max-width: 38ch;
+  }
+  .rental-fields {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .rental-fields > [data-slot="field"],
+  .driver-trigger,
+  .rental-fields > [data-slot="field"]:first-child {
+    border-radius: 11px;
+    border: 1px solid var(--atlas-line);
+    padding: 12px 16px;
+    margin: 0;
+  }
+  .driver-trigger:before,
+  .rental-fields > [data-slot="field"]:not(:first-child):before {
+    display: none;
+  }
+  .rental-fields .find-car {
+    grid-column: 1/-1;
+    min-height: 50px !important;
+    height: 50px !important;
+  }
+  .journey-desk .search-bar .search-submit,
+  .hero-search .search-bar .search-submit {
+    grid-column: 1/-1;
+    margin: 8px 0 0;
+    min-height: 52px !important;
+    height: 52px !important;
+  }
+  .journey-desk .search-bar.air:not(.one-way) .search-submit .search-submit-label {
+    display: block;
+  }
+  .journey-body .results-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* There is no filter column on a phone. Show the loading status before
+     the results placeholders while the supplier is answering. */
+  .journey-body .results-pending > .filter-panel[aria-hidden="true"] {
+    display: none;
+  }
+  .filter-panel .route-window {
+    display: none;
+  }
+  .journey-body .filter-panel {
+    position: static;
+  }
+  .rental-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .rental-card > .reserve-action,
+  .compare-only {
+    justify-self: end;
+    min-width: 175px;
+  }
+  .auth-page .auth-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 5%;
+  }
+}
+@media (max-width: 760px) {
+  .wordmark {
+    font-size: 18px;
+    gap: 5px;
+  }
+  .wordmark .brand-mark {
+    width: 32px !important;
+    height: 32px !important;
+  }
+  .brand-mark svg {
+    width: 100%;
+    height: 100%;
+  }
+  .journey-scene,
+  .hero {
+    margin-top: 10px;
+    width: calc(100% - 20px);
+    border-radius: 16px;
+  }
+  .journey-scene {
+    min-height: 305px;
+  }
+  .journey-scene .wrap {
+    position: relative;
+    width: calc(100% - 40px);
+    min-height: 0;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 23px 0 76px;
+  }
+  .journey-scene h1,
+  .is-compact .journey-scene h1 {
+    font-size: clamp(33px, 8.3vw, 46px);
+    max-width: 100%;
+    line-height: 1.06;
+  }
+  .journey-scene p,
+  .is-compact .journey-scene p {
+    font-size: 15px;
+    max-width: 32ch;
+  }
+  /* The fade begins below the last line, independent of the photo crop. */
+  .journey-scene:after { content: none; }
+  .journey-scene .wrap::before {
+    content: "";
+    position: absolute;
+    inset: 0 -20px -16px;
+    z-index: -1;
+    background: linear-gradient(var(--journey-scene-deep), var(--journey-hero-overlay) calc(100% - 92px), transparent);
+  }
+  .journey-scene img,
+  .is-compact.journey-cars .journey-scene img {
+    object-position: 70% 37%;
+  }
+  .journey-cars .journey-scene img,
+  .journey-flights .journey-scene img {
+    object-position: 77% 46%;
+  }
+  .journey-cars .journey-scene img,
+  .journey-flights:not(.is-compact) .journey-scene img {
+    inset: 35px 0 auto;
+    height: 100%;
+  }
+  .is-compact .journey-scene {
+    min-height: 257px;
+  }
+  .journey-desk {
+    margin-top: -48px;
+  }
+  .rental-search,
+  .journey-desk .search-shell,
+  .hero-search .search-shell {
+    padding: 16px;
+    border-radius: 16px;
+  }
+  .rental-fields {
+    gap: 8px;
+  }
+  .rental-fields > [data-slot="field"],
+  .driver-trigger,
+  .rental-fields > [data-slot="field"]:first-child {
+    padding: 9px 11px;
+    min-height: 68px;
+    gap: 4px;
+  }
+  .rental-fields > [data-slot="field"]:first-child {
+    grid-column: 1/-1;
+  }
+  .rental-fields .driver-trigger {
+    grid-column: 1/-1;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    min-height: 49px;
+  }
+  .driver-trigger strong {
+    gap: 15px;
+  }
+  .rental-date > span {
+    font-size: 13px;
+  }
+  .rental-fields [data-slot="field-label"],
+  .driver-trigger > span {
+    font-size: 12px;
+  }
+  .desk-summary {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding: 0 0 12px;
+    font-size: 13px;
+  }
+  .desk-summary span + span {
+    border: 0;
+    padding: 0;
+  }
+  .sandbox-note {
+    margin: 10px 0 0;
+    line-height: 1.45;
+    font-size: 12px;
+    gap: 2px 6px;
+  }
+  .journey-desk .search-bar .search-segment,
+  .hero-search .search-bar .search-segment {
+    padding: 10px;
+    min-height: 73px;
+  }
+  .search-bar .search-segment [data-slot="field-label"] {
+    font-size: 12px;
+  }
+  .journey-desk .search-bar [data-slot="input"],
+  .hero-search .search-bar [data-slot="input"],
+  .search-bar .date-display,
+  .search-bar [data-slot="native-select"] {
+    font-size: 14px;
+  }
+  .journey-body {
+    margin-top: 40px;
+  }
+  .journey-heading {
+    margin-bottom: 18px;
+    gap: 12px;
+  }
+  .journey-heading h2 {
+    font-size: 26px;
+  }
+  .journey-heading p {
+    font-size: 14px;
+  }
+  .airport-gallery {
+    gap: 12px;
+  }
+  .airport-postcard {
+    aspect-ratio: 0.82;
+  }
+  .airport-postcard > div {
+    padding: 13px;
+  }
+  .airport-postcard b {
+    font-size: 19px;
+  }
+  .airport-postcard small {
+    font-size: 12px;
+    line-height: 1.35;
+    margin-top: 5px;
+  }
+  .airport-postcard svg {
+    display: none;
+  }
+  .rental-card {
+    padding: 14px;
+    gap: 12px;
+  }
+  .rental-overview,
+  .ticket-summary {
+    grid-template-columns: minmax(84px, 33%) 1fr;
+    gap: 16px;
+  }
+  .rental-overview .vehicle-art {
+    grid-column: 1/-1;
+    width: min(68%, 240px);
+    justify-self: center;
+  }
+  .vehicle-info {
+    grid-column: 1/-1;
+  }
+  .vehicle-info h3 {
+    font-size: 22px;
+  }
+  .vehicle-spec {
+    margin-top: 8px;
+  }
+  .rate-total,
+  .ticket-amount {
+    grid-column: 1/-1;
+    justify-self: stretch;
+    justify-items: start;
+    gap: 4px;
+  }
+  .rate-total {
+    border-top: 1px solid var(--atlas-line);
+    padding-top: 12px;
+  }
+  .rate-total > span {
+    font-size: 13px;
+  }
+  .rental-card > .reserve-action,
+  .compare-only {
+    width: 100%;
+    min-width: 0;
+  }
+  .rate-tools {
+    width: 100%;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .rate-tools > button,
+  .rate-tools [data-slot="native-select-wrapper"] {
+    flex: 1;
+  }
+  .rate-tools button:not([data-slot]),
+  .rate-tools select {
+    font-size: 13px;
+    padding-left: 10px;
+  }
+  .rate-tools > button {
+    justify-content: center;
+  }
+  .rental-detail,
+  .driver-form {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 18px;
+  }
+  .rental-card .rental-detail,
+  .rental-card .driver-form {
+    padding: 16px 0;
+  }
+  .rental-detail .rental-terms {
+    grid-column: 1;
+  }
+  .ticket-summary {
+    padding: 18px;
+  }
+  .ticket-summary .vehicle-art {
+    width: min(100%, 200px);
+    grid-column: 1/-1;
+  }
+  .ticket-info {
+    grid-column: 1/-1;
+  }
+  .ticket-info h3 {
+    font-size: 20px;
+  }
+  .rental-ticket summary {
+    padding: 14px 18px;
+  }
+  .trip-meta {
+    gap: 7px;
+  }
+  .ticket-dates {
+    font-size: 13px;
+  }
+  .auth-page {
+    padding-top: 16px;
+  }
+  .auth-page .auth-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .auth-layout .auth-visual {
+    min-height: 150px;
+  }
+  .auth-layout .auth-visual figcaption {
+    padding: 19px;
+  }
+  .auth-layout .auth-visual figcaption strong {
+    font-size: 30px;
+  }
+  .auth-layout .auth-visual figcaption span {
+    font-size: 13px;
+  }
+  .auth-card {
+    padding: 20px 0 0;
+  }
+  .route-catalog {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .route-option {
+    grid-template-columns: 58px 1fr auto auto;
+    gap: 9px;
+    padding: 8px 12px 8px 8px;
+  }
+  .route-option img {
+    width: 58px;
+    height: 64px;
+  }
+  .route-option strong {
+    font-size: 16px;
+  }
+  .route-option b,
+  .route-option small {
+    font-size: 12px;
+  }
+  .flight-segments li {
+    grid-template-columns: 1fr minmax(66px, 1fr) 1fr;
+    gap: 8px;
+  }
+  .fare-days {
+    gap: 2px;
+  }
+  .fare-days > * {
+    font-size: 13px;
+    padding-inline: 1px;
+  }
+  .fare-days small {
+    font-size: 12px;
+  }
+  .hero {
+    padding-top: 45px;
+    min-height: 440px;
+  }
+  .hero .hero-title {
+    font-size: clamp(40px, 11vw, 60px);
+  }
+  .hero-search {
+    margin-top: -68px;
+  }
+  .hero .hero-sub {
+    font-size: 16px;
+  }
+}
+@media (max-width: 390px) {
+  .rental-date > span {
+    font-size: 12px;
+  }
+  .rental-fields > [data-slot="field"] {
+    padding-inline: 7px;
+  }
+  .ticket-dates svg {
+    display: none;
+  }
+  .rate-tools > [data-slot="native-select-wrapper"] {
+    min-width: 144px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-scene img,
+  .airport-postcard img,
+  .vehicle-art,
+  .route-option,
+  .wordmark .brand-mark,
+  .journey-body .result-row,
+  .find-car {
+    transition: none !important;
+    transform: none !important;
+    scale: 1 !important;
+  }
+}
+/* Airport pickers, route direction, and the shared landing-page search */
+.airport-options {
+  position:absolute;top:calc(100% + 10px);left:0;z-index:8;
+  width:max(100%,365px);max-width:calc(100vw - 62px);
+  background:var(--voyage-paper);color:var(--voyage-ink);box-shadow:var(--voyage-shadow);
+  border:1px solid var(--voyage-line);border-radius:16px;padding:7px;
+}
+.airport-heading,.airport-heading button,.airport-options li {
+  display:flex;align-items:center;gap:10px;
+}
+.airport-heading {
+  justify-content:space-between;min-height:39px;
+  font-size:.81rem;font-weight:570;color:var(--voyage-copy);
+  padding:4px 12px 10px;border-bottom:1px dashed var(--voyage-line);margin-bottom:5px;
+}
+.airport-heading button {cursor:pointer;font:inherit;color:var(--voyage-bronze)}
+.airport-heading button svg {rotate:180deg}
+.airport-options ul {
+  padding:0;margin:0;list-style:none;max-height:min(318px,38dvh);
+  overscroll-behavior:contain;overflow:auto;
+}
+.airport-options li {
+  cursor:pointer;padding:10px 12px;font-size:14px;font-weight:570;
+  line-height:1.36;min-height:46px;border-radius:10px;
+}
+.airport-options li>span {flex:1;overflow-wrap:anywhere}
+.airport-options li small,.airport-options p {
+  display:block;font-size:.8rem;line-height:1.45;font-weight:430;color:var(--voyage-copy)
+}
+.airport-options p {padding:10px;margin:0}
+.airport-options li b {font-size:14px;letter-spacing:.03em}
+.airport-options li svg {flex:none;color:var(--voyage-bronze)}
+.airport-options li:hover {background:var(--voyage-linen)}
+.airport-options li[aria-selected="true"] {background:var(--voyage-ink);color:white}
+.airport-options li[aria-selected="true"] small {color:var(--voyage-line)}
+.airport-options li[aria-selected="true"] :is(b,svg) {color:var(--voyage-gold)}
+.search-bar .search-segment:has(.airport-options) {
+  z-index: 8;
+}
+.search-bar.air .search-segment:first-child {
+  padding-right: 28px;
+  z-index: 2;
+}
+.search-bar.air .search-segment:nth-child(2) {
+  padding-left: 30px;
+}
+.swap-airports {
+  position: absolute;
+  right: -17px;
+  top: 50%;
+  translate: 0 -50%;
+  background: white;
+  border: 1px solid var(--journey-swap-line);
+  box-shadow: 0 2px 5px var(--journey-swap-shadow);
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: rotate 0.32s var(--ease-out);
+}
+.swap-airports:before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+.swap-airports:hover {
+  background: var(--atlas-sun);
+  rotate: 180deg;
+}
+.search-bar .search-segment:has(.airport-options) .swap-airports {
+  visibility: hidden;
+}
+.hero {
+  background: var(--journey-hero);
+  min-height: clamp(520px, 45vw, 700px);
+  padding: 0;
+  display: grid;
+  align-items: center;
+}
+.hero .hero-image {
+  object-position: 50% 54%;
+}
+.hero .hero-media:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--journey-hero-shade), transparent 75%);
+}
+.hero .hero-copy {
+  width: min(calc(100% - 100px), 1150px);
+  margin-inline: auto;
+  color: white;
+  text-align: left;
+  justify-items: start;
+  gap: 17px;
+  padding-bottom: 105px;
+}
+.hero .hero-title {
+  font-size: clamp(56px, 6.2vw, 92px);
+  justify-content: start;
+  color: white;
+  max-width: 9ch;
+  line-height: 1.02;
+}
+.hero .hero-sub {
+  font-size: clamp(16px, 1.35vw, 21px);
+  color: var(--journey-hero-text);
+  max-width: 37ch;
+  text-wrap: pretty;
+  text-align: left;
+}
+.home-destination-link {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--atlas-sun);
+  font-weight: 640;
+  font-size: 15px;
+  min-height: 40px;
+}
+.hero-search .trip-type {
+  justify-content: flex-start;
+  width: auto;
+}
+.hero-search:has(.home-modes) .search-shell {
+  padding-top: 20px;
+}
+.hero-search:has(.home-modes) .search-bar.air {
+  border-top: 1px solid var(--atlas-line);
+  padding-top: 12px;
+}
+.hero-search:has(.home-modes) .trip-type {
+  margin-left: 245px;
+}
+.home-modes {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: absolute;
+  left: 34px;
+  top: 21px;
+  z-index: 2;
+}
+.home-modes a {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  min-height: 36px;
+  font-size: 15px;
+  font-weight: 570;
+}
+.home-modes a:first-child {
+  font-weight: 720;
+  box-shadow: 0 3px var(--atlas-ink);
+}
+.journey-desk .search-submit,
+.hero-search .search-submit {
+  border-radius: 14px !important;
+}
+.journey-body .results-layout {
+  padding-top: 0;
+}
+.auth-card .title-block {
+  margin-bottom: 4px;
+}
+.auth-card .title-block .lead {
+  margin-bottom: 18px;
+}
+@media (max-width: 1080px) {
+  .search-bar.air.one-way,
+  .search-bar.air,
+  .journey-desk .search-bar,
+  .hero-search .search-bar {
+    gap: 8px;
+  }
+  .search-bar.air.one-way .search-segment:nth-child(5) {
+    grid-column: 1/-1;
+  }
+  .search-bar.air .search-segment:nth-child(2) .airport-options {
+    left: auto;
+    right: 0;
+  }
+  .search-bar.air .swap-airports {
+    right: -22px;
+  }
+}
+@media (min-width: 941px) and (max-width: 1080px) {
+  .journey-desk .search-bar,
+  .hero-search .search-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .journey-desk .search-submit,
+  .hero-search .search-submit {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 760px) {
+  .journey-scene img,
+  .journey-flights:not(.is-compact) .journey-scene img,
+  .journey-cars .journey-scene img {
+    inset: 0;
+    object-position: 73% 47%;
+  }
+  .journey-flights:not(.is-compact) .journey-scene img,
+  .journey-cars .journey-scene img {
+    object-position: 75% 35%;
+    height: 100%;
+    top: 0;
+  }
+  .journey-scene p,
+  .is-compact .journey-scene p {
+    max-width: 29ch;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .home-modes {
+    top: 16px;
+    left: 22px;
+    gap: 14px;
+  }
+  .home-modes a {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .home-modes svg {
+    width: 15px;
+  }
+  .hero-search:has(.home-modes) .trip-type {
+    margin-left: auto;
+    display: flex;
+    justify-content: flex-end;
+    width: fit-content;
+  }
+  .hero-search:has(.home-modes) .search-shell {
+    padding-top: 16px;
+  }
+  .hero-search:has(.home-modes) .trip-type select {
+    font-size: 13px;
+    padding-left: 10px;
+  }
+  .hero .hero-copy {
+    width: calc(100% - 44px);
+    padding: 36px 0 100px;
+    gap: 12px;
+  }
+  .hero {
+    min-height: 360px;
+  }
+  .hero .hero-image {
+    object-position: 65% 55%;
+  }
+  .hero .hero-title {
+    font-size: clamp(44px, 11vw, 58px);
+  }
+  .hero .hero-sub {
+    font-size: 15px;
+    max-width: 22ch;
+  }
+  .hero .hero-media:after {
+    background: linear-gradient(90deg, var(--journey-hero-overlay), transparent);
+  }
+  .hero-search {
+    margin-top: -62px;
+  }
+  .search-bar.air .airport-options {
+    width: calc(100vw - 70px);
+  }
+  .journey-desk .search-bar.air .search-segment:nth-child(2),
+  .hero-search .search-bar.air .search-segment:nth-child(2) {
+    padding-left: 21px;
+  }
+  .search-bar.air .search-segment:first-child {
+    padding-right: 17px;
+  }
+  .search-segment [data-slot="native-select"] {
+    padding-right: 20px;
+  }
+}
+@media (max-width: 390px) {
+  .home-modes {
+    left: 18px;
+    gap: 10px;
+  }
+  .home-modes svg {
+    display: none;
+  }
+  .hero-search .trip-type [data-slot="native-select-wrapper"] {
+    max-width: 112px;
+  }
+  .hero-search:has(.home-modes) .trip-type select {
+    padding-left: 8px;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swap-airports {
+    transition: none;
+    rotate: 0deg;
+  }
+}
+.home-motion .hero::before {
+  display: none;
+}
+.auth-layout .auth-visual .auth-switch-photo,
+.auth-layout .auth-visual .auth-switch-caption {
+  opacity: 0;
+  visibility: hidden;
+}
+.auth-layout .auth-visual img,
+.auth-layout .auth-visual figcaption {
+  transition:
+    opacity 0.52s var(--ease-out),
+    visibility 0.52s;
+}
+.auth-layout:has([data-auth-mode="create"]) .auth-visual :is(.auth-switch-photo, .auth-switch-caption) {
+  opacity: 1;
+  visibility: visible;
+}
+.auth-layout:has([data-auth-mode="create"])
+  .auth-visual
+  :is(img, figcaption):not(.auth-switch-photo, .auth-switch-caption) {
+  opacity: 0;
+  visibility: hidden;
+}
+.ticket-journey {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--journey-ticket);
+}
+.ticket-journey:before,
+.ticket-journey:after {
+  content: "";
+  width: clamp(20px, 3vw, 48px);
+  border-top: 1px dashed var(--journey-ticket-edge);
+}
+.fare-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 18px;
+}
+.fare-choices :is(a, .fare-choice-loading) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--journey-fare-bg);
+  border: 1px solid var(--atlas-line);
+  min-height: 76px;
+  padding: 12px 18px;
+  border-radius: 13px;
+  transition: border-color 0.2s;
+}
+.fare-choices a:hover {
+  border-color: var(--journey-fare-hover);
+}
+.fare-choices [aria-current] {
+  background: var(--atlas-ink);
+  border-color: var(--atlas-ink);
+  color: white;
+}
+.fare-choices span {
+  display: grid;
+  gap: 3px;
+}
+.fare-choices b {
+  font-size: 15px;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  font-weight: 650;
+}
+.fare-choices small {
+  font-size: 14px;
+  color: var(--atlas-muted);
+  font-variant-numeric: tabular-nums;
+}
+.fare-choices [aria-current] small {
+  color: var(--journey-fare-sub);
+}
+.fare-choices [aria-current] svg {
+  color: var(--atlas-sun);
+}
+body .search-bar .search-segment .swap-airports:focus-visible {
+  outline: 3px solid var(--journey-focus);
+  outline-offset: 1px;
+}
+@media (max-width: 1080px) {
+  .fare-choices :is(a, .fare-choice-loading) {
+    padding: 10px;
+    gap: 7px;
+  }
+}
+@media (max-width: 670px) {
+  .fare-choices {
+    gap: 4px;
+  }
+  .fare-choices :is(a, .fare-choice-loading) {
+    padding: 10px 3px;
+    justify-content: center;
+    text-align: center;
+    min-height: 65px;
+  }
+  .fare-choices b,
+  .fare-choices small {
+    font-size: clamp(11px, 3vw, 13px);
+  }
+  .fare-choices svg {
+    display: none;
+  }
+  .ticket-journey:before,
+  .ticket-journey:after {
+    width: 6px;
+  }
+}
+@media (max-width: 380px) {
+  .fare-choices {
+    grid-template-columns: 1.25fr 1fr 0.93fr;
+  }
+  .fare-choices b,
+  .fare-choices small {
+    font-size: 11px;
+  }
+  .ticket-journey {
+    gap: 0;
+  }
+  .ticket-journey:before,
+  .ticket-journey:after {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-layout .auth-visual img,
+  .auth-layout .auth-visual figcaption {
+    transition: none;
+  }
+}
+.refund-filter {
+  accent-color: var(--atlas-ink);
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+.airport-postcard {cursor:pointer;text-align:left;width:100%}
+.airport-postcard:focus-visible{outline-offset:4px}
+@media(min-width:1081px){
+  .journey-desk .search-bar.air:not(.one-way) .search-submit{padding-inline:0!important}
+}
+
+/* Fare board. A single link keeps the full boarding pass keyboard reachable. */
+.flights-band { grid-template-columns:minmax(0,.73fr) minmax(0,1.52fr); gap:24px }
+.flights-band .flights-intro {border-radius:24px}
+.flights-band .flights-intro::after { content: none; }
+.flights-band .flights-intro-copy { position: relative; width: 100%; }
+.gallery-place:not(.no-photo) figcaption { position: relative; width: 100%; }
+.flights-band .flights-intro-copy::before,
+.gallery-place:not(.no-photo) figcaption::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -90px -40px -40px;
+  pointer-events: none;
+  background: linear-gradient(transparent, var(--journey-hero-overlay) 90px, var(--journey-scene-shade));
+}
+.flights-band .flights-intro-copy p {color:var(--color-surface);font-size:1rem;line-height:1.55}
+.flights-band .ticket-grid {gap:18px}
+.ticket.fare-pass {--gutter-pass:22px;overflow:hidden;isolation:isolate;background:var(--color-surface);border-radius:20px;padding:0;gap:0;grid-template-rows:auto 1fr auto;box-shadow:0 2px 5px var(--journey-swap-shadow);font-variant-numeric:tabular-nums}
+.ticket.fare-pass:before,.ticket.fare-pass:after{z-index:1;top:auto;bottom:54px;background:var(--atlas-paper)}
+.fare-pass .pass-head,.pass-carrier,.pass-footer,.pass-action {display:flex;align-items:center}
+.pass-head {justify-content:space-between;gap:12px;padding:18px var(--gutter-pass) 0}
+.pass-carrier {gap:9px;min-width:0;overflow-wrap:anywhere;font-size:14px;letter-spacing:-.012em;font-weight:640}
+.pass-carrier .carrier-logo {width:32px;height:32px;border:0;box-shadow:none}
+.pass-carrier .carrier-logo img {width:85%;height:85%}
+.pass-carrier .carrier-logo img[data-wide] {width:100%;height:100%}
+.pass-badge {font-size:12px;font-weight:610;letter-spacing:.01em;line-height:1.35;padding:5px 11px;background:var(--desk-ink);color:var(--color-surface);border-radius:7px}
+.pass-route {padding:24px var(--gutter-pass);display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;text-align:left}
+.pass-route>span:last-child{text-align:right}
+.pass-route b {display:block;font-size:clamp(30px,2.45vw,40px);font-weight:670;letter-spacing:-.055em;line-height:1.06}
+.pass-route small{display:block;font-size:13px;margin-top:4px;font-weight:480;color:var(--atlas-muted);line-height:1.3}
+.pass-arc{text-align:center;position:relative}
+.pass-arc svg:first-child{width:100%;color:var(--journey-flight-line)}
+.pass-arc svg+svg{position:absolute;left:50%;top:9px;translate:-50% -50%;rotate:45deg;background:var(--color-surface);box-shadow:0 0 0 4px var(--color-surface);transition:translate .45s var(--ease-out)}
+.pass-arc small{font-size:12px;white-space:nowrap}
+.pass-footer{position:relative;height:63px;padding:0 var(--gutter-pass);gap:9px;color:var(--atlas-muted);font-size:13px;white-space:nowrap}
+.pass-footer:before{position:absolute;inset:0 10px auto;content:"";border-top:1px dashed var(--journey-price-line)}
+.pass-footer strong{margin-inline-start:auto;color:var(--desk-ink);font-weight:710;font-size:17px;letter-spacing:-.035em}
+.pass-action{background:var(--atlas-sun);width:30px;height:30px;flex:none;border-radius:50%;justify-content:center;color:var(--desk-ink);transition:background .2s,color .2s}
+.fare-pass:is(:hover,:focus-visible) .pass-action{background:var(--desk-ink);color:var(--color-surface)}
+@media(prefers-reduced-motion:no-preference){.fare-pass:is(:hover,:focus-visible) .pass-arc svg+svg{translate:-4% -45%}}
+@media(max-width:1200px){.ticket.fare-pass{--gutter-pass:16px}.pass-footer strong{font-size:15px}}
+@media(max-width:1080px){.flights-band{grid-template-columns:100%}.flights-band .flights-intro{min-height:310px}}
+@media(max-width:780px){.flights-band .ticket-grid{grid-template-columns:minmax(0,1fr)}.flights-band .flights-intro{min-height:260px}.pass-route{padding-block:18px}}
+@media(max-width:365px){.pass-footer{gap:5px;font-size:12px}.pass-action{width:24px;height:24px}}
+/* Give translated headings and controls enough room without reducing tap targets. */
+html:not(:lang(en)) .hero .hero-title {max-width:min(14ch,100%);font-size:clamp(42px,5.4vw,84px);line-height:1.12}
+html:lang(zh) .hero .hero-title {max-width:100%;letter-spacing:-.025em;font-size:clamp(31px,5.2vw,78px)}
+html:not(:lang(en)) .hero .word-mask {max-width:100%;overflow:visible}
+html:not(:lang(en)) .hero .word-mask>span{overflow-wrap:anywhere}
+
+html:not(:lang(en)) .hero .hero-sub {max-width:38ch}
+html:lang(zh) .hero .hero-sub {max-width:23em}
+html:not(:lang(en)) .ticket.fare-pass .pass-badge {text-align:center}
+
+@media(max-width:640px){
+
+ html:not(:lang(en)) .hero .hero-title{font-size:clamp(37px,9.8vw,54px);max-width:11ch}
+ html:lang(zh) .hero .hero-title{max-width:100%;font-size:clamp(27px,7.65vw,47px)}
+ html:not(:lang(en)) .hero .hero-sub{max-width:26ch}
+ html:not(:lang(en)) .ac-search kbd{display:none}
+ html:not(:lang(en)) .ac-search input{padding-right:2px}
+
+ html:lang(fr) .hero .hero-title{max-width:100%;font-size:clamp(33px,9.6vw,54px)}
+ html:lang(fr) .hero .word-mask>span{white-space:nowrap}
+}
+
+/* Match the fare filters when the fine-pointer search menus are open. */
+.search-shell:has(.search-bar.air) [data-slot=select-menu] {
+  border-color:var(--voyage-line);
+  box-shadow:var(--voyage-shadow);
+}
+.search-shell:has(.search-bar.air) [data-slot=select-option] {
+  min-height:46px;
+  font-weight:530;
+}
+.search-shell:has(.search-bar.air) [data-slot=select-option][data-active] {
+  background:var(--voyage-linen);
+}
+.search-shell:has(.search-bar.air) [data-slot=select-option][aria-selected=true] {
+  background:var(--voyage-ink);
+  color:var(--voyage-paper);
+}
+.search-shell:has(.search-bar.air) [data-slot=select-option][aria-selected=true] svg {
+  color:var(--voyage-gold);
+}
+
+.airport-options .airport-flag {
+  flex: none;
+  width: 24px;
+  height: 18px;
+  border-radius: 3px;
+  outline: 1px solid rgb(20 18 12 / .12);
+  outline-offset: -1px;
+}

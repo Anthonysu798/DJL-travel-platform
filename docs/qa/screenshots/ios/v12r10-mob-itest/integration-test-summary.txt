@@ -1,0 +1,14 @@
+V12 R11 device integration tests (ios), final build mock-ebdf40e564b9031c (mobile b368570c12d6c448, api f8c0a4836518e4ae, contracts 2349afcfbb4ca9aa)
+started 2026-12-11T18:32:56Z  finished 2026-12-11T18:35:39Z  exit 0
+total: 5 passed, 0 failed, 0 skipped
+
+booking_journey_test.dart: 2 passed, 0 failed, 0 skipped
+  - sign in, book a hotel and a flight, see both in My Trips
+  - sign in, book a car, cancel it and see it in My Trips
+picker_close_test.dart: 2 passed, 0 failed, 0 skipped
+  - the airport pickers close once and the app keeps answering, with the text size changed mid-session
+  - the counter picker closes once and the app keeps answering, with the text size changed mid-session
+install_check_test.dart: 1 passed, 0 failed, 0 skipped
+  - the install marker has a place on this device, and the check clears on a fresh install and keeps on a relaunch
+
+not run on iOS: predictive_back_test.dart (Android-only behaviour)

@@ -1,0 +1,29 @@
+{
+  "buildIdentifier": "mock-8f2e034885d168eb (python3 infra/local/build-id.py at 2026-12-08T00:21Z) + DJL Travel 0.1.0 (build 0.1.0) debug, contract v1.2.2",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439) with deterministic mock travel/payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning; runs 2026-12-08T00:20Z onward (Mon Dec 7 2026 19:20 Toronto, EST onward). Device time zone America/New_York (iOS, same offset as Toronto) / America/Toronto (Android).",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro (emulator-5554), 1280x2856, tz America/Toronto",
+    "api": "http://10.0.2.2:4300 (--dart-define=DJL_API_URL=http://10.0.2.2:4300, host loopback to the live stack)",
+    "appBinary": "app-debug.apk sha256 9b851ecc6cfb6c9c6970437399149ff0b7f06f851e56429dc700dd6eeb868b45 (package com.djltravel.djl_travel)",
+    "build": "flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4300 (2026-12-08T00:21Z); adb install -r -t"
+  },
+  "surface": "Native Flutter Android app (app-debug.apk) driven with adb shell input tap/text/swipe/keyevent, uiautomator dump and adb exec-out screencap",
+  "roleAlias": "traveler-android (fresh synthetic account native-android-<hex>@example.invalid created by in-app Create account; credentials only in wave2g/credentials.local.json, mode 600)",
+  "journey": "PM decision 21 on Android: hotels 'Refundable only' uses the server filter; the list shrinks and the chip stays selected",
+  "steps": [
+    "Explore > Hotels, destination 'Toronto' (adb input text), default dates Wed Jan 6 - Fri Jan 8 2027, 1 guest; Search hotels (01: '2 stays')",
+    "Tap 'Refundable only' (02); uiautomator dump (03)",
+    "API access log lines for /v1/hotels around the tap (04, correlation ids removed)"
+  ],
+  "expected": "2 -> 1 stays via a new server request; chip selected and still on screen.",
+  "observed": "Before '2 stays' (The Harbourfront, Yorkville Court) (01). After tap '1 stay', only The Harbourfront; chip node content-desc 'Refundable only' selected=true (02, 03). API log: GET /v1/hotels at 01:32:42.613Z (search) and a new GET /v1/hotels at 01:32:58.934Z (the chip tap) (04). Observation: the page scroll offset dropped to the top after the tap (chip moved from y=1033 to y=1704 px) because the one-result page is shorter than the 1280x2856 viewport, so the offset clamps; the chip stays visible and selected. uiautomator reports focused=false on the chip; TalkBack accessibility focus and the polite result-count announcement were not verifiable with adb/uiautomator (no TalkBack session run).",
+  "result": "pass",
+  "sanitization": "No personal data; uiautomator dump of the Explore page only.",
+  "evidence": [
+    "01-results-2-stays-unfiltered.png",
+    "02-refundable-only-1-stay-chip-selected.png",
+    "03-uiautomator-after-chip-tap.xml",
+    "04-api-log-hotel-requests.txt"
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "buildIdentifier": {
+    "repoBuildId": "mock-4340659d46079523 (python3 infra/local/build-id.py --json at 2026-12-11T09:11Z: build mock-4340659d46079523, api f8c0a4836518e4ae, web 93a45bc79d00af40, staff 916ac7490e39dc7a, mobile 1b504a5f94fac950, contracts 2349afcfbb4ca9aa)",
+    "snapshotDigest": "1d145126f83764f1905866dae635273cd1c3079650c76af0aba15e8c225fa099 (sha256 of apps/mobile lib and test in the frozen snapshot b3c/src; re-computed equal in the private copy b3c/android-build at 09:11Z)",
+    "mobileFingerprint": "1b504a5f94fac950",
+    "binarySha256": "e0e96c5afc5efadf511a4399cc4e8a266f2f799ded0c9a891dbab6f8bee94e64 (app-debug.apk in b3c/android-build; the installed base.apk on the emulator hashed equal with sha256sum at 09:11Z)"
+  },
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439; not started, restarted, migrated or reset by this lane) with the deterministic mock travel and payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning (run window 2026-12-11T09:11Z onward; host and emulator time zone America/Toronto, so the app shows Dec 11 early morning). Traveler A is shared with the other lanes, so My Trips and the API also hold earlier rounds' trips. python3 infra/local/scenario.py arm-response-loss traveler_A ('Armed one synthetic Old Port Lodge response loss for ten minutes.') before Pay; python3 infra/local/scenario.py repeat-callback <trip id> once after the retry.",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro (emulator-5554), 1280x2856 at 480 dpi, gesture navigation, time zone America/Toronto, light mode",
+    "os": "Android 16 (API 36)",
+    "api": "http://10.0.2.2:4398 (DJL_API_URL baked into the APK) -> python3 infra/local/qa-delay-proxy.py --port 4398 --upstream http://127.0.0.1:4300 --rules b3c/android-rules.json --log b3c/aj/proxy.log (restarted by this lane at 09:12:30Z; pass-through {\"rules\": []} except where a step says otherwise) -> shared API 127.0.0.1:4300",
+    "appBinary": "com.djltravel.djl_travel 0.1.0 debug, build/app/outputs/flutter-apk/app-debug.apk, sha256 e0e96c5afc5efadf511a4399cc4e8a266f2f799ded0c9a891dbab6f8bee94e64 (built and installed from the private snapshot copy by an earlier B3c Android lane at 05:19Z (log b3c/aw/build.log, hash b3c/aw/apk.sha256); not rebuilt or reinstalled by this lane after its hash matched)",
+    "build": "rsync of the frozen snapshot b3c/src to the private copy b3c/android-build; in apps/mobile: flutter pub get; flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4398 (exit 0, log b3c/aw/build.log)"
+  },
+  "surface": "Native Flutter Android app on the emulator, driven through the UI with adb input (tap, swipe, keyevent) and read with uiautomator dumps (every UUID redacted on disk); evidence PNGs from adb exec-out screencap -p, masked before keeping; frame strips from adb shell screenrecord, masked, with the recording deleted",
+  "roleAlias": "traveler_A through the debug 'Sign in as Traveler A' button (no password, no account creation); shared seeded synthetic traveler",
+  "criterion": "CU04 on Android, final build (accept_then_timeout fixture): the answer to checkout is lost after the supplier accepts; the app shows pending while the outcome is unknown, survives process death, retries the same purchase and shows it confirmed; one repeated callback changes nothing; exactly one order and one capture (read-back); cancelled afterwards (refundable). Also decision 132 (5): with the purchase for offer A pending, opening offer B quotes normally and My Trips' pending panel keeps A",
+  "journey": "Explore > Hotels > Belize City Jan 23-25 > Old Port Lodge > checkout > arm-response-loss > Pay (answer lost) > Recents swipe-away > relaunch > My Trips pending panel > offer B (Grand Resort) quotes normally > My Trips panel kept > Retry same purchase > confirmed > repeat-callback > Refresh > My Trips > clean-up cancel",
+  "steps": [
+    {
+      "step": "Explore > Hotels: destination typed 'Belize City', Sat Jan 23 - Mon Jan 25, 1 guest; Search -> 'Stays in Belize City', 8 stays; Old Port Lodge, Lagoon King, 'USD 25.00 fee until Fri, Jan 22, 2027 · 15:00 (Belize time)'",
+      "evidence": "01-results-belize-city-old-port-lodge-jan23-25.png",
+      "time": "2026-12-11T09:37:27Z"
+    },
+    {
+      "step": "Open Old Port Lodge > Review final quote (POST /v1/quotes 201 09:37:35Z) -> Checkout: Pay now USD 334.00, Pay at property USD 2.00, Final total USD 334.00, Quote expires 03:52 (Belize time)",
+      "evidence": "02-checkout-old-port-lodge-final-total.png",
+      "time": "2026-12-11T09:37:44Z"
+    },
+    {
+      "step": "Approved test payment; consent ticked; then scenario.py arm-response-loss traveler_A",
+      "evidence": "03-checkout-consent-ticked-pay-usd-334.png",
+      "time": "2026-12-11T09:37:58Z"
+    },
+    {
+      "step": "Pay -> the API accepted and dropped its answer (proxy: 'upstream unreachable (RemoteDisconnected); answered 502', 09:38:00.696Z) -> checkout keeps its summary with the Warning notice 'Payment confirmation is pending. Retry to check the same purchase.' / 'Our travel partner is not answering. Try again in a moment.', Accepted online total USD 334.00, and only 'Retry same purchase' in the dock",
+      "evidence": "04-after-lost-answer-pending-notice-retry-same-purchase.png",
+      "time": "2026-12-11T09:38:13Z"
+    },
+    {
+      "step": "Recents (KEYCODE_APP_SWITCH), the DJL Travel card swiped away; pidof empty (process gone); HOME",
+      "evidence": "05-app-swiped-away-from-recents-home-screen.png",
+      "time": "2026-12-11T09:38:23Z"
+    },
+    {
+      "step": "About 10 s later relaunched from the launcher intent (new process) -> Explore",
+      "evidence": "06-relaunched-fresh-process-explore.png",
+      "time": "2026-12-11T09:38:47Z"
+    },
+    {
+      "step": "My Trips: the stored purchase survived: panel 'Payment confirmation is pending. Retry to check the same purchase.' with 'Retry same purchase' above Upcoming; the server's list already shows 'Old Port Lodge, Booking confirmed, Jan 23 to Jan 25' (the decision 126 (1) contract gap, not a defect)",
+      "evidence": "07-relaunched-my-trips-pending-purchase-panel-retry-same-purchase.png",
+      "time": "2026-12-11T09:38:56Z"
+    },
+    {
+      "step": "Decision 132 (5): Explore > the Belize City recent (process death cleared the ticket, decision 132 (25)) > Search > Grand Resort & Residences > Review final quote -> POST /v1/quotes 201 (09:39:38Z) and a normal Checkout for offer B (Final total USD 316.00, Quote expires 03:54, Pay USD 316.00), not the recovery state. Not paid",
+      "evidence": "08-d132-5-offer-b-grand-resort-quotes-normally-while-a-pending.png",
+      "time": "2026-12-11T09:39:51Z"
+    },
+    {
+      "step": "Back, Back, My Trips: the pending panel still holds offer A ('Retry same purchase'), Old Port Lodge listed once",
+      "evidence": "09-d132-5-my-trips-pending-panel-keeps-offer-a.png",
+      "time": "2026-12-11T09:40:04Z"
+    },
+    {
+      "step": "Ledger before retry: 1 order, 1 capture. Retry same purchase -> POST /v1/bookings 202 with the stored key (same trip, no new trip) -> Trip receipt 'Booking confirmed', Payment · Paid",
+      "evidence": "10-retry-same-purchase-receipt-booking-confirmed-usd-334.png",
+      "time": "2026-12-11T09:40:18Z"
+    },
+    {
+      "step": "scenario.py repeat-callback <trip id> once ('Completed repeat-callback on the synthetic fixture.'); ledger after: 1 order, 1 capture, auditEvents 2; Refresh status (GET 09:40:57Z) -> still 'Booking confirmed', Payment · Paid",
+      "evidence": "11-receipt-after-repeat-callback-refresh-still-confirmed-paid-usd-334.png",
+      "time": "2026-12-11T09:41:06Z"
+    },
+    {
+      "step": "Back to My Trips: the pending panel is gone; Upcoming lists Old Port Lodge, Booking confirmed, Jan 23 to Jan 25 once",
+      "evidence": "12-my-trips-pending-panel-cleared-old-port-confirmed-once.png",
+      "time": "2026-12-11T09:41:15Z"
+    },
+    {
+      "step": "Clean-up: open the trip > Review cancellation -> Fee USD 25.00, Refund to original payment USD 309.00 (scrim area over the reference covered with a manual box)",
+      "evidence": "13-cleanup-cancellation-quote-fee-usd-25-refund-usd-309.png",
+      "time": "2026-12-11T09:41:39Z"
+    },
+    {
+      "step": "Confirm cancellation -> Refund settled, Refunded USD 309.00, times struck, 'This booking is cancelled. No further changes can be made.'",
+      "evidence": "14-cleanup-cancelled-refund-settled-usd-309.png",
+      "time": "2026-12-11T09:41:54Z"
+    },
+    {
+      "step": "API read-back and ledger: exactly one new traveler_A trip since the pre-pay snapshot; ledger before retry, after retry and callback, and after clean-up (cancelled, 1 order, 1 capture, 1 refund 30900); proxy log of the window (one lost purchase answer, one quote for offer B, one retried purchase)",
+      "evidence": "15-api-readback-ledger-proxy-log-sanitized.txt"
+    }
+  ],
+  "expected": "Pending while the outcome is unknown; the stored purchase survives process death; retrying the same purchase shows it confirmed; a repeated callback changes nothing; exactly one order and one capture; a different offer quotes normally while A is pending.",
+  "observed": "As expected. The lost answer reached the app as a proxy 502; checkout showed the pending notice with only 'Retry same purchase'. After the process was killed and relaunched, My Trips kept the panel. Offer B quoted normally (no recovery state) and the panel still held A afterwards (decision 132 (5) fixed on device; b3b's NEW finding no longer reproduces in this setting). The retry with the stored key returned 202 for the same trip and showed 'Booking confirmed'. The repeat-callback left 1 order and 1 capture. Cleaned up: cancelled, refund USD 309.00 settled. Ledger: 1 order, 1 capture, 1 refund.",
+  "result": "pass",
+  "sanitization": "Every booking reference is covered by a black box before the PNG is written (dump-node boxes plus an OCR pass for UUID-like tokens, plus manual boxes for references under a sheet scrim, and a fixed box over the reference position in every frame of a strip); the unmasked screenshot or recording is deleted at once, and each kept PNG was viewed. UI dumps are redacted on disk. API read-backs keep statuses and amounts only, ids replaced by [id]. Trip ids for the cross-client lane are only in b3c/android-trips.local.json (mode 600, never published). No session material, token, cookie or personal data in any file.",
+  "evidence": [
+    "01-results-belize-city-old-port-lodge-jan23-25.png",
+    "02-checkout-old-port-lodge-final-total.png",
+    "03-checkout-consent-ticked-pay-usd-334.png",
+    "04-after-lost-answer-pending-notice-retry-same-purchase.png",
+    "05-app-swiped-away-from-recents-home-screen.png",
+    "06-relaunched-fresh-process-explore.png",
+    "07-relaunched-my-trips-pending-purchase-panel-retry-same-purchase.png",
+    "08-d132-5-offer-b-grand-resort-quotes-normally-while-a-pending.png",
+    "09-d132-5-my-trips-pending-panel-keeps-offer-a.png",
+    "10-retry-same-purchase-receipt-booking-confirmed-usd-334.png",
+    "11-receipt-after-repeat-callback-refresh-still-confirmed-paid-usd-334.png",
+    "12-my-trips-pending-panel-cleared-old-port-confirmed-once.png",
+    "13-cleanup-cancellation-quote-fee-usd-25-refund-usd-309.png",
+    "14-cleanup-cancelled-refund-settled-usd-309.png",
+    "15-api-readback-ledger-proxy-log-sanitized.txt"
+  ]
+}

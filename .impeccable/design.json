@@ -1,0 +1,707 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T12:00:00+00:00",
+  "title": "Design System: DJL Travel (traveler website and staff console)",
+  "scope": "apps/web and apps/staff. Both import theme.css (generated from web-colors.json as the shared base layer), components.css and traveler-theme.css (black and lemon overrides), and take themeColor from packages/design-tokens/traveler-colors.json; staff adds surface.css for dense Operate screens. apps/mobile uses packages/design-tokens/tokens.json.",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "canonical": "#0E0E10",
+        "source": "packages/design-tokens/traveler-colors.json",
+        "tonalRamp": [
+          "#252528",
+          "#3D3D43",
+          "#54545E",
+          "#707080",
+          "#93939F",
+          "#B4B4BB",
+          "#D5D5D8",
+          "#F2F2F3"
+        ]
+      },
+      "ink-hover": {
+        "role": "primary",
+        "displayName": "Ink Hover",
+        "canonical": "#2B2B30",
+        "source": "packages/design-tokens/traveler-colors.json",
+        "tonalRamp": [
+          "#252527",
+          "#3D3D42",
+          "#55555D",
+          "#72727E",
+          "#94949E",
+          "#B5B5BA",
+          "#D5D5D8",
+          "#F2F2F3"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#FFFFFF",
+        "source": "packages/design-tokens/traveler-colors.json",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#787878",
+          "#999999",
+          "#B8B8B8",
+          "#D6D6D6",
+          "#F2F2F2"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#FFFFFF",
+        "source": "packages/design-tokens/traveler-colors.json",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#787878",
+          "#999999",
+          "#B8B8B8",
+          "#D6D6D6",
+          "#F2F2F2"
+        ]
+      },
+      "lemon": {
+        "role": "secondary",
+        "displayName": "Lemon",
+        "canonical": "#F3EF6B",
+        "source": "packages/design-tokens/traveler-colors.json",
+        "tonalRamp": [
+          "#393813",
+          "#66631A",
+          "#97941B",
+          "#DAD416",
+          "#E5E14D",
+          "#E4E28B",
+          "#EBEAC2",
+          "#F7F7ED"
+        ]
+      },
+      "on-lemon": {
+        "role": "secondary",
+        "displayName": "On Lemon",
+        "canonical": "#0E0E10",
+        "source": "packages/design-tokens/traveler-colors.json",
+        "tonalRamp": [
+          "#252528",
+          "#3D3D43",
+          "#54545E",
+          "#707080",
+          "#93939F",
+          "#B4B4BB",
+          "#D5D5D8",
+          "#F2F2F3"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#F4F4F2",
+        "source": "packages/design-tokens/traveler-colors.json",
+        "tonalRamp": [
+          "#282824",
+          "#43433C",
+          "#5F5F53",
+          "#81816E",
+          "#A0A092",
+          "#BCBCB3",
+          "#D8D8D4",
+          "#F3F3F2"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#E8E8E5",
+        "source": "packages/design-tokens/traveler-colors.json",
+        "tonalRamp": [
+          "#282825",
+          "#42423D",
+          "#5E5E55",
+          "#7F7F71",
+          "#9E9E94",
+          "#BBBBB4",
+          "#D8D8D5",
+          "#F3F3F2"
+        ]
+      },
+      "control-border": {
+        "role": "neutral",
+        "displayName": "Control Border",
+        "canonical": "#8B8D94",
+        "source": "packages/design-tokens/traveler-colors.json",
+        "tonalRamp": [
+          "#252627",
+          "#3E3F42",
+          "#56585C",
+          "#73757D",
+          "#95979D",
+          "#B5B6BA",
+          "#D5D6D7",
+          "#F2F2F2"
+        ]
+      },
+      "secondary-text": {
+        "role": "neutral",
+        "displayName": "Secondary Text",
+        "canonical": "#5C5E66",
+        "source": "packages/design-tokens/traveler-colors.json",
+        "tonalRamp": [
+          "#252627",
+          "#3D3E42",
+          "#55575D",
+          "#72747E",
+          "#94969E",
+          "#B5B6BA",
+          "#D5D5D7",
+          "#F2F2F3"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Focus",
+        "canonical": "#0E0E10",
+        "source": "packages/design-tokens/traveler-colors.json",
+        "tonalRamp": [
+          "#252528",
+          "#3D3D43",
+          "#54545E",
+          "#707080",
+          "#93939F",
+          "#B4B4BB",
+          "#D5D5D8",
+          "#F2F2F3"
+        ]
+      },
+      "success": {
+        "role": "semantic",
+        "displayName": "Success Mint",
+        "canonical": "#0B7347",
+        "source": "packages/design-tokens/traveler-colors.json",
+        "tonalRamp": [
+          "#143929",
+          "#1B6545",
+          "#1D9663",
+          "#18D787",
+          "#4FE3A4",
+          "#8CE3BE",
+          "#C2EAD9",
+          "#EDF7F3"
+        ]
+      },
+      "success-surface": {
+        "role": "semantic",
+        "displayName": "Mint Surface",
+        "canonical": "#E5F4EC",
+        "source": "packages/design-tokens/traveler-colors.json",
+        "tonalRamp": [
+          "#1D2F26",
+          "#2E523F",
+          "#3C7757",
+          "#49A775",
+          "#75BD97",
+          "#A2CDB6",
+          "#CCE0D6",
+          "#F0F5F2"
+        ]
+      },
+      "warning": {
+        "role": "semantic",
+        "displayName": "Property Amber",
+        "canonical": "#8A5800",
+        "source": "packages/design-tokens/traveler-colors.json",
+        "tonalRamp": [
+          "#3C2C10",
+          "#6C4C13",
+          "#A26D10",
+          "#EB9804",
+          "#F3B23F",
+          "#ECC683",
+          "#EEDDBE",
+          "#F8F4EC"
+        ]
+      },
+      "warning-surface": {
+        "role": "semantic",
+        "displayName": "Amber Surface",
+        "canonical": "#FFF2D6",
+        "source": "packages/design-tokens/traveler-colors.json",
+        "tonalRamp": [
+          "#3C2E10",
+          "#6C5013",
+          "#A27410",
+          "#EBA204",
+          "#F3BA3F",
+          "#ECCB83",
+          "#EEDFBE",
+          "#F8F4EC"
+        ]
+      },
+      "error": {
+        "role": "semantic",
+        "displayName": "Error",
+        "canonical": "#BE1E3A",
+        "source": "packages/design-tokens/traveler-colors.json",
+        "tonalRamp": [
+          "#36161C",
+          "#601F2B",
+          "#8E2437",
+          "#CC2441",
+          "#DA586F",
+          "#DE919F",
+          "#E8C5CB",
+          "#F7EEEF"
+        ]
+      },
+      "error-surface": {
+        "role": "semantic",
+        "displayName": "Error Surface",
+        "canonical": "#FDEDEF",
+        "source": "packages/design-tokens/traveler-colors.json",
+        "tonalRamp": [
+          "#381519",
+          "#631C25",
+          "#941F2D",
+          "#D41B33",
+          "#E15163",
+          "#E28E98",
+          "#EAC3C8",
+          "#F7EEEF"
+        ]
+      },
+      "error-border": {
+        "role": "semantic",
+        "displayName": "Error Border",
+        "canonical": "#EFA6B2",
+        "source": "packages/design-tokens/traveler-colors.json",
+        "tonalRamp": [
+          "#36171C",
+          "#5F212B",
+          "#8C2637",
+          "#C82842",
+          "#D75B6F",
+          "#DC939F",
+          "#E7C5CB",
+          "#F6EEF0"
+        ]
+      },
+      "peach-surface": {
+        "role": "semantic",
+        "displayName": "Peach",
+        "canonical": "rgb(253 232 214)",
+        "source": "apps/web/src/app/globals.css (.soft-badge)",
+        "tonalRamp": [
+          "#3A2512",
+          "#683D17",
+          "#9C5417",
+          "#E1700F",
+          "#EA9348",
+          "#E7B488",
+          "#ECD5C0",
+          "#F8F2ED"
+        ]
+      },
+      "on-peach": {
+        "role": "semantic",
+        "displayName": "On Peach",
+        "canonical": "rgb(122 62 10)",
+        "source": "apps/web/src/app/globals.css (.soft-badge)",
+        "tonalRamp": [
+          "#392513",
+          "#663D1A",
+          "#97551B",
+          "#DA7116",
+          "#E5944D",
+          "#E4B48B",
+          "#EBD5C2",
+          "#F7F2ED"
+        ]
+      },
+      "rose-surface": {
+        "role": "semantic",
+        "displayName": "Rose",
+        "canonical": "rgb(252 225 228)",
+        "source": "apps/web/src/app/globals.css (.soft-badge)",
+        "tonalRamp": [
+          "#381418",
+          "#641B23",
+          "#951D2B",
+          "#D6192E",
+          "#E25060",
+          "#E38D96",
+          "#EAC2C7",
+          "#F7EDEF"
+        ]
+      },
+      "on-rose": {
+        "role": "semantic",
+        "displayName": "On Rose",
+        "canonical": "rgb(155 35 53)",
+        "source": "apps/web/src/app/globals.css (.soft-badge)",
+        "tonalRamp": [
+          "#34181C",
+          "#5C242C",
+          "#872B39",
+          "#C12F45",
+          "#D26071",
+          "#D996A0",
+          "#E5C7CC",
+          "#F6EFF0"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "hero": {
+        "displayName": "Hero",
+        "purpose": "\"Explore Canada\" only, word-masked rise."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home section titles; CTA heading at up to 68px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Task-route page titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Feature-card heads."
+      },
+      "title-sm": {
+        "displayName": "Title Small",
+        "purpose": "Stay-card names."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "Result-card totals and stat values."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Lines under display titles."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels."
+      },
+      "search-label": {
+        "displayName": "Search Label",
+        "purpose": "Bold search-card segment labels with lemon dots."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Price notes, terms, meta."
+      },
+      "wordmark-giant": {
+        "displayName": "Footer Wordmark",
+        "purpose": "Giant cropped DJL Travel in the lemon footer."
+      }
+    },
+    "shadows": [
+      {
+        "name": "soft",
+        "value": "0 1px 2px rgb(14 14 16 / .04), 0 4px 12px -4px rgb(14 14 16 / .08)",
+        "purpose": "Outline buttons, result and trip cards at rest, arrow discs, thumbnails."
+      },
+      {
+        "name": "lift",
+        "value": "0 1px 2px rgb(14 14 16 / .05), 0 16px 36px -14px rgb(14 14 16 / .22)",
+        "purpose": "Hovered cards, tickets, ink buttons; focused search segment."
+      },
+      {
+        "name": "raised",
+        "value": "0 1px 2px rgb(14 14 16 / .05), 0 24px 56px -20px rgb(14 14 16 / .2)",
+        "purpose": "Search card and sticky price summary."
+      },
+      {
+        "name": "frosted-float",
+        "value": "0 18px 40px -18px rgb(14 14 16 / .3)",
+        "purpose": "Hero floating cards on 74% white, 18px blur; hover .38."
+      },
+      {
+        "name": "receipt",
+        "value": "0 18px 36px -20px rgb(14 14 16 / .35)",
+        "purpose": "White receipt inside the lemon feature card."
+      },
+      {
+        "name": "button-accent",
+        "value": "0 1px 2px rgb(14 14 16 / .14), inset 0 1px 0 rgb(255 255 255 / .12)",
+        "purpose": "Ink primary button contact and highlight."
+      },
+      {
+        "name": "floating",
+        "value": "0 1px 2px rgb(13 19 33 / .06), 0 16px 40px -12px rgb(13 19 33 / .24)",
+        "purpose": "Menus, listbox, stepper, calendar (still tinted with the retired navy ink; see drift)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "CSS state transitions."
+      },
+      {
+        "name": "gsap-ease",
+        "value": "expo.out",
+        "purpose": "GSAP entrances and reveals."
+      },
+      {
+        "name": "duration-state",
+        "value": "160-240ms",
+        "purpose": "Color, border, shadow, lift, press."
+      },
+      {
+        "name": "hero-photo-settle",
+        "value": "scale 1.14 to 1, 2.2s",
+        "purpose": "Hero entrance."
+      },
+      {
+        "name": "hero-word-rise",
+        "value": "yPercent 112 to 0, 1.2s, stagger .09s, at .1s",
+        "purpose": "Headline words out of masks."
+      },
+      {
+        "name": "hero-float-in",
+        "value": "opacity 0, y 32, scale .94, blur 8px to rest; 1.1s, stagger .14s, at .7s",
+        "purpose": "Frosted floating cards."
+      },
+      {
+        "name": "hero-scroll",
+        "value": "scrub over hero: photo yPercent 14; copy yPercent -18, opacity .35; floats y -90 / -160",
+        "purpose": "Depth on scroll."
+      },
+      {
+        "name": "reveal",
+        "value": "from y 40, opacity 0; 1s, stagger .08s, once at top 90%",
+        "purpose": "Cards marked data-reveal."
+      },
+      {
+        "name": "parallax",
+        "value": "yPercent -7 to 7, scrubbed",
+        "purpose": "Bento and flights photographs."
+      },
+      {
+        "name": "route-draw",
+        "value": "scaleX 0 to 1, 1.2s, once",
+        "purpose": "Ticket dashed route lines."
+      },
+      {
+        "name": "nav-pill",
+        "value": "spring stiffness 520, damping 40",
+        "purpose": "Lemon header pill."
+      },
+      {
+        "name": "filter-pill",
+        "value": "spring stiffness 380, damping 36",
+        "purpose": "Lemon filter-chip pill and stay re-layout."
+      },
+      {
+        "name": "photo-zoom",
+        "value": "scale 1.05-1.06 over 600-700ms",
+        "purpose": "Stay and place photos on hover."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "GSAP gated on no-preference; transitions .01ms; no lifts, zooms or slides; springs snap",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack-wide",
+        "value": "1080px"
+      },
+      {
+        "name": "stack-cards",
+        "value": "720px"
+      },
+      {
+        "name": "narrow",
+        "value": "460px"
+      }
+    ],
+    "layout": {
+      "maxWidth": "1240px",
+      "gutter": "clamp(16px, 4vw, 40px)",
+      "header": "68px sticky, 86% white, 14px blur; hairline once scrolled",
+      "hero": "inset 8-16px, 44px radius, clamp(620px, 86vh, 820px); search overlaps by 116px",
+      "sectionSpacing": "clamp(72px, 9vw, 128px)",
+      "filterRail": "272px sticky at 88px",
+      "priceAside": "minmax(320px, 380px) sticky at 88px",
+      "dashboardSidebar": "248px sticky at 92px"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink pill for the main action on white.",
+      "html": "<button class=\"ds-btn-primary\">Reserve</button>",
+      "css": ".ds-btn-primary { font-family: Geist, ui-sans-serif, system-ui, sans-serif; display:inline-flex; align-items:center; min-height:44px; padding:8px 18px; border:0; border-radius:999px; background:var(--color-accent,#0E0E10); color:#FFFFFF; font-size:14px; font-weight:620; cursor:pointer; box-shadow:0 1px 2px rgb(14 14 16 / .14), inset 0 1px 0 rgb(255 255 255 / .12); transition:background-color 160ms cubic-bezier(.16,1,.3,1), box-shadow 200ms cubic-bezier(.16,1,.3,1), scale 160ms cubic-bezier(.16,1,.3,1); } .ds-btn-primary:hover { background:#2B2B30; box-shadow:0 1px 2px rgb(14 14 16 / .05), 0 16px 36px -14px rgb(14 14 16 / .22); } .ds-btn-primary:focus-visible { outline:2px solid #0E0E10; outline-offset:2px; } .ds-btn-primary:active { scale:.96; }"
+    },
+    {
+      "name": "Pill Link",
+      "kind": "button",
+      "refersTo": "pill-link",
+      "description": "Outlined 52px pill for secondary navigation actions.",
+      "html": "<a class=\"ds-pill\" href=\"#\">See all stays <svg width=\"18\" height=\"18\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M200 64v104a8 8 0 0 1-16 0V83.3L69.7 197.7a8 8 0 0 1-11.4-11.4L172.7 72H88a8 8 0 0 1 0-16h104a8 8 0 0 1 8 8Z\"/></svg></a>",
+      "css": ".ds-pill { font-family: Geist, ui-sans-serif, system-ui, sans-serif; display:inline-flex; align-items:center; gap:8px; min-height:52px; padding:0 22px; border:1px solid #E8E8E5; border-radius:999px; background:#FFFFFF; color:#0E0E10; font-weight:620; text-decoration:none; transition:border-color 160ms cubic-bezier(.16,1,.3,1), box-shadow 200ms cubic-bezier(.16,1,.3,1), scale 160ms cubic-bezier(.16,1,.3,1); } .ds-pill svg { transition:translate 200ms cubic-bezier(.16,1,.3,1); } .ds-pill:hover { border-color:#0E0E10; box-shadow:0 1px 2px rgb(14 14 16 / .04), 0 4px 12px -4px rgb(14 14 16 / .08); } .ds-pill:hover svg { translate:2px 0; } .ds-pill:focus-visible { outline:2px solid #0E0E10; outline-offset:2px; } .ds-pill:active { scale:.96; }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link-current",
+      "description": "Dot-separated pill links; a lemon pill marks the current or hovered link.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Hotels</a><span></span><a href=\"#\">Flights</a><span></span><a href=\"#\">My trips</a></nav>",
+      "css": ".ds-nav { font-family: Geist, ui-sans-serif, system-ui, sans-serif; display:inline-flex; align-items:center; gap:2px; } .ds-nav span { width:3px; height:3px; margin-inline:4px; border-radius:999px; background:#0E0E10; opacity:.55; } .ds-nav a { min-height:40px; display:inline-flex; align-items:center; padding:8px 16px; border-radius:999px; color:#0E0E10; font-size:16px; font-weight:560; text-decoration:none; transition:background-color 160ms cubic-bezier(.16,1,.3,1); } .ds-nav a:hover { background:#F3EF6B; } .ds-nav a[aria-current=\"page\"] { background:#F3EF6B; font-weight:650; } .ds-nav a:focus-visible { outline:2px solid #0E0E10; outline-offset:0; }"
+    },
+    {
+      "name": "Search Card",
+      "kind": "custom",
+      "refersTo": "search-card",
+      "description": "Signature raised search card: bold labels with lemon dots, focused segment lifts, round ink submit.",
+      "html": "<form class=\"ds-search\"><label class=\"ds-seg\"><b>Destination</b><input placeholder=\"City or place\"></label><label class=\"ds-seg\"><b>Check-in</b><input placeholder=\"Add date\"></label><label class=\"ds-seg\"><b>Guests</b><input value=\"2\"></label><button type=\"button\" class=\"ds-go\" aria-label=\"Search hotels\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"m229.7 218.3-50.1-50.1a88.1 88.1 0 1 0-11.3 11.3l50.1 50.1a8 8 0 0 0 11.3-11.3ZM40 112a72 72 0 1 1 72 72 72.1 72.1 0 0 1-72-72Z\"/></svg></button></form>",
+      "css": ".ds-search { font-family: Geist, ui-sans-serif, system-ui, sans-serif; display:grid; grid-template-columns:1.6fr 1fr .9fr auto; align-items:stretch; padding:10px; border:1px solid #E8E8E5; border-radius:28px; background:#FFFFFF; box-shadow:0 1px 2px rgb(14 14 16 / .05), 0 24px 56px -20px rgb(14 14 16 / .2); transition:background-color 200ms cubic-bezier(.16,1,.3,1); } .ds-search:focus-within { background:#F4F4F2; } .ds-seg { position:relative; display:flex; flex-direction:column; justify-content:center; padding:14px 22px; border-radius:20px; transition:background-color 200ms cubic-bezier(.16,1,.3,1), box-shadow 200ms cubic-bezier(.16,1,.3,1); } .ds-seg + .ds-seg::before { content:\"\"; position:absolute; inset-block:22px; left:0; width:1px; background:#E8E8E5; } .ds-seg:hover:not(:focus-within) { background:#F4F4F2; } .ds-seg:focus-within { background:#FFFFFF; box-shadow:0 1px 2px rgb(14 14 16 / .05), 0 16px 36px -14px rgb(14 14 16 / .22); z-index:1; } .ds-seg:focus-within::before, .ds-seg:focus-within + .ds-seg::before { opacity:0; } .ds-seg b { position:relative; isolation:isolate; margin-bottom:4px; color:#0E0E10; font-size:17px; font-weight:700; letter-spacing:-.01em; } .ds-seg b::before { content:\"\"; position:absolute; left:-5px; top:55%; z-index:-1; width:17px; height:17px; border-radius:999px; background:#F3EF6B; translate:0 -50%; transition:scale 260ms cubic-bezier(.16,1,.3,1); } .ds-seg:focus-within b::before { scale:1.25; } .ds-seg input { height:28px; padding:0; border:0; background:transparent; font:inherit; font-size:15px; font-weight:500; color:#0E0E10; outline:none; min-width:0; } .ds-seg input::placeholder { color:#5C5E66; } .ds-go { align-self:center; display:grid; place-items:center; width:72px; height:72px; margin-inline:8px 4px; border:0; border-radius:999px; background:#0E0E10; color:#FFFFFF; cursor:pointer; transition:background-color 160ms cubic-bezier(.16,1,.3,1), scale 160ms cubic-bezier(.16,1,.3,1); } .ds-go svg { transition:rotate 300ms cubic-bezier(.16,1,.3,1); } .ds-go:hover { background:#2B2B30; } .ds-go:hover svg { rotate:-12deg; } .ds-go:focus-visible { outline:2px solid #0E0E10; outline-offset:2px; } .ds-go:active { scale:.96; }"
+    },
+    {
+      "name": "Filter Chips",
+      "kind": "chip",
+      "refersTo": "filter-chip-selected",
+      "description": "Country filter pills with tabular counts; the selected chip is lemon.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">All <small>12</small></button><button class=\"ds-chip\" aria-pressed=\"false\">Canada <small>8</small></button><button class=\"ds-chip\" aria-pressed=\"false\">Japan <small>1</small></button></div>",
+      "css": ".ds-chips { font-family: Geist, ui-sans-serif, system-ui, sans-serif; display:flex; flex-wrap:wrap; gap:10px; } .ds-chip { display:inline-flex; align-items:center; gap:8px; min-height:46px; padding:0 18px; border:1px solid #E8E8E5; border-radius:999px; background:#FFFFFF; color:#0E0E10; font:inherit; font-size:15px; font-weight:600; cursor:pointer; transition:border-color 160ms cubic-bezier(.16,1,.3,1), background-color 160ms cubic-bezier(.16,1,.3,1), scale 160ms cubic-bezier(.16,1,.3,1); } .ds-chip small { color:#5C5E66; font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; } .ds-chip:hover { border-color:#0E0E10; } .ds-chip[aria-pressed=\"true\"] { border-color:#F3EF6B; background:#F3EF6B; } .ds-chip[aria-pressed=\"true\"] small { color:#0E0E10; } .ds-chip:focus-visible { outline:2px solid #0E0E10; outline-offset:2px; } .ds-chip:active { scale:.96; }"
+    },
+    {
+      "name": "Category Card",
+      "kind": "card",
+      "refersTo": "category-card",
+      "description": "Outlined 28px stay-type card with a line icon, pastel badge and tabular meta.",
+      "html": "<a class=\"ds-cat\" href=\"#\"><svg width=\"52\" height=\"52\" viewBox=\"0 0 256 256\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M24 208h208M64 208V120l64-56 64 56v88M104 208v-48h48v48\"/></svg><span class=\"ds-badge\">Refundable</span><b>Mountain</b><span class=\"ds-meta\">1 stay<br>From <strong>USD 314.00</strong> a night</span></a>",
+      "css": ".ds-cat { font-family: Geist, ui-sans-serif, system-ui, sans-serif; position:relative; display:grid; gap:6px; width:250px; min-height:232px; padding:28px; border:1px solid #E8E8E5; border-radius:28px; background:#FFFFFF; color:#0E0E10; text-decoration:none; transition:border-color 200ms cubic-bezier(.16,1,.3,1), box-shadow 240ms cubic-bezier(.16,1,.3,1), translate 240ms cubic-bezier(.16,1,.3,1); } .ds-cat svg { transform-origin:left bottom; transition:rotate 320ms cubic-bezier(.16,1,.3,1), scale 320ms cubic-bezier(.16,1,.3,1); } .ds-cat:hover { border-color:#0E0E10; box-shadow:0 1px 2px rgb(14 14 16 / .05), 0 16px 36px -14px rgb(14 14 16 / .22); translate:0 -4px; } .ds-cat:hover svg { rotate:-6deg; scale:1.08; } .ds-cat:focus-visible { outline:2px solid #0E0E10; outline-offset:3px; } .ds-badge { position:absolute; top:22px; right:22px; padding:5px 12px; border-radius:999px; background:#E5F4EC; color:#0B7347; font-size:13px; font-weight:600; } .ds-cat b { margin-top:28px; font-size:24px; font-weight:650; letter-spacing:-.025em; } .ds-meta { color:#5C5E66; font-size:15px; font-variant-numeric:tabular-nums; } .ds-meta strong { color:#0E0E10; font-weight:650; }"
+    },
+    {
+      "name": "Stay Card",
+      "kind": "card",
+      "refersTo": "stay-card",
+      "description": "28px outlined card, 20px photo at an 8px inset, total in ink, arrow disc that turns lemon.",
+      "html": "<article class=\"ds-stay\"><div class=\"ds-photo\"><span class=\"ds-rate\">4.7</span><span class=\"ds-flag\">Refundable</span></div><div class=\"ds-body\"><h3>The Harbourfront</h3><p>Toronto, Ontario, Canada</p><p>Lake View King \u00b7 2 nights</p><div class=\"ds-foot\"><p><strong>USD 486.00</strong><span>total, taxes included</span></p><span class=\"ds-go2\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M200 64v104a8 8 0 0 1-16 0V83.3L69.7 197.7a8 8 0 0 1-11.4-11.4L172.7 72H88a8 8 0 0 1 0-16h104a8 8 0 0 1 8 8Z\"/></svg></span></div></div></article>",
+      "css": ".ds-stay { font-family: Geist, ui-sans-serif, system-ui, sans-serif; display:grid; gap:14px; width:280px; padding:8px 8px 18px; border:1px solid #E8E8E5; border-radius:28px; background:#FFFFFF; color:#0E0E10; transition:border-color 200ms cubic-bezier(.16,1,.3,1), box-shadow 240ms cubic-bezier(.16,1,.3,1), translate 240ms cubic-bezier(.16,1,.3,1); } .ds-stay:hover { border-color:#0E0E10; box-shadow:0 1px 2px rgb(14 14 16 / .05), 0 16px 36px -14px rgb(14 14 16 / .22); translate:0 -4px; } .ds-photo { position:relative; aspect-ratio:4/3.1; border-radius:20px; background:linear-gradient(160deg,#cfd9dc,#8fa6ad); } .ds-rate, .ds-flag { position:absolute; top:12px; padding:5px 10px; border-radius:999px; font-size:13px; font-weight:650; font-variant-numeric:tabular-nums; } .ds-rate { left:12px; background:rgb(255 255 255 / .92); } .ds-flag { right:12px; background:#E5F4EC; color:#0B7347; } .ds-body { display:grid; gap:4px; padding-inline:10px; } .ds-body h3 { margin:0; font-size:18px; font-weight:680; letter-spacing:-.02em; } .ds-body > p { margin:0; color:#5C5E66; font-size:14px; } .ds-foot { display:flex; align-items:end; justify-content:space-between; margin-top:10px; padding-top:14px; border-top:1px solid #E8E8E5; } .ds-foot p { display:grid; margin:0; font-variant-numeric:tabular-nums; } .ds-foot strong { font-size:18px; font-weight:720; } .ds-foot span { color:#5C5E66; font-size:13px; } .ds-go2 { display:grid; place-items:center; width:40px; height:40px; border-radius:999px; background:#F4F4F2; color:#0E0E10 !important; transition:background-color 200ms cubic-bezier(.16,1,.3,1), rotate 300ms cubic-bezier(.16,1,.3,1); } .ds-stay:hover .ds-go2 { background:#F3EF6B; rotate:45deg; }"
+    },
+    {
+      "name": "Ticket Card",
+      "kind": "card",
+      "refersTo": "ticket",
+      "description": "Notched fare ticket: route codes joined by a dashed line with a lemon plane disc.",
+      "html": "<a class=\"ds-ticket\" href=\"#\"><span class=\"ds-tt\"><span>Air Meridian</span><span class=\"ds-nb\">Nonstop</span></span><span class=\"ds-route\"><span><b>YYZ</b><small>Toronto</small></span><span class=\"ds-line\"><i></i><span class=\"ds-plane\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M176 216a8 8 0 0 1-8 8H24a8 8 0 0 1 0-16h144a8 8 0 0 1 8 8Zm71.9-120.6-11.4 10.2a24 24 0 0 1-21.6 5.4L64.4 75.6l-1.9 11.1 30.2 22.5a8 8 0 0 1-2.4 14L27 144.6a8 8 0 0 1-8.7-2.6l-13-15.7a8 8 0 0 1 2.3-12.2l20-10.8 6.5-47.5a8 8 0 0 1 10.2-6.5L119 74.2 193 56a24 24 0 0 1 21.9 5.7l33.2 31.1a8 8 0 0 1-.2 2.6Z\"/></svg></span></span><span class=\"ds-to\"><b>LHR</b><small>London</small></span></span><span class=\"ds-tf\"><span>22:30 \u2192 11:05 +1 \u00b7 7h 35m</span><strong>USD 738.50</strong></span></a>",
+      "css": ".ds-ticket { font-family: Geist, ui-sans-serif, system-ui, sans-serif; position:relative; display:grid; gap:18px; width:340px; padding:22px 24px; border:1px solid #E8E8E5; border-radius:28px; background:#FFFFFF; color:#0E0E10; text-decoration:none; transition:border-color 200ms cubic-bezier(.16,1,.3,1), box-shadow 240ms cubic-bezier(.16,1,.3,1), translate 240ms cubic-bezier(.16,1,.3,1); } .ds-ticket::before, .ds-ticket::after { content:\"\"; position:absolute; top:58%; width:18px; height:18px; border:1px solid #E8E8E5; border-radius:999px; background:#FFFFFF; } .ds-ticket::before { left:-10px; clip-path:inset(0 0 0 50%); } .ds-ticket::after { right:-10px; clip-path:inset(0 50% 0 0); } .ds-ticket:hover { border-color:#0E0E10; box-shadow:0 1px 2px rgb(14 14 16 / .05), 0 16px 36px -14px rgb(14 14 16 / .22); translate:0 -3px; } .ds-tt, .ds-tf { display:flex; align-items:center; justify-content:space-between; color:#5C5E66; font-size:14px; font-weight:560; font-variant-numeric:tabular-nums; } .ds-nb { padding:5px 12px; border-radius:999px; background:#E5F4EC; color:#0B7347; font-size:13px; font-weight:600; } .ds-route { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:14px; } .ds-route > span:not(.ds-line) { display:grid; } .ds-to { text-align:end; } .ds-route b { font-size:32px; font-weight:750; letter-spacing:-.04em; line-height:1; } .ds-route small { color:#5C5E66; font-size:14px; } .ds-line { position:relative; display:grid; place-items:center; height:32px; } .ds-line i { position:absolute; inset-inline:0; top:50%; border-top:1.5px dashed #8B8D94; } .ds-plane { position:relative; display:grid; place-items:center; width:36px; height:36px; border-radius:999px; background:#F3EF6B; color:#0E0E10; transition:translate 500ms cubic-bezier(.16,1,.3,1); } .ds-ticket:hover .ds-plane { translate:18px 0; } .ds-tf { padding-top:16px; border-top:1px dashed #E8E8E5; } .ds-tf strong { color:#0E0E10; font-size:18px; font-weight:720; }"
+    },
+    {
+      "name": "CTA Band",
+      "kind": "custom",
+      "refersTo": "cta-band",
+      "description": "Ink closing band with an 800 heading and a lemon primary pill.",
+      "html": "<section class=\"ds-cta\"><h2>Your next trip starts with one search.</h2><p>Create a free account to keep every booking together.</p><div><a href=\"#\" class=\"ds-cta-p\">Create free account</a><a href=\"#\" class=\"ds-cta-s\">Search flights</a></div></section>",
+      "css": ".ds-cta { font-family: Geist, ui-sans-serif, system-ui, sans-serif; display:grid; justify-items:center; gap:16px; padding:64px 32px; border-radius:40px; background:#0E0E10; color:#FFFFFF; text-align:center; } .ds-cta h2 { max-width:16ch; margin:0; font-size:48px; font-weight:800; line-height:1; letter-spacing:-.04em; } .ds-cta p { margin:0; color:rgb(255 255 255 / .74); font-size:18px; } .ds-cta div { display:flex; gap:12px; margin-top:12px; } .ds-cta a { display:inline-flex; align-items:center; min-height:54px; padding:0 26px; border-radius:999px; font-weight:680; text-decoration:none; transition:background-color 160ms cubic-bezier(.16,1,.3,1), border-color 160ms cubic-bezier(.16,1,.3,1), scale 160ms cubic-bezier(.16,1,.3,1); } .ds-cta-p { background:#F3EF6B; color:#0E0E10; } .ds-cta-p:hover { background:#FFFFFF; } .ds-cta-s { border:1px solid rgb(255 255 255 / .35); color:#FFFFFF; } .ds-cta-s:hover { border-color:#FFFFFF; } .ds-cta a:focus-visible { outline:2px solid #F3EF6B; outline-offset:2px; } .ds-cta a:active { scale:.96; }"
+    },
+    {
+      "name": "Lemon Footer",
+      "kind": "custom",
+      "refersTo": "footer",
+      "description": "Full-bleed lemon footer with link columns and a giant cropped wordmark.",
+      "html": "<footer class=\"ds-foot2\"><div class=\"ds-cols\"><div><b>Book</b><a href=\"#\">Hotels</a><a href=\"#\">Flights</a></div><div><b>Cities</b><a href=\"#\">Toronto</a><a href=\"#\">Banff</a></div></div><p class=\"ds-giant\">DJL Travel</p></footer>",
+      "css": ".ds-foot2 { font-family: Geist, ui-sans-serif, system-ui, sans-serif; overflow:hidden; padding:40px 24px 0; background:#F3EF6B; color:#0E0E10; } .ds-cols { display:flex; gap:64px; } .ds-cols div { display:grid; gap:4px; } .ds-cols b { margin-bottom:10px; font-size:15px; font-weight:700; } .ds-cols a { color:inherit; text-decoration:underline; text-decoration-color:transparent; text-decoration-thickness:1.5px; text-underline-offset:4px; transition:text-decoration-color 160ms cubic-bezier(.16,1,.3,1); } .ds-cols a:hover { text-decoration-color:currentColor; } .ds-giant { margin:24px 0 0; font-size:120px; font-weight:800; line-height:.78; letter-spacing:-.04em; white-space:nowrap; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Lemon Light on Misty Water",
+    "overview": "**Creative North Star: \"Lemon Light on Misty Water\"**\n\nA calm, high-key travel world in black and lemon. Big confident Geist type sits over soft, misty photography in generously rounded frames; everything around it is white ground, warm grey panels and outlined cards. Black does the work: type, primary buttons, the round search button, the closing band. Lemon is the one accent and it always means the same thing: this is selected, or this is next. It fills the sliding nav pill, the selected mode tab and filter chip, the forward rail arrow, the ticket planes, the date range band, the primary call to action on black, and the whole footer.\n\nThe home page persuades (a centred 7rem headline over the cove photo, frosted floating cards, a search card overlapping the photo's lower edge, then a stay-type rail, photographed stays, a destination bento, fare tickets, a feature bento and a black call-to-action band). Task routes (results, detail, checkout, trips, account) keep the same palette and pills but stay left-aligned and denser, with 20px cards instead of the home page's 28px panels. Every number on the page (counts, nightly prices, fares, totals) comes from the synthetic API for a fixed sample search; nothing is typed in as a claim.\n\nThis world replaced the earlier \"one blue\" category-standard world on 2026-12-06 (user-pinned reference: `.impeccable/mocks/pinned-reference.webp`). Action blue and its tints are retired from the traveler website.",
+    "keyCharacteristics": [
+      "White ground, warm grey Muted panels, near-black Ink for type and primary actions, one lemon accent.",
+      "Geist variable sans only; 800 weight for hero, section and footer display, tabular numerals for every price, time and count.",
+      "Pills for every button, tab, chip and badge; 28px panels with 20px photos inside an 8px inset on the home page; 44px hero frame.",
+      "Outlined cards on hairlines that turn ink and lift 3 to 4px on hover; soft ink-tinted shadows only on raised, floating or hovered parts.",
+      "Misty, high-key photography with white gradients or frosted glass carrying text over it.",
+      "GSAP for one authored hero entrance and quiet scroll reveals and parallax; Motion springs for sliding lemon pills; reduced motion is static."
+    ],
+    "rules": [
+      {
+        "name": "The One Lemon Rule",
+        "body": "Lemon marks what is selected or what comes next, and the footer field. It never colors text, a heading or a price, and Ink always sits on it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Black Action Rule",
+        "body": "The primary action on any white surface is an Ink pill (or the round Ink search button). On an Ink surface the primary flips to Lemon.",
+        "section": "colors"
+      },
+      {
+        "name": "The Money Signal Rule",
+        "body": "Mint, amber and rose speak only about refund terms, property fees, status and rating. A price itself is always Ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Money Rule",
+        "body": "Every price, fare, time, date, count and reference renders with tabular numerals.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Labels, tabs, chips and buttons are sentence case at normal tracking. There are no uppercase tracked labels or kickers above headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The Live Numbers Rule",
+        "body": "Counts, nightly prices, fares, totals and the city count come from the API for one fixed sample search. A section with no data does not render; nothing is typed in to fill it.",
+        "section": "layout"
+      },
+      {
+        "name": "The Hover Lift Rule",
+        "body": "Clickable home cards rest flat on a hairline; on hover the border turns Ink, the card takes Lift and rises 4px (tickets 3px). Photos inside scale 1.05 to 1.06 and arrow discs turn lemon and rotate 45 degrees.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Raised Means Actionable Rule",
+        "body": "Only the search card and the price summary are raised at rest; only open menus float. Feature cards, category cards and stat tiles stay flat.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Concentric Radius Rule",
+        "body": "An inner element's radius is the outer radius minus the padding between them: 28px panels hold 20px photos at an 8px inset.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** use Lemon only for what is selected or next (nav pill, mode tab, filter chip, forward arrow, ticket plane, date range) and for the footer field, always with Ink on it.",
+      "**Do** make the primary action an Ink pill on white and a Lemon pill on Ink.",
+      "**Do** set every price, fare, time, date, count and reference with tabular numerals.",
+      "**Do** pull every count, price and fare from the API; hide a section that has no data.",
+      "**Do** nest radii concentrically: 28px panels around 20px photos at an 8px inset, pills for every control.",
+      "**Do** rest home cards flat on a hairline and, on hover, turn the border Ink, lift 3 to 4px and turn the arrow disc lemon.",
+      "**Do** carry text over photographs with a white gradient, an ink gradient or a frosted white panel.",
+      "**Do** keep native date inputs, selects and labels in forms; the calendar and custom menus enhance them.",
+      "**Do** run hero and scroll motion only when reduced motion is not requested, with content visible by default."
+    ],
+    "donts": [
+      "**Don't** bring back action blue, blue tints or the \"one blue\" category-standard look on the traveler website.",
+      "**Don't** set text, headings or prices in Lemon, or put white text on Lemon.",
+      "**Don't** introduce a second typeface or a monospace face; Geist carries display, body, labels and references.",
+      "**Don't** add uppercase tracked kickers or eyebrows above headings.",
+      "**Don't** invent ratings sources, reviews, user counts, claims or inventory; the pin's emoji reactions and user-count line were replaced with real city data for this reason.",
+      "**Don't** use mint, amber or rose for decoration or for a price.",
+      "**Don't** raise informational panels at rest; only the search card and price summary are raised.",
+      "**Don't** put icon tiles on feature cards."
+    ]
+  }
+}

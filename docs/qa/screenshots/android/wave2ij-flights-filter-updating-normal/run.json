@@ -1,0 +1,46 @@
+{
+  "buildIdentifier": "mock-961ee296a04a26f1 (python3 infra/local/build-id.py at 2026-12-09T13:38Z and again 13:58Z) + DJL Travel 0.1.0 (versionName 0.1.0, versionCode 1) debug, contract v1.2.2, Flutter 3.38.5; app-debug.apk sha256 33c2a17949a181485399ba461bfdde4d6f11286d9f16e6f1e68c0f477fb52ae3; diagnostic app-debug.apk (same source, DJL_API_URL=http://10.0.2.2:4399) sha256 a865f186fecd6ea6717ee455acee53c4d0de1c06120141d73c3260402a89dc8b",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, process started 2026-12-09T12:55:46Z, PostgreSQL 55439) rebuilt by the QA package; deterministic mock travel/payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning; Android runs 2026-12-09T13:38Z-14:05Z (Wed Dec 9 2026 08:38-09:05 Toronto). Device time zone America/Toronto. The stack served other agents at the same time (iOS native agent, QA suites), so api.log holds other clients' traffic too.",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro, Android 16 (API 36, google_apis_playstore arm64-v8a), 1280x2856, tz America/Toronto",
+    "api": "http://10.0.2.2:4300 (--dart-define=DJL_API_URL=http://10.0.2.2:4300)",
+    "appBinary": "app-debug.apk sha256 33c2a17949a181485399ba461bfdde4d6f11286d9f16e6f1e68c0f477fb52ae3 (package com.djltravel.djl_travel, versionName 0.1.0, versionCode 1)",
+    "build": "flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4300 in apps/mobile (13:37:30Z-13:38:12Z, after the Wave 2i mobile source changes); old package uninstalled, adb install -r -t at 13:38:36Z"
+  },
+  "environmentSupplement": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro, Android 16 (API 36, google_apis_playstore arm64-v8a), 1280x2856, tz America/Toronto",
+    "api": "http://10.0.2.2:4399 -> host delay proxy (scratch tools/delay_proxy.py, 127.0.0.1:4399) -> live API 127.0.0.1:4300",
+    "appBinary": "diagnostic app-debug.apk sha256 a865f186fecd6ea6717ee455acee53c4d0de1c06120141d73c3260402a89dc8b (same source and package; only DJL_API_URL differs)",
+    "build": "flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4399 in a scratch copy of apps/mobile (13:46:20Z-13:47:00Z); adb install -r -t at 13:49:38Z (session is stored per API origin, so the traveler signed in again on this build)"
+  },
+  "surface": "Native Flutter Android app driven with adb shell input tap/text/swipe/keyevent, uiautomator dump and adb exec-out screencap, each with a perl alarm time limit; items 07-11 on the diagnostic APK behind the host delay proxy (8 s request hold, below the 12 s app timeout)",
+  "roleAlias": "traveler-android (fresh synthetic account native-android-<hex>@example.invalid created by in-app Account > Create account at 13:39:38Z; credentials generated into wave2ij/android/credentials.local.json (mode 600) and typed with adb input text; never shown in images, dumps or logs)",
+  "journey": "PM decision 30a on Android flights: while a 'Refundable only' re-search runs, the previous results and the filter row stay on screen (dimmed, 'Updating results'), the chip keeps its place, and the count changes when the answer arrives",
+  "steps": [
+    "Explore > Flights, YYZ -> BZE one way Sat Jan 9 2027, 1 passenger, Any cabin; Search flights; scroll so the count and chips sit mid-screen: '7 fares', chip at y 1243-1387 px (01, 02)",
+    "adb emu network delay 6000:6000 (no effect, see notes); tap 'Refundable only' at 13:44:38.715Z; screencap 1.4 s later (03); uiautomator dump started 1.6 s after the tap, finished 5.2 s after (04)",
+    "After the answer: screencap (05) and dump (06)",
+    "Diagnostic APK (same source) behind the delay proxy with an 8 s hold: chip on ('6 fares'), tap it off at 13:52:50.1Z; screencap (07); uiautomator dump from +2.0 s to +6.0 s, i.e. while the request was still held (08); proxy forwarded the request at +8.2 s; after: screencap (09), dump (10); proxy log (11)"
+  ],
+  "expected": "During the re-search the previous count and list stay, dimmed and not tappable, with a polite 'Updating results' container; the chip stays enabled, keeps its position and shows the new value; afterwards the count changes (7 -> 6, and 6 -> 7 back) and the chip is at the same y.",
+  "observed": "Main APK: during (03) '7 fares' and both previous cards stay on screen, dimmed, with a progress bar over the top of the list; the chip shows its check mark at the same place. The dump started during the search (04) completed after the answer (uiautomator waits for idle) and holds '6 fares'. After (05, 06): '6 fares', chip enabled, selected, bounds y 1243-1387 (same y as before; x width grew for the check mark). Diagnostic APK in-flight dump (08, taken while the proxy still held the request): '6 fares' kept, chip 'Refundable only' enabled and focused at y 1243-1387, a container with content-desc 'Updating results' over the result list, the result cards present but not clickable (IgnorePointer), 'Searching flights' button disabled. After (09, 10): '7 fares', chip at y 1243-1387, enabled, not selected, still focused.",
+  "result": "pass",
+  "notes": "Emulator network shaping does not reach this app's traffic on this AVD: with 'adb emu network delay 6000:6000' the chip re-search reached the API 0.3 s after the tap and answered within 5 s; with delay 3000:3000 (and with Wi-Fi off, on mobile data) an nc request from the device to 10.0.2.2:4300 returned in under 1 s; 'network speed 8:8' let a 7.8 kB answer through in 0.1 s. So the timeout was produced by a host-side proxy on 127.0.0.1:4399 that holds the request (or the answer) for N seconds; requests whose client gave up during the hold are dropped and never reach the API. The main-APK part therefore shows the updating state by screenshot only; the node-level proof of 30a comes from the diagnostic APK, which differs only in DJL_API_URL.",
+  "sanitization": "Explore page only; dumps checked for '@' (0). Proxy log holds only time, method and path (no query, ids masked).",
+  "evidence": [
+    "01-before-7-fares-chip-off.png",
+    "02-uiautomator-before-chip-tap.xml",
+    "03-during-update-7-fares-kept-dimmed-progress-chip-selected.png",
+    "04-uiautomator-dump-started-1.6s-after-tap-completed-after-answer.xml",
+    "05-after-6-fares-chip-selected-same-y.png",
+    "06-uiautomator-after-update.xml",
+    "07-diag-apk-8s-hold-updating-6-fares-kept.png",
+    "08-diag-apk-uiautomator-in-flight-dump-2.0s-to-6.0s-updating-results.xml",
+    "09-diag-apk-after-7-fares-chip-off-same-y.png",
+    "10-diag-apk-uiautomator-after.xml",
+    "11-delay-proxy-log.txt"
+  ],
+  "evidenceDir": "artifacts/local/native-evidence/wave2ij/android/flights-filter-updating-normal"
+}

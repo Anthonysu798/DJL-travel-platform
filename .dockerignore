@@ -1,0 +1,28 @@
+# Build contexts are the repository root. Send only what the images need; never local state,
+# secrets, evidence or dependencies built for the host.
+**/node_modules
+**/.next
+**/.dart_tool
+**/build
+**/*.tsbuildinfo
+**/__pycache__
+**/.DS_Store
+**/.env
+**/.env.*
+!**/.env.example
+.git
+.github
+.impeccable
+artifacts
+docs
+tests
+apps/mobile
+PRD.json
+PRODUCT.md
+DESIGN.md
+AGENTS.md
+README.md
+infra/*
+!infra/local
+infra/local/*
+!infra/local/seed.mjs

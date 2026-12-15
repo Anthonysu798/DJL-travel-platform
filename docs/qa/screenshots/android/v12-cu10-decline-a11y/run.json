@@ -1,0 +1,185 @@
+{
+  "buildIdentifier": {
+    "repoBuildId": "mock-4340659d46079523 (python3 infra/local/build-id.py --json at 2026-12-11T09:11Z: build mock-4340659d46079523, api f8c0a4836518e4ae, web 93a45bc79d00af40, staff 916ac7490e39dc7a, mobile 1b504a5f94fac950, contracts 2349afcfbb4ca9aa)",
+    "snapshotDigest": "1d145126f83764f1905866dae635273cd1c3079650c76af0aba15e8c225fa099 (sha256 of apps/mobile lib and test in the frozen snapshot b3c/src; re-computed equal in the private copy b3c/android-build at 09:11Z)",
+    "mobileFingerprint": "1b504a5f94fac950",
+    "binarySha256": "e0e96c5afc5efadf511a4399cc4e8a266f2f799ded0c9a891dbab6f8bee94e64 (app-debug.apk in b3c/android-build; the installed base.apk on the emulator hashed equal with sha256sum at 09:11Z)"
+  },
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439; not started, restarted, migrated or reset by this lane) with the deterministic mock travel and payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning (run window 2026-12-11T09:11Z onward; host and emulator time zone America/Toronto, so the app shows Dec 11 early morning). Traveler A is shared with the other lanes, so My Trips and the API also hold earlier rounds' trips.",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro (emulator-5554), 1280x2856 at 480 dpi, gesture navigation, time zone America/Toronto, light mode",
+    "os": "Android 16 (API 36)",
+    "api": "http://10.0.2.2:4398 (DJL_API_URL baked into the APK) -> python3 infra/local/qa-delay-proxy.py --port 4398 --upstream http://127.0.0.1:4300 --rules b3c/android-rules.json --log b3c/aj/proxy.log (restarted by this lane at 09:12:30Z; pass-through {\"rules\": []} except where a step says otherwise) -> shared API 127.0.0.1:4300",
+    "appBinary": "com.djltravel.djl_travel 0.1.0 debug, build/app/outputs/flutter-apk/app-debug.apk, sha256 e0e96c5afc5efadf511a4399cc4e8a266f2f799ded0c9a891dbab6f8bee94e64 (built and installed from the private snapshot copy by an earlier B3c Android lane at 05:19Z (log b3c/aw/build.log, hash b3c/aw/apk.sha256); not rebuilt or reinstalled by this lane after its hash matched)",
+    "build": "rsync of the frozen snapshot b3c/src to the private copy b3c/android-build; in apps/mobile: flutter pub get; flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4398 (exit 0, log b3c/aw/build.log)",
+    "deviceSettings": "font_scale 2.0 and animator_duration_scale, transition_animation_scale, window_animation_scale 0 from 09:42Z; restored to 1.0 and 1 at 09:48:4xZ on the cancelled receipt; set again to 2.0/0 at 09:49Z for the quote-only flight check and restored to 1.0/1 at 09:51Z (b3c/aj/settings.log)"
+  },
+  "surface": "Native Flutter Android app on the emulator, driven through the UI with adb input (tap, swipe, keyevent) and read with uiautomator dumps (every UUID redacted on disk); evidence PNGs from adb exec-out screencap -p, masked before keeping; frame strips from adb shell screenrecord, masked, with the recording deleted",
+  "roleAlias": "traveler_A through the debug 'Sign in as Traveler A' button (no password, no account creation); shared seeded synthetic traveler",
+  "criterion": "CU10 on Android, final build (decline_then_authorize): enter checkout at font_scale 2.0 with animations removed, traverse the fields, decline payment and retry, background and resume, complete; one capture. Decisions 125 (1) (consent cleared with payment, name and email after a decline) and 125 (4) (pay from the price details sheet at 200%, decline, retry, cancel, Back: Back from the receipt never opens checkout and no new POST /v1/quotes), 100, 112, 132 (2) (Final total figure whole at 200%), 132 (16) ('Checking payment' line keeps clear space at 200%), 132 (19) (checkout headings not smaller than field labels), 120/127 (9) at 200%. TalkBack speech is not observable on the emulator: the visible error and focus only",
+  "journey": "Explore (200%, animations removed) > Hotels Belize City Jan 23-25 > dates sheet > results > Grand Resort & Residences > detail > Price details sheet > Review final quote > Checkout > name/email > Declined > Pay (402) > Approved > HOME/resume > Pay > receipt > Review cancellation > Confirm > settings restored > Back; plus a quote-only flight checkout at 200% for the 5-digit Final total",
+  "steps": [
+    {
+      "step": "Explore at 200%: brand row one line (wordmark capped, 'Local demo' pill beside it), title whole, the vertical switch drops its glyphs (labels only) with Hotels selected and in view; animations removed",
+      "evidence": "01-text200-explore-header-vertical-switch-animations-off.png",
+      "time": "2026-12-11T09:43:02Z"
+    },
+    {
+      "step": "Check-in opens the Dates sheet at 200%: header collapsed to the summary 'Sat, Jan 23 – Mon, Jan 25 · 2 nights', single-letter weekday heads, two-digit days with gaps, 'Done · 2 nights' pinned at the bottom",
+      "evidence": "02-text200-hotel-dates-sheet-done-pinned.png",
+      "time": "2026-12-11T09:43:17Z"
+    },
+    {
+      "step": "Done; Search hotels -> results at 200%: full-width stub capsule ('Belize City', 'Sat, Jan 23 – / Mon, Jan 25 · 1 guest'), chips in one row, '8 stays'",
+      "evidence": "03-text200-hotel-results-belize-city-stub-and-first-card.png",
+      "time": "2026-12-11T09:43:40Z"
+    },
+    {
+      "step": "Grand Resort & Residences card at 200%: 'Bay View King ·' / 'Sat, Jan 23 – Mon, Jan 25' (the line ends with ' ·'; no drawn line starts with ' · ', decision 112); title on whole words; missing-photo placeholder; Stay total USD 316.00",
+      "evidence": "04-text200-grand-resort-card-no-line-starts-with-middle-dot-d112.png",
+      "time": "2026-12-11T09:43:48Z"
+    },
+    {
+      "step": "Hotel detail at 200%: price stub unpinned into the end of the scroll under the Price details ledger, 'Review final quote' full width",
+      "evidence": "05-text200-hotel-detail-price-stub-unpinned-at-end-of-scroll.png",
+      "time": "2026-12-11T09:44:09Z"
+    },
+    {
+      "step": "Tap the stub's price -> Price details sheet at 200%: money rows (per night, base, taxes, Stay total USD 316.00) and the cancellation tier first, then the stub and 'Review final quote' after them (decision 100)",
+      "evidence": "06-text200-price-details-sheet-money-rows-first-d100.png",
+      "time": "2026-12-11T09:44:19Z"
+    },
+    {
+      "step": "Review final quote from the sheet (POST /v1/quotes 201 09:44:22Z) -> Checkout at 200%: Final total 'USD 316.00' with the figure whole (decision 132 (2)), Quote expires 03:59 (Belize time)",
+      "evidence": "07-text200-checkout-top-final-total-usd-over-figure-d132-2.png",
+      "time": "2026-12-11T09:44:31Z"
+    },
+    {
+      "step": "Section heading 'Traveler details' and 'Test payment' are visibly larger and bolder than the field labels 'Traveler name (optional)' / 'Contact email (optional)' (decision 132 (19))",
+      "evidence": "08-text200-checkout-traveler-details-heading-vs-field-labels-d132-19.png",
+      "time": "2026-12-11T09:44:50Z"
+    },
+    {
+      "step": "Traveler name 'QA Traveler' and contact email 'qa.traveler@example.invalid' (synthetic) typed with the software keyboard up; Tab moved focus to the email field, which stays visible above the keyboard (mInputShown true). (A first tap mis-hit the name field after the keyboard shifted the page; the stray text was deleted before this capture.)",
+      "evidence": "09-text200-software-keyboard-focused-email-field-above-keyboard.png",
+      "time": "2026-12-11T09:45:23Z"
+    },
+    {
+      "step": "Keyboard closed with Back; 'Declined test payment' selected and consent ticked",
+      "evidence": "10-text200-declined-test-payment-selected-consent-ticked-pay.png",
+      "time": "2026-12-11T09:45:42Z"
+    },
+    {
+      "step": "Pay -> POST /v1/bookings 402 (09:45:42.912Z) -> the payment group shows the error notice at its top: 'The test payment was declined. Choose another test payment and try again.'; no payment selected and consent unticked. Input focus left the fields (no EditText focused); TalkBack focus and speech not observable",
+      "evidence": "11-text200-decline-error-visible-payment-group-consent-cleared.png",
+      "time": "2026-12-11T09:45:58Z"
+    },
+    {
+      "step": "Traveler name and contact email are cleared after the decline (both EditText values empty) (decision 125 (1))",
+      "evidence": "12-text200-after-decline-name-and-email-cleared.png",
+      "time": "2026-12-11T09:46:05Z"
+    },
+    {
+      "step": "'Approved test payment' selected and consent ticked again",
+      "evidence": "13-text200-retry-approved-test-payment-consent-ticked.png",
+      "time": "2026-12-11T09:46:29Z"
+    },
+    {
+      "step": "HOME -> launcher; the app stays in the background",
+      "evidence": "14-app-backgrounded-home-screen.png",
+      "time": "2026-12-11T09:46:35Z"
+    },
+    {
+      "step": "About 12 s later relaunched from the launcher intent (same pid) -> checkout resumed with its state: decline notice, Approved selected, consent ticked",
+      "evidence": "15-text200-resumed-checkout-state-kept-approved-consent.png",
+      "time": "2026-12-11T09:46:56Z"
+    },
+    {
+      "step": "Proxy POST /v1/bookings hold-answer 4000 ms x1 and GET /v1/trips/* hold-answer 5000 ms x1; Pay -> 'Checking payment' at 200%: label centred in the pill with a thin progress line under it and clear space between them (decision 132 (16)); consent and choices disabled",
+      "evidence": "16-text200-checking-payment-label-and-progress-line-clear-space-d132-16.png",
+      "time": "2026-12-11T09:47:17Z"
+    },
+    {
+      "step": "POST /v1/bookings 202 (answered 09:47:15.876Z), held trip read answered 09:47:20.9Z -> 'Booking confirmed', Payment · Paid at 200% with animations removed; 'Refresh status' sits on its own line under the pill (reserved room). The pending state existed for about 5 s but the capture taken for it landed after confirmation and was deleted, so the 200% pending frame is not in this folder (see v12-cu12-refund-outage)",
+      "evidence": "17-text200-receipt-booking-confirmed-paid-animations-off.png",
+      "time": "2026-12-11T09:47:58Z"
+    },
+    {
+      "step": "Receipt at 200%: Accepted total 'USD 316.00' whole, 'Review cancellation' label whole on one line, tier wraps on whole words",
+      "evidence": "18-text200-receipt-review-cancellation-label-whole.png",
+      "time": "2026-12-11T09:48:17Z"
+    },
+    {
+      "step": "Cancellation quote sheet at 200%: Fee USD 25.00, Refund to original payment USD 291.00, tier and expiry, then 'Confirm cancellation' and 'Keep booking' after the money rows (decision 100)",
+      "evidence": "19-text200-cancellation-quote-sheet-actions-after-money-rows-d100.png",
+      "time": "2026-12-11T09:48:26Z"
+    },
+    {
+      "step": "Confirm cancellation (POST cancel 202 09:48:31.624Z) -> Refund settled, Refunded USD 291.00, times struck, decision 130 sentence",
+      "evidence": "20-text200-cleanup-cancelled-refund-settled-usd-291.png",
+      "time": "2026-12-11T09:48:45Z"
+    },
+    {
+      "step": "On that cancelled purchase receipt: font_scale 1.0 and animator scales 1 restored, 30 s wait, system Back -> Hotel details with 'Review final quote' (not checkout; no POST /v1/quotes after the receipt in the proxy log) (decision 125 (4))",
+      "evidence": "21-settings-restored-on-cancelled-receipt-then-back-lands-on-hotel-details-not-checkout.png",
+      "time": "2026-12-11T09:49:26Z"
+    },
+    {
+      "step": "API read-back and ledger: exactly one new trip since the pre-checkout snapshot (the declined attempt created none); before clean-up 1 order, 1 capture, 0 refunds; after clean-up cancelled, 1 refund 29100; settings restored; proxy log: one 402 and one 202",
+      "evidence": "22-api-readback-ledger-proxy-log-sanitized.txt"
+    },
+    {
+      "step": "Extra, decision 132 (2) with a 5-digit total: font_scale 2.0 and animations removed again; Explore 'Continue your search' flight row at 200%",
+      "evidence": "23-text200-explore-continue-your-search-flight-row.png",
+      "time": "2026-12-11T09:50:28Z"
+    },
+    {
+      "step": "Search flights -> results at 200%: capsule 'YYZ → BZE' whole",
+      "evidence": "24-text200-flight-results-capsule-yyz-bze-whole.png",
+      "time": "2026-12-11T09:50:54Z"
+    },
+    {
+      "step": "Air Meridian > Review final quote (POST /v1/quotes 201, quote only, never paid) -> Checkout at 200%: Final total 'USD 1,754.00' with the figure whole on one line (fits beside the code, so no stack was needed)",
+      "evidence": "25-text200-checkout-final-total-usd-1754-figure-whole-d132-2-not-paid.png",
+      "time": "2026-12-11T09:51:25Z"
+    },
+    {
+      "step": "Consent 'I accept the total of USD 1,754.00 and the booking terms.' with the figure whole; dock 'Air Meridian ^ / Jan 24 – 31 · 2 passengers' stacked over a full-width 'Pay USD 1,754.00'; consent left unticked, Back x3 to Explore, settings restored",
+      "evidence": "26-text200-checkout-consent-usd-1754-whole-not-paid.png",
+      "time": "2026-12-11T09:51:42Z"
+    }
+  ],
+  "expected": "At 200% text with animations removed the decline error is visible and actionable at the payment group, sensitive fields and consent are cleared, controls stay visible above the keyboard, background/resume keeps checkout, the approved retry completes with exactly one capture, and Back from the receipt never opens checkout.",
+  "observed": "As expected. Decline (402) showed the error at the top of the payment group and cleared the payment choice, consent, name and email. Checkout survived HOME and resume in the same process. The approved retry made one booking (1 order, 1 capture); 'Checking payment' had clear space under its label at 200%. Money figures stayed whole at 200% for USD 316.00 and USD 1,754.00 (Final total and consent). Headings were larger than field labels. After cancelling on the receipt and restoring settings, Back went to Hotel details with no quote sent. Not captured: the 200% pending receipt frame (the capture landed after confirmation; the confirmed layout is shown). TalkBack speech is not observable here, so only the visible error and focus are recorded.",
+  "result": "pass",
+  "sanitization": "Every booking reference is covered by a black box before the PNG is written (dump-node boxes plus an OCR pass for UUID-like tokens, plus manual boxes for references under a sheet scrim, and a fixed box over the reference position in every frame of a strip); the unmasked screenshot or recording is deleted at once, and each kept PNG was viewed. UI dumps are redacted on disk. API read-backs keep statuses and amounts only, ids replaced by [id]. Trip ids for the cross-client lane are only in b3c/android-trips.local.json (mode 600, never published). No session material, token, cookie or personal data in any file.",
+  "evidence": [
+    "01-text200-explore-header-vertical-switch-animations-off.png",
+    "02-text200-hotel-dates-sheet-done-pinned.png",
+    "03-text200-hotel-results-belize-city-stub-and-first-card.png",
+    "04-text200-grand-resort-card-no-line-starts-with-middle-dot-d112.png",
+    "05-text200-hotel-detail-price-stub-unpinned-at-end-of-scroll.png",
+    "06-text200-price-details-sheet-money-rows-first-d100.png",
+    "07-text200-checkout-top-final-total-usd-over-figure-d132-2.png",
+    "08-text200-checkout-traveler-details-heading-vs-field-labels-d132-19.png",
+    "09-text200-software-keyboard-focused-email-field-above-keyboard.png",
+    "10-text200-declined-test-payment-selected-consent-ticked-pay.png",
+    "11-text200-decline-error-visible-payment-group-consent-cleared.png",
+    "12-text200-after-decline-name-and-email-cleared.png",
+    "13-text200-retry-approved-test-payment-consent-ticked.png",
+    "14-app-backgrounded-home-screen.png",
+    "15-text200-resumed-checkout-state-kept-approved-consent.png",
+    "16-text200-checking-payment-label-and-progress-line-clear-space-d132-16.png",
+    "17-text200-receipt-booking-confirmed-paid-animations-off.png",
+    "18-text200-receipt-review-cancellation-label-whole.png",
+    "19-text200-cancellation-quote-sheet-actions-after-money-rows-d100.png",
+    "20-text200-cleanup-cancelled-refund-settled-usd-291.png",
+    "21-settings-restored-on-cancelled-receipt-then-back-lands-on-hotel-details-not-checkout.png",
+    "22-api-readback-ledger-proxy-log-sanitized.txt",
+    "23-text200-explore-continue-your-search-flight-row.png",
+    "24-text200-flight-results-capsule-yyz-bze-whole.png",
+    "25-text200-checkout-final-total-usd-1754-figure-whole-d132-2-not-paid.png",
+    "26-text200-checkout-consent-usd-1754-whole-not-paid.png"
+  ]
+}

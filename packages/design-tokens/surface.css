@@ -1,0 +1,59 @@
+/* Shared surface language for the traveler palette: radii, easing, shadows and the shapes of
+   shadcn/ui primitives. Imported by apps/staff after traveler-theme.css. apps/web carries the
+   same values in its own globals.css. No hex values: every colour is a palette role. */
+:root {
+  --radius-card: 20px;
+  --radius-control: 14px;
+  --radius-panel: 28px;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ring-line: 0 0 0 1px color-mix(in oklab, var(--color-foreground) 9%, transparent);
+  --shadow-soft: 0 1px 2px color-mix(in oklab, var(--color-foreground) 4%, transparent), 0 4px 12px -4px color-mix(in oklab, var(--color-foreground) 8%, transparent);
+  --shadow-lift: 0 1px 2px color-mix(in oklab, var(--color-foreground) 5%, transparent), 0 16px 36px -14px color-mix(in oklab, var(--color-foreground) 22%, transparent);
+  --shadow-raised: 0 1px 2px color-mix(in oklab, var(--color-foreground) 5%, transparent), 0 24px 56px -20px color-mix(in oklab, var(--color-foreground) 20%, transparent);
+}
+
+/* Buttons are pills that press to 96%. Only the properties that change are transitioned. */
+[data-slot="button"] {
+  border-radius: 999px;
+  font-weight: 620;
+  transition-property: background-color, border-color, color, box-shadow, scale;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out);
+}
+[data-slot="button"]:active:not(:disabled) { scale: .96; }
+[data-slot="button"][data-variant="accent"],
+[data-slot="button"][data-variant="default"] {
+  box-shadow: 0 1px 2px color-mix(in oklab, var(--color-foreground) 14%, transparent), inset 0 1px 0 color-mix(in oklab, var(--color-surface) 12%, transparent);
+}
+[data-slot="button"]:is([data-variant="accent"], [data-variant="default"]):hover:not(:disabled) { box-shadow: var(--shadow-lift); }
+[data-slot="button"][data-variant="outline"] { border-color: var(--color-line); box-shadow: var(--shadow-soft); }
+[data-slot="button"][data-variant="outline"]:hover:not(:disabled) { border-color: var(--color-control-line); background: var(--color-surface); }
+[data-slot="button"][data-variant="ghost"]:hover:not(:disabled) { color: var(--color-foreground); }
+
+[data-slot="input"], [data-slot="native-select"], [data-slot="textarea"] {
+  border-radius: var(--radius-control);
+  border-color: var(--color-control-line);
+  box-shadow: none;
+}
+[data-slot="field-label"] { font-weight: 600; color: var(--color-foreground); }
+[data-slot="checkbox"] { border-radius: 6px; }
+[data-slot="card"] { border-radius: var(--radius-card); border-color: transparent; box-shadow: var(--ring-line), var(--shadow-soft); }
+[data-slot="alert"] { border-radius: var(--radius-control); }
+
+/* Status pills: the label is always text; tone only adds colour. */
+[data-slot="badge"].status {
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+[data-slot="badge"].status[data-tone="neutral"] { background: var(--color-muted); color: var(--color-foreground); }
+[data-slot="badge"].status[data-tone="success"] { background: var(--color-success-surface); color: var(--color-success); }
+[data-slot="badge"].status[data-tone="warning"] { background: var(--color-warning-surface); color: var(--color-warning); }
+[data-slot="badge"].status[data-tone="danger"] { background: var(--color-danger-surface); color: var(--color-danger); }
+
+/* Dark (ink) surfaces swap the focus ring to lemon so it keeps 3:1 against the surface. */
+.on-ink { --color-focus: var(--color-tint); }
+.on-ink :focus-visible { outline-color: var(--color-tint); }

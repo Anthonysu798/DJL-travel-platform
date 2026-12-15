@@ -1,0 +1,39 @@
+{
+  "buildIdentifier": "mock-af1107123d57249f (python3 infra/local/build-id.py at 2026-12-09T15:41:13Z, when the mirror was cut and both binaries were built; at 15:59:17Z it read mock-fa3fb08459cb0bd2 only because infra/local/qa-delay-proxy.py (15:58Z), db-suites.py and test-all.py (15:51Z) were edited by QA; apps/mobile untouched: mobile fingerprint a63460c8f998e457 from build-id.py --json at 15:59Z, and the apps/mobile source digest (lib, ios/Runner, pbxproj, pubspec.yaml/lock) 7bc33158822f60d6 was identical in the repo and the build mirror at 15:41Z and 15:59Z) + DJL Travel 0.1.0 (build 0.1.0) Debug arm64-simulator, contract v1.2.2; proxy binary (only difference: DJL_API_URL=http://127.0.0.1:4398) sha256: Runner 60442a0fc5a26a9e94de054d6e8cd3237e76394ca5711dceea1615fd7525d5f3, App.framework/App 580deecc69101969b44c7963c06c9a166789d6fba92215bf782f488b5177d5e0, flutter_assets/kernel_blob.bin ac568e0cb6f25bad29cdae85d154e6a5dd6f58a4373c1d0754a512118407e0e7; main binary for comparison: Runner 5c8ab7b652cba85730abeee976c86415d810f70e40fb989e7dfe587e327d8670, App.framework/App ca5a303ea4d8473c1d73f83c8092d56bebe092dbf56a97b1a491b70c6766d5d5, flutter_assets/kernel_blob.bin 3295af68362b01600fa019995fdfb93001e62ed9e265248fd4cbe19f9f7ab61a",
+  "fixtureAndClock": "Live shared local stack after the QA rebuild (API http://127.0.0.1:4300, PostgreSQL 55439) with deterministic mock travel and payment providers and the seeded synthetic catalog; no clock pinning: runs 2026-12-09T15:44Z-15:59Z (10:44-10:59 Toronto). Simulator time zone America/Toronto, en_CA. Hotels Toronto Fri Jan 8 - Sun Jan 10 2027, 1 guest; cars YYZ Fri Jan 8 10:00 - Mon Jan 11 10:00 2027, driver 25-69; flights YYZ-BZE Sat Jan 9 2027 one way, 1 passenger. The stack is shared with the Android native agent and suites at the same time.",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator, iOS 26.5 (Xcode 27.0, 27A266a)",
+    "api": "http://127.0.0.1:4398: python3 infra/local/qa-delay-proxy.py --port 4398 --rules <scratch>/proxy/rules.json (binds 127.0.0.1, forwards to the live API 127.0.0.1:4300; rules edited per step, the proxy re-reads the file; started 15:42:32Z, stopped 15:59:34Z)",
+    "appBinary": "Runner.app Debug arm64-simulator, bundle com.djltravel.djlTravel 0.1.0, proxy variant; sha256 Runner 60442a0fc5a26a9e94de054d6e8cd3237e76394ca5711dceea1615fd7525d5f3, App.framework/App 580deecc69101969b44c7963c06c9a166789d6fba92215bf782f488b5177d5e0, flutter_assets/kernel_blob.bin ac568e0cb6f25bad29cdae85d154e6a5dd6f58a4373c1d0754a512118407e0e7",
+    "build": "Scratch mirror of apps/mobile + packages/contracts + packages/design-tokens (rsync, no build/.dart_tool/Pods symlinks); per variant: flutter build ios --simulator --debug --dart-define=DJL_API_URL=<origin> (stops on the documented Flutter.framework fat-binary check, exit 1, as in wave2h/2ij), then xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator -destination <iPhone 17 Pro> ARCHS=arm64 ONLY_ACTIVE_ARCH=YES -derivedDataPath <scratch>/dd-<variant> build (BUILD SUCCEEDED main 15:42:30Z, proxy 15:43:23Z; tools/build.sh.txt). kernel_blob.bin of each variant contains its own DJL_API_URL and the new strings ('Enter a destination of up to 100 characters.', 'Retry paused', 'Updating results', 'Back to results'). Proxy build installed over the main build with the iOS Simulator tool 'launch' at 15:45:30Z (App.framework hash of the installed app checked); the main build was reinstalled at 15:59:40Z."
+  },
+  "surface": "Native Flutter iOS app on the iOS Simulator, driven with the iOS Simulator tool (tap/swipe/text/screenshot); evidence PNGs from xcrun simctl io screenshot (3x, 1206x2622)",
+  "roleAlias": "traveler-ios: fresh synthetic account native-ios-<hex>@example.invalid created by in-app Account > Create account at 15:44:35Z on the main build (iOS 'Use Strong Password' and 'Save Password' prompts declined); signed in again on the proxy build at 15:52:30Z because the app keys its stored session by API origin (traveler_session.dart:66). Credentials only in wave2k/ios/credentials.local.json, mode 600.",
+  "criterion": "PM decisions 24/29 conflict path (QUOTE_USED): terminal state, then a different offer can be paid on the same device without purchase_unresolved",
+  "journey": "Car checkout; proxy forwards the purchase and rewrites its answer to 409 QUOTE_USED; terminal state; Back to results; pay a different car",
+  "steps": [
+    "Cars YYZ, 'Free cancellation only' on -> Kia Rio (Maple Drive) -> Review final quote; signed in in checkout -> Final total USD 132.21 (01)",
+    "Lead driver 'QA Traveler', contact email empty, 'Approved test payment', acceptance ticked, Pay enabled (02)",
+    "Proxy rule POST /v1/bookings rewrite QUOTE_USED times 1 (forward: default true); tap Pay (15:53:14.436Z: proxy 'answered 409 QUOTE_USED in place of the API's 202') (03)",
+    "Proxy rules []; tap 'Back to results' -> cars results, filters kept (04)",
+    "Open Hyundai Elantra -> Review final quote -> checkout priced (the mock repriced: 'New quote. The previous total was USD 159.33.', Final total USD 171.33), no recovery or conflict state (05)",
+    "Fill, accept, Pay (15:53:54.366Z, 202) -> receipt; Refresh status -> 'Booking confirmed' (06, reference masked)",
+    "My Trips -> Hyundai Elantra and Kia Rio (the purchase the proxy forwarded) each once, both confirmed (07)"
+  ],
+  "expected": "After the 409: the message, 'Check My Trips' and 'Back to results', no quote, Pay or retry. Back to results returns to the results; a different offer gets a fresh quote and pays without 'purchase_unresolved'.",
+  "observed": "Terminal state 'This quote belongs to a booking. Check My Trips.' with 'Check My Trips' (filled) and 'Back to results' (outlined); no price, no Pay, no retry (03). Back to results -> '11 cars' with 'Free cancellation only' still on (04). The Elantra checkout opened normally with a priced quote and enabled Pay after acceptance (05); one POST /v1/bookings 202 -> 'Booking confirmed' (06). My Trips lists both cars once each (07). No 'Check your previous purchase before starting a new one.' at any point.",
+  "result": "pass",
+  "notes": "The client shows its own copy ('This quote belongs to a booking. Check My Trips.') instead of the API's ('This quote already belongs to a booking. Check My Trips.'); not in the decision scope, noted only. All three test bookings were cancelled afterwards (cleanup folder).",
+  "sanitization": "No email, password, session material or booking reference in any file: sign-up and sign-in screens were not saved; booking references on receipts are blacked out with tools/mask.py.txt and each masked image was viewed; proxy logs carry time, method, path with ids as [id], action and status only; the observer log carries time and the announced text only.",
+  "evidence": [
+    "01-checkout-kia-rio-final-total-usd-132.21.png",
+    "02-lead-driver-filled-accepted-pay-enabled.png",
+    "03-409-quote-used-terminal-state-no-pay.png",
+    "04-back-to-results-11-cars-filters-kept.png",
+    "05-second-offer-hyundai-elantra-checkout-priced-no-unresolved.png",
+    "06-second-offer-paid-receipt-booking-confirmed-ref-masked.png",
+    "07-my-trips-forwarded-kia-rio-and-elantra-each-once.png",
+    "proxy-log.txt"
+  ]
+}

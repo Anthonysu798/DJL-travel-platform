@@ -1,0 +1,26 @@
+Read-only read-back (BEGIN READ ONLY on PostgreSQL 55439; scratchpad/b3f/ios-r11/readback.py), 2026-12-11T20:03Z. Bookings created since this lane's journeys started (19:38:23Z) that belong to this case; ids and owner omitted.
+
+{"created": "2026-12-11T19:45:06Z", "kind": "flight", "title": "Air Meridian", "status": "cancelled", "supplier": "cancelled", "payment": "captured", "fixture": "success", "scenario": "overnight_roundtrip", "currency": "USD", "totalMinor": 43850, "version": 5, "orders": 1, "captures": 1, "intents": 1, "refunds": 1, "refundedMinor": 36350}
+
+count 1
+
+Proxy log lines for this case (iOS lane proxy 4397; ids replaced by [id]):
+2026-12-11T19:44:14.823Z GET /v1/flights pass: 200 (3 ms)
+2026-12-11T19:44:14.826Z GET /v1/flights pass: 200 (5 ms)
+2026-12-11T19:44:14.827Z GET /v1/flights pass: 200 (7 ms)
+2026-12-11T19:44:14.829Z GET /v1/flights pass: 200 (8 ms)
+2026-12-11T19:44:14.831Z GET /v1/flights pass: 200 (10 ms)
+2026-12-11T19:44:14.833Z GET /v1/flights pass: 200 (12 ms)
+2026-12-11T19:44:24.774Z GET /v1/flights pass: 200 (4 ms)
+2026-12-11T19:44:42.768Z POST /v1/quotes pass: 201 (7 ms)
+2026-12-11T19:44:42.771Z GET /v1/account pass: 200 (2 ms)
+2026-12-11T19:45:06.253Z rules loaded: 1 rule(s), use counts reset; 1: GET /v1/trips/* -> hold-answer 2500ms x1
+2026-12-11T19:45:06.262Z POST /v1/bookings pass: 202 (9 ms)
+2026-12-11T19:45:08.833Z GET /v1/trips/[id] hold-answer 2500ms: 200 (2513 ms)
+2026-12-11T19:45:12.849Z GET /v1/trips/[id] pass: 200 (6 ms)
+2026-12-11T19:45:23.416Z GET /v1/trips/[id] pass: 200 (3 ms)
+2026-12-11T19:45:46.832Z rules loaded: 0 rule(s), use counts reset
+2026-12-11T19:45:46.836Z POST /v1/trips/[id]/cancellation-quote pass: 201 (4 ms)
+2026-12-11T19:45:59.115Z rules loaded: 1 rule(s), use counts reset; 1: GET /v1/trips/* -> hold-answer 3000ms x2
+2026-12-11T19:45:59.120Z POST /v1/trips/[id]/cancel pass: 202 (5 ms)
+2026-12-11T19:46:06.135Z GET /v1/trips/[id] hold-answer 3000ms: 200 (3009 ms)

@@ -1,0 +1,958 @@
+00:00 +0: loading test/trips_visual_review.dart
+00:00 +0: test/mobile_refresh_test.dart: greetings follow the local boundaries
+00:00 +1: test/trips_visual_review.dart: (setUpAll)
+00:00 +2: test/trips_visual_review.dart: (setUpAll)
+00:00 +2: test/mobile_refresh_test.dart: guide replaces loading structure after 0ms
+00:01 +3: test/trips_visual_review.dart: My Trips guest 375 en 1.0
+00:02 +4: test/trips_visual_review.dart: My Trips guest 375 en 1.0
+00:02 +5: test/trips_visual_review.dart: My Trips guest 375 en 1.0
+00:02 +6: test/trips_visual_review.dart: My Trips guest 375 en 1.0
+00:02 +7: test/trips_visual_review.dart: My Trips guest 375 en 1.0
+00:02 +8: test/trips_visual_review.dart: My Trips empty 375 en 1.0
+00:03 +9: test/trips_visual_review.dart: My Trips booked 375 en 1.0
+00:04 +10: test/trips_visual_review.dart: My Trips booked 375 en 1.0
+00:04 +11: test/trips_visual_review.dart: My Trips booked 375 en 1.0
+00:04 +12: test/trips_visual_review.dart: My Trips booked 375 en 1.0
+00:06 +13: test/trips_visual_review.dart: My Trips booked 375 en 1.0
+00:06 +14: test/trips_visual_review.dart: My Trips booked 375 en 1.0
+00:07 +15: test/trips_visual_review.dart: My Trips booked 375 en 1.0
+00:07 +16: test/loading_review.dart: capture home during and after a delayed response
+00:08 +17: test/loading_review.dart: capture home during and after a delayed response
+00:08 +18: test/loading_review.dart: capture home during and after a delayed response
+00:09 +19: test/loading_review.dart: capture home during and after a delayed response
+00:09 +20: test/loading_geometry_test.dart: first Home frame does not mount offstage photo collections; opening the tab preserves it
+00:10 +21: test/loading_geometry_test.dart: first Home frame does not mount offstage photo collections; opening the tab preserves it
+00:10 +22: test/loading_review.dart: capture hotels during and after a delayed response
+00:10 +23: test/loading_review.dart: capture hotels during and after a delayed response
+00:10 +24: test/loading_review.dart: capture hotels during and after a delayed response
+00:10 +25: test/loading_review.dart: capture hotels during and after a delayed response
+00:10 +26: test/loading_review.dart: capture hotels during and after a delayed response
+00:11 +27: test/loading_review.dart: capture hotels during and after a delayed response
+00:11 +28: test/loading_review.dart: capture hotels during and after a delayed response
+00:11 +29: test/loading_review.dart: capture hotels during and after a delayed response
+00:11 +30: test/loading_review.dart: capture hotels during and after a delayed response
+00:12 +31: test/loading_review.dart: capture hotels during and after a delayed response
+00:12 +32: test/loading_review.dart: capture hotels during and after a delayed response
+00:12 +33: test/loading_geometry_test.dart: Home holds its form and planning positions at 360.0 x 1.3
+00:12 +34: test/trips_visual_review.dart: My Trips guest 360 es 1.3
+00:13 +35: test/trips_visual_review.dart: My Trips guest 360 es 1.3
+00:13 +36: test/trips_visual_review.dart: My Trips guest 360 es 1.3
+00:13 +37: test/loading_review.dart: capture flights during and after a delayed response
+00:13 +38: test/loading_review.dart: capture flights during and after a delayed response
+00:14 +39: test/loading_review.dart: capture flights during and after a delayed response
+00:14 +40: test/trips_visual_review.dart: My Trips guest 390 zh-Hans 1.0
+00:14 +41: test/loading_review.dart: capture cars during and after a delayed response
+00:15 +42: test/loading_review.dart: capture cars during and after a delayed response
+00:15 +43: test/loading_review.dart: capture cars during and after a delayed response
+00:15 +44: test/refresh_review.dart: record the real loading layout and loaded guide, then history and empty trips
+00:15 +45: test/refresh_review.dart: record the real loading layout and loaded guide, then history and empty trips
+00:16 +46: test/refresh_review.dart: record the real loading layout and loaded guide, then history and empty trips
+00:16 +47: test/refresh_review.dart: record the real loading layout and loaded guide, then history and empty trips
+00:16 +48: test/refresh_review.dart: record the real loading layout and loaded guide, then history and empty trips
+00:17 +49: test/refresh_review.dart: record the real loading layout and loaded guide, then history and empty trips
+00:17 +50: test/refresh_review.dart: record the real loading layout and loaded guide, then history and empty trips
+00:19 +51: test/refresh_review.dart: record the real loading layout and loaded guide, then history and empty trips
+00:20 +52: test/refresh_review.dart: record the real loading layout and loaded guide, then history and empty trips
+00:20 +53: test/refresh_review.dart: record the real loading layout and loaded guide, then history and empty trips
+00:21 +54: test/refresh_review.dart: record the real loading layout and loaded guide, then history and empty trips
+00:21 +55: test/refresh_review.dart: record the real loading layout and loaded guide, then history and empty trips
+00:21 +56: test/place_sheet_review.dart: Explore review 390 844 en
+00:22 +57: test/explore_review.dart: Explore review 412 915 en
+00:22 +58: test/place_sheet_review.dart: Explore review 430 932 en
+00:23 +59: test/explore_review.dart: Explore review 430 932 en
+00:23 +60: test/place_sheet_test.dart: Drag, change duration and search stays at Size(320.0, 568.0)
+00:24 +61: test/place_sheet_test.dart: Drag, change duration and search stays at Size(320.0, 568.0)
+00:25 +62: test/place_sheet_test.dart: Drag, change duration and search stays at Size(320.0, 568.0)
+00:26 +63: test/place_sheet_test.dart: Drag, change duration and search stays at Size(320.0, 568.0)
+00:26 +64: test/place_sheet_test.dart: Drag, change duration and search stays at Size(320.0, 568.0)
+00:26 +65: test/explore_review.dart: Explore review 360 800 es
+00:27 +66: test/place_sheet_review.dart: Explore review 360 800 es
+00:27 +67: test/place_sheet_test.dart: Drag, change duration and search stays at Size(375.0, 667.0)
+00:27 +68: test/place_sheet_test.dart: Drag, change duration and search stays at Size(393.0, 852.0)
+00:28 +69: test/explore_collections_test.dart: Collections and fare actions at 320.0
+00:29 +70: test/explore_collections_test.dart: Collections and fare actions at 320.0
+00:29 +71: test/explore_collections_test.dart: Collections and fare actions at 320.0
+00:30 +72: test/explore_collections_test.dart: Collections and fare actions at 320.0
+00:31 +73: test/explore_collections_test.dart: Collections and fare actions at 320.0
+00:31 +74: test/explore_collections_test.dart: Collections and fare actions at 320.0
+00:31 +75: test/explore_collections_test.dart: Collections and fare actions at 320.0
+00:31 +76: test/explore_edition_test.dart: compact feature keeps the next collection accessible at 375 x 812
+00:31 +77: test/explore_guide_test.dart: guide and filters Size(320.0, 568.0)
+00:31 +78: test/explore_guide_test.dart: guide and filters Size(320.0, 568.0)
+00:32 +79: test/explore_guide_test.dart: guide and filters Size(320.0, 568.0)
+00:32 +80: test/explore_guide_test.dart: guide and filters Size(320.0, 568.0)
+00:32 +81: test/explore_guide_test.dart: guide and filters Size(320.0, 568.0)
+00:33 +82: test/explore_guide_test.dart: guide and filters Size(320.0, 568.0)
+00:33 +83: test/explore_edition_test.dart: Explore reading and touch targets en 375 at 1.0
+00:33 +84: test/explore_collections_test.dart: Collections and fare actions at 760.0
+00:33 +85: test/explore_guide_test.dart: guide and filters Size(375.0, 667.0)
+00:33 +86: test/explore_guide_test.dart: guide and filters Size(375.0, 667.0)
+00:34 +87: test/explore_edition_test.dart: Explore reading and touch targets en 844 at 1.0
+00:34 +88: test/explore_guide_test.dart: guide and filters Size(390.0, 844.0)
+00:35 +89: test/explore_guide_test.dart: guide and filters Size(390.0, 844.0)
+00:35 +90: test/explore_edition_test.dart: Explore reading and touch targets zh_Hans 320 at 2.0
+00:35 +91: test/explore_edition_test.dart: Explore reading and touch targets zh_Hans 320 at 2.0
+00:35 +92: test/explore_library_test.dart: search and shortlist keep browsing state at 320.0
+00:36 +93: test/explore_library_test.dart: search and shortlist keep browsing state at 320.0
+00:36 +94: test/explore_library_test.dart: search and shortlist keep browsing state at 320.0
+00:36 +95: test/explore_library_test.dart: search and shortlist keep browsing state at 320.0
+00:36 +96: test/explore_library_test.dart: search and shortlist keep browsing state at 320.0
+00:36 +97: test/explore_library_test.dart: search and shortlist keep browsing state at 320.0
+00:36 +98: test/explore_library_test.dart: search and shortlist keep browsing state at 320.0
+00:36 +99: test/explore_library_test.dart: search and shortlist keep browsing state at 320.0
+00:37 +100: test/explore_library_test.dart: search and shortlist keep browsing state at 320.0
+00:37 +101: test/explore_library_test.dart: search and shortlist keep browsing state at 320.0
+00:37 +102: test/explore_library_test.dart: search and shortlist keep browsing state at 320.0
+00:37 +103: test/explore_library_test.dart: search and shortlist keep browsing state at 320.0
+00:37 +104: test/explore_library_test.dart: search and shortlist keep browsing state at 320.0
+00:37 +105: test/explore_edition_test.dart: Explore reading and touch targets zh_Hant 412 at 2.0
+00:38 +106: test/explore_library_test.dart: search and shortlist keep browsing state at 390.0
+00:38 +107: test/explore_library_test.dart: search and shortlist keep browsing state at 390.0
+00:38 +108: test/explore_library_test.dart: search and shortlist keep browsing state at 390.0
+00:38 +109: test/explore_library_test.dart: search and shortlist keep browsing state at 390.0
+00:38 +110: test/explore_library_test.dart: search and shortlist keep browsing state at 390.0
+00:39 +111: test/explore_library_test.dart: search and shortlist keep browsing state at 390.0
+00:39 +112: test/explore_library_test.dart: search and shortlist keep browsing state at 390.0
+00:39 +113: test/explore_library_test.dart: search and shortlist keep browsing state at 390.0
+00:39 +114: test/explore_library_test.dart: search and shortlist keep browsing state at 390.0
+00:40 +115: test/guide_journey_test.dart: A saved guide-only city has a working Home thumbnail and keeps the booking handoff
+00:40 +116: test/guide_journey_test.dart: A saved guide-only city has a working Home thumbnail and keeps the booking handoff
+00:40 +117: test/guide_journey_test.dart: A saved guide-only city has a working Home thumbnail and keeps the booking handoff
+00:40 +118: test/explore_edition_test.dart: Explore reading and touch targets es 412 at 2.0
+00:40 +119: test/explore_edition_test.dart: Explore reading and touch targets es 412 at 2.0
+00:40 +120: test/guide_journey_test.dart: Guide opens Flights  YYZ → YYC and keeps the selected mood
+00:41 +121: test/guide_journey_test.dart: Guide opens Flights  YYZ → YYC and keeps the selected mood
+00:41 +122: test/guide_journey_test.dart: Guide opens Flights  YYZ → YYC and keeps the selected mood
+00:42 +123: test/features/home_interactions_test.dart: Home scrolls over the fixed waterfront without pinning the header
+00:43 +124: test/features/home_interactions_test.dart: Home scrolls over the fixed waterfront without pinning the header
+00:44 +125: test/features/home_interactions_test.dart: Home scrolls over the fixed waterfront without pinning the header
+00:44 +126: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.iOS at Size(402.0, 874.0)
+00:45 +127: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.iOS at Size(402.0, 874.0)
+00:45 +128: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.iOS at Size(402.0, 874.0)
+00:46 +129: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.iOS at Size(402.0, 874.0)
+00:46 +130: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.iOS at Size(402.0, 874.0)
+00:46 +131: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.iOS at Size(402.0, 874.0)
+00:47 +132: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.iOS at Size(402.0, 874.0)
+00:47 +133: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.iOS at Size(402.0, 874.0)
+00:48 +134: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.iOS at Size(402.0, 874.0)
+00:48 +135: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.iOS at Size(402.0, 874.0)
+00:48 +136: test/features/home_interactions_test.dart: Pulling down on Home requests fresh fares
+00:48 +137: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.android at Size(320.0, 640.0)
+00:48 +138: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.android at Size(320.0, 640.0)
+00:48 +139: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.android at Size(320.0, 640.0)
+00:48 +140: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.android at Size(320.0, 640.0)
+00:48 +141: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.android at Size(320.0, 640.0)
+00:48 +142: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.android at Size(320.0, 640.0)
+00:48 +143: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.android at Size(320.0, 640.0)
+00:48 +144: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.android at Size(320.0, 640.0)
+00:48 +145: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.android at Size(320.0, 640.0)
+00:48 +146: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.android at Size(320.0, 640.0)
+00:48 +147: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.android at Size(320.0, 640.0)
+00:49 +148: test/features/account/system_pages_test.dart: launch the bundled Geist licence joins the licence list
+00:49 +149: test/features/account/f1d_adoption_test.dart: sign-in sheet the visibility button is the password field's own suffix, drawn inside the field by the field
+00:49 +150: test/features/account/f1d_adoption_test.dart: sign-in sheet the visibility button is the password field's own suffix, drawn inside the field by the field
+00:49 +151: test/features/account/f1d_adoption_test.dart: sign-in sheet the visibility button is the password field's own suffix, drawn inside the field by the field
+00:49 +152: test/features/account/f1d_adoption_test.dart: sign-in sheet the visibility button is the password field's own suffix, drawn inside the field by the field
+00:50 +153: test/features/account/f1d_adoption_test.dart: sign-in sheet the visibility button is the password field's own suffix, drawn inside the field by the field
+00:50 +154: test/features/account/f1d_adoption_test.dart: sign-in sheet the visibility button is the password field's own suffix, drawn inside the field by the field
+00:50 +155: test/features/account/f1d_adoption_test.dart: sign-in sheet the visibility button is the password field's own suffix, drawn inside the field by the field
+00:50 +156: test/features/account/f1d_adoption_test.dart: sign-in sheet the visibility button is the password field's own suffix, drawn inside the field by the field
+00:50 +157: test/features/account/f1d_adoption_test.dart: sign-in sheet the visibility button is the password field's own suffix, drawn inside the field by the field
+00:50 +158: test/features/account/f1d_adoption_test.dart: sign-in sheet the visibility button is the password field's own suffix, drawn inside the field by the field
+00:51 +159: test/features/account/saved_details_test.dart: AccountPage saved details saving requires a valid name and email (server rule)
+00:51 +160: test/features/account/saved_details_test.dart: AccountPage saved details saving requires a valid name and email (server rule)
+00:51 +161: test/features/account/saved_details_test.dart: AccountPage saved details saving requires a valid name and email (server rule)
+00:51 +162: test/features/account/saved_details_test.dart: AccountPage saved details saving requires a valid name and email (server rule)
+00:52 +163: test/features/account/saved_details_test.dart: AccountPage saved details saving requires a valid name and email (server rule)
+00:52 +164: test/features/account/account_page_test.dart: signed in: the account label exactly, then Traveler details with its saved state and Help with a booking
+00:52 +165: test/features/account/account_page_test.dart: signed in: the account label exactly, then Traveler details with its saved state and Help with a booking
+00:52 +166: test/features/account/account_page_test.dart: signed in: the account label exactly, then Traveler details with its saved state and Help with a booking
+00:52 +167: test/features/account/account_page_test.dart: signed in: the account label exactly, then Traveler details with its saved state and Help with a booking
+00:52 +168: test/features/account/account_page_test.dart: signed in: the account label exactly, then Traveler details with its saved state and Help with a booking
+00:53 +169: test/features/account/account_page_test.dart: signed in: the account label exactly, then Traveler details with its saved state and Help with a booking
+00:53 +170: test/features/account/account_page_test.dart: signed in: the account label exactly, then Traveler details with its saved state and Help with a booking
+00:53 +171: test/features/account/f1d_adoption_test.dart: Sign out denied: while signing out it stays a button announced as disabled, with no tap, and a tap asks nothing
+00:53 +172: test/features/account/f1d_adoption_test.dart: Sign out denied: while signing out it stays a button announced as disabled, with no tap, and a tap asks nothing
+00:53 +173: test/features/account/saved_details_test.dart: AccountPage server errors a refused email shows under its input
+00:53 +174: test/features/account/account_page_test.dart: when the details cannot be read the row has no value
+00:53 +175: test/features/account/f1d_adoption_test.dart: Sign out the busy ring turns, in Error like the row
+00:53 +176: test/features/account/f1d_adoption_test.dart: Sign out the busy ring turns, in Error like the row
+00:53 +177: test/features/account/saved_details_test.dart: AccountPage server errors a refusal without a field stays a notice
+00:53 +178: test/features/account/account_page_test.dart: Traveler details opens the saved details page, and the row reads the details again on return
+00:53 +179: test/features/account/account_page_test.dart: Traveler details opens the saved details page, and the row reads the details again on return
+00:53 +180: test/features/account/account_page_test.dart: Traveler details opens the saved details page, and the row reads the details again on return
+00:53 +181: test/features/account/account_page_test.dart: Traveler details opens the saved details page, and the row reads the details again on return
+00:54 +182: test/features/account/account_page_test.dart: Traveler details opens the saved details page, and the row reads the details again on return
+00:54 +183: test/features/account/account_page_test.dart: Traveler details opens the saved details page, and the row reads the details again on return
+00:54 +184: test/features/account/account_page_test.dart: Traveler details opens the saved details page, and the row reads the details again on return
+00:54 +185: test/features/account/account_page_test.dart: Traveler details opens the saved details page, and the row reads the details again on return
+00:54 +186: test/features/account/account_page_test.dart: Traveler details opens the saved details page, and the row reads the details again on return
+00:54 +187: test/features/account/account_page_test.dart: Traveler details opens the saved details page, and the row reads the details again on return
+00:54 +188: test/features/account/f1d_adoption_test.dart: inline glyphs grow with the text, capped at 1.5x saved details Show and Add at 100%
+00:54 +189: test/features/account/account_page_test.dart: Help with a booking opens Travel support
+00:54 +190: test/features/account/account_page_test.dart: Help with a booking opens Travel support
+00:54 +191: test/features/account/f1d_adoption_test.dart: inline glyphs grow with the text, capped at 1.5x saved details Show and Add at 130%
+00:54 +192: test/features/account/account_page_test.dart: signed out: the invitation, then Help and About, which still work
+00:54 +193: test/features/account/account_page_test.dart: signed out: the invitation, then Help and About, which still work
+00:54 +194: test/features/account/saved_details_page_test.dart: one "Saved traveler details" landmark and no Account title
+00:55 +195: test/features/account/saved_details_page_test.dart: one "Saved traveler details" landmark and no Account title
+00:55 +196: test/features/account/saved_details_page_test.dart: one "Saved traveler details" landmark and no Account title
+00:55 +197: test/features/account/saved_details_page_test.dart: one "Saved traveler details" landmark and no Account title
+00:55 +198: test/features/account/saved_details_page_test.dart: one "Saved traveler details" landmark and no Account title
+00:55 +199: test/features/account/saved_details_page_test.dart: one "Saved traveler details" landmark and no Account title
+00:55 +200: test/features/account/saved_details_page_test.dart: while loading it is a skeleton read as "Loading account"
+00:56 +201: test/features/account/sign_in_sheet_test.dart: presentation Android: a full-screen dialog with Close that hides the screen under it
+00:56 +202: test/features/account/sign_in_sheet_test.dart: presentation Android: a full-screen dialog with Close that hides the screen under it
+00:56 +203: test/features/account/sign_in_sheet_test.dart: presentation Android: a full-screen dialog with Close that hides the screen under it
+00:56 +204: test/features/account/sign_in_sheet_test.dart: presentation Android: a full-screen dialog with Close that hides the screen under it
+00:57 +205: test/features/account/saved_details_page_test.dart: the editor fills in the saved details, and saving needs consent
+00:57 +206: test/features/account/guest_account_test.dart: Guest Account has labeled, tappable actions on TargetPlatform.iOS
+00:57 +207: test/features/account/guest_account_test.dart: Guest Account has labeled, tappable actions on TargetPlatform.iOS
+00:57 +208: test/features/account/guest_account_test.dart: Guest Account has labeled, tappable actions on TargetPlatform.iOS
+00:58 +209: test/features/account/guest_account_test.dart: Guest Account has labeled, tappable actions on TargetPlatform.iOS
+00:58 +210: test/features/account/guest_account_test.dart: Guest Account has labeled, tappable actions on TargetPlatform.iOS
+00:58 +211: test/features/account/guest_account_test.dart: Guest Account has labeled, tappable actions on TargetPlatform.iOS
+00:58 +212: test/features/account/guest_account_test.dart: Guest Account has labeled, tappable actions on TargetPlatform.iOS
+00:58 +213: test/features/account/guest_account_test.dart: Guest Account has labeled, tappable actions on TargetPlatform.iOS
+00:58 +214: test/features/account/guest_account_test.dart: Guest Account has labeled, tappable actions on TargetPlatform.iOS
+00:58 +215: test/features/account/sign_in_sheet_test.dart: invitation block "Create account" opens the sheet in create mode, and a session opened there runs onSignedIn
+00:58 +216: test/features/account/saved_details_page_test.dart: review: the editor sheet a refused save keeps the sheet and commits nothing
+00:58 +217: test/features/account/guest_account_test.dart: Guest can reach every Account action at 200% on TargetPlatform.iOS
+00:58 +218: test/features/account/sign_in_sheet_test.dart: invitation block closing the sheet does not run onSignedIn
+00:58 +219: test/features/account/saved_details_page_test.dart: saving shows "Saving" in the primary while it runs
+00:58 +220: test/features/account/guest_account_test.dart: Guest Account has labeled, tappable actions on TargetPlatform.android
+00:58 +221: test/features/account/guest_account_test.dart: Guest Account has labeled, tappable actions on TargetPlatform.android
+00:59 +222: test/features/account/guest_account_test.dart: Guest Account has labeled, tappable actions on TargetPlatform.android
+00:59 +223: test/features/account/guest_account_test.dart: Guest Account has labeled, tappable actions on TargetPlatform.android
+00:59 +224: test/features/account/sign_in_sheet_test.dart: invitation block a failed sign-in is the sheet's error, never a standing notice on the screen under it
+00:59 +225: test/features/account/saved_details_page_test.dart: a refused removal stays a notice and holds Remove for its Retry-After wait
+00:59 +226: test/features/account/guest_account_test.dart: Guest can reach every Account action at 200% on TargetPlatform.android
+00:59 +227: test/features/account/sign_in_sheet_test.dart: the form the switch pill under the primary changes the mode; switching clears the errors shown
+00:59 +228: test/features/account/sign_in_sheet_test.dart: the form the switch pill under the primary changes the mode; switching clears the errors shown
+00:59 +229: test/features/account/sign_in_sheet_test.dart: the form the switch pill under the primary changes the mode; switching clears the errors shown
+00:59 +230: test/features/account/guest_account_test.dart: Guests can open Language and remove a local search
+00:59 +231: test/features/account/guest_account_test.dart: Guests can open Language and remove a local search
+00:59 +232: test/features/account/sign_in_sheet_test.dart: the form the password visibility button shows and hides the password
+01:00 +233: test/features/account/sign_in_sheet_test.dart: the form the autofill hints follow the mode
+01:00 +234: test/features/account/sign_in_sheet_test.dart: the form create mode adds a 15-segment meter that fills as the password grows and says nothing
+01:00 +235: test/features/account/sign_in_sheet_test.dart: the form under reduced motion the meter is static
+01:00 +236: test/features/account/sign_in_sheet_test.dart: the form a Retry-After wait drains inside the held primary, which comes back when the wait ends
+01:01 +237: test/features/account/sign_in_sheet_test.dart: the form while signing in the primary keeps its place with progress inside, and the fields and the switch pill are held
+01:01 +238: test/profile_flow_test.dart: Edit, validate and persist profile at 320.0
+01:01 +239: test/profile_flow_test.dart: Edit, validate and persist profile at 320.0
+01:02 +240: test/profile_flow_test.dart: Edit, validate and persist profile at 320.0
+01:03 +241: test/profile_flow_test.dart: Edit, validate and persist profile at 320.0
+01:03 +242: test/profile_flow_test.dart: Edit, validate and persist profile at 320.0
+01:03 +243: test/profile_flow_test.dart: Edit, validate and persist profile at 320.0
+01:03 +244: test/profile_flow_test.dart: Edit, validate and persist profile at 320.0
+01:03 +245: test/profile_flow_test.dart: Edit, validate and persist profile at 320.0
+01:03 +246: test/features/account/sign_in_sheet_test.dart: review: autofill and reduced motion closing the sheet after a rejected attempt cancels the autofill context: a refused password is never offered for saving
+01:03 +247: test/auth_flow_test.dart: too many attempts holds sign-in for the Retry-After wait
+01:04 +248: test/auth_flow_test.dart: too many attempts holds sign-in for the Retry-After wait
+01:04 +249: test/profile_flow_test.dart: Edit, validate and persist profile at 390.0
+01:04 +250: test/profile_flow_test.dart: Edit, validate and persist profile at 390.0
+01:04 +251: test/profile_flow_test.dart: Edit, validate and persist profile at 390.0
+01:04 +252: test/profile_flow_test.dart: Edit, validate and persist profile at 390.0
+01:04 +253: test/profile_flow_test.dart: Edit, validate and persist profile at 390.0
+01:04 +254: test/profile_flow_test.dart: Edit, validate and persist profile at 390.0
+01:04 +255: test/profile_flow_test.dart: Edit, validate and persist profile at 390.0
+01:04 +256: test/auth_flow_test.dart: a refused email is shown under the email input
+01:04 +257: test/features/account/sign_in_sheet_test.dart: keyboard, contrast and stacking TargetPlatform.android: a screen opened over the sheet stacks above it and Back returns to the sheet
+01:04 +258: test/auth_flow_test.dart: empty sign-in fields show inline errors and focus email
+01:04 +259: test/auth_flow_test.dart: empty sign-in fields show inline errors and focus email
+01:04 +260: test/features/account/sign_in_sheet_test.dart: R13 sign in B: join below TargetPlatform.android sign-in mode: the primary sits under the password in the one scrolling column, then the outline "Create account" and the test travelers
+01:05 +261: test/auth_flow_test.dart: a short new password is caught before any request
+01:05 +262: test/features/account/sign_in_sheet_test.dart: R13 sign in B: join below TargetPlatform.iOS sign-in mode: the primary sits under the password in the one scrolling column, then the outline "Create account" and the test travelers
+01:05 +263: test/features/account/sign_in_sheet_test.dart: R13 sign in B: join below TargetPlatform.iOS sign-in mode: the primary sits under the password in the one scrolling column, then the outline "Create account" and the test travelers
+01:05 +264: test/auth_flow_test.dart: an email already in use shows the server guidance
+01:05 +265: test/auth_flow_test.dart: an email already in use shows the server guidance
+01:05 +266: test/features/account/sign_in_sheet_test.dart: R13 sign in B: join below a screen reader reads title, lead, fields, primary, switch, then the test travelers, in each mode
+01:05 +267: test/features/account/sign_in_sheet_test.dart: R13 sign in B: join below a screen reader reads title, lead, fields, primary, switch, then the test travelers, in each mode
+01:05 +268: test/auth_flow_test.dart: session expiry returns to sign-in with an explanation
+01:05 +269: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+01:05 +270: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+01:06 +271: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+01:06 +272: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+01:06 +273: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+01:06 +274: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+01:06 +275: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+01:06 +276: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+01:06 +277: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+01:06 +278: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+01:08 +279: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hant
+01:08 +280: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hant
+01:08 +281: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hant
+01:08 +282: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hant
+01:08 +283: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hant
+01:08 +284: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hant
+01:08 +285: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hant
+01:08 +286: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hant
+01:08 +287: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hant
+01:08 +288: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hant
+01:08 +289: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hant
+01:08 +290: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hant
+01:08 +291: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hant
+01:08 +292: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hant
+01:08 +293: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hant
+01:08 +294: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hant
+01:08 +295: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hant
+01:08 +296: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hant
+01:08 +297: test/features/trips/trips_places_loading_test.dart: TargetPlatform.android guest trips stay usable while sample stays resolve to prices (variant: TargetPlatform.android)
+01:09 +298: test/features/trips/trips_places_loading_test.dart: TargetPlatform.android guest trips stay usable while sample stays resolve to prices (variant: TargetPlatform.android)
+01:09 +299: test/features/trips/trips_places_loading_test.dart: TargetPlatform.android guest trips stay usable while sample stays resolve to prices (variant: TargetPlatform.android)
+01:10 +300: test/features/trips/trips_page_test.dart: the ledger groups trips by travel period and status; the next trip alone carries the Lemon disc
+01:10 +301: test/features/trips/trips_page_test.dart: the ledger groups trips by travel period and status; the next trip alone carries the Lemon disc
+01:10 +302: test/features/trips/trips_page_test.dart: the ledger groups trips by travel period and status; the next trip alone carries the Lemon disc
+01:10 +303: test/features/trips/trips_places_loading_test.dart: TargetPlatform.iOS guest trips stay usable while sample stays resolve to prices (variant: TargetPlatform.iOS)
+01:11 +304: test/features/trips/trips_places_loading_test.dart: TargetPlatform.iOS guest trips stay usable while sample stays resolve to prices (variant: TargetPlatform.iOS)
+01:11 +305: test/features/trips/receipt_reference_test.dart: the booking reference at 100% text in 420 pt, Copy stays beside the reference, which never breaks
+01:11 +306: test/features/trips/receipt_reference_test.dart: the booking reference at 100% text in 420 pt, Copy stays beside the reference, which never breaks
+01:11 +307: test/features/trips/receipt_reference_test.dart: the booking reference at 100% text in 420 pt, Copy stays beside the reference, which never breaks
+01:11 +308: test/features/trips/receipt_reference_test.dart: the booking reference at 100% text in 420 pt, Copy stays beside the reference, which never breaks
+01:12 +309: test/features/trips/receipt_reference_test.dart: the booking reference at 100% text in 420 pt, Copy stays beside the reference, which never breaks
+01:12 +310: test/features/trips/receipt_reference_test.dart: the booking reference at 100% text in 420 pt, Copy stays beside the reference, which never breaks
+01:13 +311: test/features/trips/receipt_reference_test.dart: the booking reference at 100% text in 420 pt, Copy stays beside the reference, which never breaks
+01:13 +312: test/features/trips/trips_page_test.dart: the ledger the list reloads once after returning from a receipt
+01:13 +313: test/features/trips/trips_page_test.dart: the ledger the list reloads once after returning from a receipt
+01:13 +314: test/features/trips/receipt_reference_test.dart: the booking reference at 130% text in 320 pt, Copy moves under the reference, which never breaks
+01:13 +315: test/features/trips/trips_page_test.dart: single flight across accounts and receipts a read sent before the account changed never lists that account's trips; the next account reads its own at once
+01:13 +316: test/features/trips/receipt_reference_test.dart: the booking reference at 150% text in 420 pt, Copy moves under the reference, which never breaks
+01:14 +317: test/features/trips/trips_page_test.dart: single flight across accounts and receipts two accessibility taps on a trip (TalkBack, or an automation double click) open one receipt, and the list reloads once on return
+01:14 +318: test/features/trips/trips_page_test.dart: single flight across accounts and receipts two accessibility taps on a trip (TalkBack, or an automation double click) open one receipt, and the list reloads once on return
+01:14 +319: test/features/trips/trips_page_test.dart: single flight across accounts and receipts two accessibility taps on a trip (TalkBack, or an automation double click) open one receipt, and the list reloads once on return
+01:14 +320: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a stay (variant: TargetPlatform.iOS)
+01:14 +321: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a stay (variant: TargetPlatform.iOS)
+01:15 +322: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a stay (variant: TargetPlatform.iOS)
+01:15 +323: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a stay (variant: TargetPlatform.iOS)
+01:16 +324: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a stay (variant: TargetPlatform.iOS)
+01:16 +325: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a stay (variant: TargetPlatform.iOS)
+01:16 +326: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a stay (variant: TargetPlatform.iOS)
+01:16 +327: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a stay (variant: TargetPlatform.iOS)
+01:16 +328: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a stay (variant: TargetPlatform.iOS)
+01:16 +329: test/features/trips/trips_page_test.dart: refresh Android: an icon button in the top bar
+01:16 +330: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a flight (variant: TargetPlatform.iOS)
+01:16 +331: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a flight (variant: TargetPlatform.iOS)
+01:17 +332: test/features/trips/trips_page_test.dart: refresh a failed refresh keeps the list, holds Retry for Retry-After, then retries
+01:17 +333: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Rent a car (variant: TargetPlatform.iOS)
+01:17 +334: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Rent a car (variant: TargetPlatform.iOS)
+01:17 +335: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Rent a car (variant: TargetPlatform.iOS)
+01:17 +336: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Rent a car (variant: TargetPlatform.iOS)
+01:17 +337: test/features/trips/receipt_page_test.dart: the issued ticket a confirmed booking: status with a check, the last update, the reference and the money stub
+01:18 +338: test/features/trips/receipt_page_test.dart: the issued ticket a confirmed booking: status with a check, the last update, the reference and the money stub
+01:18 +339: test/features/trips/receipt_page_test.dart: the issued ticket a confirmed booking: status with a check, the last update, the reference and the money stub
+01:18 +340: test/features/trips/receipt_page_test.dart: the issued ticket a confirmed booking: status with a check, the last update, the reference and the money stub
+01:18 +341: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Explore destinations (variant: TargetPlatform.iOS)
+01:18 +342: test/features/trips/trips_page_test.dart: pending purchase a retry held by Retry-After keeps the key and waits
+01:19 +343: test/features/trips/trips_page_test.dart: pending purchase a retry held by Retry-After keeps the key and waits
+01:19 +344: test/features/trips/trips_places_test.dart: iOS: a failed sample search shows no board and no notice (variant: TargetPlatform.iOS)
+01:19 +345: test/features/trips/trips_places_test.dart: iOS: a failed sample search shows no board and no notice (variant: TargetPlatform.iOS)
+01:19 +346: test/features/trips/trips_places_test.dart: iOS: a failed sample search shows no board and no notice (variant: TargetPlatform.iOS)
+01:19 +347: test/features/trips/trips_places_test.dart: iOS: a failed sample search shows no board and no notice (variant: TargetPlatform.iOS)
+01:19 +348: test/features/trips/trips_places_test.dart: iOS: a failed sample search shows no board and no notice (variant: TargetPlatform.iOS)
+01:19 +349: test/features/trips/trips_places_test.dart: iOS: a failed sample search shows no board and no notice (variant: TargetPlatform.iOS)
+01:19 +350: test/features/trips/trips_page_test.dart: large text TargetPlatform.iOS: the ledger lays out at 200%
+01:19 +351: test/features/trips/receipt_page_test.dart: the issued ticket recovery_required reads in the Error tone
+01:19 +352: test/features/trips/trips_places_test.dart: iOS: a catalog with no places, or sample dates that have passed, show no board (variant: TargetPlatform.iOS)
+01:19 +353: test/features/trips/trips_places_test.dart: iOS: a catalog with no places, or sample dates that have passed, show no board (variant: TargetPlatform.iOS)
+01:19 +354: test/features/trips/trips_places_test.dart: iOS: a catalog with no places, or sample dates that have passed, show no board (variant: TargetPlatform.iOS)
+01:19 +355: test/features/trips/trips_places_test.dart: iOS: a catalog with no places, or sample dates that have passed, show no board (variant: TargetPlatform.iOS)
+01:20 +356: test/features/trips/receipt_page_test.dart: the issued ticket a rental confirmed is headed Cancellation once; cancelled, the receipt heads its record
+01:20 +357: test/features/trips/trips_places_test.dart: iOS: signed in, My Trips lists the trips and shows no board (variant: TargetPlatform.iOS)
+01:20 +358: test/features/trips/trips_places_test.dart: iOS: signed in, My Trips lists the trips and shows no board (variant: TargetPlatform.iOS)
+01:20 +359: test/features/trips/trips_places_test.dart: iOS: signed in, My Trips lists the trips and shows no board (variant: TargetPlatform.iOS)
+01:20 +360: test/features/trips/receipt_supplier_references_test.dart: without supplier references the receipt shows only the booking reference
+01:20 +361: test/features/trips/receipt_supplier_references_test.dart: without supplier references the receipt shows only the booking reference
+01:20 +362: test/features/trips/receipt_supplier_references_test.dart: without supplier references the receipt shows only the booking reference
+01:21 +363: test/features/trips/receipt_supplier_references_test.dart: without supplier references the receipt shows only the booking reference
+01:21 +364: test/features/trips/receipt_supplier_references_test.dart: without supplier references the receipt shows only the booking reference
+01:21 +365: test/features/trips/receipt_supplier_references_test.dart: without supplier references the receipt shows only the booking reference
+01:21 +366: test/features/trips/receipt_supplier_references_test.dart: without supplier references the receipt shows only the booking reference
+01:22 +367: test/features/trips/receipt_supplier_references_test.dart: without supplier references the receipt shows only the booking reference
+01:22 +368: test/features/trips/trips_places_test.dart: android: guest shortcut opens Rent a car (variant: TargetPlatform.android)
+01:22 +369: test/features/trips/receipt_page_test.dart: Retry-After on the receipt a wait holds every read: Refresh status and a resume send nothing until it is over
+01:22 +370: test/features/trips/receipt_supplier_references_test.dart: a flight shows its airline booking reference and each e-ticket after the booking reference
+01:22 +371: test/features/trips/trips_places_test.dart: android: guest shortcut opens Explore destinations (variant: TargetPlatform.android)
+01:22 +372: test/features/trips/trips_places_test.dart: android: guest shortcut opens Explore destinations (variant: TargetPlatform.android)
+01:22 +373: test/features/trips/receipt_page_test.dart: the cancellation quote sheet the quote in its sheet: trip, fee, refund under the double rule, tier sentence and expiry
+01:22 +374: test/features/trips/receipt_page_test.dart: the cancellation quote sheet the quote in its sheet: trip, fee, refund under the double rule, tier sentence and expiry
+01:22 +375: test/features/trips/receipt_page_test.dart: the cancellation quote sheet the quote in its sheet: trip, fee, refund under the double rule, tier sentence and expiry
+01:22 +376: test/features/trips/receipt_page_test.dart: the cancellation quote sheet the quote in its sheet: trip, fee, refund under the double rule, tier sentence and expiry
+01:22 +377: test/features/trips/trips_places_test.dart: android: a failed sample search shows no board and no notice (variant: TargetPlatform.android)
+01:23 +378: test/features/trips/receipt_page_test.dart: the cancellation quote sheet two accessibility taps on Review cancellation, then on Confirm cancellation (TalkBack, or an automation double click), send one request each
+01:23 +379: test/features/trips/trips_places_test.dart: android: a catalog with no places, or sample dates that have passed, show no board (variant: TargetPlatform.android)
+01:23 +380: test/features/trips/receipt_page_test.dart: the cancellation quote sheet Keep booking keeps: the quote is cleared and focus returns to Review cancellation
+01:23 +381: test/features/trips/trips_places_test.dart: android: signed in, My Trips lists the trips and shows no board (variant: TargetPlatform.android)
+01:23 +382: test/features/trips/receipt_page_test.dart: the cancellation quote sheet the scrim and Back mean keep too
+01:23 +383: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:24 +384: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:24 +385: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:24 +386: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:24 +387: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:24 +388: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:24 +389: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:25 +390: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:25 +391: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:25 +392: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:25 +393: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:25 +394: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:25 +395: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:25 +396: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:25 +397: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:25 +398: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:25 +399: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:25 +400: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:25 +401: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:25 +402: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:25 +403: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:25 +404: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:25 +405: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:25 +406: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:26 +407: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:26 +408: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:26 +409: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:26 +410: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:26 +411: test/features/hotels/hotel_results_test.dart: iOS: Home opens full-height stays, the last action clears the home indicator and Back restores the tabs
+01:26 +412: test/features/hotels/hotel_detail_test.dart: the stay: photo, category, route panel and the room
+01:26 +413: test/features/hotels/hotel_detail_test.dart: the stay: photo, category, route panel and the room
+01:27 +414: test/features/hotels/hotel_detail_test.dart: the stay: photo, category, route panel and the room
+01:27 +415: test/features/hotels/hotel_results_test.dart: NOT_SUPPORTED answers with a calm state: plain sentence, the way back to the search, no chips and no Retry
+01:28 +416: test/features/hotels/hotel_ticket_test.dart: the ticket empty: the Lemon dot marks Destination; filled: it goes
+01:28 +417: test/features/hotels/hotel_ticket_test.dart: the ticket empty: the Lemon dot marks Destination; filled: it goes
+01:28 +418: test/features/hotels/hotel_ticket_test.dart: the ticket empty: the Lemon dot marks Destination; filled: it goes
+01:28 +419: test/features/hotels/hotel_ticket_test.dart: the ticket empty: the Lemon dot marks Destination; filled: it goes
+01:28 +420: test/features/hotels/hotel_ticket_test.dart: the ticket empty: the Lemon dot marks Destination; filled: it goes
+01:28 +421: test/features/hotels/hotel_ticket_test.dart: the ticket empty: the Lemon dot marks Destination; filled: it goes
+01:28 +422: test/features/hotels/hotel_ticket_test.dart: the ticket empty: the Lemon dot marks Destination; filled: it goes
+01:28 +423: test/features/hotels/hotel_ticket_test.dart: the ticket empty: the Lemon dot marks Destination; filled: it goes
+01:28 +424: test/features/hotels/hotel_ticket_test.dart: the ticket empty: the Lemon dot marks Destination; filled: it goes
+01:28 +425: test/features/hotels/hotel_ticket_test.dart: the ticket empty: the Lemon dot marks Destination; filled: it goes
+01:28 +426: test/features/hotels/hotel_ticket_test.dart: the ticket empty: the Lemon dot marks Destination; filled: it goes
+01:28 +427: test/features/hotels/hotel_ticket_test.dart: the ticket empty: the Lemon dot marks Destination; filled: it goes
+01:29 +428: test/features/hotels/hotel_ticket_test.dart: the ticket empty: the Lemon dot marks Destination; filled: it goes
+01:29 +429: test/features/hotels/hotel_results_test.dart: a new search from the sheet shows card skeletons with one "Searching hotels" status, under the same chips
+01:29 +430: test/features/hotels/hotel_results_test.dart: a new search from the sheet shows card skeletons with one "Searching hotels" status, under the same chips
+01:29 +431: test/features/hotels/hotel_results_test.dart: a new search from the sheet shows card skeletons with one "Searching hotels" status, under the same chips
+01:29 +432: test/features/hotels/hotel_ticket_test.dart: the ticket locked while a search runs: the cells open nothing and the action shows its progress
+01:29 +433: test/features/hotels/hotel_ticket_test.dart: the ticket locked while a search runs: the cells open nothing and the action shows its progress
+01:29 +434: test/features/hotels/hotel_ticket_test.dart: the ticket locked while a search runs: the cells open nothing and the action shows its progress
+01:29 +435: test/features/hotels/hotel_ticket_test.dart: the ticket locked while a search runs: the cells open nothing and the action shows its progress
+01:29 +436: test/features/hotels/hotel_ticket_test.dart: the ticket locked while a search runs: the cells open nothing and the action shows its progress
+01:29 +437: test/features/hotels/hotel_ticket_test.dart: the ticket locked while a search runs: the cells open nothing and the action shows its progress
+01:30 +438: test/features/hotels/hotel_ticket_test.dart: the ticket locked while a search runs: the cells open nothing and the action shows its progress
+01:30 +439: test/features/hotels/hotel_results_test.dart: empty with the filter on: the exact sentence, "Show all "stays" turns the filter off and "Change search" opens the ticket
+01:30 +440: test/features/hotels/hotel_detail_test.dart: F1d hooks the photo flies from its result card to the detail
+01:30 +441: test/features/hotels/hotel_ticket_test.dart: the ticket a lost connection is a Warning notice under the ticket; a server error is an Error notice
+01:30 +442: test/features/hotels/hotel_results_test.dart: a lost connection on a new search from the sheet is a Warning notice on the results once the sheet closes
+01:30 +443: test/features/hotels/hotel_results_test.dart: a lost connection on a new search from the sheet is a Warning notice on the results once the sheet closes
+01:30 +444: test/features/hotels/hotel_ticket_test.dart: the ticket Retry-After: "Too many attempts." under the ticket, Search held with the countdown under it
+01:30 +445: test/features/hotels/hotel_results_test.dart: a filter re-search (F1d) the 2 pt line runs in the slot under the chips and "Updating results" shows beside the count, its one node; nothing moves
+01:30 +446: test/features/hotels/hotel_results_test.dart: a filter re-search (F1d) the 2 pt line runs in the slot under the chips and "Updating results" shows beside the count, its one node; nothing moves
+01:31 +447: test/features/hotels/hotel_ticket_test.dart: the ticket at 200% text nothing overflows
+01:31 +448: test/features/hotels/hotel_results_test.dart: a filter re-search (F1d) denied: at rest the slot is empty and nothing says "Updating results"
+01:31 +449: test/features/hotels/hotel_ticket_test.dart: the destination picker refuses a long destination in place; Close leaves the ticket as it was; Done keeps what is typed
+01:32 +450: test/features/hotels/hotel_ticket_test.dart: the destination picker refuses a long destination in place; Close leaves the ticket as it was; Done keeps what is typed
+01:32 +451: test/features/cars/car_review_test.dart: results title names the route and the screen
+01:32 +452: test/features/cars/car_review_test.dart: results title names the route and the screen
+01:32 +453: test/features/cars/car_review_test.dart: results title names the route and the screen
+01:32 +454: test/features/cars/car_review_test.dart: results title names the route and the screen
+01:32 +455: test/features/cars/car_review_test.dart: results title names the route and the screen
+01:32 +456: test/features/cars/car_review_test.dart: results title names the route and the screen
+01:32 +457: test/features/cars/car_review_test.dart: results title names the route and the screen
+01:32 +458: test/features/cars/car_review_test.dart: results title names the route and the screen
+01:33 +459: test/features/cars/car_review_test.dart: results title names the route and the screen
+01:33 +460: test/features/hotels/hotel_ticket_test.dart: the stay dates picker over 30 nights keeps the selection and says so above Done; the header chooses the end being set
+01:35 +461: test/features/cars/cars_page_test.dart: search the default search is a counter-local round trip
+01:35 +462: test/features/cars/cars_page_test.dart: search the default search is a counter-local round trip
+01:35 +463: test/features/cars/car_review_test.dart: results title follows a new search from the sheet while it runs, as the stub does; a re-search keeps it
+01:35 +464: test/features/cars/car_review_test.dart: results title follows a new search from the sheet while it runs, as the stub does; a re-search keeps it
+01:35 +465: test/features/cars/car_review_test.dart: results title follows a new search from the sheet while it runs, as the stub does; a re-search keeps it
+01:36 +466: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:36 +467: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:36 +468: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:36 +469: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:36 +470: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:36 +471: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:36 +472: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:37 +473: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:38 +474: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:38 +475: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:39 +476: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:39 +477: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:39 +478: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:39 +479: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:39 +480: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:39 +481: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:39 +482: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:39 +483: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:39 +484: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:39 +485: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:39 +486: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:39 +487: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:39 +488: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:39 +489: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:39 +490: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:39 +491: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:39 +492: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:39 +493: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:39 +494: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:39 +495: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:39 +496: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:39 +497: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:39 +498: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:39 +499: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:39 +500: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:39 +501: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:39 +502: test/features/cars/cars_page_test.dart: search time and age choices reach the query
+01:39 +503: test/features/cars/car_f1d_adoption_test.dart: results chips (DjlChip) denied: at 310% on a 320 pt phone a long label wraps but is never cut, and still keeps its width when on
+01:40 +504: test/features/cars/cars_page_test.dart: search a past pickup and a long rental are refused inline
+01:40 +505: test/features/cars/cars_page_test.dart: search a past pickup and a long rental are refused inline
+01:40 +506: test/features/cars/cars_page_test.dart: search a past pickup and a long rental are refused inline
+01:41 +507: test/features/cars/cars_page_test.dart: search a past pickup and a long rental are refused inline
+01:42 +508: test/features/cars/cars_page_test.dart: search a past pickup and a long rental are refused inline
+01:42 +509: test/features/cars/cars_page_test.dart: search a past pickup and a long rental are refused inline
+01:42 +510: test/features/cars/cars_page_test.dart: search a past pickup and a long rental are refused inline
+01:42 +511: test/features/cars/cars_page_test.dart: search a past pickup and a long rental are refused inline
+01:42 +512: test/features/cars/cars_page_test.dart: search a past pickup and a long rental are refused inline
+01:42 +513: test/features/cars/cars_page_test.dart: search a past pickup and a long rental are refused inline
+01:42 +514: test/features/cars/cars_page_test.dart: search a past pickup and a long rental are refused inline
+01:42 +515: test/features/cars/cars_page_test.dart: search a past pickup and a long rental are refused inline
+01:42 +516: test/features/cars/cars_page_test.dart: search a past pickup and a long rental are refused inline
+01:42 +517: test/features/cars/cars_page_test.dart: search a past pickup and a long rental are refused inline
+01:42 +518: test/features/cars/cars_page_test.dart: search a past pickup and a long rental are refused inline
+01:42 +519: test/features/cars/cars_page_test.dart: search a past pickup and a long rental are refused inline
+01:42 +520: test/features/cars/cars_page_test.dart: search a past pickup and a long rental are refused inline
+01:43 +521: test/features/cars/cars_page_test.dart: search a past pickup and a long rental are refused inline
+01:43 +522: test/features/cars/cars_page_test.dart: search a past pickup and a long rental are refused inline
+01:43 +523: test/features/cars/cars_page_test.dart: search a past pickup and a long rental are refused inline
+01:43 +524: test/features/cars/cars_page_test.dart: search a past pickup and a long rental are refused inline
+01:43 +525: test/features/cars/cars_page_test.dart: search a past pickup and a long rental are refused inline
+01:43 +526: test/features/cars/car_f1d_adoption_test.dart: a lost connection allowed: a failed re-search for a lost connection is a Warning notice with the wifi-off glyph
+01:43 +527: test/features/cars/car_f1d_adoption_test.dart: a lost connection allowed: a failed re-search for a lost connection is a Warning notice with the wifi-off glyph
+01:43 +528: test/features/cars/cars_page_test.dart: search a drop-off before pickup is refused
+01:43 +529: test/features/cars/cars_page_test.dart: search a drop-off before pickup is refused
+01:43 +530: test/features/cars/cars_page_test.dart: search a drop-off before pickup is refused
+01:44 +531: test/features/cars/cars_page_test.dart: search a drop-off before pickup is refused
+01:44 +532: test/features/cars/cars_page_test.dart: search a drop-off before pickup is refused
+01:44 +533: test/features/cars/cars_page_test.dart: search a drop-off before pickup is refused
+01:44 +534: test/features/cars/cars_page_test.dart: search a drop-off before pickup is refused
+01:44 +535: test/features/cars/cars_page_test.dart: search a drop-off before pickup is refused
+01:44 +536: test/features/cars/cars_page_test.dart: search a drop-off before pickup is refused
+01:44 +537: test/features/cars/cars_page_test.dart: search a drop-off before pickup is refused
+01:44 +538: test/features/cars/cars_page_test.dart: search a drop-off before pickup is refused
+01:44 +539: test/features/cars/cars_page_test.dart: search a drop-off before pickup is refused
+01:44 +540: test/features/cars/cars_page_test.dart: search a drop-off before pickup is refused
+01:45 +541: test/features/cars/car_booking_test.dart: car checkout shows the rental summary and what is paid at the counter
+01:45 +542: test/features/cars/cars_page_test.dart: search a one-way rental stays in the pickup country
+01:45 +543: test/features/cars/cars_page_test.dart: search a one-way rental stays in the pickup country
+01:45 +544: test/features/cars/cars_page_test.dart: search a one-way rental stays in the pickup country
+01:45 +545: test/features/cars/cars_page_test.dart: search a one-way rental stays in the pickup country
+01:45 +546: test/features/cars/car_redesign_test.dart: ticket each cell reads as its label and value; the counter and the age band are spoken in words
+01:45 +547: test/features/cars/car_redesign_test.dart: ticket each cell reads as its label and value; the counter and the age band are spoken in words
+01:46 +548: test/features/cars/car_redesign_test.dart: ticket each cell reads as its label and value; the counter and the age band are spoken in words
+01:46 +549: test/features/cars/car_redesign_test.dart: ticket each cell reads as its label and value; the counter and the age band are spoken in words
+01:46 +550: test/features/cars/car_redesign_test.dart: ticket each cell reads as its label and value; the counter and the age band are spoken in words
+01:46 +551: test/features/cars/car_redesign_test.dart: ticket each cell reads as its label and value; the counter and the age band are spoken in words
+01:46 +552: test/features/cars/car_redesign_test.dart: ticket each cell reads as its label and value; the counter and the age band are spoken in words
+01:46 +553: test/features/cars/cars_page_test.dart: results filters narrow the results and can be combined
+01:46 +554: test/features/cars/cars_page_test.dart: results filters narrow the results and can be combined
+01:46 +555: test/features/cars/cars_page_test.dart: results filters narrow the results and can be combined
+01:47 +556: test/features/cars/cars_page_test.dart: results filters narrow the results and can be combined
+01:47 +557: test/features/cars/cars_page_test.dart: results filters narrow the results and can be combined
+01:47 +558: test/features/cars/car_redesign_test.dart: ticket the rental days follow the started 24 hours, and drop when the drop-off is not after the pick-up
+01:47 +559: test/features/cars/car_redesign_test.dart: ticket the rental days follow the started 24 hours, and drop when the drop-off is not after the pick-up
+01:48 +560: test/features/cars/car_redesign_test.dart: ticket the rental days follow the started 24 hours, and drop when the drop-off is not after the pick-up
+01:48 +561: test/features/cars/car_redesign_test.dart: ticket the rental days follow the started 24 hours, and drop when the drop-off is not after the pick-up
+01:48 +562: test/features/cars/car_redesign_test.dart: ticket the rental days follow the started 24 hours, and drop when the drop-off is not after the pick-up
+01:48 +563: test/features/cars/car_redesign_test.dart: ticket the rental days follow the started 24 hours, and drop when the drop-off is not after the pick-up
+01:48 +564: test/features/cars/car_redesign_test.dart: ticket the rental days follow the started 24 hours, and drop when the drop-off is not after the pick-up
+01:49 +565: test/features/cars/car_redesign_test.dart: ticket the rental days follow the started 24 hours, and drop when the drop-off is not after the pick-up
+01:49 +566: test/features/cars/car_redesign_test.dart: ticket the rental days follow the started 24 hours, and drop when the drop-off is not after the pick-up
+01:49 +567: test/features/cars/car_redesign_test.dart: ticket the rental days follow the started 24 hours, and drop when the drop-off is not after the pick-up
+01:49 +568: test/features/cars/car_redesign_test.dart: ticket the rental days follow the started 24 hours, and drop when the drop-off is not after the pick-up
+01:49 +569: test/features/cars/car_redesign_test.dart: ticket the rental days follow the started 24 hours, and drop when the drop-off is not after the pick-up
+01:49 +570: test/features/cars/car_redesign_test.dart: ticket the rental days follow the started 24 hours, and drop when the drop-off is not after the pick-up
+01:49 +571: test/features/cars/car_redesign_test.dart: ticket the rental days follow the started 24 hours, and drop when the drop-off is not after the pick-up
+01:49 +572: test/features/cars/car_redesign_test.dart: ticket the rental days follow the started 24 hours, and drop when the drop-off is not after the pick-up
+01:49 +573: test/features/cars/car_redesign_test.dart: ticket the rental days follow the started 24 hours, and drop when the drop-off is not after the pick-up
+01:49 +574: test/features/cars/car_redesign_test.dart: ticket the rental days follow the started 24 hours, and drop when the drop-off is not after the pick-up
+01:49 +575: test/features/cars/car_redesign_test.dart: ticket the rental days follow the started 24 hours, and drop when the drop-off is not after the pick-up
+01:49 +576: test/features/cars/car_redesign_test.dart: ticket the rental days follow the started 24 hours, and drop when the drop-off is not after the pick-up
+01:50 +577: test/features/cars/car_redesign_test.dart: ticket the rental days follow the started 24 hours, and drop when the drop-off is not after the pick-up
+01:50 +578: test/features/cars/car_redesign_test.dart: ticket the rental days follow the started 24 hours, and drop when the drop-off is not after the pick-up
+01:51 +579: test/features/cars/cars_page_test.dart: accessibility inline errors appear without motion when reduced
+01:51 +580: test/features/cars/car_redesign_test.dart: ticket the counter hours are said once; a one-way drop-off names its own place
+01:51 +581: test/features/flights/flight_results_states_test.dart: the title names the route and the screen
+01:51 +582: test/features/flights/flight_results_states_test.dart: the title names the route and the screen
+01:51 +583: test/features/flights/flight_results_states_test.dart: the title names the route and the screen
+01:51 +584: test/features/flights/flight_results_states_test.dart: the title names the route and the screen
+01:51 +585: test/features/flights/flight_results_states_test.dart: the title names the route and the screen
+01:52 +586: test/features/flights/flight_results_states_test.dart: the title names the route and the screen
+01:52 +587: test/features/flights/flight_results_states_test.dart: the title names the route and the screen
+01:52 +588: test/features/flights/flight_results_states_test.dart: the title names the route and the screen
+01:53 +589: test/features/cars/car_redesign_test.dart: ticket an invalid date marks its cell and says why under it, and focus moves there
+01:53 +590: test/features/cars/car_redesign_test.dart: ticket an invalid date marks its cell and says why under it, and focus moves there
+01:53 +591: test/features/cars/car_redesign_test.dart: ticket an invalid date marks its cell and says why under it, and focus moves there
+01:54 +592: test/features/cars/car_redesign_test.dart: ticket an invalid date marks its cell and says why under it, and focus moves there
+01:54 +593: test/features/cars/car_redesign_test.dart: ticket an invalid date marks its cell and says why under it, and focus moves there
+01:54 +594: test/features/flights/flight_results_states_test.dart: a new search from the sheet shows card skeletons read as "Searching flights"
+01:54 +595: test/features/flights/flight_results_states_test.dart: a new search from the sheet shows card skeletons read as "Searching flights"
+01:54 +596: test/features/cars/cars_page_test.dart: server errors startDate is shown under the pick-up date
+01:55 +597: test/features/cars/car_redesign_test.dart: dates and times sheet a pick-up day moves the calendar to the drop-off, and a drop-off before it moves with it
+01:55 +598: test/features/cars/car_redesign_test.dart: dates and times sheet a pick-up day moves the calendar to the drop-off, and a drop-off before it moves with it
+01:55 +599: test/features/cars/car_redesign_test.dart: dates and times sheet a pick-up day moves the calendar to the drop-off, and a drop-off before it moves with it
+01:55 +600: test/features/cars/car_redesign_test.dart: dates and times sheet a pick-up day moves the calendar to the drop-off, and a drop-off before it moves with it
+01:55 +601: test/features/cars/car_redesign_test.dart: dates and times sheet a pick-up day moves the calendar to the drop-off, and a drop-off before it moves with it
+01:56 +602: test/features/cars/car_redesign_test.dart: dates and times sheet a pick-up day moves the calendar to the drop-off, and a drop-off before it moves with it
+01:56 +603: test/features/cars/car_redesign_test.dart: dates and times sheet a pick-up day moves the calendar to the drop-off, and a drop-off before it moves with it
+01:56 +604: test/features/flights/flight_results_states_test.dart: a new search answered with Retry-After holds Retry with the countdown, then offers it
+01:56 +605: test/features/flights/flight_results_states_test.dart: a new search answered with Retry-After holds Retry with the countdown, then offers it
+01:56 +606: test/features/cars/car_redesign_test.dart: dates and times sheet the header fields choose which end the calendar sets
+01:56 +607: test/features/cars/car_redesign_test.dart: dates and times sheet the header fields choose which end the calendar sets
+01:57 +608: test/features/cars/car_redesign_test.dart: dates and times sheet the header fields choose which end the calendar sets
+01:57 +609: test/features/cars/car_redesign_test.dart: dates and times sheet the header fields choose which end the calendar sets
+01:57 +610: test/features/cars/car_redesign_test.dart: dates and times sheet the header fields choose which end the calendar sets
+01:57 +611: test/features/cars/cars_page_test.dart: pagination a new search drops a late page of the previous one
+01:57 +612: test/features/flights/flight_results_states_test.dart: the search stub reads the search sent and opens the ticket
+01:57 +613: test/features/cars/car_redesign_test.dart: dates and times sheet a broken rule shows its exact sentence above Done, and only then
+01:58 +614: test/features/cars/car_redesign_test.dart: dates and times sheet a broken rule shows its exact sentence above Done, and only then
+01:58 +615: test/features/cars/car_redesign_test.dart: dates and times sheet a broken rule shows its exact sentence above Done, and only then
+01:58 +616: test/features/flights/flight_results_states_test.dart: under reduced motion the cards appear without moving
+01:59 +617: test/features/cars/car_redesign_test.dart: dates and times sheet Close discards what was chosen
+01:59 +618: test/features/flights/flight_ticket_test.dart: trip type a sliding switch where both labels fit, announced with its selected state
+02:00 +619: test/features/flights/flight_ticket_test.dart: trip type a sliding switch where both labels fit, announced with its selected state
+02:00 +620: test/features/flights/flight_ticket_test.dart: trip type a sliding switch where both labels fit, announced with its selected state
+02:00 +621: test/features/flights/flight_ticket_test.dart: trip type a sliding switch where both labels fit, announced with its selected state
+02:00 +622: test/features/flights/airport_picker_test.dart: the title is the landmark, the prompt asks where from, and the field has focus
+02:00 +623: test/features/flights/airport_picker_test.dart: the title is the landmark, the prompt asks where from, and the field has focus
+02:01 +624: test/features/flights/airport_picker_test.dart: the title is the landmark, the prompt asks where from, and the field has focus
+02:01 +625: test/features/flights/airport_picker_test.dart: the title is the landmark, the prompt asks where from, and the field has focus
+02:01 +626: test/features/flights/airport_picker_test.dart: the title is the landmark, the prompt asks where from, and the field has focus
+02:01 +627: test/features/flights/airport_picker_test.dart: the title is the landmark, the prompt asks where from, and the field has focus
+02:01 +628: test/features/flights/airport_picker_test.dart: the title is the landmark, the prompt asks where from, and the field has focus
+02:01 +629: test/features/flights/airport_picker_test.dart: the title is the landmark, the prompt asks where from, and the field has focus
+02:01 +630: test/features/cars/car_redesign_test.dart: results the class rail filters on the device and keeps its height
+02:01 +631: test/features/cars/car_redesign_test.dart: results the class rail filters on the device and keeps its height
+02:01 +632: test/features/flights/flight_ticket_test.dart: swap denied: locked while a search runs
+02:01 +633: test/features/flights/flight_ticket_test.dart: swap denied: locked while a search runs
+02:01 +634: test/features/flights/flight_ticket_test.dart: swap denied: locked while a search runs
+02:02 +635: test/features/flights/flight_ticket_test.dart: swap denied: locked while a search runs
+02:02 +636: test/features/flights/flight_ticket_test.dart: swap denied: locked while a search runs
+02:02 +637: test/features/cars/car_redesign_test.dart: results Sort closes on a choice and marks itself while not the server order
+02:02 +638: test/features/cars/car_redesign_test.dart: results Sort closes on a choice and marks itself while not the server order
+02:02 +639: test/features/cars/car_redesign_test.dart: results Sort closes on a choice and marks itself while not the server order
+02:02 +640: test/features/cars/car_redesign_test.dart: results Sort closes on a choice and marks itself while not the server order
+02:02 +641: test/features/cars/car_redesign_test.dart: results Sort closes on a choice and marks itself while not the server order
+02:02 +642: test/features/flights/airport_picker_test.dart: the no-match sentence is a polite live region
+02:02 +643: test/features/flights/flight_ticket_test.dart: cells an empty arrival shows "Where to?" with the next dot, and choosing the departure then asks for it
+02:02 +644: test/features/flights/flight_ticket_test.dart: cells an empty arrival shows "Where to?" with the next dot, and choosing the departure then asks for it
+02:02 +645: test/features/flights/flight_ticket_test.dart: cells an empty arrival shows "Where to?" with the next dot, and choosing the departure then asks for it
+02:02 +646: test/features/flights/flight_ticket_test.dart: cells an empty arrival shows "Where to?" with the next dot, and choosing the departure then asks for it
+02:02 +647: test/features/flights/flight_ticket_test.dart: cells an empty arrival shows "Where to?" with the next dot, and choosing the departure then asks for it
+02:02 +648: test/features/cars/car_redesign_test.dart: results no match offers "Change search", which opens the ticket
+02:03 +649: test/features/cars/car_redesign_test.dart: results no match offers "Change search", which opens the ticket
+02:03 +650: test/features/cars/car_redesign_test.dart: results no match offers "Change search", which opens the ticket
+02:03 +651: test/features/cars/car_redesign_test.dart: results no match offers "Change search", which opens the ticket
+02:03 +652: test/features/flights/airport_picker_test.dart: sheet chrome (PM decision 89) iOS: the grabber and Cancel, which closes it with nothing chosen
+02:03 +653: test/features/flights/flight_ticket_test.dart: cells Back from the picker keeps the airport
+02:03 +654: test/features/cars/car_redesign_test.dart: results a new search from the sheet holds the list with skeletons; a re-search does not
+02:03 +655: test/features/cars/car_redesign_test.dart: results a new search from the sheet holds the list with skeletons; a re-search does not
+02:03 +656: test/features/cars/car_redesign_test.dart: results a new search from the sheet holds the list with skeletons; a re-search does not
+02:03 +657: test/features/flights/flight_ticket_test.dart: dates the sheet is titled "Dates": one header that names the route (PM decision 87)
+02:03 +658: test/features/flights/flight_ticket_test.dart: dates the sheet is titled "Dates": one header that names the route (PM decision 87)
+02:04 +659: test/features/flights/flight_ticket_test.dart: dates the sheet is titled "Dates": one header that names the route (PM decision 87)
+02:04 +660: test/features/flights/flight_ticket_test.dart: dates the sheet is titled "Dates": one header that names the route (PM decision 87)
+02:04 +661: test/features/cars/car_redesign_test.dart: results a card opens the vehicle detail as the offer route
+02:04 +662: test/features/cars/car_redesign_test.dart: results a card opens the vehicle detail as the offer route
+02:04 +663: test/features/flights/flight_ticket_test.dart: dates "Add return" opens the dates on Return; Done makes it a round trip
+02:04 +664: test/features/flights/flight_ticket_test.dart: dates "Add return" opens the dates on Return; Done makes it a round trip
+02:04 +665: test/features/flights/flight_ticket_test.dart: dates "Add return" opens the dates on Return; Done makes it a round trip
+02:05 +666: test/features/flights/flight_ticket_test.dart: dates "Add return" opens the dates on Return; Done makes it a round trip
+02:05 +667: test/features/flights/flight_ticket_test.dart: dates "Add return" opens the dates on Return; Done makes it a round trip
+02:05 +668: test/features/flights/flight_ticket_test.dart: dates "Add return" opens the dates on Return; Done makes it a round trip
+02:05 +669: test/features/flights/flight_ticket_test.dart: dates "Add return" opens the dates on Return; Done makes it a round trip
+02:05 +670: test/features/flights/flight_ticket_test.dart: dates "Add return" opens the dates on Return; Done makes it a round trip
+02:05 +671: test/features/flights/flight_ticket_test.dart: dates "Add return" opens the dates on Return; Done makes it a round trip
+02:05 +672: test/features/flights/flight_ticket_test.dart: dates "Add return" opens the dates on Return; Done makes it a round trip
+02:05 +673: test/features/flights/flight_ticket_test.dart: dates "Add return" opens the dates on Return; Done makes it a round trip
+02:05 +674: test/features/flights/flight_ticket_fit_test.dart: on a 402 pt phone the action carries the search glyph, and the busy ring takes its place without changing its width
+02:05 +675: test/features/flights/flight_ticket_fit_test.dart: on a 402 pt phone the action carries the search glyph, and the busy ring takes its place without changing its width
+02:06 +676: test/features/flights/flight_ticket_fit_test.dart: on a 402 pt phone the action carries the search glyph, and the busy ring takes its place without changing its width
+02:06 +677: test/features/flights/flight_search_test.dart: FlightsPage a departure that became past overnight is refused inline
+02:06 +678: test/features/flights/flight_search_test.dart: FlightsPage a departure that became past overnight is refused inline
+02:06 +679: test/features/flights/flight_search_test.dart: FlightsPage a departure that became past overnight is refused inline
+02:06 +680: test/features/flights/flight_search_test.dart: FlightsPage a departure that became past overnight is refused inline
+02:06 +681: test/features/flights/flight_search_test.dart: FlightsPage a departure that became past overnight is refused inline
+02:07 +682: test/features/flights/flight_search_test.dart: FlightsPage a departure that became past overnight is refused inline
+02:07 +683: test/features/flights/flight_search_test.dart: FlightsPage a departure that became past overnight is refused inline
+02:07 +684: test/features/flights/flight_search_test.dart: FlightsPage a departure that became past overnight is refused inline
+02:07 +685: test/features/flights/flight_search_test.dart: FlightsPage a departure that became past overnight is refused inline
+02:07 +686: test/features/flights/flight_search_test.dart: FlightsPage a departure that became past overnight is refused inline
+02:08 +687: test/features/flights/flight_search_test.dart: FlightsPage a departure that became past overnight is refused inline
+02:08 +688: test/features/flights/flight_search_test.dart: FlightsPage a departure that became past overnight is refused inline
+02:08 +689: test/features/flights/flight_ticket_test.dart: dates a departure past the return clears it; Done waits for a new return
+02:08 +690: test/features/flights/flight_ticket_test.dart: dates a departure past the return clears it; Done waits for a new return
+02:08 +691: test/features/flights/flight_ticket_test.dart: dates a departure past the return clears it; Done waits for a new return
+02:08 +692: test/features/flights/flight_ticket_test.dart: dates a departure past the return clears it; Done waits for a new return
+02:08 +693: test/features/flights/flight_ticket_test.dart: dates a departure past the return clears it; Done waits for a new return
+02:08 +694: test/features/flights/flight_ticket_test.dart: dates a departure past the return clears it; Done waits for a new return
+02:08 +695: test/features/flights/flight_ticket_test.dart: dates a departure past the return clears it; Done waits for a new return
+02:08 +696: test/features/flights/flight_ticket_test.dart: dates a departure past the return clears it; Done waits for a new return
+02:08 +697: test/features/flights/flight_search_test.dart: FlightsPage the same airport twice shows an inline error under To
+02:09 +698: test/features/flights/flight_search_test.dart: FlightsPage the same airport twice shows an inline error under To
+02:09 +699: test/features/flights/flight_ticket_test.dart: dates the sheet shows the dates rule's sentence for a selection it refuses, and keeps it
+02:09 +700: test/features/flights/flight_ticket_test.dart: dates the sheet shows the dates rule's sentence for a selection it refuses, and keeps it
+02:09 +701: test/features/flights/flight_ticket_test.dart: dates the sheet shows the dates rule's sentence for a selection it refuses, and keeps it
+02:09 +702: test/features/flights/flight_ticket_test.dart: dates the sheet shows the dates rule's sentence for a selection it refuses, and keeps it
+02:09 +703: test/features/flights/flight_ticket_test.dart: dates the sheet shows the dates rule's sentence for a selection it refuses, and keeps it
+02:09 +704: test/features/flights/flight_ticket_test.dart: dates the sheet shows the dates rule's sentence for a selection it refuses, and keeps it
+02:09 +705: test/features/flights/flight_ticket_test.dart: dates the sheet shows the dates rule's sentence for a selection it refuses, and keeps it
+02:09 +706: test/features/flights/flight_ticket_test.dart: dates the sheet shows the dates rule's sentence for a selection it refuses, and keeps it
+02:09 +707: test/features/flights/flight_ticket_test.dart: dates the sheet shows the dates rule's sentence for a selection it refuses, and keeps it
+02:09 +708: test/features/flights/flight_ticket_test.dart: dates the sheet shows the dates rule's sentence for a selection it refuses, and keeps it
+02:09 +709: test/features/flights/flight_ticket_test.dart: dates the sheet shows the dates rule's sentence for a selection it refuses, and keeps it
+02:09 +710: test/features/flights/flight_ticket_test.dart: dates the sheet shows the dates rule's sentence for a selection it refuses, and keeps it
+02:09 +711: test/features/flights/flight_ticket_test.dart: dates the sheet shows the dates rule's sentence for a selection it refuses, and keeps it
+02:09 +712: test/features/flights/flight_ticket_test.dart: dates the sheet shows the dates rule's sentence for a selection it refuses, and keeps it
+02:09 +713: test/features/flights/flight_ticket_test.dart: dates the sheet shows the dates rule's sentence for a selection it refuses, and keeps it
+02:09 +714: test/features/flights/flight_ticket_test.dart: dates the sheet shows the dates rule's sentence for a selection it refuses, and keeps it
+02:09 +715: test/features/flights/flight_ticket_test.dart: dates the sheet shows the dates rule's sentence for a selection it refuses, and keeps it
+02:09 +716: test/features/flights/flight_ticket_test.dart: dates the sheet shows the dates rule's sentence for a selection it refuses, and keeps it
+02:10 +717: test/features/flights/flight_search_test.dart: FlightsPage an unknown airport search shows a notice in the picker
+02:10 +718: test/features/flights/flight_ticket_test.dart: passengers and cabin the stepper runs 1 to 9 with its bounds disabled, the title tracks the choice, Done applies it (decision 129 (1))
+02:10 +719: test/features/flights/flight_search_test.dart: FlightsPage passengers and cabin are locked while a search runs
+02:10 +720: test/features/flights/flight_search_test.dart: FlightsPage passengers and cabin are locked while a search runs
+02:10 +721: test/features/flights/flight_search_test.dart: FlightsPage passengers and cabin are locked while a search runs
+02:10 +722: test/features/flights/flight_search_test.dart: FlightsPage passengers and cabin are locked while a search runs
+02:10 +723: test/features/flights/flight_search_test.dart: FlightsPage passengers and cabin are locked while a search runs
+02:10 +724: test/features/flights/fare_detail_test.dart: the price stub leads with the trip total over "One way · 1 passenger"
+02:11 +725: test/features/flights/fare_detail_test.dart: the price stub leads with the trip total over "One way · 1 passenger"
+02:11 +726: test/features/flights/fare_detail_test.dart: the price stub leads with the trip total over "One way · 1 passenger"
+02:11 +727: test/features/flights/fare_detail_test.dart: the price stub leads with the trip total over "One way · 1 passenger"
+02:11 +728: test/features/flights/fare_detail_test.dart: the price stub leads with the trip total over "One way · 1 passenger"
+02:11 +729: test/features/flights/fare_detail_test.dart: the price stub leads with the trip total over "One way · 1 passenger"
+02:11 +730: test/features/flights/fare_detail_test.dart: the price stub leads with the trip total over "One way · 1 passenger"
+02:11 +731: test/features/flights/flight_trip_sections_test.dart: each leg is its label over the dated route, then its stops or layover and the places its times are shown in
+02:12 +732: test/features/flights/flight_trip_sections_test.dart: each leg is its label over the dated route, then its stops or layover and the places its times are shown in
+02:12 +733: test/features/flights/fare_detail_test.dart: the route panel names the fare and the party over the route head, read as one sentence
+02:12 +734: test/features/flights/flight_trip_sections_test.dart: a live trip's routes are not struck, and tripSections is the live state
+02:12 +735: test/features/flights/fare_detail_test.dart: each leg is a stop timeline: times, airports, zones as places, the layover and the next-day marker
+02:12 +736: test/features/flights/fare_detail_test.dart: each leg is a stop timeline: times, airports, zones as places, the layover and the next-day marker
+02:12 +737: test/features/flights/fare_detail_test.dart: each leg is a stop timeline: times, airports, zones as places, the layover and the next-day marker
+02:12 +738: test/features/checkout/checkout_card_payments_test.dart: without card payments checkout keeps the mock options and never shows a card field
+02:12 +739: test/features/checkout/checkout_card_payments_test.dart: without card payments checkout keeps the mock options and never shows a card field
+02:12 +740: test/features/checkout/checkout_card_payments_test.dart: without card payments checkout keeps the mock options and never shows a card field
+02:12 +741: test/features/checkout/checkout_card_payments_test.dart: without card payments checkout keeps the mock options and never shows a card field
+02:12 +742: test/features/checkout/checkout_card_payments_test.dart: without card payments checkout keeps the mock options and never shows a card field
+02:12 +743: test/features/checkout/checkout_card_payments_test.dart: without card payments checkout keeps the mock options and never shows a card field
+02:13 +744: test/features/checkout/checkout_card_payments_test.dart: without card payments checkout keeps the mock options and never shows a card field
+02:13 +745: test/features/checkout/checkout_card_payments_test.dart: without card payments checkout keeps the mock options and never shows a card field
+02:13 +746: test/features/checkout/checkout_card_payments_test.dart: without card payments checkout keeps the mock options and never shows a card field
+02:13 +747: test/features/checkout/checkout_card_payments_test.dart: without card payments checkout keeps the mock options and never shows a card field
+02:13 +748: test/features/checkout/checkout_card_payments_test.dart: without card payments checkout keeps the mock options and never shows a card field
+02:13 +749: test/features/checkout/checkout_card_payments_test.dart: without card payments checkout keeps the mock options and never shows a card field
+02:13 +750: test/features/checkout/checkout_card_payments_test.dart: without card payments checkout keeps the mock options and never shows a card field
+02:13 +751: test/features/checkout/checkout_card_payments_test.dart: without card payments checkout keeps the mock options and never shows a card field
+02:13 +752: test/features/checkout/checkout_card_payments_test.dart: without card payments checkout keeps the mock options and never shows a card field
+02:14 +753: test/features/checkout/checkout_card_payments_test.dart: without card payments checkout keeps the mock options and never shows a card field
+02:14 +754: test/features/checkout/checkout_card_payments_test.dart: without card payments checkout keeps the mock options and never shows a card field
+02:14 +755: test/features/checkout/checkout_card_payments_test.dart: without card payments checkout keeps the mock options and never shows a card field
+02:14 +756: test/features/checkout/checkout_review_test.dart: the stub reserves its phase only (PM decision 74) paying, then the test verification
+02:14 +757: test/features/checkout/checkout_review_test.dart: the stub reserves its phase only (PM decision 74) paying, then the test verification
+02:14 +758: test/features/checkout/checkout_review_test.dart: the stub reserves its phase only (PM decision 74) paying, then the test verification
+02:14 +759: test/features/checkout/checkout_review_test.dart: the stub reserves its phase only (PM decision 74) paying, then the test verification
+02:14 +760: test/features/checkout/checkout_review_test.dart: the stub reserves its phase only (PM decision 74) paying, then the test verification
+02:14 +761: test/features/checkout/checkout_review_test.dart: the stub reserves its phase only (PM decision 74) paying, then the test verification
+02:14 +762: test/features/checkout/checkout_review_test.dart: the stub reserves its phase only (PM decision 74) paying, then the test verification
+02:15 +763: test/features/checkout/checkout_review_test.dart: the stub reserves its phase only (PM decision 74) paying, then the test verification
+02:15 +764: test/features/checkout/checkout_review_test.dart: the stub reserves its phase only (PM decision 74) paying, then the test verification
+02:15 +765: test/features/checkout/checkout_review_test.dart: the stub reserves its phase only (PM decision 74) paying, then the test verification
+02:15 +766: test/features/checkout/checkout_review_test.dart: the stub reserves its phase only (PM decision 74) paying, then the test verification
+02:15 +767: test/features/checkout/checkout_card_payments_test.dart: a step-up the bank refuses books nothing and says so
+02:15 +768: test/features/checkout/checkout_review_test.dart: the stub reserves its phase only (PM decision 74) the retry, and nothing reserved for a one-label phase
+02:15 +769: test/features/checkout/checkout_card_payments_test.dart: an unavailable payments provider shows a notice and holds Pay
+02:15 +770: test/features/checkout/checkout_review_test.dart: the stub reserves its phase only (PM decision 74) on a phone at 100% the stub sits beside its facts
+02:15 +771: test/features/checkout/checkout_review_test.dart: the stub reserves its phase only (PM decision 74) on a phone at 100% the stub sits beside its facts
+02:16 +772: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +773: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +774: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +775: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +776: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +777: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +778: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +779: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +780: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +781: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +782: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +783: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +784: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +785: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +786: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +787: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +788: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +789: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +790: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +791: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +792: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +793: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +794: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +795: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +796: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +797: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +798: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +799: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +800: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +801: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +802: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +803: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +804: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +805: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +806: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +807: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +808: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +809: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +810: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +811: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +812: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +813: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +814: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +815: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +816: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +817: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +818: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +819: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +820: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +821: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +822: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +823: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +824: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +825: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +826: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +827: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +828: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +829: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +830: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +831: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +832: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +833: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +834: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +835: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +836: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +837: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +838: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +839: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +840: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +841: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +842: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +843: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +844: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +845: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +846: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +847: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +848: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +849: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +850: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +851: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +852: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +853: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +854: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +855: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +856: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +857: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +858: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:16 +859: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:17 +860: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the quote: under the held "Request fresh quote", once, and gone with the wait
+02:17 +861: test/features/checkout/checkout_document_test.dart: the face on screen routes stack when their anchors do not fit on one line
+02:17 +862: test/features/checkout/checkout_review_test.dart: a decline clears the payment choice, name and email; a step-up keeps them (PM decision 61 (9))
+02:17 +863: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the same-purchase retry: under the held "Retry same purchase"
+02:17 +864: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the same-purchase retry: under the held "Retry same purchase"
+02:17 +865: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) on the same-purchase retry: under the held "Retry same purchase"
+02:17 +866: test/features/checkout/checkout_review_test.dart: "Back to results" after a purchase conflict returns to the results route, past the offer details
+02:17 +867: test/features/checkout/checkout_review_test.dart: "Back to results" after a purchase conflict returns to the results route, past the offer details
+02:17 +868: test/features/checkout/checkout_review_test.dart: "Back to results" after a purchase conflict returns to the results route, past the offer details
+02:18 +869: test/features/checkout/checkout_review_test.dart: "Back to results" after a purchase conflict returns to the results route, past the offer details
+02:18 +870: test/features/checkout/checkout_review_test.dart: "Back to results" after a purchase conflict returns to the results route, past the offer details
+02:18 +871: test/features/checkout/checkout_adoption_test.dart: the Retry-After wait is the stub's footnote (mobile.md 6.10) the price details sheet's held Pay carries a quiet copy
+02:18 +872: test/features/checkout/checkout_review_test.dart: the price details sheet offers Pay once a Retry-After wait ends
+02:18 +873: test/features/checkout/checkout_review_test.dart: the price details sheet offers Pay once a Retry-After wait ends
+02:18 +874: test/features/checkout/checkout_adoption_test.dart: the quote document (QuoteDocument) a quote has its money area
+02:18 +875: test/features/checkout/checkout_adoption_test.dart: the quote document (QuoteDocument) the tier is a labelled toned block; the generic terms take the terms slot under it
+02:18 +876: test/features/checkout/checkout_adoption_test.dart: the quote document (QuoteDocument) a late tier carries its note and hides the generic terms
+02:19 +877: test/features/checkout/checkout_adoption_test.dart: the quote document (QuoteDocument) a quote without a tier shows its terms alone
+02:19 +878: test/features/checkout/checkout_adoption_test.dart: the consent tile carries checkout-consent itself read and toggled by its key
+02:19 +879: test/features/checkout/checkout_adoption_test.dart: the consent tile carries checkout-consent itself held while a payment is checked
+02:19 +880: test/features/checkout/checkout_states_test.dart: the quote document and the stub requesting: a skeleton total and a Pay with no amount
+02:19 +881: test/features/checkout/checkout_states_test.dart: the quote document and the stub requesting: a skeleton total and a Pay with no amount
+02:20 +882: test/features/checkout/checkout_states_test.dart: the quote document and the stub requesting: a skeleton total and a Pay with no amount
+02:20 +883: test/features/checkout/checkout_states_test.dart: the quote document and the stub requesting: a skeleton total and a Pay with no amount
+02:20 +884: test/features/checkout/checkout_states_test.dart: the quote document and the stub requesting: a skeleton total and a Pay with no amount
+02:21 +885: test/ui/components_test.dart: Pressable taps, scales to 0.96 while pressed and back
+02:21 +886: test/ui/components_test.dart: Pressable taps, scales to 0.96 while pressed and back
+02:21 +887: test/ui/components_test.dart: Pressable taps, scales to 0.96 while pressed and back
+02:21 +888: test/ui/components_test.dart: Pressable taps, scales to 0.96 while pressed and back
+02:21 +889: test/ui/components_test.dart: Pressable taps, scales to 0.96 while pressed and back
+02:21 +890: test/ui/components_test.dart: Pressable taps, scales to 0.96 while pressed and back
+02:21 +891: test/ui/components_test.dart: Pressable taps, scales to 0.96 while pressed and back
+02:21 +892: test/ui/components_test.dart: Pressable taps, scales to 0.96 while pressed and back
+02:21 +893: test/features/checkout/checkout_states_test.dart: the quote document and the stub from 150% text the stub sits in the page after consent
+02:21 +894: test/features/checkout/checkout_states_test.dart: the quote document and the stub from 150% text the stub sits in the page after consent
+02:21 +895: test/ui/components_test.dart: Pressable disabled: no tap, announced as disabled, merged label
+02:21 +896: test/features/checkout/checkout_states_test.dart: the quote document and the stub with the keyboard open the stub moves into the page and the focused field keeps its focus
+02:21 +897: test/features/checkout/checkout_states_test.dart: the quote document and the stub with the keyboard open the stub moves into the page and the focused field keeps its focus
+02:21 +898: test/features/checkout/checkout_states_test.dart: the quote document and the stub with the keyboard open the stub moves into the page and the focused field keeps its focus
+02:21 +899: test/ui/components_test.dart: DjlPill presses, refuses taps while busy and when disabled
+02:21 +900: test/features/checkout/checkout_states_test.dart: the quote document and the stub the bar draws its hairline once the page scrolls under it
+02:21 +901: test/ui/components_test.dart: DjlPill TextAction and FrostedCircle
+02:22 +902: test/features/checkout/checkout_states_test.dart: payment messages sit with the payment step-up: the note in the group, the label, the verified token
+02:22 +903: test/features/checkout/checkout_states_test.dart: payment messages sit with the payment step-up: the note in the group, the label, the verified token
+02:22 +904: test/features/checkout/checkout_states_test.dart: payment messages sit with the payment step-up: the note in the group, the label, the verified token
+02:22 +905: test/features/checkout/checkout_states_test.dart: payment messages sit with the payment step-up: the note in the group, the label, the verified token
+02:22 +906: test/features/checkout/checkout_states_test.dart: payment messages sit with the payment step-up: the note in the group, the label, the verified token
+02:22 +907: test/features/checkout/checkout_states_test.dart: payment messages sit with the payment step-up: the note in the group, the label, the verified token
+02:22 +908: test/features/checkout/checkout_states_test.dart: payment messages sit with the payment step-up: the note in the group, the label, the verified token
+02:22 +909: test/features/checkout/checkout_states_test.dart: payment messages sit with the payment step-up: the note in the group, the label, the verified token
+02:22 +910: test/features/checkout/checkout_states_test.dart: payment messages sit with the payment step-up: the note in the group, the label, the verified token
+02:22 +911: test/ui/components_test.dart: documents quote document keeps its face in every state
+02:22 +912: test/features/checkout/checkout_states_test.dart: payment messages sit with the payment choosing another payment after step-up asks to pay again
+02:22 +913: test/ui/components_test.dart: fields BrandField: label names the field; focus ring; error
+02:22 +914: test/features/checkout/checkout_states_test.dart: payment messages sit with the payment declined: the message tops the group, nothing is chosen, the group scrolls into view with the warning haptic
+02:23 +915: test/features/checkout/checkout_states_test.dart: payment messages sit with the payment declined: the message tops the group, nothing is chosen, the group scrolls into view with the warning haptic
+02:23 +916: test/features/checkout/checkout_states_test.dart: payment messages sit with the payment declined: the message tops the group, nothing is chosen, the group scrolls into view with the warning haptic
+02:23 +917: test/features/checkout/checkout_states_test.dart: payment messages sit with the payment declined: the message tops the group, nothing is chosen, the group scrolls into view with the warning haptic
+02:23 +918: test/features/checkout/checkout_states_test.dart: payment messages sit with the payment declined: the message tops the group, nothing is chosen, the group scrolls into view with the warning haptic
+02:23 +919: test/ui/components_test.dart: pickers RangeCalendar labels days and picks enabled ones
+02:23 +920: test/features/checkout/checkout_states_test.dart: payment messages sit with the payment a refusal Retry-After holds: the notice above consent, the countdown under the held Pay, Pay waits
+02:23 +921: test/features/checkout/checkout_states_test.dart: payment messages sit with the payment a refusal Retry-After holds: the notice above consent, the countdown under the held Pay, Pay waits
+02:23 +922: test/features/checkout/checkout_states_test.dart: payment messages sit with the payment a refusal Retry-After holds: the notice above consent, the countdown under the held Pay, Pay waits
+02:23 +923: test/ui/components_test.dart: search ticket cells read "label · value"; errors and locks
+02:23 +924: test/features/checkout/checkout_states_test.dart: payment messages sit with the payment a "Checking payment" status is read while it runs
+02:24 +925: test/features/checkout/checkout_states_test.dart: payment messages sit with the payment a "Checking payment" status is read while it runs
+02:24 +926: test/ui/components_test.dart: search DjlChip is a FilterChip that holds while searching
+02:24 +927: test/features/checkout/checkout_states_test.dart: recovery the status card keeps the accepted total; a traveler-field refusal it cannot place stays above the fields
+02:24 +928: test/features/checkout/checkout_states_test.dart: recovery the status card keeps the accepted total; a traveler-field refusal it cannot place stays above the fields
+02:24 +929: test/ui/components_test.dart: notices and states Skeleton sweeps a few passes, then rests
+02:24 +930: test/features/checkout/checkout_states_test.dart: the way back "Choose another room" returns to the results route
+02:24 +931: test/features/checkout/checkout_states_test.dart: the way back "Choose another room" returns to the results route
+02:24 +932: test/ui/components_test.dart: notices and states system states, the invitation and account blocks
+02:24 +933: test/features/checkout/checkout_states_test.dart: price details the stub opens what the quote binds; Pay from its foot
+02:24 +934: test/features/checkout/checkout_states_test.dart: price details the stub opens what the quote binds; Pay from its foot
+02:24 +935: test/features/checkout/checkout_states_test.dart: price details the stub opens what the quote binds; Pay from its foot
+02:25 +936: test/features/checkout/checkout_states_test.dart: price details the stub opens what the quote binds; Pay from its foot
+02:25 +937: test/features/checkout/checkout_states_test.dart: price details the stub opens what the quote binds; Pay from its foot
+02:25 +938: test/ui/components_test.dart: price stub it unpins with the keyboard open and floats otherwise
+02:25 +939: test/features/checkout/checkout_states_test.dart: price details a quote that expires closes the sheet; the alert is announced on iOS
+02:25 +940: test/features/checkout/checkout_states_test.dart: price details a quote that expires closes the sheet; the alert is announced on iOS
+02:25 +941: test/ui/components_test.dart: cards and trips result cards are one button each, and stack at large text
+02:25 +942: test/features/checkout/checkout_states_test.dart: sign-in over checkout a session the server ends raises the sheet; closed, the page says why under the invitation
+02:25 +943: test/features/checkout/checkout_states_test.dart: sign-in over checkout a session the server ends raises the sheet; closed, the page says why under the invitation
+02:25 +944: test/features/checkout/checkout_states_test.dart: sign-in over checkout a session the server ends raises the sheet; closed, the page says why under the invitation
+02:25 +945: test/features/checkout/checkout_states_test.dart: sign-in over checkout a session the server ends raises the sheet; closed, the page says why under the invitation
+02:25 +946: test/features/checkout/checkout_states_test.dart: sign-in over checkout a session the server ends raises the sheet; closed, the page says why under the invitation
+02:26 +947: test/ui/components_test.dart: tokens and formats PressScale follows a new controller
+02:26 +948: test/features/checkout/checkout_states_test.dart: sign-in over checkout "Create account" opens the sheet in that mode
+02:26 +949: test/features/checkout/checkout_states_test.dart: sign-in over checkout "Create account" opens the sheet in that mode
+02:26 +950: test/features/checkout/checkout_states_test.dart: sign-in over checkout "Create account" opens the sheet in that mode
+02:26 +951: test/ui/components_test.dart: shared widgets, restyled the iOS date sheet returns the chosen day
+02:26 +952: test/features/checkout/checkout_states_test.dart: sign-in over checkout signing in elsewhere closes the sheet and requests a fresh quote (PM decision 81)
+02:26 +953: test/features/checkout/checkout_states_test.dart: sign-in over checkout a sheet under another screen is removed in place
+02:26 +954: test/features/checkout/checkout_states_test.dart: sign-in over checkout signing out on purpose shows the invitation, no sheet
+02:26 +955: All tests passed!

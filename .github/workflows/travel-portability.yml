@@ -1,0 +1,35 @@
+name: Travel relocation
+on:
+  workflow_call:
+    inputs:
+      product_root:
+        type: string
+        default: products/travel
+  workflow_dispatch:
+    inputs:
+      product_root:
+        type: string
+        default: .
+permissions:
+  contents: read
+jobs:
+  relocate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: ${{ inputs.product_root }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: ${{ inputs.product_root }}/.nvmrc
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
+        with:
+          channel: stable
+          flutter-version: 3.38.5
+      - run: tooling/djl-travel install
+      - run: tooling/djl-travel check
+      - run: python3 tooling/verify-portability.py --web

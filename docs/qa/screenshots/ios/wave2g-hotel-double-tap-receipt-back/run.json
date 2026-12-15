@@ -1,0 +1,35 @@
+{
+  "buildIdentifier": "mock-8f2e034885d168eb (python3 infra/local/build-id.py at 2026-12-08T00:21Z) + DJL Travel 0.1.0 (build 0.1.0) debug, contract v1.2.2",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439) with deterministic mock travel/payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning; runs 2026-12-08T00:20Z onward (Mon Dec 7 2026 19:20 Toronto, EST onward). Device time zone America/New_York (iOS, same offset as Toronto) / America/Toronto (Android).",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator, iOS 26.5 (SIMULATOR-UDID-REDACTED)",
+    "api": "http://127.0.0.1:4300 (--dart-define=DJL_API_URL=http://127.0.0.1:4300)",
+    "appBinary": "Runner.app Debug arm64-simulator; Runner sha256 e5d8c333d7a081d4f413137de37ac5baf0bf0c01e06d9d277fc99703e457206f; App.framework/App sha256 146eb85513e696f64fb8d166f9b8af33efd8b4595b6fa59e7953b36dd4beca04; flutter_assets/kernel_blob.bin sha256 4910ccd2d6f92c4ae8a4bc817d62e3fce2a778a2fa5b4bb822319cc437d432d7",
+    "build": "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4300 (fails on the documented Flutter.framework fat-binary check), then xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator -destination id=SIMULATOR-UDID-REDACTED ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build (BUILD SUCCEEDED 2026-12-08T00:22Z); installed and launched with the iOS Simulator tool 'launch'"
+  },
+  "surface": "Native Flutter iOS app (Runner.app) driven through the iOS Simulator tool (tap/swipe/text/screenshot); evidence PNGs from xcrun simctl io screenshot",
+  "roleAlias": "traveler-ios (fresh synthetic account native-ios-<hex>@example.invalid created by in-app Create account; credentials only in wave2g/credentials.local.json, mode 600)",
+  "journey": "PM decision 20: double tap on 'Review final quote' opens one checkout; Back from the receipt lands on Hotel details; no second purchase reachable; My Trips lists the booking once",
+  "steps": [
+    "Hotels results (Refundable only on) > The Harbourfront > Hotel details (01)",
+    "Tap 'Review final quote' twice in immediate succession (two simulator tap calls back to back, roughly 0.3-0.5 s apart)",
+    "Checkout opened with 'Your session ended. Sign in again.' in place (15-minute idle); signed in in place -> one checkout 'Final total USD 486.00', 'Quote expires Mon, Dec 7, 2026 · 20:22 (Toronto time)' (02)",
+    "Accept the total; Pay USD 486.00 (Approved test payment) -> Trip receipt (03)",
+    "Back from the receipt (04); Back again (05)",
+    "My Trips (06)"
+  ],
+  "expected": "Exactly one checkout; Back from the receipt shows Hotel details (not a checkout); a further Back shows the results; My Trips lists The Harbourfront once.",
+  "observed": "One checkout (02). Receipt 'Booking confirmation pending' with 'Refresh status' (03; reference masked). Back -> 'Hotel details' (Lake View King, Review final quote) (04). Back again -> hotel results '1 stay' with the chip still selected (05); no checkout appeared at any point. My Trips: 'The Harbourfront · Booking confirmed · USD 486.00' listed once (06).",
+  "result": "pass",
+  "notes": "The iOS simulator tool cannot inject two taps within one frame; the second tap arrived while the push transition was running. The strict zero-delay double tap was exercised on Android (adb).",
+  "sanitization": "Booking reference blacked out on the receipt (verified by viewing); sign-in screens with credentials were not captured; no email in any saved image.",
+  "evidence": [
+    "01-hotel-detail-review-final-quote.png",
+    "02-one-checkout-after-double-tap-signed-in-in-place.png",
+    "03-receipt.png",
+    "04-back-from-receipt-lands-on-hotel-details.png",
+    "05-second-back-lands-on-results-no-checkout.png",
+    "06-my-trips-listed-once.png"
+  ]
+}

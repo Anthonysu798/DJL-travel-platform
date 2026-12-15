@@ -1,0 +1,36 @@
+{
+  "buildIdentifier": "mock-961ee296a04a26f1 (python3 infra/local/build-id.py at 2026-12-09T13:38Z and again 13:58Z) + DJL Travel 0.1.0 (versionName 0.1.0, versionCode 1) debug, contract v1.2.2, Flutter 3.38.5; app-debug.apk sha256 33c2a17949a181485399ba461bfdde4d6f11286d9f16e6f1e68c0f477fb52ae3",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, process started 2026-12-09T12:55:46Z, PostgreSQL 55439) rebuilt by the QA package; deterministic mock travel/payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning; Android runs 2026-12-09T13:38Z-14:05Z (Wed Dec 9 2026 08:38-09:05 Toronto). Device time zone America/Toronto. The stack served other agents at the same time (iOS native agent, QA suites), so api.log holds other clients' traffic too.",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro, Android 16 (API 36, google_apis_playstore arm64-v8a), 1280x2856, tz America/Toronto",
+    "api": "http://10.0.2.2:4300 (--dart-define=DJL_API_URL=http://10.0.2.2:4300)",
+    "appBinary": "app-debug.apk sha256 33c2a17949a181485399ba461bfdde4d6f11286d9f16e6f1e68c0f477fb52ae3 (package com.djltravel.djl_travel, versionName 0.1.0, versionCode 1)",
+    "build": "flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4300 in apps/mobile (13:37:30Z-13:38:12Z, after the Wave 2i mobile source changes); old package uninstalled, adb install -r -t at 13:38:36Z"
+  },
+  "surface": "Native Flutter Android app driven with adb shell input tap/text/swipe/keyevent, uiautomator dump and adb exec-out screencap, each with a perl alarm time limit",
+  "roleAlias": "traveler-android (fresh synthetic account native-android-<hex>@example.invalid created by in-app Account > Create account at 13:39:38Z; credentials generated into wave2ij/android/credentials.local.json (mode 600) and typed with adb input text; never shown in images, dumps or logs)",
+  "journey": "Purchase regression and decision 29 normal path on Android: after the car purchase, buy a hotel, then a second different hotel offer with the same account on the same device; no purchase_unresolved or conflict state",
+  "steps": [
+    "Explore > Hotels, destination 'Toronto' (adb input text), Fri Jan 8 - Sun Jan 10 2027, 1 guest; Search hotels: '2 stays' (01)",
+    "The Harbourfront > Hotel details > Review final quote (02); checkout 'Final total USD 486.00', accept, 'Pay USD 486.00' at 13:47:41Z (03) -> receipt 'Booking confirmed' (04)",
+    "Back twice to results; Yorkville Court (nonrefundable, USD 427.00) > Review final quote (05); accept, Pay at 13:48:18Z (06) -> receipt 'Booking confirmed' (07)",
+    "Back twice; My Trips (08)"
+  ],
+  "expected": "Both purchases complete with the same account on the same device; no 'already has a booking', 'Check My Trips' terminal state or purchase_unresolved message; My Trips lists each trip once.",
+  "observed": "Harbourfront: receipt 'Booking confirmed', Payment Paid, USD 486.00. Yorkville Court: receipt 'Booking confirmed', Payment Paid, USD 427.00, 'This rate is nonrefundable'. The receipt dump after the second Pay has 0 matches for 'already has a booking', 'unresolved', 'Check My Trips'. My Trips: Yorkville Court (confirmed, USD 427.00), The Harbourfront (confirmed, USD 486.00), Kia Rio or similar (cancelled, USD 132.21), each once. api.log: POST /v1/quotes 201 13:47:28Z and 13:48:09Z, POST /v1/bookings 202 around 13:47:41Z and 13:48:18Z (shared stack).",
+  "result": "pass",
+  "notes": "This account made three purchases on this device in a row (car, hotel, hotel) without any stored-key refusal. The decision-29 409 path (IDEMPOTENCY_CONFLICT / QUOTE_USED) cannot be produced through the UI: a same-key retry resends the same body and the API replays it (services/api/src/modules/bookings/service.mjs:266-275), and a new checkout gets a new quote. It stays covered by the mobile widget tests (test/features/purchase_conflict_test.dart).",
+  "sanitization": "Booking references blacked out on 04 and 07 (verified by viewing); receipt dumps not saved as evidence.",
+  "evidence": [
+    "01-hotel-results-toronto-2-stays.png",
+    "02-harbourfront-detail-review-final-quote.png",
+    "03-hotel-checkout-accepted-pay-486.png",
+    "04-hotel-receipt-confirmed-reference-masked.png",
+    "05-second-offer-yorkville-court-detail.png",
+    "06-second-checkout-accepted-pay-427.png",
+    "07-second-receipt-confirmed-reference-masked.png",
+    "08-my-trips-three-trips-each-once.png"
+  ],
+  "evidenceDir": "artifacts/local/native-evidence/wave2ij/android/purchase-two-offers-same-account"
+}

@@ -1,0 +1,70 @@
+{
+  "offer": {
+    "id": "hotel-refund",
+    "kind": "hotel",
+    "title": "Grand Resort & Residences",
+    "subtitle": "Belize City, Belize",
+    "currency": "USD",
+    "totalMinor": 15800,
+    "baseMinor": 14000,
+    "taxMinor": 1800,
+    "propertyFeeMinor": 0,
+    "unitMinor": 15800,
+    "terms": "Cancel before the deadline for a refund less a USD 25.00 fee.",
+    "capabilities": [
+      "book",
+      "receipt",
+      "cancel",
+      "refund"
+    ],
+    "details": {
+      "destination": "Belize City",
+      "checkIn": "2027-02-06",
+      "checkOut": "2027-02-07",
+      "startDate": "2027-02-06",
+      "endDate": "2027-02-07",
+      "guests": 1,
+      "nights": 1,
+      "room": "Bay View King",
+      "amenities": [
+        "Wi-Fi",
+        "Air conditioning",
+        "Pool"
+      ],
+      "rating": 4.6,
+      "timeZone": "America/Belize",
+      "localCheckInTime": "15:00",
+      "localCheckOutTime": "11:00",
+      "cancellationDeadline": "2027-02-05T15:00:00",
+      "cancellationTimeZone": "America/Belize",
+      "cancellationDeadlineAt": "2027-02-05T21:00:00.000Z"
+    },
+    "scenario": "refundable_hotel"
+  },
+  "quoteRequest": {
+    "offerId": "hotel-refund",
+    "quantity": 1,
+    "startDate": "2027-02-06",
+    "endDate": "2027-02-07"
+  },
+  "purchase": {
+    "quoteId": "synthetic-quote",
+    "paymentToken": "tok_mock_success",
+    "acceptedTotalMinor": 15800
+  },
+  "unknownOutcome": {
+    "id": "synthetic-trip",
+    "kind": "hotel",
+    "title": "Grand Resort & Residences",
+    "status": "pending",
+    "supplierStatus": "unknown",
+    "paymentStatus": "authorized",
+    "riskStatus": "allow",
+    "currency": "USD",
+    "totalMinor": 15800,
+    "refundedMinor": 0,
+    "version": 1,
+    "terms": "Cancel before the deadline for a refund less a USD 25.00 fee.",
+    "details": {}
+  }
+}

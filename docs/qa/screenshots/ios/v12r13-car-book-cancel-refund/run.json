@@ -1,0 +1,141 @@
+{
+  "buildIdentifier": "mock-ce1f85fe6ab72ec7 (scratchpad/r13/final/build-id.json; mobile fingerprint 5b2ee653bdb73a8f, api f8c0a4836518e4ae, web d20d7afbd7284506, staff 916ac7490e39dc7a, contracts 2349afcfbb4ca9aa) + frozen snapshot scratchpad/r13/final/src, sha256 of apps/mobile lib+test b05b2db0f70b5a71fb975d7fc6cbed0f9eade2331981f721fd4b40b7827975b7 (scratchpad/r13/final/digest.txt; equal on src and on the private build copy scratchpad/r13/build/ios before the build and at the end) + DJL Travel 0.1.0 Debug, binary sha256 (installed bundle hashed at 05:24Z and 07:44Z, equal to the build output): Runner.app bundle digest c8115284293bbe13c73f964a2ea50d8632ae2f51ffcfb6e2982f31ef7711d114, Runner 0946cea443662332a7b03fd4d227cb3b82aab9309f4dcdedc1a17ac8e9158b3e, Runner.debug.dylib 366558ab601bb5fffe67828c747dfd2e0824e7f6945b1ce4b0b8e64673dd464c, App.framework/App 25d43529961b22fb2f739e1d67836351c8f4eade04b912129b58a5a476baf1d0, flutter_assets/kernel_blob.bin 49b41c3569f3eb54b85c26e20a5aba606517be72f5b4f65480ef469d08882336",
+  "binarySha256": "c8115284293bbe13c73f964a2ea50d8632ae2f51ffcfb6e2982f31ef7711d114",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439) with the deterministic mock travel and payment providers and the seeded synthetic catalog, reached only through python3 infra/local/qa-delay-proxy.py --port 4397 --upstream http://127.0.0.1:4300 --rules scratchpad/r13/ios-rules.json ({\"rules\": []} except while a listed hold was armed; proxy-4397-r13.log next to the case folders). Real wall clock, no clock pinning; journeys ran 2026-12-12T07:14Z-07:43Z (Dec 12 02:14-02:43 Toronto). Host and simulator time zone America/Toronto; status bar overridden to 9:41 (cleared at the end). The stack and traveler_A were shared with other lanes, so read-backs select only the bookings created within 3 s of this lane's own POST /v1/bookings times in its proxy log. The stack was never started, restarted, migrated, reset or swept.",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator F6430619-030A-4DF2-A738-1A1FFDAAAD62, iOS 26.5, 402x874 pt, screenshots 1206x2622, light appearance",
+    "os": "iOS 26.5 (simulator)",
+    "api": "http://127.0.0.1:4397 (dart-define DJL_API_URL) -> iOS lane proxy -> http://127.0.0.1:4300",
+    "appBinary": "Runner.app Debug arm64-simulator, bundle com.djltravel.djlTravel 0.1.0, built by this lane into scratchpad/r13/ios-r13/dd/Build/Products/Debug-iphonesimulator from the private copy scratchpad/r13/build/ios of the R13 snapshot; installed 05:18Z, reinstalled 05:24Z after the device integration tests",
+    "build": [
+      "rsync -a scratchpad/r13/final/src/ scratchpad/r13/build/ios/ (lib+test digest equal to the snapshot)",
+      "flutter pub get",
+      "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4397 (exit 1 at the known Flutter.framework lipo check, as in R11; Generated.xcconfig DART_DEFINES decodes to DJL_API_URL=http://127.0.0.1:4397)",
+      "xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator -destination id=F6430619-030A-4DF2-A738-1A1FFDAAAD62 ARCHS=arm64 ONLY_ACTIVE_ARCH=YES -derivedDataPath scratchpad/r13/ios-r13/dd build (BUILD SUCCEEDED 2026-12-12T05:17:39Z)"
+    ],
+    "flutter": "3.38.5 stable",
+    "settings": "Text size 'large' (100%), Reduce Motion off, Increase Contrast off, light appearance; software keyboard shown (com.apple.keyboard.preferences AutomaticMinimizationEnabled false from 05:45Z, restored to true at 07:43Z); every change is in device-settings-changes-r13.log and was restored before the lane ended",
+    "driver": "Maestro 2.1.0 through its MCP server (run_flow, inspect_view_hierarchy) kept open by scratchpad/r13/ios-r13/bin/mcpbridge.py; every flow is in scratchpad/r13/maestro/ios-flows.log"
+  },
+  "surface": "Native Flutter iOS app on the running iPhone 17 Pro simulator, driven through Maestro (tap by accessibility label or point, swipe, inputText, hideKeyboard, Home key) with the view hierarchy read before each step; evidence PNGs from xcrun simctl io screenshot; on every frame the rows whose text names the booking reference were black-boxed across the full width before the file was written (the unmasked frame only existed as a scratch file deleted at once), and each receipt frame was viewed after masking",
+  "roleAlias": "traveler_A (synthetic; signed in only with the debug 'Sign in as Traveler A' button at 07:14:46Z, signed out at 07:43:31Z (DELETE /v1/session 200); no password, no account creation; traveler name and email left empty (optional) except the synthetic lead driver 'QA Driver' on the car checkout)",
+  "criterion": "V11-CAR-MOB.1 on the R13 build from the new Explore form + PM decision 40 (lead driver missing wording) + decision 42 (refund settled)",
+  "journey": "Explore > Cars (new full-width rows): Pick-up YYZ, Mon Jan 11 10:00 -> Thu Jan 14 10:00, 3 days -> Search cars (13 cars) -> Kia Rio -> Rental details -> Review final quote -> checkout: empty lead driver refused in place -> QA Driver -> Pay -> receipt pending -> confirmed -> Back lands on Rental details -> My Trips once -> receipt -> Review cancellation (free) -> Confirm -> Cancellation requested -> cancelled, refund settled, payment refunded",
+  "expected": "The car books once after the empty lead driver is refused in the form with the decision-40 sentence and no booking request; the receipt goes pending -> confirmed; Back lands on Rental details; My Trips lists it once; the free cancellation quote refunds the full total; after Confirm Cancellation requested then cancelled with the refund settled; one order, one capture, one refund.",
+  "observed": "As expected. Kia Rio or similar, Maple Drive, USD 132.21 (3 days). Pay with the lead driver empty showed 'Enter the lead driver's name as it appears on their licence.' under the field and sent no POST /v1/bookings (count unchanged); 'QA Driver' typed with the software keyboard, the error cleared; the keyboard hid the Pay stub until dismissed (Maestro hideKeyboard); POST /v1/bookings 202 (07:24:34Z); receipt Rental confirmation pending then Booking confirmed; Back landed on Rental details; My Trips listed it once at the top of Upcoming; quote free, fee USD 0.00, refund USD 132.21; after Confirm (POST cancel 202 07:26:37Z) Cancellation requested, then Booking cancelled with Refund settled, Payment Refunded, USD 132.21. Read-back: cancelled, payment refunded, 13221 total, 13221 refunded, orders 1, captures 1, refunds 1.",
+  "result": "pass",
+  "previousRun": "artifacts/local/native-final-r10/ios/journeys/v12r11-car-book-cancel-refund",
+  "steps": [
+    {
+      "time": "2026-12-12T07:22:38.878Z",
+      "evidence": "01-explore-cars-form-yyz-jan11-14-10-00-3-days.png",
+      "step": "Explore > Cars (new full-width rows): Pick-up YYZ Toronto Pearson Airport, Mon Jan 11 2027 10:00 -> Thu Jan 14 2027 10:00, 3 days, counter sentence; Driver age row behind the capsule at rest; Search cars below the screen",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:22:58.501Z",
+      "evidence": "02-results-cars-yyz-kia-rio.png",
+      "step": "Search cars -> Rental cars at Toronto Pearson Airport with the count, class rail and chips; first card Kia Rio or similar, Maple Drive, free cancellation",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:23:04.692Z",
+      "evidence": "03-rental-details-kia-rio-usd-132-21.png",
+      "step": "Card -> Rental details: Kia Rio or similar, Maple Drive, pick-up/drop-off Toronto Pearson Airport Jan 11 / Jan 14 10:00, price stub with Review final quote",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:23:13.350Z",
+      "evidence": "04-checkout-final-total-usd-132-21.png",
+      "step": "Review final quote (POST /v1/quotes) -> Checkout Final total USD 132.21, deposit held at the counter, quote expiry, free cancellation",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:23:46.008Z",
+      "evidence": "05-empty-lead-driver-pay-refused-inline-message.png",
+      "step": "Lead driver name left empty, Approved test payment, consent ticked, Pay USD 132.21 -> refused in the form with the lead-driver sentence under Lead driver name; no POST /v1/bookings",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:23:59.494Z",
+      "evidence": "06-lead-driver-qa-driver-message-cleared.png",
+      "step": "Synthetic lead driver QA Driver typed: the field error clears (keyboard up)",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:24:38.834Z",
+      "evidence": "07-receipt-rental-confirmation-pending-authorized.png",
+      "step": "Pay (POST /v1/bookings 202) -> Trip receipt Rental confirmation pending, Payment Authorized; booking reference row masked",
+      "maskedRows": 1
+    },
+    {
+      "time": "2026-12-12T07:24:47.392Z",
+      "evidence": "08-receipt-booking-confirmed.png",
+      "step": "Refresh status -> Booking confirmed, Payment Paid; title and details keep their places; booking reference row masked",
+      "maskedRows": 1
+    },
+    {
+      "time": "2026-12-12T07:25:02.400Z",
+      "evidence": "09-back-from-receipt-lands-on-rental-details.png",
+      "step": "Back from the receipt lands on Rental details for Kia Rio (no new quote)",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:25:55.052Z",
+      "evidence": "10-my-trips-kia-rio-jan-11-confirmed-listed-once.png",
+      "step": "My Trips: Upcoming Kia Rio or similar (YYZ to YYZ), Booking confirmed, listed once",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:26:32.046Z",
+      "evidence": "11-cancellation-quote-free-refund-usd-132-21.png",
+      "step": "Review cancellation (POST cancellation-quote) -> Cancellation quote: free cancellation, Refund to original payment USD 132.21, Confirm cancellation / Keep booking",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:26:41.628Z",
+      "evidence": "12-after-confirm-tracker-cancellation-requested-refunded-usd-0.png",
+      "step": "Confirm cancellation (POST cancel 202) -> tracker Cancellation requested current, Refunded USD 0.00 (trip read held 3 s)",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:26:47.372Z",
+      "evidence": "13-booking-cancelled-refund-settled-payment-refunded-usd-132-21.png",
+      "step": "Held read answered -> Refund settled pill, tracker Booking cancelled, Refund pending passed, Refund settled current, Refunded USD 132.21, Payment Refunded; This booking is cancelled. No further changes can be made.",
+      "maskedRows": 0
+    }
+  ],
+  "sanitization": {
+    "references": "Booking references and trip ids appear in no file name, log or unmasked image; receipt rows naming the reference were masked (black box) when captured and viewed after masking; a tesseract pass over every journey PNG found no Booking reference label and no reference-shaped token",
+    "proxyLog": "ids replaced by [id]; no query, header, cookie, token or body",
+    "readback": "read-only PostgreSQL transaction (BEGIN READ ONLY; scratchpad/r13/ios-r13/bin/readback.py) printing kind, title, states, amounts and counts only; no ids, owner ids or traveler fields"
+  },
+  "evidence": [
+    "01-explore-cars-form-yyz-jan11-14-10-00-3-days.png",
+    "02-results-cars-yyz-kia-rio.png",
+    "03-rental-details-kia-rio-usd-132-21.png",
+    "04-checkout-final-total-usd-132-21.png",
+    "05-empty-lead-driver-pay-refused-inline-message.png",
+    "06-lead-driver-qa-driver-message-cleared.png",
+    "07-receipt-rental-confirmation-pending-authorized.png",
+    "08-receipt-booking-confirmed.png",
+    "09-back-from-receipt-lands-on-rental-details.png",
+    "10-my-trips-kia-rio-jan-11-confirmed-listed-once.png",
+    "11-cancellation-quote-free-refund-usd-132-21.png",
+    "12-after-confirm-tracker-cancellation-requested-refunded-usd-0.png",
+    "13-booking-cancelled-refund-settled-payment-refunded-usd-132-21.png",
+    "zz-api-readback-sanitized.txt"
+  ],
+  "case": "v12r13-car-book-cancel-refund",
+  "publish": {
+    "source": "artifacts/local/native-final-r13/ios/journeys/v12r13-car-book-cancel-refund/ (run.json and every file beside it)",
+    "publishedOn": "2026-12-12",
+    "copiedFiles": "every PNG and the read-back text copied byte for byte (sha256 equal to the lane files)",
+    "runJsonChanges": [
+      "none; copied as written by the lane"
+    ],
+    "sanitizationCheck": "tesseract OCR over all 13 PNGs found no email address, no UUID-like or long hex string, no \"Booking reference\" label and no token word; every checkout, receipt, cancellation, tracker and My Trips still was viewed individually (downscaled with sips -Z 1200 into scratchpad/r13/pubcheck/ind) and the rest in contact sheets; the masked reference blocks were checked at full resolution on sample receipts. Nothing needed masking at publish.",
+    "publishMasks": []
+  }
+}

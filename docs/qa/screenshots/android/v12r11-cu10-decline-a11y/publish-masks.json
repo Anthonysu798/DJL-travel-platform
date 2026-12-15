@@ -1,0 +1,29 @@
+{
+  "note": "Publish-step sanitization for this journey folder. run.json is the capture lane file copied verbatim; these two PNGs differ from the lane originals only by the boxes below.",
+  "masks": [
+    {
+      "file": "06-text200-keyboard-up-email-field-focused-above-keyboard.png",
+      "boxPx": [
+        [
+          100,
+          1090,
+          1170,
+          1205
+        ]
+      ],
+      "reason": "synthetic contact email qa.traveler@example.invalid visible in the field; black box added in the published copy only; artifacts/local original unchanged"
+    },
+    {
+      "file": "07-text200-declined-test-payment-consent-ticked.png",
+      "boxPx": [
+        [
+          96,
+          1091,
+          1190,
+          1201
+        ]
+      ],
+      "reason": "synthetic contact email qa.traveler@example.invalid visible in the field; black box added in the published copy only; artifacts/local original unchanged"
+    }
+  ]
+}

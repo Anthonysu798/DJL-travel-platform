@@ -1,0 +1,326 @@
+00:00 +0: loading test/mobile_refresh_test.dart
+00:00 +0: test/mobile_refresh_test.dart: greetings follow the local boundaries
+00:00 +1: test/mobile_refresh_test.dart: identity saves notify only their owner
+00:00 +2: test/mobile_refresh_test.dart: guide replaces loading structure after 0ms
+00:01 +3: test/mobile_refresh_test.dart: guide replaces loading structure after 0ms
+00:01 +4: test/mobile_refresh_test.dart: guide replaces loading structure after 0ms
+00:01 +5: test/mobile_refresh_test.dart: guide replaces loading structure after 0ms
+00:01 +6: test/mobile_refresh_test.dart: guide replaces loading structure after 500ms
+00:01 +7: test/mobile_refresh_test.dart: guide replaces loading structure after 2000ms
+00:01 +8: test/mobile_refresh_test.dart: guide replaces loading structure after 5000ms
+00:01 +9: test/organizer_test.dart: timeline uses supplied local times and excludes cancelled trips
+00:02 +10: test/organizer_test.dart: active dates do not promote cancelled or pending reservations
+00:02 +11: test/refresh_review.dart: (setUpAll)
+00:02 +11: test/refresh_review.dart: record the real loading layout and loaded guide, then history and empty trips
+00:04 +12: test/refresh_review.dart: record the real loading layout and loaded guide, then history and empty trips
+00:04 +13: test/refresh_review.dart: record the real loading layout and loaded guide, then history and empty trips
+00:05 +14: test/refresh_review.dart: record the real loading layout and loaded guide, then history and empty trips
+00:05 +15: test/refresh_review.dart: record the real loading layout and loaded guide, then history and empty trips
+00:06 +16: test/refresh_review.dart: record the real loading layout and loaded guide, then history and empty trips
+00:06 +17: test/refresh_review.dart: record the real loading layout and loaded guide, then history and empty trips
+00:06 +18: test/refresh_review.dart: record the real loading layout and loaded guide, then history and empty trips
+00:06 +19: test/refresh_review.dart: record the real loading layout and loaded guide, then history and empty trips
+00:06 +20: test/refresh_review.dart: record the real loading layout and loaded guide, then history and empty trips
+00:07 +21: test/refresh_review.dart: record the real loading layout and loaded guide, then history and empty trips
+00:08 +22: test/refresh_review.dart: record the real loading layout and loaded guide, then history and empty trips
+00:08 +23: test/explore_collections_test.dart: Collections and fare actions at 320.0
+00:09 +24: test/explore_collections_test.dart: Collections and fare actions at 320.0
+00:09 +25: test/explore_collections_test.dart: Collections and fare actions at 320.0
+00:09 +26: test/explore_review.dart: Explore review 820 1180 en
+00:10 +27: test/explore_guide_test.dart: guide and filters Size(320.0, 568.0)
+00:10 +28: test/explore_guide_test.dart: guide and filters Size(320.0, 568.0)
+00:11 +29: test/explore_guide_test.dart: guide and filters Size(320.0, 568.0)
+00:11 +30: test/explore_collections_test.dart: Collections and fare actions at 412.0
+00:11 +31: test/explore_review.dart: Explore review 360 800 es
+00:11 +32: test/explore_guide_test.dart: guide and filters Size(375.0, 667.0)
+00:12 +33: test/explore_guide_test.dart: guide and filters Size(375.0, 667.0)
+00:12 +34: test/explore_guide_test.dart: guide and filters Size(390.0, 844.0)
+00:12 +35: test/explore_guide_test.dart: guide and filters Size(393.0, 852.0)
+00:13 +36: test/explore_library_test.dart: search and shortlist keep browsing state at 320.0
+00:13 +37: test/explore_library_test.dart: search and shortlist keep browsing state at 320.0
+00:13 +38: test/explore_library_test.dart: search and shortlist keep browsing state at 320.0
+00:14 +39: test/explore_library_test.dart: search and shortlist keep browsing state at 320.0
+00:14 +40: test/explore_library_test.dart: search and shortlist keep browsing state at 320.0
+00:15 +41: test/explore_library_test.dart: search and shortlist keep browsing state at 320.0
+00:16 +42: test/explore_library_test.dart: search and shortlist keep browsing state at 320.0
+00:16 +43: test/explore_library_test.dart: search and shortlist keep browsing state at 320.0
+00:16 +44: test/guide_journey_test.dart: A saved guide-only city has a working Home thumbnail and keeps the booking handoff
+00:17 +45: test/explore_library_test.dart: search and shortlist keep browsing state at 390.0
+00:17 +46: test/explore_library_test.dart: search and shortlist keep browsing state at 390.0
+00:17 +47: test/guide_journey_test.dart: Guide opens Flights  YYZ → YYC and keeps the selected mood
+00:18 +48: test/features/home_interactions_test.dart: Home scrolls over the fixed waterfront without pinning the header
+00:19 +49: test/features/home_interactions_test.dart: Home scrolls over the fixed waterfront without pinning the header
+00:19 +50: test/features/home_interactions_test.dart: Home scrolls over the fixed waterfront without pinning the header
+00:20 +51: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.iOS at Size(402.0, 874.0)
+00:20 +52: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.iOS at Size(402.0, 874.0)
+00:21 +53: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.iOS at Size(402.0, 874.0)
+00:21 +54: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.iOS at Size(402.0, 874.0)
+00:21 +55: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.iOS at Size(402.0, 874.0)
+00:22 +56: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.iOS at Size(402.0, 874.0)
+00:23 +57: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.iOS at Size(402.0, 874.0)
+00:23 +58: test/features/home_interactions_test.dart: Popular destinations scrolls horizontally and filters saved places inline
+00:23 +59: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.android at Size(320.0, 640.0)
+00:24 +60: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.android at Size(320.0, 640.0)
+00:24 +61: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.android at Size(320.0, 640.0)
+00:24 +62: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.android at Size(320.0, 640.0)
+00:24 +63: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.android at Size(320.0, 640.0)
+00:24 +64: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.android at Size(320.0, 640.0)
+00:24 +65: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.android at Size(320.0, 640.0)
+00:24 +66: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.android at Size(320.0, 640.0)
+00:24 +67: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.android at Size(320.0, 640.0)
+00:24 +68: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.android at Size(320.0, 640.0)
+00:24 +69: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.android at Size(320.0, 640.0)
+00:24 +70: test/features/reference_home_test.dart: Guest Home and Profile on TargetPlatform.android at Size(320.0, 640.0)
+00:24 +71: test/features/home_interactions_test.dart: A different weekend updates both dates for the selected drive
+00:24 +72: test/features/home_interactions_test.dart: Pulling down on Home requests fresh fares
+00:25 +73: test/features/account/system_pages_test.dart: launch the bundled Geist licence joins the licence list
+00:25 +74: test/features/account/system_pages_test.dart: launch a bundle can stand in for the app bundle
+00:25 +75: test/features/account/system_pages_test.dart: launch without a build version the About row has nothing to show
+00:25 +76: test/features/account/system_pages_test.dart: launch Android launch paths share the horizon mark and light glyphs
+00:25 +77: test/features/account/system_pages_test.dart: configuration error a centred card on the desk with the Error Surface disc and the safe sentence as a polite live region, and no Retry
+00:26 +78: test/features/account/f1d_adoption_test.dart: sign-in sheet the visibility button is the password field's own suffix, drawn inside the field by the field
+00:26 +79: test/features/account/f1d_adoption_test.dart: sign-in sheet the visibility button is the password field's own suffix, drawn inside the field by the field
+00:26 +80: test/features/account/f1d_adoption_test.dart: sign-in sheet the visibility button is the password field's own suffix, drawn inside the field by the field
+00:26 +81: test/features/account/f1d_adoption_test.dart: sign-in sheet the visibility button is the password field's own suffix, drawn inside the field by the field
+00:26 +82: test/features/account/f1d_adoption_test.dart: sign-in sheet the visibility button is the password field's own suffix, drawn inside the field by the field
+00:26 +83: test/features/account/f1d_adoption_test.dart: sign-in sheet the visibility button is the password field's own suffix, drawn inside the field by the field
+00:27 +84: test/features/account/saved_details_test.dart: AccountPage saved details saving requires a valid name and email (server rule)
+00:27 +85: test/features/account/saved_details_test.dart: AccountPage saved details saving requires a valid name and email (server rule)
+00:27 +86: test/features/account/saved_details_test.dart: AccountPage saved details saving requires a valid name and email (server rule)
+00:27 +87: test/features/account/saved_details_test.dart: AccountPage saved details saving requires a valid name and email (server rule)
+00:27 +88: test/features/account/f1d_adoption_test.dart: sign-in sheet every line of the sheet is its own node, and no field holds the rest of the form
+00:27 +89: test/features/account/account_page_test.dart: signed in: the account label exactly, then Traveler details with its saved state and Help with a booking
+00:28 +90: test/features/account/account_page_test.dart: signed in: the account label exactly, then Traveler details with its saved state and Help with a booking
+00:28 +91: test/features/account/account_page_test.dart: signed in: the account label exactly, then Traveler details with its saved state and Help with a booking
+00:28 +92: test/features/account/account_page_test.dart: signed in: the account label exactly, then Traveler details with its saved state and Help with a booking
+00:28 +93: test/features/account/account_page_test.dart: signed in: the account label exactly, then Traveler details with its saved state and Help with a booking
+00:28 +94: test/features/account/account_page_test.dart: signed in: the account label exactly, then Traveler details with its saved state and Help with a booking
+00:28 +95: test/features/account/account_page_test.dart: signed in: the account label exactly, then Traveler details with its saved state and Help with a booking
+00:28 +96: test/features/account/account_page_test.dart: signed in: the account label exactly, then Traveler details with its saved state and Help with a booking
+00:28 +97: test/features/account/account_page_test.dart: signed in: the account label exactly, then Traveler details with its saved state and Help with a booking
+00:28 +98: test/features/account/saved_details_test.dart: AccountPage server errors a refusal without a field stays a notice
+00:28 +99: test/features/account/f1d_adoption_test.dart: Sign out the busy ring turns, in Error like the row
+00:28 +100: test/features/account/f1d_adoption_test.dart: Sign out the busy ring turns, in Error like the row
+00:28 +101: test/features/account/saved_details_test.dart: AccountPage server errors Retry-After holds saving with a visible countdown
+00:28 +102: test/features/account/saved_details_test.dart: AccountPage server errors Retry-After holds saving with a visible countdown
+00:28 +103: test/features/account/saved_details_test.dart: AccountPage server errors Retry-After holds saving with a visible countdown
+00:28 +104: test/features/account/saved_details_test.dart: AccountPage server errors Retry-After holds saving with a visible countdown
+00:28 +105: test/features/account/account_page_test.dart: Traveler details opens the saved details page, and the row reads the details again on return
+00:28 +106: test/features/account/account_page_test.dart: Traveler details opens the saved details page, and the row reads the details again on return
+00:29 +107: test/features/account/account_page_test.dart: Traveler details opens the saved details page, and the row reads the details again on return
+00:29 +108: test/features/account/account_page_test.dart: Traveler details opens the saved details page, and the row reads the details again on return
+00:29 +109: test/features/account/account_page_test.dart: Traveler details opens the saved details page, and the row reads the details again on return
+00:29 +110: test/features/account/account_page_test.dart: Traveler details opens the saved details page, and the row reads the details again on return
+00:29 +111: test/features/account/account_page_test.dart: Traveler details opens the saved details page, and the row reads the details again on return
+00:29 +112: test/features/account/account_page_test.dart: Traveler details opens the saved details page, and the row reads the details again on return
+00:29 +113: test/features/account/account_page_test.dart: Traveler details opens the saved details page, and the row reads the details again on return
+00:29 +114: test/features/account/account_page_test.dart: Traveler details opens the saved details page, and the row reads the details again on return
+00:29 +115: test/features/account/account_page_test.dart: Traveler details opens the saved details page, and the row reads the details again on return
+00:29 +116: test/features/account/saved_details_page_test.dart: one "Saved traveler details" landmark and no Account title
+00:29 +117: test/features/account/saved_details_page_test.dart: one "Saved traveler details" landmark and no Account title
+00:29 +118: test/features/account/saved_details_page_test.dart: one "Saved traveler details" landmark and no Account title
+00:29 +119: test/features/account/saved_details_page_test.dart: one "Saved traveler details" landmark and no Account title
+00:30 +120: test/features/account/saved_details_page_test.dart: one "Saved traveler details" landmark and no Account title
+00:30 +121: test/features/account/saved_details_page_test.dart: one "Saved traveler details" landmark and no Account title
+00:30 +122: test/features/account/saved_details_page_test.dart: one "Saved traveler details" landmark and no Account title
+00:30 +123: test/features/account/saved_details_page_test.dart: one "Saved traveler details" landmark and no Account title
+00:30 +124: test/features/account/account_page_test.dart: sign out a session that ends on its own does not move focus
+00:30 +125: test/features/account/saved_details_page_test.dart: while loading it is a skeleton read as "Loading account"
+00:30 +126: test/features/account/saved_details_page_test.dart: a refused load with Retry-After holds "Retry loading details" with the countdown, then reloads
+00:30 +127: test/features/account/saved_details_page_test.dart: a server error on load is an error notice, not the offline warning
+00:30 +128: test/features/account/saved_details_page_test.dart: saved details are masked until Show, and masked again when the page opens next time
+00:31 +129: test/features/account/saved_details_page_test.dart: the editor fills in the saved details, and saving needs consent
+00:31 +130: test/features/account/sign_in_sheet_test.dart: presentation Android: a full-screen dialog with Close that hides the screen under it
+00:31 +131: test/features/account/sign_in_sheet_test.dart: presentation Android: a full-screen dialog with Close that hides the screen under it
+00:31 +132: test/features/account/sign_in_sheet_test.dart: presentation Android: a full-screen dialog with Close that hides the screen under it
+00:31 +133: test/features/account/sign_in_sheet_test.dart: presentation Android: a full-screen dialog with Close that hides the screen under it
+00:32 +134: test/features/account/sign_in_sheet_test.dart: presentation Android: a full-screen dialog with Close that hides the screen under it
+00:32 +135: test/features/account/sign_in_sheet_test.dart: presentation Android: a full-screen dialog with Close that hides the screen under it
+00:32 +136: test/features/account/guest_account_test.dart: Guest Account has labeled, tappable actions on TargetPlatform.iOS
+00:32 +137: test/features/account/guest_account_test.dart: Guest Account has labeled, tappable actions on TargetPlatform.iOS
+00:32 +138: test/features/account/guest_account_test.dart: Guest Account has labeled, tappable actions on TargetPlatform.iOS
+00:32 +139: test/features/account/guest_account_test.dart: Guest Account has labeled, tappable actions on TargetPlatform.iOS
+00:32 +140: test/features/account/guest_account_test.dart: Guest Account has labeled, tappable actions on TargetPlatform.iOS
+00:32 +141: test/features/account/guest_account_test.dart: Guest Account has labeled, tappable actions on TargetPlatform.iOS
+00:32 +142: test/features/account/guest_account_test.dart: Guest Account has labeled, tappable actions on TargetPlatform.iOS
+00:32 +143: test/features/account/saved_details_page_test.dart: iOS: saving shows the Ink toast, announced politely
+00:32 +144: test/features/account/sign_in_sheet_test.dart: presentation Android Back closes the sheet with no session
+00:32 +145: test/features/account/guest_account_test.dart: Guest can reach every Account action at 200% on TargetPlatform.iOS
+00:32 +146: test/features/account/guest_account_test.dart: Guest can reach every Account action at 200% on TargetPlatform.iOS
+00:32 +147: test/features/account/guest_account_test.dart: Guest can reach every Account action at 200% on TargetPlatform.iOS
+00:32 +148: test/features/account/sign_in_sheet_test.dart: invitation block "Create account" opens the sheet in create mode, and a session opened there runs onSignedIn
+00:33 +149: test/features/account/guest_account_test.dart: Guest Account has labeled, tappable actions on TargetPlatform.android
+00:33 +150: test/features/account/sign_in_sheet_test.dart: invitation block closing the sheet does not run onSignedIn
+00:33 +151: test/features/account/sign_in_sheet_test.dart: invitation block closing the sheet does not run onSignedIn
+00:33 +152: test/features/account/guest_account_test.dart: Guests can open Language and remove a local search
+00:33 +153: test/features/account/guest_account_test.dart: Guests can open Language and remove a local search
+00:33 +154: test/features/account/guest_account_test.dart: Guests can open Language and remove a local search
+00:33 +155: test/features/account/sign_in_sheet_test.dart: invitation block a failed sign-in is the sheet's error, never a standing notice on the screen under it
+00:33 +156: test/features/account/sign_in_sheet_test.dart: the form the switch pill under the primary changes the mode; switching clears the errors shown
+00:33 +157: test/profile_flow_test.dart: Edit, validate and persist profile at 320.0
+00:33 +158: test/profile_flow_test.dart: Edit, validate and persist profile at 320.0
+00:34 +159: test/profile_flow_test.dart: Edit, validate and persist profile at 320.0
+00:34 +160: test/profile_flow_test.dart: Edit, validate and persist profile at 320.0
+00:34 +161: test/profile_flow_test.dart: Edit, validate and persist profile at 320.0
+00:34 +162: test/profile_flow_test.dart: Edit, validate and persist profile at 320.0
+00:34 +163: test/profile_flow_test.dart: Edit, validate and persist profile at 320.0
+00:34 +164: test/profile_flow_test.dart: Edit, validate and persist profile at 320.0
+00:34 +165: test/profile_flow_test.dart: Edit, validate and persist profile at 320.0
+00:35 +166: test/auth_flow_test.dart: authenticator challenge does not open a session until verification
+00:35 +167: test/features/account/sign_in_sheet_test.dart: review: the wait outlives the sheet (mobile.md 8.14) a wait that has passed while the sheet was closed holds nothing
+00:35 +168: test/features/account/sign_in_sheet_test.dart: review: the wait outlives the sheet (mobile.md 8.14) a wait that has passed while the sheet was closed holds nothing
+00:35 +169: test/features/account/sign_in_sheet_test.dart: review: the wait outlives the sheet (mobile.md 8.14) a wait that has passed while the sheet was closed holds nothing
+00:36 +170: test/features/account/sign_in_sheet_test.dart: review: the wait outlives the sheet (mobile.md 8.14) a wait that has passed while the sheet was closed holds nothing
+00:36 +171: test/auth_flow_test.dart: too many attempts holds sign-in for the Retry-After wait
+00:36 +172: test/features/account/sign_in_sheet_test.dart: review: the wait outlives the sheet (mobile.md 8.14) a Retry-After that answers after the sheet was closed still holds the next sheet
+00:36 +173: test/features/account/sign_in_sheet_test.dart: review: the wait outlives the sheet (mobile.md 8.14) a Retry-After that answers after the sheet was closed still holds the next sheet
+00:36 +174: test/auth_flow_test.dart: a refused email is shown under the email input
+00:36 +175: test/auth_flow_test.dart: a refused email is shown under the email input
+00:36 +176: test/features/account/sign_in_sheet_test.dart: review: autofill and reduced motion under reduced motion the Retry-After drain steps without easing
+00:36 +177: test/auth_flow_test.dart: empty sign-in fields show inline errors and focus email
+00:36 +178: test/features/account/sign_in_sheet_test.dart: review: semantics the sheet's route name is its title alone, in each mode (mobile.md 3.5)
+00:36 +179: test/auth_flow_test.dart: a short new password is caught before any request
+00:36 +180: test/auth_flow_test.dart: a short new password is caught before any request
+00:36 +181: test/auth_flow_test.dart: a short new password is caught before any request
+00:36 +182: test/features/account/sign_in_sheet_test.dart: review: semantics TargetPlatform.iOS: the password visibility button is at least a 44.0 point target
+00:37 +183: test/auth_flow_test.dart: creating an account signs the traveler in
+00:37 +184: test/auth_flow_test.dart: creating an account signs the traveler in
+00:37 +185: test/features/account/sign_in_sheet_test.dart: keyboard, contrast and stacking TargetPlatform.android: a screen opened over the sheet stacks above it and Back returns to the sheet
+00:37 +186: test/auth_flow_test.dart: an email already in use shows the server guidance
+00:37 +187: test/features/account/sign_in_sheet_test.dart: keyboard, contrast and stacking TargetPlatform.iOS: a screen opened over the sheet stacks above it and Back returns to the sheet
+00:37 +188: test/auth_flow_test.dart: session expiry returns to sign-in with an explanation
+00:37 +189: test/auth_flow_test.dart: session expiry returns to sign-in with an explanation
+00:37 +190: test/features/account/sign_in_sheet_test.dart: R13 sign in B: join below TargetPlatform.iOS sign-in mode: the primary sits under the password in the one scrolling column, then the outline "Create account" and the test travelers
+00:37 +191: test/features/account/sign_in_sheet_test.dart: R13 sign in B: join below TargetPlatform.iOS sign-in mode: the primary sits under the password in the one scrolling column, then the outline "Create account" and the test travelers
+00:37 +192: test/features/account/sign_in_sheet_test.dart: R13 sign in B: join below TargetPlatform.iOS sign-in mode: the primary sits under the password in the one scrolling column, then the outline "Create account" and the test travelers
+00:37 +193: test/auth_flow_test.dart: password manager save a new account commits the autofill context once
+00:37 +194: test/auth_flow_test.dart: password manager save a new account commits the autofill context once
+00:37 +195: test/features/account/sign_in_sheet_test.dart: R13 sign in B: join below create mode: the primary sits under the meter, then a outline "Sign in"; no test travelers
+00:37 +196: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+00:38 +197: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+00:38 +198: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+00:38 +199: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+00:38 +200: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+00:38 +201: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+00:38 +202: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+00:38 +203: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+00:39 +204: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+00:39 +205: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+00:39 +206: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+00:39 +207: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+00:39 +208: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+00:39 +209: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+00:39 +210: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+00:39 +211: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+00:39 +212: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+00:39 +213: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+00:39 +214: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+00:39 +215: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+00:39 +216: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+00:39 +217: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+00:39 +218: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+00:39 +219: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+00:39 +220: test/core/language_test.dart: renders the hotel, flight and car search in zh-Hans
+00:39 +221: test/features/trips/trips_places_loading_test.dart: TargetPlatform.android guest trips stay usable while sample stays resolve to prices (variant: TargetPlatform.android)
+00:40 +222: test/features/trips/trips_places_loading_test.dart: TargetPlatform.android guest trips stay usable while sample stays resolve to prices (variant: TargetPlatform.android)
+00:41 +223: test/features/trips/trips_places_loading_test.dart: TargetPlatform.android guest trips stay usable while sample stays resolve to prices (variant: TargetPlatform.android)
+00:41 +224: test/features/trips/trips_page_test.dart: the ledger groups trips by travel period and status; the next trip alone carries the Lemon disc
+00:41 +225: test/core/language_test.dart: renders the hotel, flight and car search in es
+00:41 +226: test/features/trips/trips_places_loading_test.dart: TargetPlatform.android guest trips stay usable while sample stays resolve to empty (variant: TargetPlatform.android)
+00:41 +227: test/features/trips/trips_places_loading_test.dart: TargetPlatform.android guest trips stay usable while sample stays resolve to empty (variant: TargetPlatform.android)
+00:41 +228: test/features/trips/trips_page_test.dart: the ledger Load more is single flight and shows its progress
+00:41 +229: test/features/trips/trips_places_loading_test.dart: TargetPlatform.android guest trips stay usable while sample stays resolve to error (variant: TargetPlatform.android)
+00:42 +230: test/features/trips/trips_places_loading_test.dart: TargetPlatform.android guest trips stay usable while sample stays resolve to error (variant: TargetPlatform.android)
+00:43 +231: test/features/trips/trips_page_test.dart: the ledger stubs rise in once on the first load; under reduced motion they only fade
+00:43 +232: test/features/trips/trips_places_loading_test.dart: TargetPlatform.iOS guest trips stay usable while sample stays resolve to prices (variant: TargetPlatform.iOS)
+00:43 +233: test/features/trips/trips_places_loading_test.dart: TargetPlatform.iOS guest trips stay usable while sample stays resolve to prices (variant: TargetPlatform.iOS)
+00:44 +234: test/features/trips/trips_places_loading_test.dart: TargetPlatform.iOS guest trips stay usable while sample stays resolve to prices (variant: TargetPlatform.iOS)
+00:44 +235: test/features/trips/receipt_reference_test.dart: the booking reference at 100% text in 420 pt, Copy stays beside the reference, which never breaks
+00:44 +236: test/features/trips/receipt_reference_test.dart: the booking reference at 100% text in 420 pt, Copy stays beside the reference, which never breaks
+00:46 +237: test/features/trips/receipt_reference_test.dart: the booking reference at 100% text in 420 pt, Copy stays beside the reference, which never breaks
+00:46 +238: test/features/trips/receipt_reference_test.dart: the booking reference at 100% text in 420 pt, Copy stays beside the reference, which never breaks
+00:47 +239: test/features/trips/trips_places_loading_test.dart: TargetPlatform.iOS guest trips stay usable while sample stays resolve to error (variant: TargetPlatform.iOS)
+00:47 +240: test/features/trips/trips_page_test.dart: single flight across accounts and receipts a Retry-After wait holds Load more and the reload after a receipt; once it is over, both read again
+00:47 +241: test/features/trips/trips_page_test.dart: single flight across accounts and receipts a Retry-After wait holds Load more and the reload after a receipt; once it is over, both read again
+00:47 +242: test/features/trips/receipt_reference_test.dart: the booking reference at 130% text in 320 pt, Copy moves under the reference, which never breaks
+00:47 +243: test/features/trips/trips_page_test.dart: refresh iOS: the glass circle beside the large title, single flight
+00:48 +244: test/features/trips/trips_page_test.dart: refresh iOS: the glass circle beside the large title, single flight
+00:48 +245: test/features/trips/receipt_reference_test.dart: the booking reference at 150% text in 600 pt, Copy moves under the reference, which never breaks
+00:48 +246: test/features/trips/trips_page_test.dart: refresh TargetPlatform.iOS: Refresh trips keeps keyboard focus while the list is read again; a second press sends nothing
+00:48 +247: test/features/trips/trips_page_test.dart: refresh TargetPlatform.iOS: Refresh trips keeps keyboard focus while the list is read again; a second press sends nothing
+00:48 +248: test/features/trips/receipt_reference_test.dart: the booking reference it is set smaller only when it cannot fit on one line at the reader's size, and never below the body size
+00:48 +249: test/features/trips/receipt_reference_test.dart: the booking reference it is set smaller only when it cannot fit on one line at the reader's size, and never below the body size
+00:48 +250: test/features/trips/trips_page_test.dart: refresh Android: an icon button in the top bar
+00:48 +251: test/features/trips/receipt_reference_test.dart: the booking reference reading Copied moves neither the action nor the reference at any size
+00:49 +252: test/features/trips/receipt_reference_test.dart: the booking reference reading Copied moves neither the action nor the reference at any size
+00:49 +253: test/features/trips/receipt_reference_test.dart: the booking reference reading Copied moves neither the action nor the reference at any size
+00:49 +254: test/features/trips/receipt_reference_test.dart: the booking reference reading Copied moves neither the action nor the reference at any size
+00:49 +255: test/features/trips/receipt_reference_test.dart: the booking reference reading Copied moves neither the action nor the reference at any size
+00:49 +256: test/features/trips/receipt_reference_test.dart: the booking reference reading Copied moves neither the action nor the reference at any size
+00:50 +257: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a stay (variant: TargetPlatform.iOS)
+00:50 +258: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a stay (variant: TargetPlatform.iOS)
+00:51 +259: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a stay (variant: TargetPlatform.iOS)
+00:51 +260: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a stay (variant: TargetPlatform.iOS)
+00:51 +261: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a stay (variant: TargetPlatform.iOS)
+00:52 +262: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a stay (variant: TargetPlatform.iOS)
+00:52 +263: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a stay (variant: TargetPlatform.iOS)
+00:53 +264: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a stay (variant: TargetPlatform.iOS)
+00:53 +265: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a stay (variant: TargetPlatform.iOS)
+00:54 +266: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a stay (variant: TargetPlatform.iOS)
+00:54 +267: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a stay (variant: TargetPlatform.iOS)
+00:54 +268: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a stay (variant: TargetPlatform.iOS)
+00:54 +269: test/features/trips/receipt_page_test.dart: the issued ticket a confirmed booking: status with a check, the last update, the reference and the money stub
+00:55 +270: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a flight (variant: TargetPlatform.iOS)
+00:55 +271: test/features/trips/receipt_page_test.dart: the issued ticket pending: an amber pill and the two-row progress, no tier line until confirmed
+00:55 +272: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Rent a car (variant: TargetPlatform.iOS)
+00:55 +273: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Rent a car (variant: TargetPlatform.iOS)
+00:56 +274: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Rent a car (variant: TargetPlatform.iOS)
+00:56 +275: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Rent a car (variant: TargetPlatform.iOS)
+00:56 +276: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Rent a car (variant: TargetPlatform.iOS)
+00:56 +277: test/features/trips/receipt_supplier_references_test.dart: without supplier references the receipt shows only the booking reference
+00:56 +278: test/features/trips/receipt_supplier_references_test.dart: without supplier references the receipt shows only the booking reference
+00:57 +279: test/features/trips/receipt_supplier_references_test.dart: without supplier references the receipt shows only the booking reference
+00:57 +280: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Explore destinations (variant: TargetPlatform.iOS)
+00:57 +281: test/features/trips/receipt_page_test.dart: the issued ticket copying the reference announces "Copied" politely
+00:57 +282: test/features/trips/receipt_supplier_references_test.dart: a flight shows its airline booking reference and each e-ticket after the booking reference
+00:57 +283: test/features/trips/trips_places_test.dart: iOS: a failed sample search shows no board and no notice (variant: TargetPlatform.iOS)
+00:57 +284: test/features/trips/trips_places_test.dart: iOS: a failed sample search shows no board and no notice (variant: TargetPlatform.iOS)
+00:57 +285: test/features/trips/trips_places_test.dart: iOS: a failed sample search shows no board and no notice (variant: TargetPlatform.iOS)
+00:57 +286: test/features/trips/trips_places_test.dart: iOS: a failed sample search shows no board and no notice (variant: TargetPlatform.iOS)
+00:57 +287: test/features/trips/receipt_supplier_references_test.dart: copying a supplier reference copies it and announces it
+00:58 +288: test/features/trips/receipt_supplier_references_test.dart: copying a supplier reference copies it and announces it
+00:58 +289: test/features/trips/trips_places_test.dart: iOS: a catalog with no places, or sample dates that have passed, show no board (variant: TargetPlatform.iOS)
+00:58 +290: test/features/trips/trips_places_test.dart: iOS: a catalog with no places, or sample dates that have passed, show no board (variant: TargetPlatform.iOS)
+00:58 +291: test/features/trips/trips_places_test.dart: iOS: a catalog with no places, or sample dates that have passed, show no board (variant: TargetPlatform.iOS)
+00:58 +292: test/features/trips/trips_places_test.dart: iOS: a catalog with no places, or sample dates that have passed, show no board (variant: TargetPlatform.iOS)
+00:58 +293: test/features/trips/trips_places_test.dart: iOS: a catalog with no places, or sample dates that have passed, show no board (variant: TargetPlatform.iOS)
+00:58 +294: test/features/trips/trips_places_test.dart: iOS: a catalog with no places, or sample dates that have passed, show no board (variant: TargetPlatform.iOS)
+00:58 +295: test/features/trips/receipt_page_test.dart: Retry-After on the receipt a wait holds every read: Refresh status and a resume send nothing until it is over
+00:58 +296: test/features/trips/trips_places_test.dart: iOS: signed in, My Trips lists the trips and shows no board (variant: TargetPlatform.iOS)
+00:59 +297: test/features/trips/receipt_page_test.dart: the cancellation quote sheet the quote in its sheet: trip, fee, refund under the double rule, tier sentence and expiry
+00:59 +298: test/features/trips/trips_places_test.dart: android: guest shortcut opens Find a stay (variant: TargetPlatform.android)
+00:59 +299: test/features/trips/trips_places_test.dart: android: guest shortcut opens Find a stay (variant: TargetPlatform.android)
+00:59 +300: test/features/trips/trips_places_test.dart: android: guest shortcut opens Find a stay (variant: TargetPlatform.android)
+00:59 +301: test/features/trips/receipt_page_test.dart: the cancellation quote sheet the scrim and Back mean keep too
+01:00 +302: test/features/trips/trips_places_test.dart: android: guest shortcut opens Find a flight (variant: TargetPlatform.android)
+01:00 +303: test/features/trips/receipt_page_test.dart: the cancellation quote sheet TargetPlatform.android: while confirming the sheet stays and Back is held; confirmed, the receipt updates in place
+01:00 +304: test/features/trips/trips_places_test.dart: android: guest shortcut opens Rent a car (variant: TargetPlatform.android)
+01:00 +305: test/features/trips/trips_places_test.dart: android: guest shortcut opens Rent a car (variant: TargetPlatform.android)
+01:00 +306: test/features/trips/receipt_page_test.dart: the cancellation quote sheet an uncertain answer keeps the quote and the same confirm
+01:00 +307: test/features/trips/trips_places_test.dart: android: guest shortcut opens Explore destinations (variant: TargetPlatform.android)
+01:00 +308: test/features/trips/trips_places_test.dart: android: guest shortcut opens Explore destinations (variant: TargetPlatform.android)
+01:01 +309: test/features/trips/receipt_page_test.dart: the cancellation quote sheet past the last deadline the receipt is read again to tier none
+01:01 +310: test/features/trips/trips_places_test.dart: android: a failed sample search shows no board and no notice (variant: TargetPlatform.android)
+01:01 +311: test/features/trips/trips_places_test.dart: android: a failed sample search shows no board and no notice (variant: TargetPlatform.android)
+01:01 +312: test/features/trips/receipt_page_test.dart: the cancellation quote sheet a confirm held by Retry-After keeps the quote and waits under the actions
+01:01 +313: test/features/trips/trips_places_test.dart: android: a catalog with no places, or sample dates that have passed, show no board (variant: TargetPlatform.android)
+01:01 +314: test/features/trips/trips_places_test.dart: android: a catalog with no places, or sample dates that have passed, show no board (variant: TargetPlatform.android)
+01:01 +315: test/features/trips/receipt_page_test.dart: the cancellation quote sheet an expired quote's Review cancellation waits for the read the expiry started, then asks again
+01:01 +316: test/features/trips/trips_places_test.dart: android: signed in, My Trips lists the trips and shows no board (variant: TargetPlatform.android)
+01:02 +317: test/features/trips/trips_places_test.dart: android: signed in, My Trips lists the trips and shows no board (variant: TargetPlatform.android)
+01:02 +318: test/features/trips/receipt_page_test.dart: the cancellation quote sheet TargetPlatform.iOS: the receipt and its sheet lay out at 200%
+01:02 +319: test/features/trips/receipt_page_test.dart: the cancellation quote sheet TargetPlatform.android: the receipt and its sheet lay out at 200%
+01:02 +320: test/features/trips/receipt_page_test.dart: the refund tracker a pending refund: the Ink tracker above the record, refunded USD 0.00 until it settles (PM decision 120)
+01:02 +321: test/features/trips/receipt_page_test.dart: the refund tracker settled: the refunded amount once, in the tracker
+01:02 +322: test/features/trips/receipt_page_test.dart: the refund tracker cancelled with no refund state shows no tracker; a refunded amount then sits in the stub
+01:02 +323: All tests passed!

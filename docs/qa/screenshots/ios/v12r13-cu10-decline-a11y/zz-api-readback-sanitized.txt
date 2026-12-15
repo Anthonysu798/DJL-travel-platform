@@ -1,0 +1,21 @@
+Read-only read-back (BEGIN READ ONLY on PostgreSQL 55439; scratchpad/r13/ios-r13/bin/readback.py), 2026-12-12T07:45:51Z. Bookings created within 3 s of this case's own POST /v1/bookings time(s) 2026-12-12T07:40:50Z; ids and owner omitted.
+
+{"created" : "2026-12-12T07:40:50Z", "kind" : "hotel", "title" : "Grand Resort & Residences", "status" : "cancelled", "supplier" : "cancelled", "payment" : "captured", "risk" : "allow", "scenario" : "refundable_hotel", "currency" : "USD", "totalMinor" : 31600, "passengers" : 2, "version" : 5, "orders" : 1, "captures" : 1, "intents" : 1, "refunds" : 1, "refundedMinor" : 29100}
+
+count 1
+
+Declined attempt at 2026-12-12T07:39:11Z (POST /v1/bookings 402): read-back within 3 s of that time returned no booking row.
+
+Proxy log lines for this case (iOS lane proxy 4397; ids replaced by [id]):
+2026-12-12T07:36:37.526Z POST /v1/quotes pass: 201 (35 ms)
+2026-12-12T07:36:37.536Z GET /v1/account pass: 200 (5 ms)
+2026-12-12T07:39:11.634Z POST /v1/bookings pass: 402 (11 ms)
+2026-12-12T07:40:25.993Z GET /v1/account pass: 200 (31 ms)
+2026-12-12T07:40:50.199Z rules loaded: 1 rule(s), use counts reset; 1: GET /v1/trips/* -> hold-answer 4000ms x1
+2026-12-12T07:40:50.255Z POST /v1/bookings pass: 202 (57 ms)
+2026-12-12T07:40:54.317Z GET /v1/trips/[id] hold-answer 4000ms: 200 (4012 ms)
+2026-12-12T07:40:58.333Z GET /v1/trips/[id] pass: 200 (10 ms)
+2026-12-12T07:41:29.910Z rules loaded: 0 rule(s), use counts reset
+2026-12-12T07:41:29.929Z POST /v1/trips/[id]/cancellation-quote pass: 201 (20 ms)
+2026-12-12T07:42:21.499Z POST /v1/trips/[id]/cancel pass: 202 (32 ms)
+2026-12-12T07:42:25.515Z GET /v1/trips/[id] pass: 200 (12 ms)

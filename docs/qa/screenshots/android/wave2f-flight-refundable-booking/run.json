@@ -1,0 +1,33 @@
+{
+  "buildIdentifier": "mock-8194cf5c30ba4361 (python3 infra/local/build-id.py at 2026-12-07T21:35Z) + DJL Travel 0.1.0 (build 0.1.0) debug, contract v1.2.2 / djl_contracts 1.2.2",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439) with the deterministic mock travel/payment providers and seeded synthetic catalog. Real wall clock, no clock pinning; runs 2026-12-07T21:38Z-23:15Z (16:38-18:15 Toronto, EST). Device time zone America/New_York (iOS) / America/Toronto (Android).",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro (emulator-5554), 1280x2856, tz America/Toronto",
+    "api": "http://10.0.2.2:4300 (--dart-define=DJL_API_URL=http://10.0.2.2:4300, host loopback to the live stack)",
+    "appBinary": "app-debug.apk sha256 83022ebb4db5c1b198b4879b3d283bb889a0452f5b83040216bbe24748fc1ef1",
+    "build": "flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4300; adb push + pm install -r -t"
+  },
+  "surface": "Native Flutter Android app (app-debug.apk) driven with adb shell input tap/text/swipe/keyevent, uiautomator dump and exec-out screencap",
+  "roleAlias": "traveler-android (fresh synthetic account native-android-<hex>@example.invalid created by in-app Create account; credentials only in credentials.local.json)",
+  "journey": "Flight search with 'Refundable only' (decision 17) -> detail -> checkout -> trip",
+  "steps": [
+    "Explore > Flights; default YYZ -> BZE one way, depart Thu Jan 7 2027, 1 passenger, Any cabin; Search flights",
+    "Note the count, then tap 'Refundable only' (server param refundable=true, decision 17) and note the count",
+    "Open Air Meridian (Economy, 22:30) fare details; Review final quote; read Quote expires",
+    "Accept and pay (Approved test payment); receipt; tap 'Refresh status'; My Trips"
+  ],
+  "expected": "'Refundable only' filter present on mobile and applied server-side (fewer fares, nonrefundable fare gone); quote expiry with '(Toronto time)'; booking issued; receipt action reads 'Refresh status'.",
+  "observed": "Search returned '7 fares'; with 'Refundable only' selected the list re-queried and showed '6 fares' (Coastal Airways Economy Light, the nonrefundable fare, removed). Fare detail: 'USD 75.00 fee until Wed, Jan 6, 2027 \u00b7 22:30 (Toronto time)', departure in Toronto time, arrival in Belize time. Checkout 'Quote expires 17:07 (Toronto time)' (Mon, Dec 7, 2026). Pay -> receipt 'Ticket issued' (already issued on first render), 'Refresh status' action present and kept the state. Back from the receipt returned to Fare details; My Trips lists Air Meridian.",
+  "result": "pass",
+  "evidence": [
+    "01-results-7-fares-unfiltered.png",
+    "02-refundable-only-6-fares.png",
+    "03-fare-detail-fee-tier.png",
+    "04-checkout-quote-expires-toronto-time.png",
+    "05-receipt.png",
+    "06-receipt-after-refresh-status.png",
+    "07-my-trips-listed.png"
+  ],
+  "sanitization": "Booking references blacked out on every receipt image (verified by viewing); no email, password or session material in any image; the sign-up screens were not captured."
+}

@@ -1,0 +1,58 @@
+:root { color-scheme: light; accent-color: var(--color-accent); }
+
+::selection { color: var(--color-on-tint); background: var(--color-tint); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+.status { background: var(--color-muted); color: var(--color-foreground); }
+.status:is([data-status="active"], [data-status="approved"], [data-status="confirmed"], [data-status="refunded"], [data-status="released"], [data-status="settled"], [data-status="ticketed"]) {
+  background: var(--color-tint);
+  color: var(--color-on-tint);
+}
+.status:is([data-status="declined"], [data-status="failed"], [data-status="rejected"]) {
+  background: var(--color-danger-surface);
+  color: var(--color-danger);
+}
+
+/* Hide private panels and open menu portals during the cookie transition. */
+body[data-travel-session] > :not(#session-transition),
+body[data-travel-session="ending"] #session-transition .retry,
+body[data-travel-session="retry"] #session-transition > p { display: none !important; }
+#session-transition:not([hidden]), #session-return:not([hidden]) {
+  display: grid;
+  pointer-events: auto;
+  place-content: center;
+  justify-items: center;
+  min-height: 100dvh;
+  padding: 24px;
+  gap: 18px;
+  text-align: center;
+}
+#session-transition .retry { display: grid; justify-items: center; gap: 18px; max-width: 30ch; }
+
+/* Keep the scroll position while a previously inactive tab is verified.
+   A sign-out in another tab always takes precedence over resuming. */
+body:is([data-travel-return], [data-travel-restoring]) > :not(#session-return),
+body:is([data-travel-return], [data-travel-restoring]) > :not(#session-return) * {
+  /* A reduced-motion transition can defer either visibility change and
+     prevent focus from reaching the newly visible expiry notice. */
+  transition: none !important;
+}
+body[data-travel-return]:not([data-travel-session]) > :not(#session-return),
+body[data-travel-return]:not([data-travel-session]) > :not(#session-return) * {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+#session-return:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  z-index: 2147483647;
+  background: var(--color-surface);
+  color: var(--color-foreground);
+}
+#session-return [data-phase] { display: none; }
+body[data-travel-return="idle"] #session-return [data-phase="idle"],
+body[data-travel-return="offline"] #session-return [data-phase="offline"],
+body[data-travel-return="checking"] #session-return [data-phase="checking"] {
+  display: grid; justify-items: center; gap: 18px; max-width: 30ch;
+}

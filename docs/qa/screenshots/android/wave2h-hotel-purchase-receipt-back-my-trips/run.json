@@ -1,0 +1,36 @@
+{
+  "buildIdentifier": "mock-e4ad8b3029ffc7f1 (python3 infra/local/build-id.py at 2026-12-08T02:16Z and again 02:43Z) + DJL Travel 0.1.0 (build 0.1.0) debug, contract v1.2.2",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439) just rebuilt by the QA package; deterministic mock travel/payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning; runs 2026-12-08T02:18Z-02:44Z (Mon Dec 7 2026 21:18-21:44 Toronto). Device time zone America/New_York on iOS (same offset as Toronto) / America/Toronto on Android. Stack shared with other packages running at the same time (other /v1/flights, /v1/quotes and /v1/bookings traffic appears in api.log).",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro (emulator-5554), Android 16, 1280x2856, tz America/Toronto",
+    "api": "http://10.0.2.2:4300 (--dart-define=DJL_API_URL=http://10.0.2.2:4300)",
+    "appBinary": "app-debug.apk sha256 21df33ce45f3ad9b5d1ee1fc316cf64957d2129502663483578466f7af1e0038 (package com.djltravel.djl_travel, versionName 0.1.0, versionCode 1)",
+    "build": "flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4300 (~02:17Z); old package uninstalled, adb install -r -t (installed 02:27:50Z)"
+  },
+  "surface": "Native Flutter Android app driven with adb shell input tap/text/swipe/keyevent, uiautomator dump, adb exec-out screencap",
+  "roleAlias": "traveler-android (fresh synthetic account native-android-<hex>@example.invalid created by in-app Account > Create account at ~02:29Z; credentials typed from wave2h/credentials.local.json (mode 600) with adb input text, never shown in images or logs)",
+  "journey": "Decision 24 regression of the purchase path on Android: hotel detail -> Review final quote -> accept -> pay -> receipt -> Back lands on the detail; My Trips lists it once; the trip opens from My Trips",
+  "steps": [
+    "Explore > Hotels, destination 'Toronto' (adb input text), Wed Jan 6 - Fri Jan 8 2027, 1 guest; Search hotels; The Harbourfront > Hotel details, scrolled to 'Review final quote' (01)",
+    "Review final quote -> Checkout 'Final total USD 486.00', 'Quote expires Mon, Dec 7, 2026 · 21:56 (Toronto time)'; tick the acceptance (02)",
+    "Pay USD 486.00 (Approved test payment) at 02:42:19Z -> Trip receipt 'Booking confirmed' (03, reference masked)",
+    "KEYCODE_BACK (04) + uiautomator dump (05); KEYCODE_BACK again (06)",
+    "My Trips tab (07); tap The Harbourfront (08, reference masked)"
+  ],
+  "expected": "One checkout and one booking; Back from the receipt shows Hotel details with no Checkout node; a further Back shows the results; My Trips lists The Harbourfront once and opens its receipt; no conflict state on the normal path.",
+  "observed": "Checkout 'Pay USD 486.00' enabled only after accepting (02). api.log: one POST /v1/quotes 201 at 02:41:58.643Z and one POST /v1/bookings 202 at 02:42:22.935Z for this run. Receipt 'Booking confirmed', Payment 'Paid', Accepted total USD 486.00 (03). Back -> 'Hotel details' (Lake View King, Review final quote); dump has title 'Hotel details' and no 'Checkout' node (04, 05). Back -> hotel results '2 stays' (06). My Trips: 'The Harbourfront | Booking confirmed | USD 486.00' once (07). Tapping it opens 'Trip receipt' Booking confirmed (08). No 'already has a booking' message appeared.",
+  "result": "pass",
+  "notes": "The decision-24 409 terminal state cannot be forced through the UI without a lost response; covered by the mobile widget test, not by this run. The receipt has no 'My Trips' action; My Trips was opened from the tab bar.",
+  "sanitization": "Booking reference blacked out on 03 and 08 (verified by viewing); dump 05 checked for 'reference', 'Checkout' and '@' (0 matches); receipt dumps were not saved as evidence.",
+  "evidence": [
+    "01-hotel-detail-review-final-quote.png",
+    "02-checkout-total-accepted.png",
+    "03-receipt.png",
+    "04-back-from-receipt-lands-on-hotel-details.png",
+    "05-uiautomator-after-back-from-receipt.xml",
+    "06-second-back-lands-on-results-no-checkout.png",
+    "07-my-trips-listed-once.png",
+    "08-trip-opened-from-my-trips.png"
+  ]
+}

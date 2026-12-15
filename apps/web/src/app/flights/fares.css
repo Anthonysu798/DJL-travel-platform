@@ -1,0 +1,703 @@
+/* A fare has a flight itinerary and a price stub. Respond to the actual
+   results column, including when the filter rail takes up part of the page. */
+.results-collection .result-list:has(.flight) {
+  container: fares / inline-size;
+  gap: 16px;
+}
+.journey-body .result-row.flight {
+  --fare-pad: 24px;
+  --stub: clamp(215px, 27%, 260px);
+  --desk-muted: var(--voyage-muted);
+  --desk-text: var(--voyage-copy);
+  --journey-price-line: var(--voyage-edge);
+  --journey-flight-line: var(--voyage-bronze);
+  position: relative;
+  padding: 0;
+  gap: 0;
+  grid-template-columns: minmax(0, 1fr) var(--stub);
+  overflow: clip;
+  border-radius: 16px;
+  border-color: var(--atlas-line);
+  box-shadow: 0 2px 4px var(--desk-shadow);
+  animation: none;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+.journey-body .result-row.flight:is(:hover, :focus-within) {
+  transform: none;
+  border-color: var(--voyage-edge);
+  box-shadow: 0 3px 8px var(--journey-shadow-near);
+}
+.journey-body .result-row.flight .result-body {
+  padding: 18px var(--fare-pad) 0;
+  gap: 0;
+}
+.result-row.flight .carrier {
+  gap: 11px;
+}
+.result-row.flight .carrier-logo {
+  box-shadow: none;
+  width: 44px;
+  height: 44px;
+  padding: 3px;
+  border: 1px solid var(--voyage-line);
+  border-radius: 12px;
+}
+.result-row.flight .carrier-logo img {
+  width: 82%;
+  height: 82%;
+}
+.result-row.flight .carrier-logo img[data-wide] {
+  width: 100%;
+  height: 100%;
+}
+.result-row.flight .result-title {
+  min-width: 0;
+  font-size: 1.125rem;
+  font-weight: 660;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+.fare-cabin {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--desk-muted);
+  margin-inline-start: auto;
+  text-align: end;
+}
+.fare-cabin span::first-letter {
+  text-transform: uppercase;
+}
+.fare-cabin svg {
+  flex: none;
+}
+.fare-itinerary {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fare-itinerary > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(110px, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0 23px;
+  font-variant-numeric: tabular-nums;
+}
+.fare-itinerary > li + li {
+  border-top: 1px solid var(--atlas-line);
+}
+.fare-endpoint {
+  display: grid;
+  gap: 5px;
+  justify-items: start;
+}
+.fare-endpoint:last-child {
+  justify-items: end;
+  text-align: end;
+}
+.fare-endpoint > div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.fare-endpoint time {
+  font-size: 1.875rem;
+  line-height: 1.12;
+  font-weight: 660;
+  letter-spacing: -0.04em;
+}
+.fare-endpoint b {
+  color: var(--voyage-bronze);
+  font-size: 0.9375rem;
+  font-weight: 620;
+}
+.fare-endpoint sup {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--desk-warning);
+  top: -1.1em;
+  margin-left: -6px;
+}
+.fare-endpoint > span,
+.fare-track {
+  font-size: 0.8125rem;
+  color: var(--desk-muted);
+}
+.fare-track {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  font-weight: 510;
+  text-align: center;
+}
+.fare-line {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+  color: var(--desk-pine);
+}
+.fare-line i {
+  height: 1px;
+  flex: 1;
+  position: relative;
+  border-top: 1px dashed var(--journey-price-line);
+}
+.fare-line i::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  height: 7px;
+  width: 7px;
+  background: var(--color-surface);
+  border: 1.5px solid var(--journey-flight-line);
+  border-radius: 50%;
+}
+.fare-line i:first-child::before {
+  left: 0;
+}
+.fare-line i:last-child::before {
+  right: 0;
+}
+.fare-line svg {
+  flex: none;
+  rotate: 45deg;
+}
+.fare-stops {
+  color: var(--desk-text);
+  font-size: 0.8125rem;
+}
+.fare-policy {
+  border-top: 1px solid var(--atlas-line);
+  min-width: 0;
+}
+.fare-policy summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  list-style: none;
+  padding-block: 13px;
+  min-height: 56px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.fare-policy summary::-webkit-details-marker {
+  display: none;
+}
+.fare-policy summary:focus-visible {
+  outline: 2px solid var(--journey-focus);
+  outline-offset: 3px;
+}
+.fare-status,
+.fare-disclosure,
+.fare-badge {
+  display: inline-flex;
+  align-items: center;
+}
+.fare-status {
+  gap: 7px 12px;
+  flex-wrap: wrap;
+}
+.fare-badge {
+  font-size: 0.75rem;
+  font-weight: 610;
+  gap: 6px;
+  line-height: 1.4;
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: var(--voyage-hover);
+  color: var(--color-surface);
+}
+.fare-badge[data-refund="yes"] {
+  background: var(--voyage-ink);
+}
+.fare-badge[data-refund="yes"] svg {
+  color: var(--atlas-sun);
+}
+.fare-fee,
+.fare-closed {
+  font-size: 0.8125rem;
+  color: var(--desk-text);
+  font-weight: 490;
+}
+.fare-closed {
+  color: var(--desk-warning);
+}
+.fare-disclosure {
+  justify-content: flex-end;
+  gap: 7px;
+  color: var(--atlas-ink);
+  font-size: 0.8125rem;
+  font-weight: 615;
+  text-align: end;
+  flex-shrink: 0;
+  max-width: 42%;
+}
+.fare-disclosure svg,
+.fare-badge svg {
+  flex: none;
+}
+.fare-disclosure svg {
+  transition: rotate 180ms var(--ease-out);
+}
+.fare-policy[open] .fare-disclosure svg {
+  rotate: 180deg;
+}
+.fare-policy summary:hover .fare-disclosure {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.fare-more {
+  margin: 0;
+  padding: 0 0 19px;
+  display: grid;
+  font-size: 0.875rem;
+  line-height: 1.52;
+  overflow-wrap: anywhere;
+}
+.fare-more > div {
+  display: grid;
+  grid-template-columns: minmax(110px, 25%) 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--atlas-line);
+}
+.fare-more dt {
+  font-weight: 620;
+}
+.fare-more :is(dd, p, ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--desk-text);
+}
+.fare-more ul,
+.fare-more p + p {
+  margin-top: 4px;
+  font-size: 0.8125rem;
+  color: var(--desk-muted);
+}
+.journey-body .result-row.flight .result-price {
+  position: relative;
+  padding: 22px;
+  border-radius: 0;
+  border-inline-start: 1px dashed var(--journey-price-line);
+  align-content: center;
+  justify-items: stretch;
+  text-align: center;
+  gap: 18px;
+  background: var(--voyage-linen);
+}
+.result-row.flight .result-price::before,
+.result-row.flight .result-price::after {
+  content: "";
+  position: absolute;
+  left: -9px;
+  width: 17px;
+  height: 8px;
+  background: var(--atlas-paper);
+  border: 1px solid var(--atlas-line);
+}
+.result-row.flight .result-price::before {
+  top: 0;
+  border-top: 0;
+  border-radius: 0 0 9px 9px;
+}
+.result-row.flight .result-price::after {
+  bottom: 0;
+  border-bottom: 0;
+  border-radius: 9px 9px 0 0;
+}
+.journey-body .result-row.flight .price {
+  font-size: 1.78rem;
+  font-weight: 680;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.result-row.flight .price-note {
+  margin-top: 5px;
+  font-size: 0.8125rem;
+}
+.result-row.flight .result-price [data-slot="button"] {
+  gap: 12px;
+  min-height: 46px;
+  margin: 0;
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+  background: var(--voyage-gold);
+  color: var(--voyage-ink);
+}
+.result-row.flight .result-price [data-slot="button"] svg {
+  color: inherit;
+}
+.result-row.flight .result-price [data-slot="button"]:hover {
+  background: var(--journey-sun-hover);
+}
+@container fares (max-width:800px) {
+  .journey-body .result-row.flight {
+    --fare-pad: 18px;
+    --stub: 192px;
+  }
+  .fare-itinerary > li {
+    gap: 12px;
+    grid-template-columns: 1fr minmax(90px, 1fr) 1fr;
+  }
+  .fare-endpoint time {
+    font-size: 1.625rem;
+  }
+  .journey-body .result-row.flight .price {
+    font-size: 1.5rem;
+  }
+  .journey-body .result-row.flight .result-price {
+    padding: 16px;
+  }
+}
+@container fares (max-width:650px) {
+  .journey-body .result-row.flight {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .journey-body .result-row.flight .result-price {
+    margin: 0;
+    border-inline-start: none;
+    border-top: 1px dashed var(--journey-price-line);
+    padding: 16px var(--fare-pad);
+    grid-template-columns: minmax(0, 1fr) auto;
+    text-align: start;
+    align-items: center;
+    gap: 12px;
+  }
+  .result-row.flight .result-price::before,
+  .result-row.flight .result-price::after {
+    top: -9px;
+    bottom: auto;
+    width: 8px;
+    height: 17px;
+    border: 1px solid var(--atlas-line);
+  }
+  .result-row.flight .result-price::before {
+    left: 0;
+    border-left: 0;
+    border-radius: 0 9px 9px 0;
+  }
+  .result-row.flight .result-price::after {
+    left: auto;
+    right: 0;
+    border-right: 0;
+    border-radius: 9px 0 0 9px;
+  }
+  .fare-more > div {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .fare-disclosure {
+    max-width: 40%;
+    flex-shrink: 1;
+  }
+  .result-row.flight .result-price [data-slot="button"] {
+    padding-inline: 15px;
+    gap: 8px;
+  }
+}
+@container fares (max-width:500px) {
+  .journey-body .result-row.flight {
+    --fare-pad: 16px;
+  }
+  .journey-body .result-row.flight .result-body {
+    padding-top: 12px;
+  }
+  .fare-itinerary > li {
+    padding-block: 17px;
+    align-items: start;
+    gap: 9px;
+    grid-template-columns: 1fr minmax(0, 0.95fr) 1fr;
+  }
+  .fare-endpoint > div {
+    display: grid;
+    grid-template-columns: auto;
+  }
+  .fare-endpoint > div:has(sup) {
+    grid-template-columns: auto auto;
+  }
+  .fare-endpoint > div {
+    align-items: start;
+    gap: 3px 4px;
+  }
+  .fare-endpoint b {
+    grid-column: 1/-1;
+  }
+  .fare-endpoint time {
+    font-size: 1.5rem;
+  }
+  .fare-endpoint sup {
+    margin: 0;
+    top: 8px;
+  }
+  .fare-endpoint {
+    gap: 3px;
+  }
+  .fare-endpoint > span,
+  .fare-track,
+  .fare-stops {
+    font-size: 0.75rem;
+  }
+  .fare-track {
+    align-self: center;
+    gap: 3px;
+  }
+  .fare-disclosure {
+    align-self: flex-start;
+    min-height: 27px;
+  }
+  .fare-policy summary {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 10px;
+  }
+  .fare-policy .fare-status {
+    display: contents;
+  }
+  .fare-policy .fare-fee {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .fare-policy .fare-disclosure {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: end;
+    max-width: 100%;
+    align-self: center;
+  }
+  .fare-policy .fare-closed {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .fare-policy summary {
+    padding-block: 11px;
+  }
+  .fare-fee {
+    font-size: 0.75rem;
+  }
+  .result-row.flight .result-title {
+    font-size: 1rem;
+  }
+  .result-row.flight .carrier {
+    gap: 8px;
+  }
+  .fare-cabin {
+    max-width: 37%;
+    font-size: 0.75rem;
+  }
+  .fare-cabin svg {
+    display: none;
+  }
+  .result-row.flight .carrier-logo {
+    width: 32px;
+    height: 32px;
+  }
+  .result-row.flight .price-note {
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+}
+@container fares (max-width:355px) {
+  .journey-body .result-row.flight {
+    --fare-pad: 12px;
+  }
+  .fare-endpoint time {
+    font-size: 1.25rem;
+  }
+  .result-row.flight .result-price [data-slot="button"] {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
+    font-size: 0.8125rem;
+    padding-inline: 10px;
+    max-width: 125px;
+  }
+  .journey-body .result-row.flight .price {
+    font-size: 1.125rem;
+  }
+  .fare-badge {
+    font-size: 0.6875rem;
+    padding-inline: 7px;
+  }
+  .fare-disclosure {
+    font-size: 0.75rem;
+    gap: 3px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fare-disclosure svg,
+  .journey-body .result-row.flight {
+    transition: none;
+  }
+}
+
+/* Keep the fare, party size and journey legible as separate groups. */
+.fare-owner {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.fare-owner > span {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.8rem;
+  color: var(--voyage-muted);
+  font-weight: 500;
+  letter-spacing: 0.025em;
+}
+.fare-party {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 520;
+  color: var(--voyage-copy);
+  margin-bottom: 5px;
+}
+.result-row.flight .price small {
+  font-size: 0.57em;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--voyage-copy);
+}
+.result-row.flight .price {
+  font-variant-numeric: tabular-nums;
+  line-height: 1.18;
+}
+.fare-aircraft {
+  background: var(--voyage-gold);
+  color: var(--voyage-ink);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+.fare-track {
+  gap: 3px;
+}
+.fare-days {
+  --journey-fare-day: var(--voyage-linen);
+  --journey-fare-muted: var(--voyage-muted);
+}
+.fare-choices {
+  --journey-fare-sub: var(--voyage-line);
+  --desk-muted: var(--voyage-muted);
+  --desk-text: var(--voyage-copy);
+}
+.flight-select,
+.flight-choice {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  font-size: 0.94rem;
+  font-weight: 510;
+  line-height: 1.35;
+  cursor: pointer;
+  min-height: 46px;
+  color: var(--voyage-ink);
+  text-align: start;
+}
+.flight-select {
+  width: 100%;
+  border: 1px solid var(--voyage-line);
+  background: white;
+  box-shadow: 0 1px 2px rgb(33 26 11 / 0.06);
+}
+.flight-select:is(:hover, [data-state="open"]) {
+  border-color: var(--voyage-edge);
+}
+.flight-select[data-state="open"] {
+  box-shadow: 0 0 0 2px var(--voyage-sand);
+}
+.flight-select svg,
+.flight-choice svg {
+  flex: none;
+}
+.flight-select svg:last-child {
+  margin-left: auto;
+}
+.flight-select[data-state="open"] svg:last-child {
+  rotate: 180deg;
+}
+.flight-options[data-slot] {
+  z-index: 70;
+  min-width: 0;
+  width: max(225px, var(--radix-dropdown-menu-trigger-width));
+  max-width: var(--radix-dropdown-menu-content-available-width);
+  max-height: var(--radix-dropdown-menu-content-available-height);
+  overflow: auto;
+  padding: 7px;
+  box-shadow: var(--voyage-shadow);
+  background: white;
+  border-color: var(--voyage-line);
+}
+.flight-choice {
+  outline: none;
+  user-select: none;
+}
+.flight-choice[data-highlighted] {
+  background: var(--voyage-linen);
+}
+.flight-choice[data-state="checked"] {
+  background: var(--voyage-ink);
+  color: white;
+}
+.flight-choice > span {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  color: var(--voyage-ink);
+  background: var(--voyage-gold);
+  border-radius: 50%;
+  width: 21px;
+  height: 21px;
+}
+.flight-choice:focus-visible {
+  outline: 2px solid var(--voyage-bronze);
+  outline-offset: -2px;
+}
+.flight-choice[data-state="checked"]:focus-visible {
+  outline-color: var(--voyage-gold);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flight-select svg:last-child {
+    transition: rotate 0.18s ease;
+  }
+  .fare-aircraft,
+  .result-row.flight .result-price svg {
+    transition: transform 0.25s var(--ease-out);
+  }
+  .result-row.flight:hover .fare-aircraft,
+  .result-row.flight .result-price a:hover svg {
+    transform: translateX(3px);
+  }
+}
+@media (max-width: 760px) {
+  .journey-body .filter-fields.flights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .filter-fields.flights [type="submit"] {
+    grid-column: 1/-1;
+  }
+  .flight-select {
+    font-size: 0.85rem;
+    gap: 5px;
+    padding-inline: 9px;
+    overflow-wrap: anywhere;
+  }
+  .flight-select svg:first-child {
+    display: none;
+  }
+}

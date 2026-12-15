@@ -1,0 +1,30 @@
+{
+  "quoteRequest": {
+    "offerId": "car-refundable",
+    "startDate": "2027-02-06",
+    "endDate": "2027-02-09",
+    "pickup": "YYZ",
+    "dropoff": "YUL",
+    "pickupDate": "2027-02-06",
+    "pickupTime": "10:00",
+    "dropoffDate": "2027-02-09",
+    "dropoffTime": "10:00",
+    "driverAge": "21_24"
+  },
+  "quote": {
+    "id": "synthetic-car-quote",
+    "offerId": "car-refundable",
+    "currency": "USD",
+    "totalMinor": 30171,
+    "expiresAt": "2026-12-07T12:15:00.000Z",
+    "terms": "Free cancellation until 24 hours before pick-up. After that, cancelling before pick-up costs USD 15.00. The deposit is held at the counter and is not charged online.",
+    "details": {
+      "cancellation": {
+        "tier": "free",
+        "feeMinor": 0,
+        "deadlineAt": "2027-02-05T15:00:00.000Z",
+        "lateFeeMinor": 1500
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "buildIdentifier": "mock-8f2e034885d168eb (python3 infra/local/build-id.py at 2026-12-08T00:21Z) + DJL Travel 0.1.0 (build 0.1.0) debug, contract v1.2.2",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439) with deterministic mock travel/payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning; runs 2026-12-08T00:20Z onward (Mon Dec 7 2026 19:20 Toronto, EST onward). Device time zone America/New_York (iOS, same offset as Toronto) / America/Toronto (Android).",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator, iOS 26.5 (SIMULATOR-UDID-REDACTED)",
+    "api": "http://127.0.0.1:4300 (--dart-define=DJL_API_URL=http://127.0.0.1:4300)",
+    "appBinary": "Runner.app Debug arm64-simulator; Runner sha256 e5d8c333d7a081d4f413137de37ac5baf0bf0c01e06d9d277fc99703e457206f; App.framework/App sha256 146eb85513e696f64fb8d166f9b8af33efd8b4595b6fa59e7953b36dd4beca04; flutter_assets/kernel_blob.bin sha256 4910ccd2d6f92c4ae8a4bc817d62e3fce2a778a2fa5b4bb822319cc437d432d7",
+    "build": "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4300 (fails on the documented Flutter.framework fat-binary check), then xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator -destination id=SIMULATOR-UDID-REDACTED ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build (BUILD SUCCEEDED 2026-12-08T00:22Z); installed and launched with the iOS Simulator tool 'launch'"
+  },
+  "surface": "Native Flutter iOS app (Runner.app) driven through the iOS Simulator tool (tap/swipe/text/screenshot); evidence PNGs from xcrun simctl io screenshot",
+  "roleAlias": "traveler-ios (fresh synthetic account native-ios-<hex>@example.invalid created by in-app Create account; credentials only in wave2g/credentials.local.json, mode 600)",
+  "journey": "PM decision 20 for cars: double tap 'Review final quote' on a car ~10 days ahead, pay, Back from the receipt lands on Rental details, booking listed once",
+  "steps": [
+    "Explore > Cars: pick-up YYZ Fri Dec 18 2026 20:00, drop-off Mon Dec 21 2026 10:00; Search; Kia Rio detail ('Free cancellation / Until Thu, Dec 17, 2026 · 20:00 (Toronto time)') (01)",
+    "Tap 'Review final quote' twice back to back -> one checkout (02)",
+    "Lead driver 'QA Driver'; accept; Pay USD 132.21 -> receipt (03)",
+    "Back (04); Back; My Trips (05)"
+  ],
+  "expected": "One checkout; Back from the receipt shows Rental details; My Trips lists the car once (plus the earlier hotel once).",
+  "observed": "One checkout with 'Quote expires Mon, Dec 7, 2026 · 20:24 (Toronto time)' and 'Cancellation Free until Thu, Dec 17, 2026 · 20:00 (Toronto time)' (02). Receipt 'Booking confirmed', lead driver QA Driver (03; reference masked). Back -> 'Rental details' for Kia Rio with Review final quote (04). My Trips: 'Kia Rio or similar · Booking confirmed · USD 132.21' and 'The Harbourfront · Booking confirmed · USD 486.00', each once (05).",
+  "result": "pass",
+  "sanitization": "Booking reference blacked out (verified by viewing); no email or session material in images.",
+  "evidence": [
+    "01-car-detail-pickup-dec18-review-final-quote.png",
+    "02-one-checkout-after-double-tap.png",
+    "03-receipt.png",
+    "04-back-from-receipt-lands-on-rental-details.png",
+    "05-my-trips-car-and-hotel-each-once.png"
+  ]
+}

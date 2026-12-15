@@ -1,0 +1,34 @@
+{
+  "buildIdentifier": "mock-961ee296a04a26f1 + DJL Travel 0.1.0; Release and Profile Runner.app built from a scratch mirror of apps/mobile whose lib/, ios/Runner, project.pbxproj and pubspec.lock are byte-identical to the repo (sha256 per file in 01-03)",
+  "fixtureAndClock": "No stack needed (static build products). Built 2026-12-09T13:47Z-13:52Z, Xcode 27.0 (27A266a), Flutter 3.38.5.",
+  "environment": {
+    "platform": "release-config",
+    "device": "macOS host build; Debug product is the one installed on the iPhone 17 Pro simulator (iOS 26.5)",
+    "api": "not used",
+    "build": "Debug: the simulator build used for the journeys. Release/Profile: xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release|Profile -sdk iphoneos ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO -derivedDataPath <scratch>/dd-<config>-device (both BUILD SUCCEEDED), after flutter build ios --release --no-codesign in the mirror (exit 0)."
+  },
+  "surface": "Built Runner.app bundles read with plutil; xcodebuild logs",
+  "roleAlias": "n/a (build check)",
+  "criterion": "V11-MOB.3 iOS: the ATS local-network exception exists only in Debug builds",
+  "journey": "Build Release (and Profile) and confirm Runner.app/Info.plist has no NSAppTransportSecurity; confirm the Debug build has NSAllowsLocalNetworking",
+  "steps": [
+    "plutil -p the installed Debug simulator build's Info.plist (01)",
+    "Attempt the literal request: flutter build ios --simulator --release and xcodebuild -configuration Release -sdk iphonesimulator ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO (04)",
+    "Because Flutter refuses Release/Profile for simulators, build Release and Profile for iphoneos with CODE_SIGNING_ALLOWED=NO in the mirror and plutil -p each Runner.app/Info.plist; confirm from the xcodebuild log that the 'Debug Local Networking' script phase ran with CONFIGURATION=Release/Profile (02, 03)",
+    "Negative control in the mirror only: replace the phase's guard if [ \"${CONFIGURATION}\" = \"Debug\" ] with 'if true', run dart tool/verify_release_config.dart (fails) and build Release again (Info.plist now contains NSAllowsLocalNetworking); restore the file (identical to the repo) and re-run the verifier (passes) (05)",
+    "dart tool/verify_release_config.dart on the repo tree, read-only (06)"
+  ],
+  "expected": "Debug Info.plist: NSAppTransportSecurity { NSAllowsLocalNetworking = true }. Release and Profile Info.plist: no NSAppTransportSecurity key. The check notices a removed guard.",
+  "observed": "Debug: NSAppTransportSecurity => { NSAllowsLocalNetworking => true } (01). Release (iphoneos) and Profile (iphoneos): plutil -extract NSAppTransportSecurity fails with 'No value at that key path' and plutil -p lists no such key, although the 'Debug Local Networking' phase ran in both builds (02, 03). Simulator Release is impossible with Flutter: 'Release mode is not supported for simulators.' and 'release/profile builds are only supported for physical devices. attempted to build for simulator.' (04). Negative control: with the guard removed the verifier reports 'FAIL ios/Runner.xcodeproj/project.pbxproj:382: ATS edit not inside if [ \"${CONFIGURATION}\" = \"Debug\" ]' (exit 1) and the Release Info.plist gains NSAllowsLocalNetworking => true; after restoring, the verifier passes (05). Repo tree verifier: 'Release configuration check passed...' exit 0 (06).",
+  "result": "pass",
+  "notes": "Release/Profile were checked on iphoneos products, not simulator products, because Flutter cannot build Release or Profile for the simulator (04). Info.plist processing and the script phase are the same for both SDKs; the Android half of V11-MOB.3 belongs to the Android native package.",
+  "sanitization": "Absolute paths replaced with <repo>, <scratch> and <home>; no secrets in build logs or plists.",
+  "evidence": [
+    "01-plutil-debug-simulator-build.txt",
+    "02-plutil-release-iphoneos-build.txt",
+    "03-plutil-profile-iphoneos-build.txt",
+    "04-simulator-release-refused-by-flutter.txt",
+    "05-negative-control-mutated-guard.txt",
+    "06-verify-release-config-repo-tree.txt"
+  ]
+}

@@ -1,0 +1,706 @@
+{
+  "buildIdentifier": "build mock-4340659d46079523 (python3 infra/local/build-id.py --json); repo mobile fingerprint 1b504a5f94fac950; frozen snapshot b3c/src lib+test sha256 digest 1d145126f83764f1905866dae635273cd1c3079650c76af0aba15e8c225fa099; binary app-debug.apk sha256 e0e96c5afc5efadf511a4399cc4e8a266f2f799ded0c9a891dbab6f8bee94e64 (package com.djltravel.djl_travel)",
+  "fixtureAndClock": "Shared live local stack (API 4300, PostgreSQL 55439) with the seeded synthetic catalogue and mock providers; never started, restarted or reset by the capture lane. Traveler A through the debug 'Sign in as Traveler A' button only. Device and host clock, no pinning: captures 2026-12-11 05:20Z-07:15Z (00:20-02:15 America/Toronto).",
+  "environment": {
+    "platform": "android",
+    "device": "Pixel_9_Pro AVD emulator-5554, Android 16 (API 36), gesture navigation, 1280x2856 @480 dpi",
+    "api": "http://10.0.2.2:4398 = python3 infra/local/qa-delay-proxy.py --port 4398 (pass-through except while a fault or hold was captured) in front of the shared API on 4300",
+    "appBinary": "app-debug.apk built from a private rsync copy of the frozen snapshot (scratchpad/b3c/android-build), installed fresh",
+    "build": [
+      "flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4398"
+    ]
+  },
+  "surface": "Native Flutter Android app on the emulator, driven with adb and uiautomator; stills from adb screencap",
+  "roleAlias": "traveler_A (debug Sign in as Traveler A) and signed out",
+  "textScales": "100% = font_scale 1.0; 150% = 1.5; 175% = 1.75; 200% = font_scale 2.0; -rm = Remove animations (the three animator scales at 0; API 36 has no separate reduce-motion flag)",
+  "sourceLane": "artifacts/local/native-final-r9/android/screens (index.json, run.json, proxy-4398.log, rules-history.log)",
+  "criterion": "V12-PLAT.2 and V12-PLAT.3 on mobile: 429 with Retry-After reads 'Too many attempts.' plus the countdown and without it the existing sentence (decision 53); PROVIDER_UNAVAILABLE reads 'Our travel partner is not answering. Try again in a moment.' (decision 54); hidden characters in the hotel destination refused before sending with 'Remove hidden characters from the destination.' (decision 55); plus the other fault states captured through the delay proxy (500, dropped connection, 503 on trip reads, 401 session ended) and the decision 29 terminal QUOTE_USED / IDEMPOTENCY_CONFLICT states (forward false, never sent to the API).",
+  "journey": "Screens and states for this task captured from the running app (36 stills; counts by text scale and reduced motion: {\"1.0\": 26, \"2.0\": 10}). Steps list each capture in index order with its state, text scale and proxy rule.",
+  "steps": [
+    {
+      "evidence": "04-explore-hotels-board-failure-text100.png",
+      "screen": "explore",
+      "state": "Explore hotel boards read answered 503 at launch: board failure notice",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "status": 503,
+        "times": 1
+      },
+      "time": "2026-12-11T07:11:44Z",
+      "specSection": "6.4",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "12-hotels-destination-hidden-characters-text100.png",
+      "screen": "hotels-destination-picker",
+      "state": "hidden character refused in place: 'Remove hidden characters from the destination.' (decision 55)",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:31:41Z",
+      "specSection": "6.5 (decision 55)",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "12-hotels-ticket-hidden-characters-refused-text100.png",
+      "screen": "hotels-ticket",
+      "state": "Search refused before sending: ticket alert 'Remove hidden characters from the destination.' (no request sent)",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:32:01Z",
+      "specSection": "6.4 (decision 55)",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "22-hotels-results-failure-provider-unavailable-text100.png",
+      "screen": "hotel-results",
+      "state": "re-search answered 503 PROVIDER_UNAVAILABLE: 'Our travel partner is not answering. Try again in a moment.' with Retry (decision 54)",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "refundable": "true"
+        },
+        "status": 503,
+        "times": 1
+      },
+      "time": "2026-12-11T05:34:37Z",
+      "specSection": "6.6 (decision 54)",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "22-hotels-results-failure-provider-unavailable-text200.png",
+      "screen": "hotel-results",
+      "state": "200%: 503 PROVIDER_UNAVAILABLE notice with Retry",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "refundable": "true"
+        },
+        "status": 503,
+        "times": 1
+      },
+      "time": "2026-12-11T06:12:39Z",
+      "specSection": "6.6, 7.2 (decision 54)",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "22-hotels-results-first-search-failure-503-text100.png",
+      "screen": "hotel-results",
+      "state": "first hotel search from the ticket answered 503: the failure shows on the results page under the chips (decisions 121, 127 (6))",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "status": 503,
+        "times": 1
+      },
+      "time": "2026-12-11T07:13:45Z",
+      "specSection": "6.6 (decisions 121, 127 (6))",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "23-hotels-results-failure-generic-text100.png",
+      "screen": "hotel-results",
+      "state": "re-search answered 500: generic failure notice with Retry",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "refundable": "true"
+        },
+        "status": 500,
+        "times": 1
+      },
+      "time": "2026-12-11T05:35:06Z",
+      "specSection": "6.6",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "24-explore-hotels-ticket-429-countdown-text100.png",
+      "screen": "explore",
+      "state": "after a results re-search answered 429 Retry-After 30, Back: the ticket's Search action is held with the running countdown under it (decision 129)",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "refundable": "true"
+        },
+        "status": 429,
+        "retryAfter": 30,
+        "times": 1
+      },
+      "time": "2026-12-11T05:36:41Z",
+      "specSection": "6.4 (decisions 53, 129 (5))",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "24-hotels-results-429-after-countdown-text100.png",
+      "screen": "hotel-results",
+      "state": "429 after the countdown ends: Retry enabled, countdown line gone",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "refundable": "true"
+        },
+        "status": 429,
+        "retryAfter": 20,
+        "times": 1
+      },
+      "time": "2026-12-11T05:36:00Z",
+      "specSection": "6.6 (decision 53)",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "24-hotels-results-429-after-countdown-text200.png",
+      "screen": "hotel-results",
+      "state": "200%: after the countdown: Retry enabled",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "refundable": "true"
+        },
+        "status": 429,
+        "retryAfter": 20,
+        "times": 1
+      },
+      "time": "2026-12-11T06:12:20Z",
+      "specSection": "6.6, 7.2",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "24-hotels-results-429-countdown-single-digits-text100.png",
+      "screen": "hotel-results",
+      "state": "429 countdown in single digits: same notice height (decision 132 (6))",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "refundable": "true"
+        },
+        "status": 429,
+        "retryAfter": 20,
+        "times": 1
+      },
+      "time": "2026-12-11T05:35:43Z",
+      "specSection": "6.6 (decisions 53, 132 (6))",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "24-hotels-results-429-countdown-single-digits-text200.png",
+      "screen": "hotel-results",
+      "state": "200%: same countdown in single digits: notice keeps one height (decision 132 (6))",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "refundable": "true"
+        },
+        "status": 429,
+        "retryAfter": 20,
+        "times": 1
+      },
+      "time": "2026-12-11T06:12:06Z",
+      "specSection": "6.6, 7.2 (decision 132 (6))",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "24-hotels-results-429-retry-after-text100.png",
+      "screen": "hotel-results",
+      "state": "re-search answered 429 Retry-After 20: 'Too many attempts.' with a running countdown, Retry paused (decision 53)",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "refundable": "true"
+        },
+        "status": 429,
+        "retryAfter": 20,
+        "times": 1
+      },
+      "time": "2026-12-11T05:35:20Z",
+      "specSection": "6.6 (decision 53)",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "24-hotels-results-429-retry-after-text200.png",
+      "screen": "hotel-results",
+      "state": "200%: 429 Retry-After 20 countdown at two digits",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "refundable": "true"
+        },
+        "status": 429,
+        "retryAfter": 20,
+        "times": 1
+      },
+      "time": "2026-12-11T06:11:53Z",
+      "specSection": "6.6, 7.2 (decisions 53, 128, 132 (6))",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "25-hotels-results-429-no-retry-after-text100.png",
+      "screen": "hotel-results",
+      "state": "429 without Retry-After: 'Too many attempts.' copy without a countdown",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "refundable": "true"
+        },
+        "status": 429,
+        "times": 1
+      },
+      "time": "2026-12-11T05:36:08Z",
+      "specSection": "6.6 (decision 53)",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "26-hotels-results-offline-text100.png",
+      "screen": "hotel-results",
+      "state": "connection dropped: offline/connection notice with Retry",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "refundable": "true"
+        },
+        "drop": true,
+        "times": 1
+      },
+      "time": "2026-12-11T05:36:25Z",
+      "specSection": "6.6",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "26-hotels-results-offline-text200.png",
+      "screen": "hotel-results",
+      "state": "200%: connection dropped notice",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "refundable": "true"
+        },
+        "drop": true,
+        "times": 1
+      },
+      "time": "2026-12-11T06:12:55Z",
+      "specSection": "6.6, 7.2",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "55-checkout-conflict-quote-used-text100.png",
+      "screen": "checkout",
+      "state": "Pay answered 409 QUOTE_USED (rewrite, forward false, nothing booked): terminal notice with 'Check My Trips' and 'Back to results' (decision 29)",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "POST",
+        "path": "/v1/bookings",
+        "rewrite": "QUOTE_USED",
+        "forward": false,
+        "times": 1
+      },
+      "time": "2026-12-11T05:42:35Z",
+      "specSection": "6.10 (decision 29)",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "55-checkout-conflict-quote-used-text200.png",
+      "screen": "checkout",
+      "state": "200%: 409 QUOTE_USED (forward false): notice with Check My Trips and Back to results",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "POST",
+        "path": "/v1/bookings",
+        "rewrite": "QUOTE_USED",
+        "forward": false,
+        "times": 1
+      },
+      "time": "2026-12-11T06:23:17Z",
+      "specSection": "6.10, 7.2 (decision 29)",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "56-checkout-conflict-idempotency-text100.png",
+      "screen": "checkout",
+      "state": "Pay answered 409 IDEMPOTENCY_CONFLICT (rewrite, forward false, nothing booked): 'Check My Trips' and 'Back to results' (decision 29)",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "POST",
+        "path": "/v1/bookings",
+        "rewrite": "IDEMPOTENCY_CONFLICT",
+        "forward": false,
+        "times": 1
+      },
+      "time": "2026-12-11T05:43:15Z",
+      "specSection": "6.10 (decision 29)",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "57-checkout-back-to-results-lands-on-results-text100.png",
+      "screen": "hotel-results",
+      "state": "Back to results from the checkout conflict lands on results (search kept)",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "time": "2026-12-11T05:42:44Z",
+      "specSection": "6.10 (decision 29)",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "58-checkout-payment-uncertain-text100.png",
+      "screen": "checkout",
+      "state": "Pay held at the proxy until the client gave up (never forwarded, nothing booked): checkout's unknown-outcome state",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "POST",
+        "path": "/v1/bookings",
+        "holdRequestMs": 60000,
+        "times": 5
+      },
+      "time": "2026-12-11T06:54:19Z",
+      "specSection": "6.10",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "65-receipt-refresh-failure-docked-notice-after-countdown-text200.png",
+      "screen": "receipt",
+      "state": "200%: docked notice after the countdown ended: Retry enabled, the notice shrinks by the countdown line (the page behind does not move)",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/trips/*",
+        "status": 503,
+        "retryAfter": 20,
+        "times": 1
+      },
+      "time": "2026-12-11T06:35:55Z",
+      "specSection": "6.11, 7.2 (decision 127 (1))",
+      "bookingReferenceMasked": true
+    },
+    {
+      "evidence": "65-receipt-refresh-failure-docked-notice-retry-after-text100.png",
+      "screen": "receipt",
+      "state": "Retry answered 503 with Retry-After 20: docked notice with countdown",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/trips/*",
+        "status": 503,
+        "retryAfter": 20,
+        "times": 1
+      },
+      "time": "2026-12-11T05:45:25Z",
+      "specSection": "6.11 (decisions 127 (1), 128)",
+      "bookingReferenceMasked": true
+    },
+    {
+      "evidence": "65-receipt-refresh-failure-docked-notice-retry-after-text200.png",
+      "screen": "receipt",
+      "state": "200%: receipt refresh answered 503 Retry-After 20: docked notice with the countdown, page does not move (decisions 127 (1), 128)",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/trips/*",
+        "status": 503,
+        "retryAfter": 20,
+        "times": 1
+      },
+      "time": "2026-12-11T06:35:32Z",
+      "specSection": "6.11, 7.2 (decisions 127 (1), 128)",
+      "bookingReferenceMasked": true
+    },
+    {
+      "evidence": "65-receipt-refresh-failure-docked-notice-text100.png",
+      "screen": "receipt",
+      "state": "Refresh status answered 503: notice docked at the bottom above the navigation bar, title/header/ledger do not move (decision 127 (1))",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/trips/*",
+        "status": 503,
+        "times": 1
+      },
+      "time": "2026-12-11T05:45:08Z",
+      "specSection": "6.11 (decision 127 (1))",
+      "bookingReferenceMasked": true
+    },
+    {
+      "evidence": "72-my-trips-refresh-error-text100.png",
+      "screen": "my-trips",
+      "state": "Refresh trips answered 503: error notice with Retry, trips kept",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/trips",
+        "status": 503,
+        "times": 1
+      },
+      "time": "2026-12-11T06:06:02Z",
+      "specSection": "6.12",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "72-my-trips-refresh-error-text200.png",
+      "screen": "my-trips",
+      "state": "200%: My Trips refresh answered 503: notice with Retry above the trips",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/trips",
+        "status": 503,
+        "times": 1
+      },
+      "time": "2026-12-11T06:35:00Z",
+      "specSection": "6.12, 7.2",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "88-flights-results-429-retry-after-text100.png",
+      "screen": "flight-results",
+      "state": "re-search answered 429 Retry-After 20: Too many attempts with countdown",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/flights",
+        "query": {
+          "refundable": "true"
+        },
+        "status": 429,
+        "retryAfter": 20,
+        "times": 1
+      },
+      "time": "2026-12-11T05:53:45Z",
+      "specSection": "6.8 (decision 53)",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "88-flights-results-first-search-failure-503-text100.png",
+      "screen": "flight-results",
+      "state": "first search from the ticket answered 503: failure notice on the results page under the reserved updating slot below the chips (decision 127 (6))",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/flights",
+        "status": 503,
+        "times": 1
+      },
+      "time": "2026-12-11T05:54:37Z",
+      "specSection": "6.8 (decisions 54, 127 (6))",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "88-flights-results-first-search-failure-503-text200.png",
+      "screen": "flight-results",
+      "state": "200%: first flight search answered 503: notice under the reserved slot below the chips (decision 127 (6))",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/flights",
+        "status": 503,
+        "times": 1
+      },
+      "time": "2026-12-11T06:26:09Z",
+      "specSection": "6.8, 7.2 (decision 127 (6))",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "88-flights-results-offline-text100.png",
+      "screen": "flight-results",
+      "state": "re-search connection dropped: Connection interrupted notice with Retry",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/flights",
+        "query": {
+          "refundable": "true"
+        },
+        "drop": true,
+        "times": 1
+      },
+      "time": "2026-12-11T05:54:20Z",
+      "specSection": "6.8",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "108-cars-results-429-retry-after-text100.png",
+      "screen": "car-results",
+      "state": "car re-search answered 429 Retry-After 20: countdown",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/cars",
+        "status": 429,
+        "retryAfter": 20,
+        "times": 1
+      },
+      "time": "2026-12-11T06:01:49Z",
+      "specSection": "6.9 (decision 53)",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "108-cars-results-failure-provider-unavailable-text100.png",
+      "screen": "car-results",
+      "state": "car re-search answered 503: provider-unavailable notice with Retry",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/cars",
+        "status": 503,
+        "times": 1
+      },
+      "time": "2026-12-11T06:01:35Z",
+      "specSection": "6.9 (decision 54)",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "108-cars-results-offline-text100.png",
+      "screen": "car-results",
+      "state": "car re-search connection dropped: Connection interrupted notice with Retry",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/cars",
+        "drop": true,
+        "times": 1
+      },
+      "time": "2026-12-11T06:02:26Z",
+      "specSection": "6.9",
+      "bookingReferenceMasked": false
+    },
+    {
+      "evidence": "120-checkout-session-ended-sign-in-text100.png",
+      "screen": "sign-in-sheet",
+      "state": "after signing in from checkout, the final quote answered 401: the sign-in sheet opens with 'Your session ended. Sign in again.'",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "POST",
+        "path": "/v1/quotes",
+        "status": 401,
+        "times": 1
+      },
+      "time": "2026-12-11T06:52:38Z",
+      "specSection": "6.3",
+      "bookingReferenceMasked": false
+    }
+  ],
+  "expected": "Every reachable screen and state of the task in docs/design/mobile.md section 6 at 100% text, at the 200% state, and with reduced motion, matching the spec, PM decisions 60 to 133 and the approved comps; no overflow stripe, mid-word break, clipped capsule, line starting with ' · ' (decision 112) or selected vertical out of view; money and status text exact.",
+  "observed": {
+    "reviewerVerdicts": "No independent reviewer verdict exists for this build: in this workflow run the impeccable finish reviewer (review:finish) and the impeccable motion reviewer (review:motion) both ended as 'failed' and returned no output. The verdicts below are the capture lane's own checks (its findings and its recheck of the R4, R6 and b3b findings), not an independent review.",
+    "laneFindings": [
+      "LOW: when a Retry-After countdown ends, the countdown line is removed and the notice shrinks. On results the count line and the list jump up 234 px at 200% and 12 px at 100%. On the receipt the docked notice shrinks (the page behind stays put). Decision 132 (6) holds through the countdown itself. Files: screens/24-hotels-results-429-countdown-single-digits-text200.png vs 24-hotels-results-429-after-countdown-text200.png; 24-hotels-results-429-countdown-single-digits-text100.png vs -after-countdown-text100.png; 65-receipt-refresh-failure-docked-notice-retry-after-text200.png vs -after-countdown-text200.png.",
+      "LOW: after the Explore board read at launch failed (503, 04-explore-hotels-board-failure-text100.png), the hotel destination picker shows an empty body: no 'Places we cover', no recents and no notice saying why. Typing a destination still works. File: screens/10-hotels-destination-picker-after-board-failure-text100.png.",
+      "ENVIRONMENT, not app: the host macOS clipboard was found empty at the end. The emulator's guest-to-host clipboard sync is the likely path: the app's Copy put a synthetic reference on it at 05:26Z, and Android's clipboard auto-clear may then have emptied it. Two stray launcher taps opened Google Calendar and a Google sign-in activity in the background; nothing was entered. A system green screen outline appears in the last captures, including 123-final-state-signed-out-explore-text100.png. While the iOS lane ran as the same Traveler A, its Harbourfront bookings appeared in My Trips (72-my-trips-refresh-error-text100.png)."
+    ],
+    "laneRecheckedFindings": [
+      "b3b Android 1 (429 notice height jumps at 200%): FIXED during the countdown; the notice keeps one height from 19 s to 7 s (24-hotels-results-429-retry-after-text200.png vs 24-hotels-results-429-countdown-single-digits-text200.png). The jump at the END of the countdown remains (see findings).",
+      "RM-1 (driver-age draft leak, iOS motion): not checkable from Android stills. Statically, swipe, scrim and Back each left the ticket at 25–69 after picking 21–24 (dump checks; no file).",
+      "Decision 127 and 130 still items: (1) docked notice at 100% and 200% PASS, the page does not move and the notice takes about 40% at 200% (65-*); (6) flight failure spacing equals hotels at 100% and 200% PASS (114 px gap: 88-flights-results-first-search-failure-503-text100/200.png vs 22-*); (9) receipt header at 200% PASS; 130 sentences PASS (68-, 71-); calendar days 55-57 dp and car time slots 48 dp on this 427 dp device PASS (360 dp not tested)."
+    ],
+    "notCaptured": [
+      "Sign-in sheet field errors, form error, busy and Retry-After: these need email and password entry, which this lane may not do.",
+      "Checkout Declined, Step-up, Repriced, Price changed and Retry-After on Pay: would create more bookings or need server price changes.",
+      "UnsupportedKindNotice (6.16): needs a server-side new offer kind.",
+      "Accessibility reduce-motion flag: API 36 has no separate setting; Remove animations (three scales 0) used for all -rm captures.",
+      "360 dp phone checks: only the Pixel_9_Pro (about 427 dp) was used."
+    ],
+    "qaOnSameBuild": "QA strict run on the same build (mock-4340659d46079523): not green. mobile-flutter row failed 5 of 4340 tests in the test-all.py runner (PathNotFoundException: the runner copies only lib, test, integration_test, assets and pubspec, while 4 test files read android/ and ios/ files); tool/check.sh on a full snapshot copy passed 4340/4340. clean-check --mobile was blocked by a full disk (ENOSPC). V12-MOB-QA.2 is therefore not met."
+  },
+  "result": "blocked",
+  "resultReason": "Captures are complete as listed and the capture lane reported no release-blocking defect for these screens, but the independent finish review that judges them against the spec failed and returned no verdict, so the criterion is not marked pass. Next step: rerun the impeccable finish review on artifacts/local/native-final-r9 (build mock-4340659d46079523) and record its verdict against this folder.",
+  "sanitization": "Copied from the capture lane, whose booking references were masked with a black box before each PNG was kept (unmasked originals deleted). The publish step OCR-scanned every PNG here for reference-like hex strings, known trip ids and email addresses, and viewed every image (receipt, checkout, trips, account and saved-details images individually, the rest as contact sheets). No additional masking was needed. Synthetic data only; no session material, tokens, credentials or unredacted payloads.",
+  "publishMasks": [],
+  "evidence": [
+    "04-explore-hotels-board-failure-text100.png",
+    "108-cars-results-429-retry-after-text100.png",
+    "108-cars-results-failure-provider-unavailable-text100.png",
+    "108-cars-results-offline-text100.png",
+    "12-hotels-destination-hidden-characters-text100.png",
+    "12-hotels-ticket-hidden-characters-refused-text100.png",
+    "120-checkout-session-ended-sign-in-text100.png",
+    "22-hotels-results-failure-provider-unavailable-text100.png",
+    "22-hotels-results-failure-provider-unavailable-text200.png",
+    "22-hotels-results-first-search-failure-503-text100.png",
+    "23-hotels-results-failure-generic-text100.png",
+    "24-explore-hotels-ticket-429-countdown-text100.png",
+    "24-hotels-results-429-after-countdown-text100.png",
+    "24-hotels-results-429-after-countdown-text200.png",
+    "24-hotels-results-429-countdown-single-digits-text100.png",
+    "24-hotels-results-429-countdown-single-digits-text200.png",
+    "24-hotels-results-429-retry-after-text100.png",
+    "24-hotels-results-429-retry-after-text200.png",
+    "25-hotels-results-429-no-retry-after-text100.png",
+    "26-hotels-results-offline-text100.png",
+    "26-hotels-results-offline-text200.png",
+    "55-checkout-conflict-quote-used-text100.png",
+    "55-checkout-conflict-quote-used-text200.png",
+    "56-checkout-conflict-idempotency-text100.png",
+    "57-checkout-back-to-results-lands-on-results-text100.png",
+    "58-checkout-payment-uncertain-text100.png",
+    "65-receipt-refresh-failure-docked-notice-after-countdown-text200.png",
+    "65-receipt-refresh-failure-docked-notice-retry-after-text100.png",
+    "65-receipt-refresh-failure-docked-notice-retry-after-text200.png",
+    "65-receipt-refresh-failure-docked-notice-text100.png",
+    "72-my-trips-refresh-error-text100.png",
+    "72-my-trips-refresh-error-text200.png",
+    "88-flights-results-429-retry-after-text100.png",
+    "88-flights-results-first-search-failure-503-text100.png",
+    "88-flights-results-first-search-failure-503-text200.png",
+    "88-flights-results-offline-text100.png"
+  ]
+}

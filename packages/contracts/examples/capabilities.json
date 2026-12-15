@@ -1,0 +1,9 @@
+{
+  "capabilities": {
+    "profile": "mock",
+    "flights": true,
+    "stays": true,
+    "cars": true,
+    "counterRentals": false
+  }
+}

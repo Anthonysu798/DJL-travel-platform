@@ -1,0 +1,23 @@
+name: djl_travel_qa_host
+description: Independent Shop stand-in for verifying the public Travel dependency.
+publish_to: none
+version: 0.1.0
+environment:
+  sdk: ^3.10.4
+  flutter: ">=3.38.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  djl_travel:
+    path: ../mobile
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_secure_storage: 10.3.4
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true

@@ -1,0 +1,27 @@
+{
+  "buildIdentifier": "audits the R13 build mock-ce1f85fe6ab72ec7 (apps/mobile lib+test b05b2db0f70b5a71..., lib 27f4abed7af89f90...) against the R11 build mock-ebdf40e564b9031c (lib+test 039c8172b3f63458..., lib 284a18f9891a480b...)",
+  "fixtureAndClock": "static read-only audit of the frozen source trees and the R13 capture indexes, 2026-12-12",
+  "environment": {
+    "platform": "both (iOS and Android captures); filed under ios because docs/qa/screenshots holds one folder per surface and has no \"both\" surface, as the R10/R11 publish did for ios/v12r10-code-diff-audit"
+  },
+  "surface": "source diff and capture-index cross-check (no running app)",
+  "roleAlias": "none",
+  "criterion": "decision 138 (3) with decision 137 (2): every lib file changed between the R11 and the R13 build is covered by an R13 capture on each platform where it renders, and every uncovered state is named as a follow-up (V12-MOB-QA.3)",
+  "steps": [
+    "diff -rq R11 and R13 apps/mobile/lib trees: 13 files changed, none added or removed",
+    "map each changed file to the screens and states that render the changed code",
+    "cross-check those states against the iOS and Android screen, motion, journey and itest indexes",
+    "name every state that has no R13 capture"
+  ],
+  "expected": "every changed file and state is captured, or its gap is named",
+  "observed": "see code-diff-audit.md",
+  "result": "informational",
+  "source": {
+    "path": "scratchpad/r13/code-diff-audit.md (workflow scratchpad, not in the repo)",
+    "sha256": "989e382d56fbaa3c80f23bb56b038b74b7c126e05a222b98536a36ca3a7aaa8d"
+  },
+  "sanitization": "Copied verbatim except one absolute local path prefix replaced by the repo-relative path artifacts/local/native-final-r13 (published sha256 53220526f15fff71b4208bfcbb3fdf0b410ed4d3e8e4db1b2baae77d19dcaaf9). No credentials, emails or ids.",
+  "evidence": [
+    "code-diff-audit.md"
+  ]
+}

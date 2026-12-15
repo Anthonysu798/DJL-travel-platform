@@ -1,0 +1,1849 @@
+{
+  "buildIdentifier": "R13 build mock-ce1f85fe6ab72ec7 (r13/final/build-id.json; mobile fingerprint 5b2ee653bdb73a8f, api f8c0a4836518e4ae, web d20d7afbd7284506, staff 916ac7490e39dc7a, contracts 2349afcfbb4ca9aa; frozen snapshot r13/final/src, apps/mobile lib+test digest b05b2db0f70b5a71fb975d7fc6cbed0f9eade2331981f721fd4b40b7827975b7, re-computed equal at the end in r13/final/src, r13/build/android and r13/build/itest-android); app-debug.apk (com.djltravel.djl_travel 0.1.0) sha256 e12f27ef9af64b79bf7c5d60569b2a5a5a4427351b2d45689765d74dbdc51bdb (the installed base.apk hashed equal at 15:10Z, 16:35Z, 17:12Z, 17:49Z, 20:32Z and 22:05Z)",
+  "fixtureAndClock": "Shared live local stack (API 4300, PostgreSQL 55439) with the seeded synthetic catalogue and the mock providers; never started, restarted, migrated or reset by the capture lane. The screens part made reads only, plus the debug sign-in and sign-out of Traveler A for the signed-in captures; proxy-injected answers (sample search 503, POST /v1/session 429, holds on searches) were never forwarded as writes. Host and device clock, no pinning; these stills were taken 2026-12-12T05:43:37Z to 2026-12-12T21:44:40Z (America/Toronto is UTC-5). Two sessions: the first lane (05:35Z-08:39Z) and a resume lane (15:09Z-22:05Z) that kept every complete still; the emulator was restarted from this lane at 17:10Z when it was found throttled.",
+  "environment": {
+    "platform": "android",
+    "device": "Pixel_9_Pro AVD emulator-5554, Android 16 (API 36), 1280x2856 @480 dpi (about 427 dp); files named -360dp use wm size 1080x2400 (360 dp); gesture navigation unless the file name says -3button; time zone America/Toronto; light mode",
+    "api": "http://10.0.2.2:4398 (DJL_API_URL baked into the APK) = python3 infra/local/qa-delay-proxy.py --port 4398 --upstream http://127.0.0.1:4300 (this platform's proxy, pass-through {\"rules\": []} except while a listed proxyRule was armed) in front of the shared API on 4300",
+    "appBinary": "app-debug.apk built from a private rsync copy (r13/build/android) of the frozen R13 snapshot",
+    "build": [
+      "rsync -a r13/final/src/ r13/build/android/",
+      "flutter pub get --offline",
+      "flutter build apk --debug --no-pub --dart-define=DJL_API_URL=http://10.0.2.2:4398 (exit 0)"
+    ],
+    "flutter": "3.38.5 stable",
+    "driver": "adb input (tap, swipe, keyevent, text) and uiautomator dumps; measurements from dump bounds in physical px (3 px per dp)"
+  },
+  "surface": "Native Flutter app on the Android emulator, driven with adb input and read with uiautomator dumps (UUID-like and email text redacted in every dump); stills from the emulator console screenshot at the physical size, or adb exec-out screencap under the 360 dp override",
+  "roleAlias": "signed out for every still except the signed-in My Trips and Account captures (traveler_A through the debug \"Sign in as Traveler A\" button only; no password, no account creation)",
+  "textScales": "100% = font_scale 1.0; 150% = 1.5; 175% = 1.75; 200% = 2.0; -360dp = wm size 1080x2400 (360 dp); -rm = the three animator scales at 0 (Remove animations); -3button = 3-button navigation",
+  "sourceLane": "artifacts/local/native-final-r13/android/screens (index-r13.json)",
+  "criterion": "V12-MOB-ACCOUNT.1 as changed by PM decision 138 (1) (Sign in drops the Sign in/Create account toggle, puts the primary under the fields, offers the other form as an outline button below a divider, with the debug test travelers after it), R13 item 4: sign-in and create modes, field errors, 429, keyboard up, mode switch with keyboard focus, Account signed out and in, at every text size and with reduced motion. Contributes to V12-MOB-QA.3.",
+  "journey": "All R13 item 4 (and 1,4) stills from the V12 R13 capture lane on build mock-ce1f85fe6ab72ec7 (59 stills; counts by text scale, width and reduced motion: {\"1.0\": 11, \"1.0 rm\": 4, \"1.5\": 11, \"1.75\": 11, \"2.0\": 11, \"2.0 360dp\": 11}). Each step names the build, the state, text scale, width, proxy rule, the paired previous (b3c/r9) file where one exists, the lane measurement and the lane verdict.",
+  "steps": [
+    {
+      "evidence": "35-sign-in-sheet-429-ended-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "after the Retry-After wait: the countdown gone, the buttons usable again (not signed in)",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": {
+        "method": "POST",
+        "path": "/v1/session",
+        "status": 429,
+        "retryAfter": 20,
+        "times": 1
+      },
+      "pairedPrevious": "artifacts/local/native-final-r10/android/screens/35-sign-in-sheet-429-ended-text100-r10.png",
+      "time": "2026-12-12T17:22:29Z",
+      "r13Item": "4",
+      "measured": {
+        "nodes": [
+          "Close",
+          "Sign in",
+          "Sign in to book, see your trips and manage cancellations.",
+          "Show password",
+          "Too many attempts.",
+          "Sign in with email",
+          "Create account",
+          "or use a test traveler",
+          "Sign in as Traveler A",
+          "Sign in as Traveler B",
+          "Test profiles with sample trips. No password needed."
+        ]
+      },
+      "laneVerdict": "pre-existing finding (R10, low, debug path; unchanged in R13): Retry-After is ignored on the debug sign-in: 'Too many attempts.' sits between the fields and the primary, with no 'Try again in N' countdown and no held button; Sign in B's order is kept (notice, primary, hairline, outline pill, test travelers)",
+      "maskedBoxes": 0,
+      "sha256": "36fb731b23909b0c4b167686da6726615a29ef7fe994986f75164ee72439cc3d"
+    },
+    {
+      "evidence": "35-sign-in-sheet-429-ended-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "after the Retry-After wait: the countdown gone, the buttons usable again (not signed in)",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": {
+        "method": "POST",
+        "path": "/v1/session",
+        "status": 429,
+        "retryAfter": 20,
+        "times": 1
+      },
+      "pairedPrevious": "artifacts/local/native-final-r10/android/screens/35-sign-in-sheet-429-ended-text100-r10.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T21:40:55Z",
+      "r13Item": "4",
+      "measured": {
+        "nodes": [
+          "Close",
+          "Sign in",
+          "Sign in to book, see your trips and manage cancellations.",
+          "Show password",
+          "Too many attempts.",
+          "Sign in with email",
+          "Create account",
+          "or use a test traveler",
+          "Sign in as Traveler A",
+          "Sign in as Traveler B",
+          "Test profiles with sample trips. No password needed."
+        ]
+      },
+      "laneVerdict": "pre-existing finding (R10, low, debug path; unchanged in R13): Retry-After is ignored on the debug sign-in: 'Too many attempts.' sits between the fields and the primary, with no 'Try again in N' countdown and no held button; Sign in B's order is kept (notice, primary, hairline, outline pill, test travelers)",
+      "maskedBoxes": 0,
+      "sha256": "427cd2e9926519b53d14538b45974dc59e3e0ffb5685f25670574120e9a9ba9b"
+    },
+    {
+      "evidence": "35-sign-in-sheet-429-ended-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "after the Retry-After wait: the countdown gone, the buttons usable again (not signed in)",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": {
+        "method": "POST",
+        "path": "/v1/session",
+        "status": 429,
+        "retryAfter": 20,
+        "times": 1
+      },
+      "pairedPrevious": "artifacts/local/native-final-r10/android/screens/35-sign-in-sheet-429-ended-text100-r10.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T21:43:48Z",
+      "r13Item": "4",
+      "measured": {
+        "nodes": [
+          "Close",
+          "Sign in",
+          "Sign in to book, see your trips and manage cancellations.",
+          "Show password",
+          "Too many attempts.",
+          "Sign in with email",
+          "Create account",
+          "or use a test traveler",
+          "Sign in as Traveler A",
+          "Sign in as Traveler B",
+          "Test profiles with sample trips. No password needed."
+        ]
+      },
+      "laneVerdict": "pre-existing finding (R10, low, debug path; unchanged in R13): Retry-After is ignored on the debug sign-in: 'Too many attempts.' sits between the fields and the primary, with no 'Try again in N' countdown and no held button; Sign in B's order is kept (notice, primary, hairline, outline pill, test travelers)",
+      "maskedBoxes": 0,
+      "sha256": "8291529bb6d6bd103108130832c2a06b48a0a6212842bd9ca2ae749532e782fe"
+    },
+    {
+      "evidence": "35-sign-in-sheet-429-ended-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "after the Retry-After wait: the countdown gone, the buttons usable again (not signed in)",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": {
+        "method": "POST",
+        "path": "/v1/session",
+        "status": 429,
+        "retryAfter": 20,
+        "times": 1
+      },
+      "pairedPrevious": "artifacts/local/native-final-r10/android/screens/35-sign-in-sheet-429-ended-text100-r10.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T20:49:48Z",
+      "r13Item": "4",
+      "measured": {
+        "nodes": [
+          "Close",
+          "Show password",
+          "Too many attempts.",
+          "Sign in with email",
+          "Create account",
+          "or use a test traveler",
+          "Sign in as Traveler A",
+          "Sign in as Traveler B"
+        ]
+      },
+      "laneVerdict": "pre-existing finding (R10, low, debug path; unchanged in R13): Retry-After is ignored on the debug sign-in: 'Too many attempts.' sits between the fields and the primary, with no 'Try again in N' countdown and no held button; Sign in B's order is kept (notice, primary, hairline, outline pill, test travelers)",
+      "maskedBoxes": 0,
+      "sha256": "84e84b5bdf5163657181cc5a2f316e45b31aa6cb88464cdbd687f2036ccf1a76"
+    },
+    {
+      "evidence": "35-sign-in-sheet-429-ended-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "after the Retry-After wait: the countdown gone, the buttons usable again (not signed in)",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": {
+        "method": "POST",
+        "path": "/v1/session",
+        "status": 429,
+        "retryAfter": 20,
+        "times": 1
+      },
+      "pairedPrevious": "artifacts/local/native-final-r10/android/screens/35-sign-in-sheet-429-ended-text100-r10.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T18:13:46Z",
+      "r13Item": "4",
+      "measured": {
+        "nodes": [
+          "Close",
+          "Sign in",
+          "Sign in to book, see your trips and manage cancellations.",
+          "Show password",
+          "Too many attempts.",
+          "Sign in with email",
+          "Create account",
+          "or use a test traveler",
+          "Sign in as Traveler A",
+          "Sign in as Traveler B"
+        ]
+      },
+      "laneVerdict": "pre-existing finding (R10, low, debug path; unchanged in R13): Retry-After is ignored on the debug sign-in: 'Too many attempts.' sits between the fields and the primary, with no 'Try again in N' countdown and no held button; Sign in B's order is kept (notice, primary, hairline, outline pill, test travelers)",
+      "maskedBoxes": 0,
+      "sha256": "f9b255273475cc8f8261eaf2ca99a1d756e394b5cad0897f760f16e38344e6e9"
+    },
+    {
+      "evidence": "35-sign-in-sheet-429-held-primary-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "debug 'Sign in as Traveler A' answered 429 Retry-After 20 by the proxy: the countdown and the held button",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": {
+        "method": "POST",
+        "path": "/v1/session",
+        "status": 429,
+        "retryAfter": 20,
+        "times": 1
+      },
+      "pairedPrevious": "artifacts/local/native-final-r10/android/screens/35-sign-in-sheet-429-held-primary-text100-r10.png",
+      "time": "2026-12-12T17:22:05Z",
+      "r13Item": "4",
+      "measured": {
+        "nodes": [
+          "Close",
+          "Sign in",
+          "Sign in to book, see your trips and manage cancellations.",
+          "Show password",
+          "Too many attempts.",
+          "Sign in with email",
+          "Create account",
+          "or use a test traveler",
+          "Sign in as Traveler A",
+          "Sign in as Traveler B",
+          "Test profiles with sample trips. No password needed."
+        ]
+      },
+      "laneVerdict": "pre-existing finding (R10, low, debug path; unchanged in R13): Retry-After is ignored on the debug sign-in: 'Too many attempts.' sits between the fields and the primary, with no 'Try again in N' countdown and no held button; Sign in B's order is kept (notice, primary, hairline, outline pill, test travelers)",
+      "maskedBoxes": 0,
+      "sha256": "e97a138092b62515829203672c4a915814c5878ca23377485c2665201587ccc7"
+    },
+    {
+      "evidence": "35-sign-in-sheet-429-held-primary-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "debug 'Sign in as Traveler A' answered 429 Retry-After 20 by the proxy: the countdown and the held button",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": {
+        "method": "POST",
+        "path": "/v1/session",
+        "status": 429,
+        "retryAfter": 20,
+        "times": 1
+      },
+      "pairedPrevious": "artifacts/local/native-final-r10/android/screens/35-sign-in-sheet-429-held-primary-text100-r10.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T21:40:31Z",
+      "r13Item": "4",
+      "measured": {
+        "nodes": [
+          "Close",
+          "Sign in",
+          "Sign in to book, see your trips and manage cancellations.",
+          "Show password",
+          "Too many attempts.",
+          "Sign in with email",
+          "Create account",
+          "or use a test traveler",
+          "Sign in as Traveler A",
+          "Sign in as Traveler B",
+          "Test profiles with sample trips. No password needed."
+        ]
+      },
+      "laneVerdict": "pre-existing finding (R10, low, debug path; unchanged in R13): Retry-After is ignored on the debug sign-in: 'Too many attempts.' sits between the fields and the primary, with no 'Try again in N' countdown and no held button; Sign in B's order is kept (notice, primary, hairline, outline pill, test travelers)",
+      "maskedBoxes": 0,
+      "sha256": "c0c1ebca0e8f28912899c9faf4fbc1ab2900cfd0541a98a7c4f4a7f2e2ae79fe"
+    },
+    {
+      "evidence": "35-sign-in-sheet-429-held-primary-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "debug 'Sign in as Traveler A' answered 429 Retry-After 20 by the proxy: the countdown and the held button",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": {
+        "method": "POST",
+        "path": "/v1/session",
+        "status": 429,
+        "retryAfter": 20,
+        "times": 1
+      },
+      "pairedPrevious": "artifacts/local/native-final-r10/android/screens/35-sign-in-sheet-429-held-primary-text100-r10.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T21:43:24Z",
+      "r13Item": "4",
+      "measured": {
+        "nodes": [
+          "Close",
+          "Sign in",
+          "Sign in to book, see your trips and manage cancellations.",
+          "Show password",
+          "Too many attempts.",
+          "Sign in with email",
+          "Create account",
+          "or use a test traveler",
+          "Sign in as Traveler A",
+          "Sign in as Traveler B",
+          "Test profiles with sample trips. No password needed."
+        ]
+      },
+      "laneVerdict": "pre-existing finding (R10, low, debug path; unchanged in R13): Retry-After is ignored on the debug sign-in: 'Too many attempts.' sits between the fields and the primary, with no 'Try again in N' countdown and no held button; Sign in B's order is kept (notice, primary, hairline, outline pill, test travelers)",
+      "maskedBoxes": 0,
+      "sha256": "b5971d3388ca274d26346933d7dc448578c201702bc940062aedaa9996d57288"
+    },
+    {
+      "evidence": "35-sign-in-sheet-429-held-primary-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "debug 'Sign in as Traveler A' answered 429 Retry-After 20 by the proxy: the countdown and the held button",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": {
+        "method": "POST",
+        "path": "/v1/session",
+        "status": 429,
+        "retryAfter": 20,
+        "times": 1
+      },
+      "pairedPrevious": "artifacts/local/native-final-r10/android/screens/35-sign-in-sheet-429-held-primary-text100-r10.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T20:49:24Z",
+      "r13Item": "4",
+      "measured": {
+        "nodes": [
+          "Close",
+          "Show password",
+          "Too many attempts.",
+          "Sign in with email",
+          "Create account",
+          "or use a test traveler",
+          "Sign in as Traveler A",
+          "Sign in as Traveler B"
+        ]
+      },
+      "laneVerdict": "pre-existing finding (R10, low, debug path; unchanged in R13): Retry-After is ignored on the debug sign-in: 'Too many attempts.' sits between the fields and the primary, with no 'Try again in N' countdown and no held button; Sign in B's order is kept (notice, primary, hairline, outline pill, test travelers)",
+      "maskedBoxes": 0,
+      "sha256": "f5669d16e61e6fc68fb0edf193721e961df1dc41a9c5b27f9b8912e827bd8b02"
+    },
+    {
+      "evidence": "35-sign-in-sheet-429-held-primary-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "debug 'Sign in as Traveler A' answered 429 Retry-After 20 by the proxy: the countdown and the held button",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": {
+        "method": "POST",
+        "path": "/v1/session",
+        "status": 429,
+        "retryAfter": 20,
+        "times": 1
+      },
+      "pairedPrevious": "artifacts/local/native-final-r10/android/screens/35-sign-in-sheet-429-held-primary-text100-r10.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T18:13:07Z",
+      "r13Item": "4",
+      "measured": {
+        "nodes": [
+          "Close",
+          "Sign in",
+          "Sign in to book, see your trips and manage cancellations.",
+          "Show password",
+          "Too many attempts.",
+          "Sign in with email",
+          "Create account",
+          "or use a test traveler",
+          "Sign in as Traveler A",
+          "Sign in as Traveler B"
+        ]
+      },
+      "laneVerdict": "pre-existing finding (R10, low, debug path; unchanged in R13): Retry-After is ignored on the debug sign-in: 'Too many attempts.' sits between the fields and the primary, with no 'Try again in N' countdown and no held button; Sign in B's order is kept (notice, primary, hairline, outline pill, test travelers)",
+      "maskedBoxes": 0,
+      "sha256": "53e797dd30f55a943bbc621b01c0afa62386761b3d107a01f201268cc7653167"
+    },
+    {
+      "evidence": "35-sign-in-sheet-form-error-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "Sign in with email with both fields empty: the field errors (nothing sent)",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/53-checkout-field-error-text100.png",
+      "time": "2026-12-12T17:21:46Z",
+      "r13Item": "4",
+      "measured": {
+        "errors": [
+          "Error: Enter the email address you signed up with.",
+          "Error: Enter your password."
+        ],
+        "nodes": [
+          "Close",
+          "Sign in",
+          "Sign in to book, see your trips and manage cancellations.",
+          "Error: Enter the email address you signed up with.",
+          "Show password",
+          "Error: Enter your password.",
+          "Sign in with email",
+          "Create account",
+          "or use a test traveler",
+          "Sign in as Traveler A",
+          "Sign in as Traveler B",
+          "Test profiles with sample trips. No password needed."
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "d4b597c3420f591e85ba1989152a949d52ac7242b38ac8912d2aa48ebed698f6"
+    },
+    {
+      "evidence": "35-sign-in-sheet-form-error-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "Sign in with email with both fields empty: the field errors (nothing sent)",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/53-checkout-field-error-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T21:40:12Z",
+      "r13Item": "4",
+      "measured": {
+        "errors": [
+          "Error: Enter the email address you signed up with.",
+          "Error: Enter your password."
+        ],
+        "nodes": [
+          "Close",
+          "Sign in",
+          "Sign in to book, see your trips and manage cancellations.",
+          "Error: Enter the email address you signed up with.",
+          "Show password",
+          "Error: Enter your password.",
+          "Sign in with email",
+          "Create account",
+          "or use a test traveler",
+          "Sign in as Traveler A",
+          "Sign in as Traveler B",
+          "Test profiles with sample trips. No password needed."
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "d9a93baf2225c8223de6796c14e2bafd9da085a7ef50f1a616630f7208947437"
+    },
+    {
+      "evidence": "35-sign-in-sheet-form-error-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "Sign in with email with both fields empty: the field errors (nothing sent)",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/53-checkout-field-error-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T21:43:05Z",
+      "r13Item": "4",
+      "measured": {
+        "errors": [
+          "Error: Enter the email address you signed up with.",
+          "Error: Enter your password."
+        ],
+        "nodes": [
+          "Close",
+          "Sign in",
+          "Sign in to book, see your trips and manage cancellations.",
+          "Error: Enter the email address you signed up with.",
+          "Show password",
+          "Error: Enter your password.",
+          "Sign in with email",
+          "Create account",
+          "or use a test traveler",
+          "Sign in as Traveler A",
+          "Sign in as Traveler B"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "04a7eb8569ab8e84bb859375bd61246df931d20b227185a57bf5ca3b864e6d6b"
+    },
+    {
+      "evidence": "35-sign-in-sheet-form-error-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "Sign in with email with both fields empty: the field errors (nothing sent)",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/53-checkout-field-error-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T20:49:01Z",
+      "r13Item": "4",
+      "measured": {
+        "errors": [
+          "Error: Enter the email address you signed up with.",
+          "Error: Enter your password."
+        ],
+        "nodes": [
+          "Close",
+          "Sign in",
+          "Sign in to book, see your trips and manage cancellations.",
+          "Error: Enter the email address you signed up with.",
+          "Show password",
+          "Error: Enter your password.",
+          "Sign in with email"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "e683cb94a073ccb57ea4bde37ef79c6e864b5b7647330bcccf6a6e6046ae45fd"
+    },
+    {
+      "evidence": "35-sign-in-sheet-form-error-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "Sign in with email with both fields empty: the field errors (nothing sent)",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/53-checkout-field-error-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T18:11:59Z",
+      "r13Item": "4",
+      "measured": {
+        "errors": [
+          "Error: Enter the email address you signed up with.",
+          "Error: Enter your password."
+        ],
+        "nodes": [
+          "Close",
+          "Sign in",
+          "Sign in to book, see your trips and manage cancellations.",
+          "Error: Enter the email address you signed up with.",
+          "Show password",
+          "Error: Enter your password.",
+          "Sign in with email",
+          "Create account",
+          "or use a test traveler",
+          "Sign in as Traveler A"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "a7b2fe82abb3b5a095b1a303cfea5263a4cb5e8652ceb27601efc22bf934db33"
+    },
+    {
+      "evidence": "35-sign-in-sheet-keyboard-up-primary-reachable-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "keyboard up, form scrolled: the primary Sign in with email in view above the keyboard",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T17:21:17Z",
+      "r13Item": "4",
+      "measured": {
+        "imeShown": true,
+        "primaryPx": [
+          60,
+          1278,
+          1220,
+          1434
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "6b2e1fb6c64a4c9ee7e820ebd0e69d4cc5ecf6d1ebddb36135715d5e82646d1f"
+    },
+    {
+      "evidence": "35-sign-in-sheet-keyboard-up-primary-reachable-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "keyboard up, form scrolled: the primary Sign in with email in view above the keyboard",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:39:43Z",
+      "r13Item": "4",
+      "measured": {
+        "imeShown": true,
+        "primaryPx": [
+          60,
+          638,
+          1220,
+          794
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "426d4ead8a9568af81765bcf63f346d36c34d48d0519a07d7eb1bb26fb21d206"
+    },
+    {
+      "evidence": "35-sign-in-sheet-keyboard-up-primary-reachable-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "keyboard up, form scrolled: the primary Sign in with email in view above the keyboard",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:42:36Z",
+      "r13Item": "4",
+      "measured": {
+        "imeShown": true,
+        "primaryPx": [
+          60,
+          700,
+          1220,
+          856
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "ff1b5b19fed601654db2403ea7f169f0669e3824fed7ff66ccae240e757d914c"
+    },
+    {
+      "evidence": "35-sign-in-sheet-keyboard-up-primary-reachable-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "keyboard up, form scrolled: the primary Sign in with email in view above the keyboard",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T20:48:32Z",
+      "r13Item": "4",
+      "measured": {
+        "imeShown": true,
+        "primaryPx": [
+          60,
+          870,
+          1020,
+          1026
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "17146c9c36b89096bfe5c77e1429e27d62e83d7741379c42d75449dead58fc8f"
+    },
+    {
+      "evidence": "35-sign-in-sheet-keyboard-up-primary-reachable-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "keyboard up, form scrolled: the primary Sign in with email in view above the keyboard",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T18:10:42Z",
+      "r13Item": "4",
+      "measured": {
+        "imeShown": true,
+        "primaryPx": [
+          60,
+          902,
+          1220,
+          1058
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "57bd740d206a9800df57169facda7789cdf59ae7fc9bd08a3c196bf7e095a3a8"
+    },
+    {
+      "evidence": "35-sign-in-sheet-keyboard-up-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "Email focused, the keyboard up",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/35-sign-in-sheet-sign-in-mode-text100.png",
+      "time": "2026-12-12T17:21:12Z",
+      "r13Item": "4",
+      "measured": {
+        "imeShown": true,
+        "primaryPx": [
+          60,
+          1278,
+          1220,
+          1434
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "6b2e1fb6c64a4c9ee7e820ebd0e69d4cc5ecf6d1ebddb36135715d5e82646d1f"
+    },
+    {
+      "evidence": "35-sign-in-sheet-keyboard-up-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "Email focused, the keyboard up",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/35-sign-in-sheet-sign-in-mode-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T21:39:35Z",
+      "r13Item": "4",
+      "measured": {
+        "imeShown": true,
+        "primaryPx": [
+          60,
+          1458,
+          1220,
+          1614
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "7b77724b50d3389fd73867164a53c652760454b0f3ebe4c34278733db3d1f25d"
+    },
+    {
+      "evidence": "35-sign-in-sheet-keyboard-up-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "Email focused, the keyboard up",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/35-sign-in-sheet-sign-in-mode-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T21:42:28Z",
+      "r13Item": "4",
+      "measured": {
+        "imeShown": true,
+        "primaryPx": [
+          60,
+          1530,
+          1220,
+          1686
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "3645a2f8b238fceee520b6e06acef9079bacc929fc981c6cdaff44f1d62f91f2"
+    },
+    {
+      "evidence": "35-sign-in-sheet-keyboard-up-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "Email focused, the keyboard up",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/35-sign-in-sheet-sign-in-mode-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T20:48:22Z",
+      "r13Item": "4",
+      "measured": {
+        "imeShown": true,
+        "primaryPx": null
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "8a2d1618a5d6219feb67f965b1252f94383bcfc1a89d004521c318d548699e03"
+    },
+    {
+      "evidence": "35-sign-in-sheet-keyboard-up-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "Email focused, the keyboard up",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/35-sign-in-sheet-sign-in-mode-text200.png",
+      "time": "2026-12-12T18:09:34Z",
+      "r13Item": "4",
+      "measured": {
+        "imeShown": true,
+        "primaryPx": [
+          60,
+          1602,
+          1220,
+          1758
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "29b8334242a73ab624abd7220a8dbb02eb8f7c829ca4e3bbd957e620da48416f"
+    },
+    {
+      "evidence": "35-sign-in-sheet-sign-in-mode-end-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "sign-in mode scrolled to the end: debug test travelers",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T05:44:00Z",
+      "r13Item": "4",
+      "measured": {
+        "testTravelers": [
+          [
+            108,
+            1974,
+            1172,
+            2118
+          ],
+          [
+            108,
+            2142,
+            1172,
+            2286
+          ]
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "e399528bb2ff0c4f12e0b24519c2c2d61d2bfe75b95d57c4b3693c2c716c3d51"
+    },
+    {
+      "evidence": "35-sign-in-sheet-sign-in-mode-end-text100-rm-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "sign-in mode scrolled to the end: debug test travelers",
+      "textScale": 1.0,
+      "reducedMotion": true,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T06:51:33Z",
+      "r13Item": "4",
+      "measured": {
+        "testTravelers": [
+          [
+            108,
+            1974,
+            1172,
+            2118
+          ],
+          [
+            108,
+            2142,
+            1172,
+            2286
+          ]
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "2d557f6c9f6f9c55f140c6fef1ba9b7a4b4d3aec7de8ae5ebb518b8288e143ee"
+    },
+    {
+      "evidence": "35-sign-in-sheet-sign-in-mode-end-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "sign-in mode scrolled to the end: debug test travelers",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T06:01:17Z",
+      "r13Item": "4",
+      "measured": {
+        "testTravelers": [
+          [
+            108,
+            2154,
+            1172,
+            2298
+          ],
+          [
+            108,
+            2322,
+            1172,
+            2466
+          ]
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "26964290feb0d760a90f187c36ad42f53d8c36a935448a18d05014fa6982e0ba"
+    },
+    {
+      "evidence": "35-sign-in-sheet-sign-in-mode-end-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "sign-in mode scrolled to the end: debug test travelers",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T06:11:57Z",
+      "r13Item": "4",
+      "measured": {
+        "testTravelers": [
+          [
+            108,
+            2130,
+            1172,
+            2277
+          ],
+          [
+            108,
+            2301,
+            1172,
+            2448
+          ]
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "94ea43a2c9c8b20d9bf36cf47b413422ada998473d021b13af4b6aeebd69a689"
+    },
+    {
+      "evidence": "35-sign-in-sheet-sign-in-mode-end-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "sign-in mode scrolled to the end: debug test travelers",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T06:42:41Z",
+      "r13Item": "4",
+      "measured": {
+        "testTravelers": [
+          [
+            108,
+            1338,
+            972,
+            1590
+          ],
+          [
+            108,
+            1614,
+            972,
+            1866
+          ]
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "5056acac8ab3b50bf3c51f79ef746ff6831f689c8d57182d0c91631424034555"
+    },
+    {
+      "evidence": "35-sign-in-sheet-sign-in-mode-end-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "sign-in mode scrolled to the end: debug test travelers",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T06:21:23Z",
+      "r13Item": "4",
+      "measured": {
+        "testTravelers": [
+          [
+            108,
+            2088,
+            1172,
+            2244
+          ],
+          [
+            108,
+            2268,
+            1172,
+            2424
+          ]
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "64084ef6baffdeff9bac66053b3f0d6b4bf96fef72398e39f1416457c4b87a60"
+    },
+    {
+      "evidence": "35-sign-in-sheet-sign-in-mode-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "sign-in mode at open: fields, primary under the fields, hairline, outline pill to Create account, debug test travelers after it; no toggle",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/35-sign-in-sheet-sign-in-mode-text100.png",
+      "time": "2026-12-12T05:43:37Z",
+      "r13Item": "4",
+      "measured": {
+        "order": [
+          "Close",
+          "Sign in",
+          "Sign in to book, see your trips and mana",
+          "",
+          "",
+          "Show password",
+          "Sign in with email",
+          "Create account",
+          "or use a test traveler",
+          "Sign in as Traveler A",
+          "Sign in as Traveler B",
+          "Test profiles with sample trips. No pass"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "e399528bb2ff0c4f12e0b24519c2c2d61d2bfe75b95d57c4b3693c2c716c3d51"
+    },
+    {
+      "evidence": "35-sign-in-sheet-sign-in-mode-text100-rm-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "sign-in mode at open: fields, primary under the fields, hairline, outline pill to Create account, debug test travelers after it; no toggle",
+      "textScale": 1.0,
+      "reducedMotion": true,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/35-sign-in-sheet-sign-in-mode-text100-rm.png",
+      "time": "2026-12-12T06:51:07Z",
+      "r13Item": "4",
+      "measured": {
+        "order": [
+          "Close",
+          "Sign in",
+          "Sign in to book, see your trips and mana",
+          "",
+          "",
+          "Show password",
+          "Sign in with email",
+          "Create account",
+          "or use a test traveler",
+          "Sign in as Traveler A",
+          "Sign in as Traveler B",
+          "Test profiles with sample trips. No pass"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "2d557f6c9f6f9c55f140c6fef1ba9b7a4b4d3aec7de8ae5ebb518b8288e143ee"
+    },
+    {
+      "evidence": "35-sign-in-sheet-sign-in-mode-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "sign-in mode at open: fields, primary under the fields, hairline, outline pill to Create account, debug test travelers after it; no toggle",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/35-sign-in-sheet-sign-in-mode-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T06:01:00Z",
+      "r13Item": "4",
+      "measured": {
+        "order": [
+          "Close",
+          "Sign in",
+          "Sign in to book, see your trips and mana",
+          "",
+          "",
+          "Show password",
+          "Sign in with email",
+          "Create account",
+          "or use a test traveler",
+          "Sign in as Traveler A",
+          "Sign in as Traveler B",
+          "Test profiles with sample trips. No pass"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "e2ece038b54385f1453518c5411cbcf2765e9552b329ca768a9e384880001875"
+    },
+    {
+      "evidence": "35-sign-in-sheet-sign-in-mode-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "sign-in mode at open: fields, primary under the fields, hairline, outline pill to Create account, debug test travelers after it; no toggle",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/35-sign-in-sheet-sign-in-mode-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T06:11:28Z",
+      "r13Item": "4",
+      "measured": {
+        "order": [
+          "Close",
+          "Sign in",
+          "Sign in to book, see your trips and mana",
+          "",
+          "",
+          "Show password",
+          "Sign in with email",
+          "Create account",
+          "or use a test traveler",
+          "Sign in as Traveler A",
+          "Sign in as Traveler B",
+          "Test profiles with sample trips. No pass"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "2ea5a02a82e3782f4acc24895563fa38d02ef5e90af2ad9c6c2837e396cc683d"
+    },
+    {
+      "evidence": "35-sign-in-sheet-sign-in-mode-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "sign-in mode at open: fields, primary under the fields, hairline, outline pill to Create account, debug test travelers after it; no toggle",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/35-sign-in-sheet-sign-in-mode-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T06:42:16Z",
+      "r13Item": "4",
+      "measured": {
+        "order": [
+          "Close",
+          "Sign in",
+          "Sign in to book, see your trips and mana",
+          "",
+          "",
+          "Show password",
+          "Sign in with email",
+          "Create account",
+          "or use a test traveler"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "d7e20e4e0032a6ceb3142ba75cfb7ea3b351bace9da03d699291c34d9087621b"
+    },
+    {
+      "evidence": "35-sign-in-sheet-sign-in-mode-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "sign-in mode at open: fields, primary under the fields, hairline, outline pill to Create account, debug test travelers after it; no toggle",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/35-sign-in-sheet-sign-in-mode-text200.png",
+      "time": "2026-12-12T06:21:03Z",
+      "r13Item": "4",
+      "measured": {
+        "order": [
+          "Close",
+          "Sign in",
+          "Sign in to book, see your trips and mana",
+          "",
+          "",
+          "Show password",
+          "Sign in with email",
+          "Create account",
+          "or use a test traveler",
+          "Sign in as Traveler A",
+          "Sign in as Traveler B",
+          "Test profiles with sample trips. No pass"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "d310a73ebaa773b285c8e4e32e371cd0cfec424f7edd3551996ee33afd1030dc"
+    },
+    {
+      "evidence": "36-sign-in-sheet-create-account-mode-end-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "create mode scrolled to the end (no test travelers)",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T05:44:54Z",
+      "r13Item": "4",
+      "measured": {
+        "testTravelersPresent": false
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "3a715849dd7cf0858ceeb19663118f2fe54d5a37759fa68f8eb6623fda75f848"
+    },
+    {
+      "evidence": "36-sign-in-sheet-create-account-mode-end-text100-rm-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "create mode scrolled to the end (no test travelers)",
+      "textScale": 1.0,
+      "reducedMotion": true,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T06:52:18Z",
+      "r13Item": "4",
+      "measured": {
+        "testTravelersPresent": false
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "0bad7c970f868b285182565a2f613602963728f5f3a646433e4fa80a36db16f8"
+    },
+    {
+      "evidence": "36-sign-in-sheet-create-account-mode-end-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "create mode scrolled to the end (no test travelers)",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T06:01:55Z",
+      "r13Item": "4",
+      "measured": {
+        "testTravelersPresent": false
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "a17f60f00e2aa7eccea5890b918106981b8a73bb1f539daa23c06875c10a2fc3"
+    },
+    {
+      "evidence": "36-sign-in-sheet-create-account-mode-end-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "create mode scrolled to the end (no test travelers)",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T06:12:48Z",
+      "r13Item": "4",
+      "measured": {
+        "testTravelersPresent": false
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "727172715197403ed065965ea2304b1097e9311f4e45079451afe42685490390"
+    },
+    {
+      "evidence": "36-sign-in-sheet-create-account-mode-end-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "create mode scrolled to the end (no test travelers)",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T06:43:28Z",
+      "r13Item": "4",
+      "measured": {
+        "testTravelersPresent": false
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "7254195613a94179086c2f132436860dd6342fad52d587238a14dbb6f6d8de4a"
+    },
+    {
+      "evidence": "36-sign-in-sheet-create-account-mode-end-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "create mode scrolled to the end (no test travelers)",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T06:22:02Z",
+      "r13Item": "4",
+      "measured": {
+        "testTravelersPresent": false
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "11b373a2d137998666d54802adc9f721534686a23441fc73ce8f7c2240b9d349"
+    },
+    {
+      "evidence": "36-sign-in-sheet-create-account-mode-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "create mode via the outline pill: primary under the fields, outline pill back to Sign in; no test travelers",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/36-sign-in-sheet-create-account-mode-text100.png",
+      "time": "2026-12-12T05:44:32Z",
+      "r13Item": "4",
+      "measured": {
+        "order": [
+          "Close",
+          "Create your account",
+          "Keep your bookings, receipts and cancell",
+          "",
+          "",
+          "Show password",
+          "Create account",
+          "Sign in"
+        ],
+        "testTravelersPresent": false
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "3a715849dd7cf0858ceeb19663118f2fe54d5a37759fa68f8eb6623fda75f848"
+    },
+    {
+      "evidence": "36-sign-in-sheet-create-account-mode-text100-rm-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "create mode via the outline pill: primary under the fields, outline pill back to Sign in; no test travelers",
+      "textScale": 1.0,
+      "reducedMotion": true,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/36-sign-in-sheet-create-account-mode-text100-rm.png",
+      "time": "2026-12-12T06:51:55Z",
+      "r13Item": "4",
+      "measured": {
+        "order": [
+          "Close",
+          "Create your account",
+          "Keep your bookings, receipts and cancell",
+          "",
+          "",
+          "Show password",
+          "Create account",
+          "Sign in"
+        ],
+        "testTravelersPresent": false
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "308fa46021c12c010129c7f35b54d51a3c4e46e8f02042a4ebadccd12b92c048"
+    },
+    {
+      "evidence": "36-sign-in-sheet-create-account-mode-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "create mode via the outline pill: primary under the fields, outline pill back to Sign in; no test travelers",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/36-sign-in-sheet-create-account-mode-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T06:01:33Z",
+      "r13Item": "4",
+      "measured": {
+        "order": [
+          "Close",
+          "Create your account",
+          "Keep your bookings, receipts and cancell",
+          "",
+          "",
+          "Show password",
+          "Create account",
+          "Sign in"
+        ],
+        "testTravelersPresent": false
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "5d09e6aee18ccfb7d01a549028fc6031170854e6850db3731a85701e536f829c"
+    },
+    {
+      "evidence": "36-sign-in-sheet-create-account-mode-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "create mode via the outline pill: primary under the fields, outline pill back to Sign in; no test travelers",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/36-sign-in-sheet-create-account-mode-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T06:12:25Z",
+      "r13Item": "4",
+      "measured": {
+        "order": [
+          "Close",
+          "Create your account",
+          "Keep your bookings, receipts and cancell",
+          "",
+          "",
+          "Show password",
+          "Create account",
+          "Sign in"
+        ],
+        "testTravelersPresent": false
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "727172715197403ed065965ea2304b1097e9311f4e45079451afe42685490390"
+    },
+    {
+      "evidence": "36-sign-in-sheet-create-account-mode-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "create mode via the outline pill: primary under the fields, outline pill back to Sign in; no test travelers",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/36-sign-in-sheet-create-account-mode-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T06:43:04Z",
+      "r13Item": "4",
+      "measured": {
+        "order": [
+          "Close",
+          "Create your account",
+          "Keep your bookings, receipts and cancell",
+          "",
+          "",
+          "Show password",
+          "Create account"
+        ],
+        "testTravelersPresent": false
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "3092cd7e2da87a08c15fd578797ca808dd036f0b484c56bb73c8609c6050451a"
+    },
+    {
+      "evidence": "36-sign-in-sheet-create-account-mode-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "create mode via the outline pill: primary under the fields, outline pill back to Sign in; no test travelers",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/36-sign-in-sheet-create-account-mode-text200.png",
+      "time": "2026-12-12T06:21:43Z",
+      "r13Item": "4",
+      "measured": {
+        "order": [
+          "Close",
+          "Create your account",
+          "Keep your bookings, receipts and cancell",
+          "",
+          "",
+          "Show password",
+          "Create account",
+          "Sign in"
+        ],
+        "testTravelersPresent": false
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "239702cebf892621712854ac1b892b464b5c17e3a1093d0a5dbf334475d011b9"
+    },
+    {
+      "evidence": "36-sign-in-sheet-mode-switch-keyboard-enter-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "Enter on the focused outline pill: create mode; where keyboard focus lands",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T17:23:23Z",
+      "r13Item": "4",
+      "measured": {
+        "title": [
+          "Create your account",
+          "Sign in"
+        ],
+        "focused": [
+          "",
+          "Sign in"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "03a33cc8ca64d8558f18bd53ce309b9580e1d58a5c6c046931cd5e17e9849e18"
+    },
+    {
+      "evidence": "36-sign-in-sheet-mode-switch-keyboard-enter-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "Enter on the focused outline pill: create mode; where keyboard focus lands",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:41:49Z",
+      "r13Item": "4",
+      "measured": {
+        "title": [
+          "Create your account",
+          "Sign in"
+        ],
+        "focused": [
+          "",
+          "Sign in"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "189d62a4b00ee709f2f1487f031aaee762d2b6d0263144e9b44e08174279cf8a"
+    },
+    {
+      "evidence": "36-sign-in-sheet-mode-switch-keyboard-enter-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "Enter on the focused outline pill: create mode; where keyboard focus lands",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:44:40Z",
+      "r13Item": "4",
+      "measured": {
+        "title": [
+          "Create your account",
+          "Sign in"
+        ],
+        "focused": [
+          "",
+          "Sign in"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "dad337a228d33668244e50c5c5f0800e3ba3f4e51527cdbeb8069926d9797798"
+    },
+    {
+      "evidence": "36-sign-in-sheet-mode-switch-keyboard-enter-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "Enter on the focused outline pill: create mode; where keyboard focus lands",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T20:50:41Z",
+      "r13Item": "4",
+      "measured": {
+        "title": [
+          "Sign in"
+        ],
+        "focused": [
+          "",
+          "Sign in"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "9ac04d45b52c692af28b50ff97243b0d385888f41dc3587b181697f87d1e9cab"
+    },
+    {
+      "evidence": "36-sign-in-sheet-mode-switch-keyboard-enter-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "Enter on the focused outline pill: create mode; where keyboard focus lands",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T18:15:05Z",
+      "r13Item": "4",
+      "measured": {
+        "title": [
+          "Create your account",
+          "Sign in"
+        ],
+        "focused": [
+          "",
+          "Sign in"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "e409295bf6af99229306e236b95f3795934e57c8d561b0cce96201872015c0d2"
+    },
+    {
+      "evidence": "36-sign-in-sheet-mode-switch-keyboard-focus-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "hardware Tab moved focus to the outline pill Create account (focus ring)",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T17:23:15Z",
+      "r13Item": "4",
+      "measured": {
+        "focused": [
+          "",
+          "Create account"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "a6cf761ad7f7f6be360df5cf31b4b1d1a05a96c6f33b28fa5884930b2348198e"
+    },
+    {
+      "evidence": "36-sign-in-sheet-mode-switch-keyboard-focus-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "hardware Tab moved focus to the outline pill Create account (focus ring)",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:41:41Z",
+      "r13Item": "4",
+      "measured": {
+        "focused": [
+          "",
+          "Create account"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "44c827502af8113cd3f1e70f6695869a3c072471f4fa2d2f71c3121856e9b0db"
+    },
+    {
+      "evidence": "36-sign-in-sheet-mode-switch-keyboard-focus-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "hardware Tab moved focus to the outline pill Create account (focus ring)",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:44:33Z",
+      "r13Item": "4",
+      "measured": {
+        "focused": [
+          "",
+          "Create account"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "51be410c4e8be21f3582a9dc5c0ac430851a043acff7e4a1ee679acb240fd2e6"
+    },
+    {
+      "evidence": "36-sign-in-sheet-mode-switch-keyboard-focus-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "hardware Tab moved focus to the outline pill Create account (focus ring)",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T20:50:34Z",
+      "r13Item": "4",
+      "measured": {
+        "focused": [
+          "",
+          "Create account"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "293c2401f310d56a4a45f207a6125ba2f525adcf7f84b00528d654dae4cea5c9"
+    },
+    {
+      "evidence": "36-sign-in-sheet-mode-switch-keyboard-focus-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "sign-in",
+      "state": "hardware Tab moved focus to the outline pill Create account (focus ring)",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T18:14:56Z",
+      "r13Item": "4",
+      "measured": {
+        "focused": [
+          "",
+          "Create account"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "72307643bf11a60a5d7ca2bfbbab2a0539047bc354276f073e4de6faa629b969"
+    }
+  ],
+  "expected": "Sign in B as approved: no toggle, primary under the fields, hairline, outline pill to the other mode, test travelers in sign-in mode only; errors at their fields; the primary reachable with the keyboard up; the mode switch keeps keyboard focus and never hides the focused field; Account signed out and in unchanged.",
+  "observed": {
+    "reviewerVerdicts": [
+      "finish-android-money: - 06 sign-in 175/200/360-200 + end-360: order kept (fields, primary, hairline, outline pill, dashed test travelers); traveler buttons wrap 2 lines at 360/200 OK; no clipping.",
+      "finish-android-money: - 07 create mode vs B-create mockup: faithful; 360/200 + end fine (meter, primary, hairline, Sign in pill).",
+      "finish-android-money: - 08 keyboard: 100 focused email + primary above IME; 360/200 focused Email above IME, primary reached by scrolling (reachable still OK). keyboard-up-text200 (427dp, 18:09Z) shows NO IME (capture timing; dump imeShown=true; pair 70s later shows IME) -> evidence gap only.",
+      "finish-android-money: - 09 form errors 100/360: ring+icon+message, fine. 429 held: 'Too many attempts.' only, no countdown/held button (pre-existing R10 low, debug path; 136(9) lost w/ R12 -> follow-up).",
+      "finish-android-money: - 10 mode switch: Tab focus ring (Ink 2px) on outline pill visible; Enter -> create mode, focus stays on swapped pill 'Sign in'; at 360/200 title scrolled off after switch (lead visible) - nit.",
+      "finish-android-money: - sign-in keyboard 360/200: primary below IME with Email focused, reached by manual swipe (passE.py) - consistent with 138 inline primary; not material.",
+      "finish-android-money (Verdict draft): Material: (1) medium: Back from My Trips place-tap results -> Explore rests with brand/title over status-bar clock (100/150/200/360). (2) low: invisible 'Loading places' skeleton on signed-out My Trips.",
+      "finish-android-money (Verdict draft): Open Qs: email-primary 429 (release path) not captured; t4/t5 normal clips host-starved (5.5 s tap lag) so 'no transition' unproven; keyboard-up-text200 no IME in PNG; partial refund Payment 'Paid'; mode-switch title off-screen at 360/200; silent board failure.",
+      "finish-android-money (Verdict draft): Images read: 22 of 28."
+    ]
+  },
+  "result": "pass",
+  "resultReason": "The Android finish (money) review found no material item in Sign in B or Account: order kept at every size, errors at their fields, the focused field above the keyboard, the Tab focus ring on the outline pill and focus kept after Enter. Carried over: the pre-existing low finding that the debug 429 shows \"Too many attempts.\" with no countdown or held button (10 stills, R10, unchanged in R13). Open questions: the email-primary 429 (release path) was not captured; keyboard-up-text200 shows no IME in the PNG (capture timing; the dump has imeShown=true); after the mode switch at 360 dp/200% the title scrolls off (nit).",
+  "sanitization": "Copied byte for byte from the capture lane (each file's sha256 equals the lane index). The lane wrote each PNG only after its masking pass (dump-node boxes over UUID-like and email text plus an OCR pass for UUID-like tokens) and deleted the unmasked grab. The publish step OCR-scanned every published PNG with tesseract for email addresses, UUID-like and long hex strings, the \"Booking reference\" label and token words (none found), viewed every My Trips, Account and Sign in still individually (downscaled with sips -Z 1200 into scratchpad/r13/pubcheck/ind) and every other still in 18-image contact sheets (scratchpad/r13/pubcheck/sheets). Nothing needed masking at publish. Synthetic data only; no session material, credentials, *.local.json, logs with headers or raw videos.",
+  "publishMasks": [],
+  "evidence": [
+    "35-sign-in-sheet-429-ended-text100-r13.png",
+    "35-sign-in-sheet-429-ended-text150-r13.png",
+    "35-sign-in-sheet-429-ended-text175-r13.png",
+    "35-sign-in-sheet-429-ended-text200-360dp-r13.png",
+    "35-sign-in-sheet-429-ended-text200-r13.png",
+    "35-sign-in-sheet-429-held-primary-text100-r13.png",
+    "35-sign-in-sheet-429-held-primary-text150-r13.png",
+    "35-sign-in-sheet-429-held-primary-text175-r13.png",
+    "35-sign-in-sheet-429-held-primary-text200-360dp-r13.png",
+    "35-sign-in-sheet-429-held-primary-text200-r13.png",
+    "35-sign-in-sheet-form-error-text100-r13.png",
+    "35-sign-in-sheet-form-error-text150-r13.png",
+    "35-sign-in-sheet-form-error-text175-r13.png",
+    "35-sign-in-sheet-form-error-text200-360dp-r13.png",
+    "35-sign-in-sheet-form-error-text200-r13.png",
+    "35-sign-in-sheet-keyboard-up-primary-reachable-text100-r13.png",
+    "35-sign-in-sheet-keyboard-up-primary-reachable-text150-r13.png",
+    "35-sign-in-sheet-keyboard-up-primary-reachable-text175-r13.png",
+    "35-sign-in-sheet-keyboard-up-primary-reachable-text200-360dp-r13.png",
+    "35-sign-in-sheet-keyboard-up-primary-reachable-text200-r13.png",
+    "35-sign-in-sheet-keyboard-up-text100-r13.png",
+    "35-sign-in-sheet-keyboard-up-text150-r13.png",
+    "35-sign-in-sheet-keyboard-up-text175-r13.png",
+    "35-sign-in-sheet-keyboard-up-text200-360dp-r13.png",
+    "35-sign-in-sheet-keyboard-up-text200-r13.png",
+    "35-sign-in-sheet-sign-in-mode-end-text100-r13.png",
+    "35-sign-in-sheet-sign-in-mode-end-text100-rm-r13.png",
+    "35-sign-in-sheet-sign-in-mode-end-text150-r13.png",
+    "35-sign-in-sheet-sign-in-mode-end-text175-r13.png",
+    "35-sign-in-sheet-sign-in-mode-end-text200-360dp-r13.png",
+    "35-sign-in-sheet-sign-in-mode-end-text200-r13.png",
+    "35-sign-in-sheet-sign-in-mode-text100-r13.png",
+    "35-sign-in-sheet-sign-in-mode-text100-rm-r13.png",
+    "35-sign-in-sheet-sign-in-mode-text150-r13.png",
+    "35-sign-in-sheet-sign-in-mode-text175-r13.png",
+    "35-sign-in-sheet-sign-in-mode-text200-360dp-r13.png",
+    "35-sign-in-sheet-sign-in-mode-text200-r13.png",
+    "36-sign-in-sheet-create-account-mode-end-text100-r13.png",
+    "36-sign-in-sheet-create-account-mode-end-text100-rm-r13.png",
+    "36-sign-in-sheet-create-account-mode-end-text150-r13.png",
+    "36-sign-in-sheet-create-account-mode-end-text175-r13.png",
+    "36-sign-in-sheet-create-account-mode-end-text200-360dp-r13.png",
+    "36-sign-in-sheet-create-account-mode-end-text200-r13.png",
+    "36-sign-in-sheet-create-account-mode-text100-r13.png",
+    "36-sign-in-sheet-create-account-mode-text100-rm-r13.png",
+    "36-sign-in-sheet-create-account-mode-text150-r13.png",
+    "36-sign-in-sheet-create-account-mode-text175-r13.png",
+    "36-sign-in-sheet-create-account-mode-text200-360dp-r13.png",
+    "36-sign-in-sheet-create-account-mode-text200-r13.png",
+    "36-sign-in-sheet-mode-switch-keyboard-enter-text100-r13.png",
+    "36-sign-in-sheet-mode-switch-keyboard-enter-text150-r13.png",
+    "36-sign-in-sheet-mode-switch-keyboard-enter-text175-r13.png",
+    "36-sign-in-sheet-mode-switch-keyboard-enter-text200-360dp-r13.png",
+    "36-sign-in-sheet-mode-switch-keyboard-enter-text200-r13.png",
+    "36-sign-in-sheet-mode-switch-keyboard-focus-text100-r13.png",
+    "36-sign-in-sheet-mode-switch-keyboard-focus-text150-r13.png",
+    "36-sign-in-sheet-mode-switch-keyboard-focus-text175-r13.png",
+    "36-sign-in-sheet-mode-switch-keyboard-focus-text200-360dp-r13.png",
+    "36-sign-in-sheet-mode-switch-keyboard-focus-text200-r13.png"
+  ]
+}

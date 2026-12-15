@@ -1,0 +1,311 @@
+/* Travel-paper silhouettes. Keep the actual fare grid and its container breakpoints. */
+.fare-loading {
+  --blank: color-mix(in srgb, var(--voyage-line) 80%, white);
+  --blank-bold: color-mix(in srgb, var(--voyage-edge) 34%, var(--voyage-line));
+  --blank-gold: color-mix(in srgb, var(--voyage-gold) 48%, var(--voyage-cream));
+}
+.fare-loading [inert] {
+  pointer-events: none;
+  user-select: none;
+}
+.journey-body .fare-loading .result-row.flight,
+.fare-loading .fare-choice-loading,
+.fare-loading .route-option {
+  transition: none;
+}
+.fare-blank {
+  display: block;
+  background-color: var(--blank);
+  width: 100%;
+  height: 12px;
+  max-width: 100%;
+  border-radius: 5px;
+}
+.fare-loading-dots {
+  display: inline-flex;
+  vertical-align: baseline;
+  gap: 0.11em;
+  margin-left: 0.18em;
+}
+.fare-loading-dots i {
+  width: 0.14em;
+  height: 0.14em;
+  border-radius: 50%;
+  background: var(--voyage-bronze);
+}
+.fare-choice-loading small {
+  display: flex;
+  min-height: 1.5em;
+  align-items: center;
+}
+.fare-choice-loading[aria-current] .fare-blank {
+  background-color: rgb(255 255 255 / 0.31);
+}
+.blank-price {
+  width: 6em;
+  height: 0.84em;
+}
+.blank-duration {
+  width: 3.7em;
+  height: 0.82em;
+}
+.fare-loading .carrier {
+  min-height: 45px;
+}
+.blank-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  flex: none;
+}
+.blank-airline {
+  min-width: 0;
+  width: 31%;
+  display: grid;
+  gap: 8px;
+}
+.blank-name {
+  width: 140px;
+  height: 17px;
+  background-color: var(--blank-bold);
+}
+.result-row:nth-child(2) .blank-name {
+  width: 102px;
+}
+.result-row:nth-child(3) .blank-name {
+  width: 122px;
+}
+.blank-number {
+  width: 58px;
+  height: 11px;
+}
+.blank-cabin {
+  width: 62px;
+}
+.fare-loading .fare-cabin {
+  color: var(--voyage-edge);
+}
+.fare-loading .fare-endpoint > div {
+  align-items: center;
+}
+.fare-loading .fare-endpoint b {
+  color: var(--voyage-copy);
+}
+.blank-time {
+  width: 2.54em;
+  height: 0.94em;
+  font-size: 1.875rem;
+  margin-block: 0.09em;
+  background-color: var(--blank-bold);
+}
+.blank-date {
+  width: 78px;
+  height: 12px;
+  margin-block: 4px;
+}
+.fare-loading .fare-track > .fare-blank {
+  height: 0.84em;
+  margin-block: 0.33em;
+}
+.blank-stops {
+  width: 4.6em;
+  height: 0.84em;
+}
+.fare-loading .fare-aircraft {
+  background: var(--blank-gold);
+  color: var(--voyage-bronze);
+}
+.blank-policy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 57px;
+}
+.blank-terms {
+  width: 20%;
+  height: 27px;
+  border-radius: 7px;
+}
+.blank-fee {
+  width: 30%;
+}
+.blank-details {
+  width: 19%;
+  margin-left: auto;
+}
+.blank-total {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+.blank-party {
+  width: 80px;
+}
+.blank-amount {
+  height: 25px;
+  width: 135px;
+  background-color: var(--blank-bold);
+}
+.blank-taxes {
+  width: 118px;
+}
+.blank-action {
+  width: 100%;
+  height: 46px;
+  border-radius: 12px;
+  background-color: var(--blank-gold);
+}
+.blank-photo {
+  width: 100%;
+  height: 80px;
+  border-radius: 10px;
+}
+.route-option .blank-price {
+  width: clamp(38px, 5vw, 78px);
+}
+.route-option .blank-arrow {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+.route-option:has(.blank-photo) {
+  grid-template-columns: 74px minmax(0, 1fr) auto auto;
+}
+@container fares (max-width:800px) {
+  .blank-time {
+    font-size: 1.625rem;
+  }
+}
+@container fares (max-width:650px) {
+  .blank-total {
+    justify-items: start;
+  }
+  .blank-action {
+    width: 135px;
+  }
+  .blank-amount {
+    height: 22px;
+    width: 120px;
+  }
+}
+@container fares (max-width:500px) {
+  .blank-time {
+    font-size: 1.5rem;
+  }
+  .blank-cabin {
+    width: 45px;
+  }
+  .blank-policy {
+    min-height: 50px;
+  }
+  .blank-terms,
+  .blank-details {
+    width: 30%;
+  }
+  .blank-fee {
+    display: none;
+  }
+  .blank-date {
+    width: 60px;
+  }
+  .blank-amount {
+    height: 20px;
+  }
+}
+@container fares (max-width:355px) {
+  .blank-time {
+    font-size: 1.25rem;
+  }
+  .blank-action {
+    width: 107px;
+  }
+  .blank-amount {
+    width: 98px;
+  }
+}
+@media (max-width: 760px) {
+  .blank-photo {
+    height: 64px;
+  }
+  .route-option:has(.blank-photo) {
+    grid-template-columns: 58px minmax(0, 1fr) auto auto;
+  }
+}
+@media (max-width: 670px) {
+  .fare-choice-loading small {
+    justify-content: center;
+  }
+  .fare-choice-loading .blank-price {
+    width: 4.8em;
+  }
+}
+@media (max-width: 380px) {
+  .fare-loading .results-head h2 {
+    font-size: 1.15rem;
+    line-height: 1.57;
+  }
+  .fare-loading .results-head p {
+    font-size: 0.8rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fare-loading *,
+  .fare-loading *::before,
+  .fare-loading *::after {
+    transition: none;
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fare-blank {
+    background-image: linear-gradient(106deg, transparent 31%, rgb(255 255 255 / 0.58) 50%, transparent 69%);
+    background-size: 300% 100%;
+    animation: fare-sheen 1.8s ease-in-out infinite;
+  }
+  .fare-loading-dots i {
+    animation: fare-signal 1.05s ease-in-out infinite alternate;
+  }
+  .fare-loading-dots i:nth-child(2) {
+    animation-delay: -0.3s;
+  }
+  .fare-loading-dots i:nth-child(3) {
+    animation-delay: -0.6s;
+  }
+  .fare-loading .fare-aircraft {
+    animation: fare-glide 2.6s ease-in-out infinite alternate;
+  }
+  @keyframes fare-sheen {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: 0 0;
+    }
+  }
+  @keyframes fare-signal {
+    from {
+      opacity: 0.3;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes fare-glide {
+    from {
+      translate: -4px 0;
+    }
+    to {
+      translate: 4px 0;
+    }
+  }
+}
+.result-row.flight .carrier-logo:has(img[data-loading]) {
+  background-color: var(--voyage-linen);
+  background-image: linear-gradient(106deg, transparent 31%, white 50%, transparent 69%);
+  background-size: 300% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .result-row.flight .carrier-logo:has(img[data-loading]) {
+    animation: fare-sheen 1.8s ease-in-out infinite;
+  }
+}

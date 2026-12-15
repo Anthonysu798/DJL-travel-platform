@@ -1,0 +1,378 @@
+{
+  "build": "mock-ca4043b7655eaa9e",
+  "tested": "2026-12-15T12:20Z",
+  "measurements": 708,
+  "flagged": 0,
+  "thresholdsByLocaleWidth": {
+    "en": {
+      "320": {
+        "3": {
+          "count": 11,
+          "minimum": 6.416,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 11,
+          "minimum": 6.024,
+          "flagged": 0
+        }
+      },
+      "375": {
+        "3": {
+          "count": 11,
+          "minimum": 6.43,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 11,
+          "minimum": 6.041,
+          "flagged": 0
+        }
+      },
+      "390": {
+        "3": {
+          "count": 23,
+          "minimum": 4.14,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 23,
+          "minimum": 6.018,
+          "flagged": 0
+        }
+      },
+      "768": {
+        "3": {
+          "count": 11,
+          "minimum": 5.34,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 11,
+          "minimum": 6.417,
+          "flagged": 0
+        }
+      },
+      "1024": {
+        "3": {
+          "count": 11,
+          "minimum": 6.699,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 11,
+          "minimum": 6.949,
+          "flagged": 0
+        }
+      },
+      "1440": {
+        "3": {
+          "count": 23,
+          "minimum": 5.342,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 23,
+          "minimum": 7.101,
+          "flagged": 0
+        }
+      }
+    },
+    "es": {
+      "320": {
+        "3": {
+          "count": 11,
+          "minimum": 6.489,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 11,
+          "minimum": 5.934,
+          "flagged": 0
+        }
+      },
+      "375": {
+        "3": {
+          "count": 11,
+          "minimum": 6.497,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 11,
+          "minimum": 6.018,
+          "flagged": 0
+        }
+      },
+      "390": {
+        "3": {
+          "count": 11,
+          "minimum": 6.398,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 11,
+          "minimum": 5.934,
+          "flagged": 0
+        }
+      },
+      "768": {
+        "3": {
+          "count": 11,
+          "minimum": 6.024,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 11,
+          "minimum": 6.261,
+          "flagged": 0
+        }
+      },
+      "1024": {
+        "3": {
+          "count": 11,
+          "minimum": 6.22,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 11,
+          "minimum": 7.041,
+          "flagged": 0
+        }
+      },
+      "1440": {
+        "3": {
+          "count": 11,
+          "minimum": 6.286,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 11,
+          "minimum": 7.275,
+          "flagged": 0
+        }
+      }
+    },
+    "fr": {
+      "320": {
+        "3": {
+          "count": 11,
+          "minimum": 6.489,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 11,
+          "minimum": 5.95,
+          "flagged": 0
+        }
+      },
+      "375": {
+        "3": {
+          "count": 11,
+          "minimum": 6.43,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 11,
+          "minimum": 5.934,
+          "flagged": 0
+        }
+      },
+      "390": {
+        "3": {
+          "count": 11,
+          "minimum": 6.537,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 11,
+          "minimum": 6.041,
+          "flagged": 0
+        }
+      },
+      "768": {
+        "3": {
+          "count": 11,
+          "minimum": 5.858,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 11,
+          "minimum": 6.261,
+          "flagged": 0
+        }
+      },
+      "1024": {
+        "3": {
+          "count": 11,
+          "minimum": 5.26,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 11,
+          "minimum": 6.967,
+          "flagged": 0
+        }
+      },
+      "1440": {
+        "3": {
+          "count": 11,
+          "minimum": 4.95,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 11,
+          "minimum": 7.101,
+          "flagged": 0
+        }
+      }
+    },
+    "zh-Hans": {
+      "320": {
+        "3": {
+          "count": 11,
+          "minimum": 6.624,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 11,
+          "minimum": 6.024,
+          "flagged": 0
+        }
+      },
+      "375": {
+        "3": {
+          "count": 11,
+          "minimum": 6.43,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 11,
+          "minimum": 6.024,
+          "flagged": 0
+        }
+      },
+      "390": {
+        "3": {
+          "count": 11,
+          "minimum": 6.516,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 11,
+          "minimum": 6.024,
+          "flagged": 0
+        }
+      },
+      "768": {
+        "3": {
+          "count": 11,
+          "minimum": 6.316,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 11,
+          "minimum": 6.561,
+          "flagged": 0
+        }
+      },
+      "1024": {
+        "3": {
+          "count": 11,
+          "minimum": 6.841,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 11,
+          "minimum": 7.082,
+          "flagged": 0
+        }
+      },
+      "1440": {
+        "3": {
+          "count": 11,
+          "minimum": 6.841,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 11,
+          "minimum": 7.273,
+          "flagged": 0
+        }
+      }
+    },
+    "zh-Hant": {
+      "320": {
+        "3": {
+          "count": 11,
+          "minimum": 6.617,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 11,
+          "minimum": 6.001,
+          "flagged": 0
+        }
+      },
+      "375": {
+        "3": {
+          "count": 11,
+          "minimum": 6.43,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 11,
+          "minimum": 6.018,
+          "flagged": 0
+        }
+      },
+      "390": {
+        "3": {
+          "count": 11,
+          "minimum": 6.516,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 11,
+          "minimum": 6.024,
+          "flagged": 0
+        }
+      },
+      "768": {
+        "3": {
+          "count": 11,
+          "minimum": 6.316,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 11,
+          "minimum": 6.561,
+          "flagged": 0
+        }
+      },
+      "1024": {
+        "3": {
+          "count": 11,
+          "minimum": 6.841,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 11,
+          "minimum": 7.082,
+          "flagged": 0
+        }
+      },
+      "1440": {
+        "3": {
+          "count": 11,
+          "minimum": 6.633,
+          "flagged": 0
+        },
+        "4.5": {
+          "count": 11,
+          "minimum": 7.193,
+          "flagged": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "buildIdentifier": "mock-961ee296a04a26f1 (python3 infra/local/build-id.py at 2026-12-09T13:38Z and again 13:58Z) + DJL Travel 0.1.0 (versionName 0.1.0, versionCode 1) debug, contract v1.2.2, Flutter 3.38.5; app-debug.apk sha256 33c2a17949a181485399ba461bfdde4d6f11286d9f16e6f1e68c0f477fb52ae3; diagnostic app-debug.apk (same source, DJL_API_URL=http://10.0.2.2:4399) sha256 a865f186fecd6ea6717ee455acee53c4d0de1c06120141d73c3260402a89dc8b",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, process started 2026-12-09T12:55:46Z, PostgreSQL 55439) rebuilt by the QA package; deterministic mock travel/payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning; Android runs 2026-12-09T13:38Z-14:05Z (Wed Dec 9 2026 08:38-09:05 Toronto). Device time zone America/Toronto. The stack served other agents at the same time (iOS native agent, QA suites), so api.log holds other clients' traffic too.",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro, Android 16 (API 36, google_apis_playstore arm64-v8a), 1280x2856, tz America/Toronto",
+    "api": "http://10.0.2.2:4399 -> host delay proxy (scratch tools/delay_proxy.py, 127.0.0.1:4399) -> live API 127.0.0.1:4300",
+    "appBinary": "diagnostic app-debug.apk sha256 a865f186fecd6ea6717ee455acee53c4d0de1c06120141d73c3260402a89dc8b (same source and package; only DJL_API_URL differs)",
+    "build": "flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4399 in a scratch copy of apps/mobile (13:46:20Z-13:47:00Z); adb install -r -t at 13:49:38Z (session is stored per API origin, so the traveler signed in again on this build)"
+  },
+  "surface": "Native Flutter Android app driven with adb shell input tap/text/swipe/keyevent, uiautomator dump and adb exec-out screencap, each with a perl alarm time limit; the API's answer to POST /v1/bookings held 15 s by the host delay proxy (the API processed the request at once)",
+  "roleAlias": "traveler-android (fresh synthetic account native-android-<hex>@example.invalid created by in-app Account > Create account at 13:39:38Z; credentials generated into wave2ij/android/credentials.local.json (mode 600) and typed with adb input text; never shown in images, dumps or logs); signed in on the diagnostic build",
+  "journey": "Decision 29 uncertain branch on Android: a purchase whose answer is lost (timeout) keeps the stored key; 'Retry same purchase' replays the same booking (no duplicate); afterwards a different offer can be bought",
+  "steps": [
+    "Explore > Flights YYZ -> BZE Sat Jan 9 2027; Air Meridian > Fare details > Review final quote; traveler 'Qa Android Traveler', accept USD 438.50 (01)",
+    "Proxy set to hold answers 15 s; Pay at 13:55:26Z; the API answered 202 at 13:55:26.746Z and the proxy held it (09, 10); screen 3 s later (02)",
+    "After the app's 12 s timeout: checkout shows the uncertain state (03, dump 04)",
+    "Proxy hold 0; 'Retry same purchase' at 13:55:56Z -> POST /v1/bookings 202 at 13:55:56.730Z (replay) -> Trip receipt 'Ticket issued' (05)",
+    "Back twice; My Trips (06)",
+    "Explore > Flights > Coastal Airways (different offer) > Review final quote; traveler name, accept USD 481.50 (07); Pay at 13:57:46Z -> receipt 'Ticket issuance pending' then 'Ticket issued' (08)"
+  ],
+  "expected": "On timeout the checkout keeps the key and offers 'Retry same purchase' (uncertain, not refused); the retry with the same key returns the booking already made, so My Trips lists Air Meridian once; a different offer afterwards pays normally with no purchase_unresolved.",
+  "observed": "Uncertain state (03, 04): 'Payment confirmation is pending. Retry to check the same purchase.', 'Connection interrupted. Check your connection and try again.', 'Retry same purchase', 'Accepted online total USD 438.50'; no priced Pay button. Retry same purchase -> receipt 'Ticket issued', traveler Qa Android Traveler, USD 438.50 (05). My Trips (06): Air Meridian once (Ticket issued, USD 438.50) above the earlier trips. Coastal Airways (07, 08): paid, receipt 'Ticket issued', USD 481.50, nonrefundable; no unresolved/conflict text (dump: 0 matches).",
+  "result": "pass",
+  "notes": "Two POST /v1/bookings 202 (13:55:26.746Z original, 13:55:56.730Z same-key replay) and one trip in My Trips: the replay did not create a second booking. Emulator network shaping does not reach this app's traffic on this AVD: with 'adb emu network delay 6000:6000' the chip re-search reached the API 0.3 s after the tap and answered within 5 s; with delay 3000:3000 (and with Wi-Fi off, on mobile data) an nc request from the device to 10.0.2.2:4300 returned in under 1 s; 'network speed 8:8' let a 7.8 kB answer through in 0.1 s. So the timeout was produced by a host-side proxy on 127.0.0.1:4399 that holds the request (or the answer) for N seconds; requests whose client gave up during the hold are dropped and never reach the API.",
+  "sanitization": "Booking references blacked out on 05 and 08 (verified by viewing); dump 04 has no reference (checkout) and UUIDs would be masked; proxy log masks ids in paths as [id].",
+  "evidence": [
+    "01-flight-checkout-accepted-pay-438.50.png",
+    "02-paying-3s-after-tap-answer-held-by-proxy.png",
+    "03-after-12s-timeout-uncertain-retry-same-purchase.png",
+    "04-uiautomator-uncertain-state.xml",
+    "05-retry-same-purchase-receipt-ticket-issued-reference-masked.png",
+    "06-my-trips-air-meridian-listed-once.png",
+    "07-different-offer-coastal-checkout-accepted.png",
+    "08-different-offer-receipt-reference-masked.png",
+    "09-delay-proxy-log.txt",
+    "10-api-log-bookings.txt"
+  ],
+  "evidenceDir": "artifacts/local/native-evidence/wave2ij/android/purchase-uncertain-timeout-retry-same-key"
+}

@@ -1,0 +1,27 @@
+Read-only read-back (BEGIN READ ONLY on PostgreSQL 55439; scratchpad/b3f/ios-r11/readback.py), 2026-12-11T20:03Z. Bookings created since this lane's journeys started (19:38:23Z) that belong to this case; ids and owner omitted.
+
+{"created": "2026-12-11T19:49:10Z", "kind": "car", "title": "Kia Rio or similar", "status": "cancelled", "supplier": "cancelled", "payment": "refunded", "fixture": "success", "scenario": "standard", "currency": "USD", "totalMinor": 13221, "version": 5, "orders": 1, "captures": 1, "intents": 1, "refunds": 1, "refundedMinor": 13221}
+
+count 1
+
+Proxy log lines for this case (iOS lane proxy 4397; ids replaced by [id]):
+2026-12-11T19:47:29.926Z rules loaded: 0 rule(s), use counts reset
+2026-12-11T19:47:29.933Z GET /v1/cars pass: 200 (7 ms)
+2026-12-11T19:48:33.486Z POST /v1/quotes pass: 201 (3 ms)
+2026-12-11T19:48:33.489Z GET /v1/account pass: 200 (2 ms)
+2026-12-11T19:49:10.619Z rules loaded: 1 rule(s), use counts reset; 1: GET /v1/trips/* -> hold-answer 2500ms x1
+2026-12-11T19:49:10.632Z POST /v1/bookings pass: 202 (14 ms)
+2026-12-11T19:49:13.223Z GET /v1/trips/[id] hold-answer 2500ms: 200 (2515 ms)
+2026-12-11T19:49:17.233Z GET /v1/trips/[id] pass: 200 (3 ms)
+2026-12-11T19:49:26.799Z GET /v1/trips/[id] pass: 200 (3 ms)
+2026-12-11T19:50:01.019Z rules loaded: 0 rule(s), use counts reset
+2026-12-11T19:50:01.030Z GET /v1/trips pass: 200 (11 ms)
+2026-12-11T19:50:01.037Z GET /v1/trips pass: 200 (5 ms)
+2026-12-11T19:50:27.866Z GET /v1/trips/[id] pass: 200 (5 ms)
+2026-12-11T19:50:40.541Z POST /v1/trips/[id]/cancellation-quote pass: 201 (7 ms)
+2026-12-11T19:50:50.997Z rules loaded: 1 rule(s), use counts reset; 1: GET /v1/trips/* -> hold-answer 3000ms x2
+2026-12-11T19:50:51.005Z POST /v1/trips/[id]/cancel pass: 202 (7 ms)
+2026-12-11T19:50:58.035Z GET /v1/trips/[id] hold-answer 3000ms: 200 (3012 ms)
+2026-12-11T19:51:20.535Z rules loaded: 0 rule(s), use counts reset
+2026-12-11T19:51:20.554Z GET /v1/trips pass: 200 (20 ms)
+2026-12-11T19:51:20.608Z GET /v1/trips pass: 200 (8 ms)

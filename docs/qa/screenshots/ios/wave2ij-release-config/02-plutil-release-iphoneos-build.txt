@@ -1,0 +1,92 @@
+# Release build: xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release -sdk iphoneos ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO (scratch mirror of apps/mobile, pbxproj byte-identical to the repo), ** BUILD SUCCEEDED **
+# The 'Debug Local Networking' script phase ran in this build (log excerpt):
+2854:PhaseScriptExecution Debug\ Local\ Networking <scratch>/dd-Release-device/Build/Intermediates.noindex/Ru
+1243:    export CONFIGURATION\=Release
+
+$ plutil -p Runner.app/Info.plist
+{
+  "BuildMachineOSBuild" => "25G83"
+  "CADisableMinimumFrameDurationOnPhone" => true
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleDisplayName" => "DJL Travel"
+  "CFBundleExecutable" => "Runner"
+  "CFBundleIcons" => {
+    "CFBundlePrimaryIcon" => {
+      "CFBundleIconFiles" => [
+        0 => "AppIcon60x60"
+      ]
+      "CFBundleIconName" => "AppIcon"
+    }
+  }
+  "CFBundleIcons~ipad" => {
+    "CFBundlePrimaryIcon" => {
+      "CFBundleIconFiles" => [
+        0 => "AppIcon60x60"
+        1 => "AppIcon76x76"
+      ]
+      "CFBundleIconName" => "AppIcon"
+    }
+  }
+  "CFBundleIdentifier" => "com.djltravel.djlTravel"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "djl_travel"
+  "CFBundlePackageType" => "APPL"
+  "CFBundleShortVersionString" => "0.1.0"
+  "CFBundleSignature" => "????"
+  "CFBundleSupportedPlatforms" => [
+    0 => "iPhoneOS"
+  ]
+  "CFBundleVersion" => "0.1.0"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => "24A430"
+  "DTPlatformName" => "iphoneos"
+  "DTPlatformVersion" => "27.0"
+  "DTSDKBuild" => "24A430"
+  "DTSDKName" => "iphoneos27.0"
+  "DTXcode" => "2700"
+  "DTXcodeBuild" => "27A266a"
+  "LSRequiresIPhoneOS" => true
+  "MinimumOSVersion" => "15.0"
+  "UIApplicationSceneManifest" => {
+    "UIApplicationSupportsMultipleScenes" => false
+    "UISceneConfigurations" => {
+      "UIWindowSceneSessionRoleApplication" => [
+        0 => {
+          "UISceneClassName" => "UIWindowScene"
+          "UISceneConfigurationName" => "flutter"
+          "UISceneDelegateClassName" => "FlutterSceneDelegate"
+          "UISceneStoryboardFile" => "Main"
+        }
+      ]
+    }
+  }
+  "UIApplicationSupportsIndirectInputEvents" => true
+  "UIDeviceFamily" => [
+    0 => 1
+    1 => 2
+  ]
+  "UILaunchStoryboardName" => "LaunchScreen"
+  "UIRequiredDeviceCapabilities" => [
+    0 => "arm64"
+  ]
+  "UISupportedInterfaceOrientations" => [
+    0 => "UIInterfaceOrientationPortrait"
+    1 => "UIInterfaceOrientationLandscapeLeft"
+    2 => "UIInterfaceOrientationLandscapeRight"
+  ]
+  "UISupportedInterfaceOrientations~ipad" => [
+    0 => "UIInterfaceOrientationPortrait"
+    1 => "UIInterfaceOrientationPortraitUpsideDown"
+    2 => "UIInterfaceOrientationLandscapeLeft"
+    3 => "UIInterfaceOrientationLandscapeRight"
+  ]
+  "UIUserInterfaceStyle" => "Light"
+}
+
+$ plutil -extract NSAppTransportSecurity raw Runner.app/Info.plist
+<scratch>/dd-Release-device/Build/Products/Release-iphoneos/Runner.app/Info.plist: Could not extract value, error: No value at that key path or invalid key path: NSAppTransportSecurity
+exit 1
+
+$ shasum -a 256 Runner App.framework/App
+cb379231fac5f155eff2814fb664ecee6bfd6e0ad74e43b009d88d81b6fa76f2  Runner
+70e47e73ccfb900d2315b60c829135d27ed0dc6d9153722fbf5791fb24535066  Frameworks/App.framework/App

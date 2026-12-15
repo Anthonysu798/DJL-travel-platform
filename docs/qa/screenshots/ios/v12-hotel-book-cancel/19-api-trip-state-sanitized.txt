@@ -1,0 +1,41 @@
+Read-only API read-back as traveler_A (own short synthetic session, closed afterwards), 2026-12-11T07:04:04Z. Ids replaced by [id].
+GET /v1/trips/[id] 200
+{
+ "kind": "hotel",
+ "title": "Coal Harbour House",
+ "status": "cancelled",
+ "supplierStatus": "cancelled",
+ "paymentStatus": "captured",
+ "currency": "USD",
+ "totalMinor": 54200,
+ "refundedMinor": 51700,
+ "version": 5,
+ "details.refundStatus": "settled",
+ "details.startDate": "2027-01-10",
+ "details.endDate": "2027-01-12",
+ "details.guests": 1,
+ "details.nights": 2,
+ "details.room": "Harbour View Queen",
+ "details.destination": "Vancouver",
+ "details.stayTotalMinor": 54200,
+ "details.propertyFeeMinor": 0,
+ "details.cancellation": {
+  "tier": "none"
+ }
+}
+
+New trips for traveler_A since this lane's start snapshot (all clients):
+[this case] {"kind": "hotel", "title": "Coal Harbour House", "status": "cancelled", "supplierStatus": "cancelled", "paymentStatus": "captured", "currency": "USD", "totalMinor": 54200, "refundedMinor": 51700, "version": 5, "details.refundStatus": "settled", "details.startDate": "2027-01-10", "details.endDate": "2027-01-12", "details.guests": 1, "details.nights": 2, "details.room": "Harbour View Queen", "details.destination": "Vancouver", "details.stayTotalMinor": 54200, "details.propertyFeeMinor": 0}
+count 1
+
+Ledger (python3 infra/local/ledger.py [id], read-only):
+{"status" : "cancelled", "supplier" : "cancelled", "payment" : "captured", "risk" : "allow", "currency" : "USD", "totalMinor" : 54200, "orders" : 1, "captures" : 1, "refunds" : 1, "refundedMinor" : 51700, "auditEvents" : 2}
+
+Proxy log lines for this purchase (iOS lane proxy 4397):
+2026-12-11T07:00:20.040Z POST /v1/quotes pass: 201 (6 ms)
+2026-12-11T07:00:42.569Z rules loaded: 2 rule(s), use counts reset; 1: POST /v1/bookings -> hold-answer 2000ms x1; 2: GET /v1/trips/* -> hold-answer 2500ms x3
+2026-12-11T07:00:44.594Z POST /v1/bookings hold-answer 2000ms: 202 (2025 ms)
+2026-12-11T07:02:12.387Z rules loaded: 0 rule(s), use counts reset
+2026-12-11T07:02:12.391Z POST /v1/quotes pass: 201 (4 ms)
+2026-12-11T07:02:54.061Z POST /v1/trips/[id]/cancellation-quote pass: 201 (4 ms)
+2026-12-11T07:03:04.015Z POST /v1/trips/[id]/cancel pass: 202 (9 ms)

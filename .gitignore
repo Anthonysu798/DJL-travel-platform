@@ -1,0 +1,64 @@
+# Local run output: disposable, never committed (see AGENTS.md "Local artifacts")
+artifacts/
+outputs/
+
+# JavaScript dependencies and build output
+node_modules/
+.next/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+coverage/
+
+# Flutter / Dart / native build output and caches
+.dart_tool/
+build/
+.gradle/
+.kotlin/
+.cxx/
+Pods/
+DerivedData/
+ephemeral/
+.symlinks/
+xcuserdata/
+.flutter-plugins-dependencies
+flutter_export_environment.sh
+Generated.xcconfig
+GeneratedPluginRegistrant.*
+local.properties
+
+# Built app packages
+*.apk
+*.aab
+*.ipa
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Tool caches
+.impeccable/hook.cache.json
+*.log
+!docs/qa/**/*.log
+
+# Secrets and signing material
+.env
+.env.*
+!.env.example
+.npmrc
+.netrc
+key.properties
+*.jks
+*.keystore
+*.p12
+*.p8
+*.pem
+*.key
+*.mobileprovision
+
+# Editors and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store

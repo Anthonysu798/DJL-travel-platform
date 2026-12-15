@@ -1,0 +1,31 @@
+{
+  "buildIdentifier": "python3 infra/local/build-id.py: mock-af1107123d57249f at 2026-12-09T15:40:59Z (before the APK builds; the id of QA's rebuild) and mock-fa3fb08459cb0bd2 at 16:16Z (moved only by QA edits to infra/local/db-suites.py, test-all.py (15:51:14Z), infra/local/qa-delay-proxy.py and tests/browser/lib/qa-delay-proxy.test.mjs (15:58:05Z); no apps/mobile or packages/contracts file changed after 15:40Z; build-id --json mobile fingerprint a63460c8f998e457; sha256 digest of apps/mobile lib+pubspec+android and contracts/generated/dart/lib d0945dc37c2455848ec4c4b1466251d3970c15a42bb47582725206fe6130b0dc at build time and again at 16:16Z) + DJL Travel 0.1.0 (versionName 0.1.0, versionCode 1) debug, contract v1.2.2, Flutter 3.38.5; main app-debug.apk (DJL_API_URL=http://10.0.2.2:4300) sha256 df233c16ff921ed2e5753abc026bfdd8cc0f40da76eada7905423851cb021a7a; proxy app-debug.apk (same source copy, only DJL_API_URL=http://10.0.2.2:4399 differs; unzip listing differs only in assets/flutter_assets/kernel_blob.bin, +24 bytes) sha256 efef6c1e4833d869a672dac96623a3e7fa6198c1c41524771a1d4cc15cba8ce0",
+  "fixtureAndClock": "Live shared local stack rebuilt by QA (API http://127.0.0.1:4300, process started 2026-12-09T14:59:58Z, PostgreSQL 55439); deterministic mock travel/payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning; Android runs 2026-12-09T15:42Z-16:15Z (Wed Dec 9 2026 10:42-11:15 Toronto). Device time zone America/Toronto. The API served other clients (iOS native agent on its own proxy 4398, QA suites) at the same time; the 4399 proxy carried only this emulator's proxy-APK traffic.",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro, Android 16 (API 36, google_apis_playstore arm64-v8a), 1280x2856, tz America/Toronto; booted with -no-snapshot-save -no-boot-anim -no-audio and shut down with adb emu kill at the end",
+    "api": "http://10.0.2.2:4399 -> python3 infra/local/qa-delay-proxy.py --port 4399 --upstream http://127.0.0.1:4300 --rules <scratch rules.json> (binds 127.0.0.1, which the emulator reaches as 10.0.2.2; process started 15:50:10Z from the file as it was then; QA edited the file at 15:58:05Z, current sha256 7417e3c44cc81cc688f40ea4c912dea8c60e66ab27c401aa47e6bf0c925686d2; this process was not restarted; stopped 16:15Z); no rules active",
+    "build": "Scratch copy of apps/mobile + packages/contracts/generated/dart (rsync without build/.dart_tool/coverage, like infra/local/native-build.py); flutter pub get --offline; flutter build apk --debug --no-pub --dart-define=DJL_API_URL=http://10.0.2.2:4300 (15:41:13Z-15:41:42Z), then the same with http://10.0.2.2:4399 (15:41:48Z-15:42:06Z). Main APK: adb uninstall of the old package, adb install -r -t at 15:42:24Z. Proxy APK: adb install -r -t over it at 15:50:24Z (session is stored per API origin, so the traveler signed in again). Main APK reinstalled at 16:14:58Z before shutdown.",
+    "appBinary": "proxy app-debug.apk sha256 efef6c1e4833d869a672dac96623a3e7fa6198c1c41524771a1d4cc15cba8ce0"
+  },
+  "surface": "Native Flutter Android app driven with adb shell input tap/text/swipe/keyevent, uiautomator dump and adb exec-out screencap, each under a perl alarm time limit. Text typed in 4-character chunks: a single long adb input text caused an input-dispatch ANR on the debug build under host load (load average ~15).",
+  "roleAlias": "traveler-android-w2k: fresh synthetic account native-android-<10 hex> at example.invalid created by in-app Account > Create account at 2026-12-09T15:47:17Z on the main APK; credentials generated into wave2k/android/credentials.local.json (mode 600), typed with adb input text, never shown in images, dumps or logs; signed in again on the proxy APK at 15:52:00Z.",
+  "journey": "Cleanup: cancel the three synthetic car bookings created by the decision-29 runs, through the app",
+  "steps": [
+    "My Trips > Volkswagen Jetta > Review cancellation (Free cancellation, fee USD 0.00, refund USD 149.16) > Confirm cancellation at 16:11:05Z -> 'Refund pending'",
+    "Hyundai Elantra: same flow, refund USD 171.33, confirmed at 16:12:02Z -> Payment Refunded",
+    "Kia Rio: same flow, refund USD 132.21, confirmed at 16:12:54Z -> Payment Refunded",
+    "My Trips (01, 02); proxy log (03)"
+  ],
+  "expected": "All three bookings cancelled with a free-tier refund.",
+  "observed": "My Trips: Volkswagen Jetta, Hyundai Elantra and Kia Rio all 'Booking cancelled'. Proxy: three POST /v1/trips/[id]/cancellation-quote 201 and three POST /v1/trips/[id]/cancel 202.",
+  "result": "pass",
+  "notes": "After reinstalling the main APK at 16:14:58Z its Account page showed 'Your session ended. Sign in again.' (the 4300-origin session from sign-up had been idle since 15:49Z and the account had signed in again on the proxy build); not investigated further.",
+  "sanitization": "Every XML/TXT in this folder scanned for '@' and UUIDs: 0 matches. Booking references in receipt dumps replaced by [masked-reference]; receipt screenshots have the reference row painted over and were viewed after masking. No session material, query strings or bodies are logged by the proxy.",
+  "evidence": [
+    "01-my-trips-all-three-car-bookings-cancelled.png",
+    "02-uiautomator-my-trips.xml",
+    "03-delay-proxy-log.txt"
+  ],
+  "evidenceDir": "artifacts/local/native-evidence/wave2k/android/cleanup-cancel-synthetic-car-bookings"
+}

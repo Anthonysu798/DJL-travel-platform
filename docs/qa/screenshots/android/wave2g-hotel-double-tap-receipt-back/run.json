@@ -1,0 +1,36 @@
+{
+  "buildIdentifier": "mock-8f2e034885d168eb (python3 infra/local/build-id.py at 2026-12-08T00:21Z) + DJL Travel 0.1.0 (build 0.1.0) debug, contract v1.2.2",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439) with deterministic mock travel/payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning; runs 2026-12-08T00:20Z onward (Mon Dec 7 2026 19:20 Toronto, EST onward). Device time zone America/New_York (iOS, same offset as Toronto) / America/Toronto (Android).",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro (emulator-5554), 1280x2856, tz America/Toronto",
+    "api": "http://10.0.2.2:4300 (--dart-define=DJL_API_URL=http://10.0.2.2:4300, host loopback to the live stack)",
+    "appBinary": "app-debug.apk sha256 9b851ecc6cfb6c9c6970437399149ff0b7f06f851e56429dc700dd6eeb868b45 (package com.djltravel.djl_travel)",
+    "build": "flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4300 (2026-12-08T00:21Z); adb install -r -t"
+  },
+  "surface": "Native Flutter Android app (app-debug.apk) driven with adb shell input tap/text/swipe/keyevent, uiautomator dump and adb exec-out screencap",
+  "roleAlias": "traveler-android (fresh synthetic account native-android-<hex>@example.invalid created by in-app Create account; credentials only in wave2g/credentials.local.json, mode 600)",
+  "journey": "PM decision 20, the wave-2f Android defect: zero-delay double tap on 'Review final quote' opens exactly one checkout; Back from the receipt lands on Hotel details; no second purchase; My Trips lists the booking once",
+  "steps": [
+    "Hotels results (Refundable only) > The Harbourfront > Hotel details, scrolled to 'Review final quote' (01)",
+    "adb shell \"input tap 640 2610; input tap 640 2610\" (two taps in one shell command, no delay) (02: one Checkout, session had idled out -> 'Your session ended. Sign in again.' in place)",
+    "Sign in in place -> checkout 'Final total USD 486.00', 'Quote expires Mon, Dec 7, 2026 · 20:49 (Toronto time)' (03)",
+    "Accept; Pay USD 486.00 (Approved test payment) -> Trip receipt 'Booking confirmed' (04, reference masked)",
+    "KEYCODE_BACK (05) + uiautomator dump (06)",
+    "KEYCODE_BACK again (07); My Trips (08)"
+  ],
+  "expected": "Exactly one checkout; Back from the receipt -> Hotel details; the next Back -> results, never a second checkout; My Trips lists The Harbourfront once.",
+  "observed": "Back from the receipt -> 'Hotel details' (Lake View King, Review final quote) (05); uiautomator dump at that moment has title 'Hotel details' and no Checkout node (06). Second Back -> hotel results '1 stay' with the chip still selected (07). My Trips: 'The Harbourfront | Booking confirmed | USD 486.00' once (08). The wave-2f defect (second live Checkout under the receipt; duplicate booking) did not reproduce.",
+  "result": "pass",
+  "sanitization": "Booking reference blacked out on the receipt (verified by viewing); the sign-in form in 02 is empty; credentials typed from credentials.local.json and never shown in images or logs; uiautomator dumps checked for references/emails (none).",
+  "evidence": [
+    "01-hotel-detail-review-final-quote.png",
+    "02-after-double-tap.png",
+    "03-one-checkout-signed-in-in-place.png",
+    "04-receipt.png",
+    "05-back-from-receipt-lands-on-hotel-details.png",
+    "06-uiautomator-after-back-from-receipt.xml",
+    "07-second-back-lands-on-results-no-checkout.png",
+    "08-my-trips-listed-once.png"
+  ]
+}

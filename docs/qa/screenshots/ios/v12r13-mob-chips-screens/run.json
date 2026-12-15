@@ -1,0 +1,68 @@
+{
+  "buildIdentifier": "R13 build mock-ce1f85fe6ab72ec7 (scratchpad/r13/final/build-id.json; mobile fingerprint 5b2ee653bdb73a8f, api f8c0a4836518e4ae, web d20d7afbd7284506, staff 916ac7490e39dc7a, contracts 2349afcfbb4ca9aa; frozen snapshot scratchpad/r13/final/src, apps/mobile lib+test digest b05b2db0f70b5a71fb975d7fc6cbed0f9eade2331981f721fd4b40b7827975b7, lib 27f4abed7af89f9081ac3e67fbdb6ca1a6b7e70faa5aecc300adfdeead40744a); Runner.app Debug arm64-simulator bundle digest c8115284293bbe13c73f964a2ea50d8632ae2f51ffcfb6e2982f31ef7711d114 (Runner 0946cea443662332a7b03fd4d227cb3b82aab9309f4dcdedc1a17ac8e9158b3e, Runner.debug.dylib 366558ab601bb5fffe67828c747dfd2e0824e7f6945b1ce4b0b8e64673dd464c, App.framework/App 25d43529961b22fb2f739e1d67836351c8f4eade04b912129b58a5a476baf1d0, kernel_blob.bin 49b41c3569f3eb54b85c26e20a5aba606517be72f5b4f65480ef469d08882336); the installed bundle hashed equal to the build output at 05:24Z and 07:44Z",
+  "fixtureAndClock": "Shared live local stack (API 4300, PostgreSQL 55439) with the seeded synthetic catalogue and the mock providers; never started, restarted, migrated or reset by the capture lane. The screens part made reads only, plus the debug sign-in and sign-out of Traveler A for the signed-in captures; proxy-injected answers (sample search 503, POST /v1/session 429, holds on searches) were never forwarded as writes. Host and device clock, no pinning; these stills were taken 2026-12-12T05:40:02.251Z to 2026-12-12T05:40:02.251Z (America/Toronto is UTC-5). The simulator status bar was overridden to 9:41.",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator, iOS 26.5, 402x874 pt, screenshots 1206x2622, light appearance; headless (no Simulator.app in this Xcode install)",
+    "api": "http://127.0.0.1:4397 = python3 infra/local/qa-delay-proxy.py --port 4397 --upstream http://127.0.0.1:4300 (pass-through {\"rules\": []} except while a listed proxyRule was captured) in front of the shared API on 4300",
+    "appBinary": "Runner.app Debug arm64-simulator (bundle com.djltravel.djlTravel 0.1.0) built from a private rsync copy (scratchpad/r13/build/ios) of the frozen R13 snapshot",
+    "build": [
+      "flutter pub get",
+      "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4397  (exit 1 at the known Flutter.framework lipo check, as in R11; Generated.xcconfig DART_DEFINES decodes to DJL_API_URL=http://127.0.0.1:4397)",
+      "xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator -destination id=F6430619-030A-4DF2-A738-1A1FFDAAAD62 ARCHS=arm64 ONLY_ACTIVE_ARCH=YES -derivedDataPath scratchpad/r13/ios-r13/dd build  (BUILD SUCCEEDED 2026-12-12T05:17:39Z)",
+      "xcrun simctl uninstall/install com.djltravel.djlTravel Runner.app (05:18Z; again at 05:24Z after the device integration tests, which install and remove their own runner)"
+    ],
+    "flutter": "3.38.5 stable",
+    "driver": "Maestro 2.1.0 through its MCP server (run_flow, inspect_view_hierarchy); every flow logged in scratchpad/r13/maestro/ios-flows.log"
+  },
+  "surface": "Native Flutter app on the iOS simulator, driven through Maestro and read from the view hierarchy; stills from xcrun simctl io screenshot (1206x2622)",
+  "roleAlias": "signed out for every still except the signed-in My Trips and Account captures (traveler_A through the debug \"Sign in as Traveler A\" button only; no password, no account creation)",
+  "textScales": "100% = content size large; -text150 = AX1 (accessibility-medium, about 165%); -text194 = AX2 (about 194%, used for the 175% items); -text200 = AX5 (accessibility-extra-extra-extra-large, about 312%, used as 200% and AX5); -rm = Reduce Motion on; -increase-contrast = Increase Contrast on. iOS has no true 150/175/200% categories (same mapping as R10/R11)",
+  "sourceLane": "artifacts/local/native-final-r13/ios/screens (index-r13.json)",
+  "criterion": "PM decision 138 (2) RB-01 (release-blocking under decision 133): a results filter chip activated from the keyboard (Enter, Space, keyboard Retry) keeps a readable label with the Lemon fill and the focus ring on hotel, flight and car results (decision 136 (6)); chip rules of V12-MOB-EXPLORE.2, V12-MOB-FLIGHTS.2 and V12-MOB-CARS.2. R13 item 5. Contributes to V12-MOB-QA.3.",
+  "journey": "All R13 item 5 stills from the V12 R13 capture lane on build mock-ce1f85fe6ab72ec7 (1 still; counts by text scale, width and reduced motion: {\"1.0\": 1}). Each step names the build, the state, text scale, width, proxy rule, the paired previous (b3c/r9) file where one exists, the lane measurement and the lane verdict.",
+  "steps": [
+    {
+      "evidence": "04-cars-results-free-cancellation-chip-on-by-touch-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "Car results",
+      "state": "Free cancellation only turned on by touch (context for RB-01; keyboard activation could not be driven on iOS: no hardware key path)",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": false,
+      "increaseContrast": false,
+      "width": "402 pt (1206 px)",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r10/ios/screens/04-cars-results-updating-free-cancellation-text200-r10.png",
+      "time": "2026-12-12T05:40:02.251Z",
+      "r13Item": "5",
+      "measured": "Selected chip drawn Lemon with readable label and check (touch)",
+      "laneVerdict": "context only; RB-01 keyboard path not checkable on iOS",
+      "sha256": "18f56c8df4a640ff09b8ba67fad5ae2491b1c54488ab6d9f180280450a0b28b3"
+    }
+  ],
+  "expected": "A results chip turned on from the keyboard (Enter, Space) or kept focused through a keyboard Retry shows the Lemon fill with an Ink label and check and an Ink focus ring, fully on screen (RB-01, decision 136 (6)).",
+  "observed": {
+    "laneSummary": [
+      "lane (itemsChecked): 5 RB-01 (keyboard-activated results chip keeps a readable label): not checkable on iOS in this harness (no hardware-key path: no Simulator.app, no idb_companion, Maestro pressKey Tab moved no focus); touch-activated chip captured as context (04-cars-results-free-cancellation-chip-on-by-touch-text100-r13.png)."
+    ],
+    "reviewerVerdicts": [
+      "finish-ios-browse: RB-01: iOS not checked (no hw keys). Android lane has 108-cars-results-*-chip-selected-by-enter-while-focused at 100/150/175/200 -> shared-code fix verified on Android only.",
+      "finish-ios-browse: img14 s14 (cars results chip on by touch, crop): Lemon fill, check, readable label. RB-01 keyboard path not evidenced on iOS (Android has it)."
+    ]
+  },
+  "result": "blocked",
+  "resultReason": "RB-01 could not be checked on iOS: this harness has no hardware-key path to the headless simulator (no Simulator.app, no idb_companion, Maestro pressKey Tab moved no focus). The one still is a touch-activated chip, captured for context only. The shared-code fix is evidenced on Android (android/v12r13-mob-chips-screens). Next step: on a Mac with Simulator.app, attach a hardware keyboard and capture a results chip turned on with Enter and Space and a keyboard Retry at 100% and AX5.",
+  "sanitization": "Copied byte for byte from the capture lane (each file's sha256 equals the lane index). The lane wrote each PNG only after its masking pass (rows naming a booking reference black-boxed across the full width when the frame was captured) and deleted the unmasked grab. The publish step OCR-scanned every published PNG with tesseract for email addresses, UUID-like and long hex strings, the \"Booking reference\" label and token words (none found), viewed every My Trips, Account and Sign in still individually (downscaled with sips -Z 1200 into scratchpad/r13/pubcheck/ind) and every other still in 18-image contact sheets (scratchpad/r13/pubcheck/sheets). Nothing needed masking at publish. Synthetic data only; no session material, credentials, *.local.json, logs with headers or raw videos.",
+  "publishMasks": [],
+  "evidence": [
+    "04-cars-results-free-cancellation-chip-on-by-touch-text100-r13.png"
+  ],
+  "notCaptured": [
+    {
+      "state": "RB-01 (item 5): a results filter chip turned on from the keyboard (Enter, Space, keyboard Retry)",
+      "reason": "No hardware-key path to the simulator in this harness: this Xcode install has no Simulator.app (no GUI keyboard), idb_companion is missing, and Maestro's pressKey Tab/Enter sent nothing that moved Flutter focus (screenshot after three Tab presses showed no focus ring). A touch-activated chip is captured as context (04-cars-results-free-cancellation-chip-on-by-touch-text100-r13.png). Next step: run the RB-01 check on Android (adb keyevent TAB 61 / ENTER 66 / SPACE 62) or on a simulator with Simulator.app and Connect Hardware Keyboard."
+    }
+  ]
+}

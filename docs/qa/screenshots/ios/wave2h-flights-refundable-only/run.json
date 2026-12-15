@@ -1,0 +1,32 @@
+{
+  "buildIdentifier": "mock-e4ad8b3029ffc7f1 (python3 infra/local/build-id.py at 2026-12-08T02:16Z and again 02:43Z) + DJL Travel 0.1.0 (build 0.1.0) debug, contract v1.2.2",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439) just rebuilt by the QA package; deterministic mock travel/payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning; runs 2026-12-08T02:18Z-02:44Z (Mon Dec 7 2026 21:18-21:44 Toronto). Device time zone America/New_York on iOS (same offset as Toronto) / America/Toronto on Android. Stack shared with other packages running at the same time (other /v1/flights, /v1/quotes and /v1/bookings traffic appears in api.log).",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator, iOS 26.5 (SIMULATOR-UDID-REDACTED)",
+    "api": "http://127.0.0.1:4300 (--dart-define=DJL_API_URL=http://127.0.0.1:4300)",
+    "appBinary": "Runner.app Debug arm64-simulator (bundle com.djltravel.djlTravel 0.1.0); Runner sha256 6ddb02095032923c9744752c169989f527a4f6f6d6a311570aac28afae01335f; App.framework/App sha256 93640eaa479fb072320103097e9c659cc654cf3aa9b77a84dd6e621f1a3b24ef; flutter_assets/kernel_blob.bin sha256 c30fe437232867a7304e16066924b1bf1fee3d0bbb252e8292dc9d3a07200deb",
+    "build": "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4300 (fails on the documented Flutter.framework fat-binary check, exit 1), then xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator -destination id=SIMULATOR-UDID-REDACTED ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build (BUILD SUCCEEDED ~02:17Z); previous app uninstalled with simctl, then installed and launched with the iOS Simulator tool 'launch'"
+  },
+  "surface": "Native Flutter iOS app driven through the iOS Simulator tool (tap/text/swipe/screenshot); evidence PNGs from xcrun simctl io screenshot",
+  "roleAlias": "traveler-ios (fresh synthetic account native-ios-<hex>@example.invalid created by in-app Account > Create account at ~02:20Z; iOS 'Use Strong Password' and 'Save Password' prompts declined; credentials only in wave2h/credentials.local.json, mode 600)",
+  "journey": "PM decision 25: flights 'Refundable only' chip stays enabled and selected during and after its re-search; the count changes",
+  "steps": [
+    "Explore > Flights, default route YYZ -> BZE, one way, Thu Jan 7 2027, 1 passenger, Any cabin; Search flights (~02:21:02Z) (01: '7 fares', chips Refundable only / Nonstop / Lowest total unselected)",
+    "Tap 'Refundable only' (02:21:21Z) (02)",
+    "Tap it off (02:22:06Z) and on again (02:22:08Z) (03)",
+    "Sanitized API log excerpt for /v1/flights (04)",
+    "Attempted xcrun simctl io recordVideo to capture the in-flight frames: the recorder produced a 0-byte file twice in this environment, so no frame of the in-flight state was kept on iOS"
+  ],
+  "expected": "7 -> 6 fares via a new server request; the chip remains on screen, enabled and selected during and after the re-search; a further toggle off/on re-searches once per tap.",
+  "observed": "Before: '7 fares' (01). After the tap: '6 fares', chip shows a check mark and selected fill in the same position (02); off/on again ends at '6 fares' with the chip selected (03). api.log shows exactly one GET /v1/flights per chip tap (02:21:21.037Z, 02:22:06.253Z, 02:22:08.766Z) answered in 2-10 ms (04). With the checked mark the wider chip pushes 'Lowest total' to a second row. The in-flight state on iOS lasts only tens of milliseconds against the local mock and could not be frozen (recordVideo failed), so 'enabled during the search' is proven on Android (android/flights-refundable-only/03) and by the widget test, not on iOS. VoiceOver focus and the polite announcement could not be inspected with the available iOS tools.",
+  "result": "pass",
+  "notes": "Partial for the during-search clause on iOS (see observed); after-search behaviour passes.",
+  "sanitization": "No personal data in images; API excerpt has correlation ids removed.",
+  "evidence": [
+    "01-flights-results-unfiltered.png",
+    "02-after-refundable-only-6-fares-chip-selected.png",
+    "03-toggled-off-then-on-again-6-fares.png",
+    "04-api-log-flight-requests.txt"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "note": "Added by the V12 publish step. run.json in this folder is the journey lane's file, copied unchanged. In the published PNGs listed here, the synthetic contact email typed during the run was covered with a black box; the artifacts/local originals are unchanged.",
+  "masks": [
+    {
+      "platform": "android",
+      "folder": "v12-cu10-decline-a11y",
+      "file": "09-text200-software-keyboard-focused-email-field-above-keyboard.png",
+      "boxPx": [
+        50,
+        1080,
+        1200,
+        1195
+      ],
+      "reason": "synthetic contact email (traveler.a@example.com or qa.traveler@example.invalid) visible in a field; masked in the published copy only"
+    },
+    {
+      "platform": "android",
+      "folder": "v12-cu10-decline-a11y",
+      "file": "10-text200-declined-test-payment-selected-consent-ticked-pay.png",
+      "boxPx": [
+        50,
+        335,
+        1220,
+        395
+      ],
+      "reason": "synthetic contact email (traveler.a@example.com or qa.traveler@example.invalid) visible in a field; masked in the published copy only"
+    }
+  ]
+}

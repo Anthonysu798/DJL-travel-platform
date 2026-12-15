@@ -1,0 +1,124 @@
+{
+  "buildIdentifier": {
+    "repoBuildId": "mock-4340659d46079523 (python3 infra/local/build-id.py --json at 2026-12-11T09:11Z: build mock-4340659d46079523, api f8c0a4836518e4ae, web 93a45bc79d00af40, staff 916ac7490e39dc7a, mobile 1b504a5f94fac950, contracts 2349afcfbb4ca9aa)",
+    "snapshotDigest": "1d145126f83764f1905866dae635273cd1c3079650c76af0aba15e8c225fa099 (sha256 of apps/mobile lib and test in the frozen snapshot b3c/src; re-computed equal in the private copy b3c/android-build at 09:11Z)",
+    "mobileFingerprint": "1b504a5f94fac950",
+    "binarySha256": "e0e96c5afc5efadf511a4399cc4e8a266f2f799ded0c9a891dbab6f8bee94e64 (app-debug.apk in b3c/android-build; the installed base.apk on the emulator hashed equal with sha256sum at 09:11Z)"
+  },
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439; not started, restarted, migrated or reset by this lane) with the deterministic mock travel and payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning (run window 2026-12-11T09:11Z onward; host and emulator time zone America/Toronto, so the app shows Dec 11 early morning). Traveler A is shared with the other lanes, so My Trips and the API also hold earlier rounds' trips.",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro (emulator-5554), 1280x2856 at 480 dpi, gesture navigation, time zone America/Toronto, light mode",
+    "os": "Android 16 (API 36)",
+    "api": "http://10.0.2.2:4398 (DJL_API_URL baked into the APK) -> python3 infra/local/qa-delay-proxy.py --port 4398 --upstream http://127.0.0.1:4300 --rules b3c/android-rules.json --log b3c/aj/proxy.log (restarted by this lane at 09:12:30Z; pass-through {\"rules\": []} except where a step says otherwise) -> shared API 127.0.0.1:4300",
+    "appBinary": "com.djltravel.djl_travel 0.1.0 debug, build/app/outputs/flutter-apk/app-debug.apk, sha256 e0e96c5afc5efadf511a4399cc4e8a266f2f799ded0c9a891dbab6f8bee94e64 (built and installed from the private snapshot copy by an earlier B3c Android lane at 05:19Z (log b3c/aw/build.log, hash b3c/aw/apk.sha256); not rebuilt or reinstalled by this lane after its hash matched)",
+    "build": "rsync of the frozen snapshot b3c/src to the private copy b3c/android-build; in apps/mobile: flutter pub get; flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4398 (exit 0, log b3c/aw/build.log)"
+  },
+  "surface": "Native Flutter Android app on the emulator, driven through the UI with adb input (tap, swipe, keyevent) and read with uiautomator dumps (every UUID redacted on disk); evidence PNGs from adb exec-out screencap -p, masked before keeping; frame strips from adb shell screenrecord, masked, with the recording deleted",
+  "roleAlias": "traveler_A through the debug 'Sign in as Traveler A' button (no password, no account creation); shared seeded synthetic traveler",
+  "criterion": "CU02 on Android, final build (overnight_roundtrip): a round trip YYZ to BZE for two passengers with the overnight outbound (next-day arrival marker), compare baggage between fares, pay, observe issuance pending then ticketed; record the trip id locally for the cross-client lane (iOS reopens it); keep the booking (CU02 needs it kept). Also decision 121 (results pushed at once on skeletons), 125 (2) grouped money and 125 (4) Back from the receipt",
+  "journey": "Explore > Flights > Round trip YYZ-BZE Sun Jan 24 - Sun Jan 31 2027, 2 passengers > results > Coastal fare details > Back > Air Meridian fare details > Review final quote > Checkout > Pay > receipt pending then issued > Back > Back > My Trips",
+  "steps": [
+    {
+      "step": "Explore > Flights: Round trip; dates sheet Depart Sun Jan 24, Return Sun Jan 31 2027; passengers sheet stepper to 2, Any cabin, Done -> ticket 'From YYZ Toronto Pearson, To BZE Belize City, Depart Sun, Jan 24, 2027, Return Sun, Jan 31, 2027, 2 passengers · Any cabin'",
+      "evidence": "01-explore-flights-round-trip-yyz-bze-jan24-31-2-passengers.png",
+      "time": "2026-12-11T09:21:42Z"
+    },
+    {
+      "step": "Proxy GET /v1/flights hold-answer 2500 ms x1; Search flights -> 0.7 s after the tap the results page is already pushed with the real stub ('YYZ → BZE', 'Sun, Jan 24 – Sun, Jan 31 · 2 passengers'), title and chip row over three flight skeletons with the dashed route line (decision 121)",
+      "evidence": "02-search-flights-held-2500ms-results-pushed-at-once-on-skeletons-d121.png",
+      "time": "2026-12-11T09:21:47Z"
+    },
+    {
+      "step": "Answer (200 after 2509 ms) -> 'Flights from YYZ to BZE', chips Refundable only, Nonstop, Lowest total in one row, '7 fares'. First card Air Meridian 22:30 Sun Jan 24 YYZ -> 06:15 Mon Jan 25 BZE with the amber 'Next day' marker, 1 stop · MIA, 8 h 45 min; return 10:40 -> 16:45 Sun Jan 31; 'Economy · Cabin bag and one checked bag', USD 1,754.00 trip total (grouped)",
+      "evidence": "03-results-7-fares-overnight-air-meridian-next-day.png",
+      "time": "2026-12-11T09:21:59Z"
+    },
+    {
+      "step": "Open Coastal Airways (nonstop 09:30) -> Fare details, Your fare: Cabin Economy Light, Baggage 'Cabin bag only', Passengers 2; Cancelling now 'No refund after booking.'; Trip total Round trip · 2 passengers USD 1,926.00",
+      "evidence": "04-compare-coastal-economy-light-baggage-cabin-bag-only-usd-1926.png",
+      "time": "2026-12-11T09:22:14Z"
+    },
+    {
+      "step": "System Back -> results with the Coastal card in view",
+      "evidence": "05-back-from-fare-detail-lands-on-results-coastal-card-in-view.png",
+      "time": "2026-12-11T09:22:24Z"
+    },
+    {
+      "step": "Open Air Meridian -> Fare details: 'Depart Sun, Jan 24, 2027 · 22:30, YYZ · Toronto, Toronto time'; '1 stop · MIA. Layover in MIA · 1 h 35 min'; 'Arrive Mon, Jan 25, 2027 · 06:15 · Next day, BZE · Belize City, Belize time'",
+      "evidence": "06-fare-detail-air-meridian-overnight-arrive-mon-jan-25-next-day.png",
+      "time": "2026-12-11T09:22:36Z"
+    },
+    {
+      "step": "Your fare: Cabin Economy, Baggage 'Cabin bag and one checked bag', Passengers 2; Cancellation 'USD 75.00 fee until Sat, Jan 23, 2027 · 22:30 (Toronto time)'; Price details per passenger per segment USD 438.50, base USD 1,528.00, taxes USD 226.00, Trip total USD 1,754.00",
+      "evidence": "07-compare-air-meridian-economy-baggage-cabin-and-checked-bag-usd-1754.png",
+      "time": "2026-12-11T09:22:44Z"
+    },
+    {
+      "step": "Review final quote (POST /v1/quotes 201 09:22:46Z) -> Checkout: Final total USD 1,754.00, Quote expires Fri, Dec 11, 2026 · 04:37 (Toronto time), cancellation tier; dock 'Air Meridian, Jan 24 – 31 · 2 passengers'",
+      "evidence": "08-checkout-air-meridian-final-total-usd-1754.png",
+      "time": "2026-12-11T09:22:56Z"
+    },
+    {
+      "step": "Name and email left empty (optional); Approved test payment preselected; consent 'I accept the total of USD 1,754.00 and the booking terms.' ticked -> 'Pay USD 1,754.00'",
+      "evidence": "09-checkout-approved-test-payment-consent-ticked-pay-usd-1754.png",
+      "time": "2026-12-11T09:23:12Z"
+    },
+    {
+      "step": "Proxy GET /v1/trips/* hold-answer 5000 ms x1; Pay (single POST /v1/bookings 202 at 09:23:13.435Z) -> receipt 'Ticket issuance pending', Payment · Authorized, Ticket issuance pending, 'Updated 04:23', title 'Air Meridian' at y 858; reference masked",
+      "evidence": "10-receipt-ticket-issuance-pending-authorized.png",
+      "time": "2026-12-11T09:23:21Z"
+    },
+    {
+      "step": "Held read answered (09:23:18Z) -> 'Ticket issued', Payment · Paid; pill row, status rows, Updated line, title (y 858) and reference block (y 1026) unchanged (decision 120). Outbound 22:30 Sun Jan 24 -> 06:15 Mon Jan 25 with 'Layover in MIA · 1 h 35 min'",
+      "evidence": "11-receipt-ticket-issued-paid-header-unchanged.png",
+      "time": "2026-12-11T09:23:33Z"
+    },
+    {
+      "step": "Receipt body: Outbound and Return legs, Passengers 2, Baggage 'Cabin bag and one checked bag', Payment Paid, Accepted total USD 1,754.00; Cancelling now USD 75.00 fee tier, 'Review cancellation' (not used: CU02 keeps the booking)",
+      "evidence": "12-receipt-passengers-2-baggage-paid-accepted-total-usd-1754.png",
+      "time": "2026-12-11T09:23:59Z"
+    },
+    {
+      "step": "System Back from the receipt -> Fare details with 'Review final quote' (not checkout; no POST /v1/quotes)",
+      "evidence": "13-back-from-receipt-lands-on-fare-details-not-checkout.png",
+      "time": "2026-12-11T09:24:13Z"
+    },
+    {
+      "step": "System Back -> results with the overnight Air Meridian card in view",
+      "evidence": "14-back-again-lands-on-results-air-meridian-card-in-view.png",
+      "time": "2026-12-11T09:24:22Z"
+    },
+    {
+      "step": "My Trips: Upcoming lists 'Air Meridian, Ticket issued, YYZ to BZE' once (the only Upcoming item); trip id recorded in b3c/android-trips.local.json (mode 600) for the cross-client lane",
+      "evidence": "15-my-trips-upcoming-air-meridian-ticket-issued-listed-once.png",
+      "time": "2026-12-11T09:24:36Z"
+    },
+    {
+      "step": "API read-back and read-only ledger: exactly one new traveler_A trip since the pre-pay snapshot: ticketed, accepted, captured, USD 1,754.00, 2 passengers, YYZ-BZE Jan 24-31, Economy; 1 order, 1 capture, 0 refunds; proxy log of the window",
+      "evidence": "16-api-readback-ledger-proxy-log-sanitized.txt"
+    }
+  ],
+  "expected": "Round trip for two with the overnight outbound and next-day marker; baggage differs between fares; pay; receipt pending issuance then ticketed; same passengers, local dates, fare and currency; one ticketed order; booking kept.",
+  "observed": "As expected. Results opened at once on flight skeletons under a 2.5 s hold. Coastal Economy Light is 'Cabin bag only' at USD 1,926.00; Air Meridian Economy is 'Cabin bag and one checked bag' at USD 1,754.00, departing 22:30 Sun Jan 24 and arriving 06:15 Mon Jan 25 with 'Next day' on the card and fare details. One POST /v1/bookings; the receipt sat in 'Ticket issuance pending' (Payment · Authorized) for 5 s, then 'Ticket issued' (Payment · Paid) with the header unchanged. Back from the receipt went to Fare details and then to results; no quote was sent. Ledger 1 order, 1 capture, 0 refunds. Kept for the cross-client lane. As in b3b (and accepted in decision 132 (27)), the receipt shows the next-day arrival as the local date 'Mon, Jan 25' without the amber chip.",
+  "result": "pass",
+  "sanitization": "Every booking reference is covered by a black box before the PNG is written (dump-node boxes plus an OCR pass for UUID-like tokens, plus manual boxes for references under a sheet scrim, and a fixed box over the reference position in every frame of a strip); the unmasked screenshot or recording is deleted at once, and each kept PNG was viewed. UI dumps are redacted on disk. API read-backs keep statuses and amounts only, ids replaced by [id]. Trip ids for the cross-client lane are only in b3c/android-trips.local.json (mode 600, never published). No session material, token, cookie or personal data in any file.",
+  "evidence": [
+    "01-explore-flights-round-trip-yyz-bze-jan24-31-2-passengers.png",
+    "02-search-flights-held-2500ms-results-pushed-at-once-on-skeletons-d121.png",
+    "03-results-7-fares-overnight-air-meridian-next-day.png",
+    "04-compare-coastal-economy-light-baggage-cabin-bag-only-usd-1926.png",
+    "05-back-from-fare-detail-lands-on-results-coastal-card-in-view.png",
+    "06-fare-detail-air-meridian-overnight-arrive-mon-jan-25-next-day.png",
+    "07-compare-air-meridian-economy-baggage-cabin-and-checked-bag-usd-1754.png",
+    "08-checkout-air-meridian-final-total-usd-1754.png",
+    "09-checkout-approved-test-payment-consent-ticked-pay-usd-1754.png",
+    "10-receipt-ticket-issuance-pending-authorized.png",
+    "11-receipt-ticket-issued-paid-header-unchanged.png",
+    "12-receipt-passengers-2-baggage-paid-accepted-total-usd-1754.png",
+    "13-back-from-receipt-lands-on-fare-details-not-checkout.png",
+    "14-back-again-lands-on-results-air-meridian-card-in-view.png",
+    "15-my-trips-upcoming-air-meridian-ticket-issued-listed-once.png",
+    "16-api-readback-ledger-proxy-log-sanitized.txt"
+  ]
+}

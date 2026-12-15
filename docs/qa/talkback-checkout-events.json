@@ -1,0 +1,107 @@
+{
+  "fixture_clock": "Android emulator wall clock, December 4, 2026",
+  "service": "preinstalled Android TalkBack, caller UID verified by the synthetic engine",
+  "web_response": {
+    "before_fix_quote": 201,
+    "after_fix_quote": 201,
+    "after_fix_mock_decline": 402
+  },
+  "events": [
+    {
+      "device_time": "12-04 03:46:25.735",
+      "surface": "native_flutter",
+      "category": "TALKBACK_CALLER_CONFIRMED"
+    },
+    {
+      "device_time": "12-04 03:46:26.816",
+      "surface": "native_flutter",
+      "category": "CONTACT_EMAIL_CONTROL"
+    },
+    {
+      "device_time": "12-04 03:46:55.084",
+      "surface": "native_flutter",
+      "category": "TRAVELER_NAME_CONTROL"
+    },
+    {
+      "device_time": "12-04 03:47:22.632",
+      "surface": "native_flutter",
+      "category": "RETRY_GUIDANCE"
+    },
+    {
+      "device_time": "12-04 03:47:23.229",
+      "surface": "native_flutter",
+      "category": "PAYMENT_DECLINED"
+    },
+    {
+      "device_time": "12-04 03:47:23.230",
+      "surface": "native_flutter",
+      "category": "RETRY_GUIDANCE"
+    },
+    {
+      "device_time": "12-04 03:54:22.444",
+      "surface": "android_system_webview",
+      "category": "TALKBACK_CALLER_CONFIRMED"
+    },
+    {
+      "device_time": "12-04 03:54:52.941",
+      "surface": "android_system_webview",
+      "category": "CONTACT_EMAIL_CONTROL"
+    },
+    {
+      "device_time": "12-04 03:54:53.193",
+      "surface": "android_system_webview",
+      "category": "CONTACT_EMAIL_CONTROL"
+    },
+    {
+      "device_time": "12-04 03:55:32.663",
+      "surface": "android_system_webview",
+      "category": "TRAVELER_NAME_CONTROL"
+    },
+    {
+      "device_time": "12-04 03:55:32.772",
+      "surface": "android_system_webview",
+      "category": "TRAVELER_NAME_CONTROL"
+    },
+    {
+      "device_time": "12-04 03:55:53.359",
+      "surface": "android_system_webview",
+      "category": "PAYMENT_DECLINED"
+    },
+    {
+      "device_time": "12-04 03:55:53.360",
+      "surface": "android_system_webview",
+      "category": "RETRY_GUIDANCE"
+    },
+    {
+      "device_time": "12-04 03:55:53.361",
+      "surface": "android_system_webview",
+      "category": "PAYMENT_DECLINED"
+    },
+    {
+      "device_time": "12-04 03:55:53.361",
+      "surface": "android_system_webview",
+      "category": "RETRY_GUIDANCE"
+    }
+  ],
+  "final_android_repeat": {
+    "apk_sha256": "8bf8af2466c2887df01933011ec848bf583365746b8a2661f5b064061ae2e474",
+    "surface": "native_flutter",
+    "verification": "actual TalkBack caller package UID, same-utterance allowlisted classification",
+    "events": [
+      {
+        "device_time": "12-04 04:02:17.510",
+        "category": "TALKBACK_PAYMENT_DECLINED"
+      },
+      {
+        "device_time": "12-04 04:02:17.510",
+        "category": "TALKBACK_RETRY_GUIDANCE"
+      }
+    ],
+    "approved_retry": {
+      "submissions": 1,
+      "client_outcome": "Booking confirmed",
+      "quoted_total_minor": 31600,
+      "currency": "USD"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "@djl/port-contracts",
+  "private": true,
+  "type": "module",
+  "description": "Reusable provider port contract harness. `node --test tests/contract/ports` runs index.mjs.",
+  "main": "index.mjs"
+}

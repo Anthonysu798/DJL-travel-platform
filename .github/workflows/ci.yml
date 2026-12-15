@@ -1,0 +1,164 @@
+# DJL continuous integration. Every job runs on push and pull_request; any failing step fails
+# the job. Third-party actions are pinned to commit SHAs (tag noted beside each). No step writes
+# under docs/qa (evidence) and none needs secrets: everything runs on synthetic fixtures.
+# verify.py and clean-check.py are deliberately not run here because they write docs/qa.
+name: CI
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+  NPM_CONFIG_AUDIT: "false"
+  NPM_CONFIG_FUND: "false"
+
+jobs:
+  # Supersedes .github/workflows/contract.yml: this job runs every check that workflow runs (generate, the
+  # generated-file diff, stack.py check, npm ci for apps/web, the TypeScript client typecheck and the Dart client
+  # analysis) plus build-contract.py --check and the design-token verification. contract.yml stays until the
+  # integration lead removes it; tests/unit/platform/infra-static.test.mjs fails if it gains a check this job lacks.
+  contract-and-tokens:
+    name: Contract drift and design tokens
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+        with:
+          sdk: 3.10.4
+      - name: Regenerate contract, clients and tokens
+        run: python3 infra/local/stack.py generate
+      - name: Generated files match the committed sources
+        run: git diff --exit-code -- packages/contracts packages/design-tokens/theme.css apps/mobile/lib/core/travel_palette.g.dart apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset apps/mobile/android/app/src/main/res apps/mobile/ios/Runner/Base.lproj apps/web/src/app/icon.svg apps/staff/src/app/icon.png
+      - name: Contract source matches openapi.json
+        run: python3 packages/contracts/build-contract.py --check
+      - name: Design token verification
+        run: python3 packages/design-tokens/verify.py
+      - name: Tracker and contract checks
+        run: python3 infra/local/stack.py check
+      - run: npm ci --prefix apps/web
+      - name: Generated TypeScript client typechecks
+        run: apps/web/node_modules/.bin/tsc --strict --target es2022 --moduleResolution bundler --module esnext --skipLibCheck --noEmit packages/contracts/generated/client.ts
+      - name: Generated Dart client analyzes
+        run: dart analyze packages/contracts/generated/dart
+
+  api:
+    name: API unit and contract tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: services/api/package-lock.json
+      - run: npm ci --prefix services/api
+      - name: Syntax check API modules
+        run: find services/api/src -name '*.mjs' -print0 | xargs -0 -n1 node --check
+      - name: Mock adapter contract
+        run: npm --prefix services/api test
+      - name: Unit tests
+        run: npm --prefix services/api run test:unit
+      - name: Unit tests with PostgreSQL unreachable
+        run: npm --prefix services/api run test:unit:no-db
+      - name: Security unit tests
+        run: node --test "tests/security/unit/**/*.test.mjs"
+      - name: Provider port contract harness
+        run: node --test tests/contract/ports
+      - name: Production configuration fails closed
+        run: |
+          if DJL_ENVIRONMENT=production node services/api/src/config/check.mjs; then
+            echo "production configuration unexpectedly accepted an empty environment" >&2
+            exit 1
+          fi
+      - name: API and worker processes refuse to boot on an incomplete production environment
+        run: |
+          for entry in server worker; do
+            if DJL_ENVIRONMENT=production node "services/api/src/$entry.mjs"; then
+              echo "$entry.mjs unexpectedly started without production configuration" >&2
+              exit 1
+            fi
+          done
+
+  apps:
+    name: ${{ matrix.app }} typecheck, unit tests and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [web, staff]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: apps/${{ matrix.app }}/package-lock.json
+      - run: npm ci
+        working-directory: apps/${{ matrix.app }}
+      - run: npm run typecheck
+        working-directory: apps/${{ matrix.app }}
+      - run: npm test
+        working-directory: apps/${{ matrix.app }}
+      - run: npm run build
+        working-directory: apps/${{ matrix.app }}
+
+  mobile:
+    name: Flutter analyze and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          flutter-version: 3.38.5
+          cache: true
+      - run: flutter pub get
+      - name: Analyze, tests and lib/ coverage gate (same gate as infra/local/native-build.py)
+        run: sh tool/check.sh
+
+  images:
+    name: ${{ matrix.image }} container image
+    needs: [api, apps]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [api, web, staff]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Build without pushing
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: ${{ matrix.image == 'api' && 'services/api/Dockerfile' || format('apps/{0}/Dockerfile', matrix.image) }}
+          push: false
+          tags: djl-${{ matrix.image }}:ci

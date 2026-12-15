@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>DJL Travel · Release evidence</title>
+<style>
+:root{color-scheme:light;--paper:#f6f6f3;--ink:#111112;--mid:#525458;--rule:#d7d8d6;--sun:#ffde30}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.46}
+main,header,footer{width:min(1170px,92%);margin:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:22px 0}
+header{border-bottom:1px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;font-size:1.15rem;letter-spacing:-.03em}
+.mark{background:var(--ink);display:grid;place-content:center;width:33px;height:33px;border-radius:9px}
+.mark:before{content:"";background:var(--sun);width:16px;height:8px;border-radius:16px 16px 0 0;display:block;margin:0 auto}
+.mark:after{content:"";background:white;height:2px;width:23px;display:block}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:3px solid #1850b0;outline-offset:4px}
+h1{letter-spacing:-.04em;line-height:1.06;font-size:clamp(2rem,5vw,4rem);margin:0 0 14px}
+h2{letter-spacing:-.026em;font-size:1.26rem;line-height:1.2;margin:0}
+p{max-width:62ch;margin:8px 0}
+.note{color:var(--mid);font-size:.94rem}
+.intro{display:grid;grid-template-columns:1.4fr 1fr;gap:3rem;align-items:end;padding:3rem 0}
+.stats{margin:0;border-top:1px solid var(--ink)}
+.stats div{border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;padding:6px 0}
+dd{margin:0;font-weight:650;font-variant-numeric:tabular-nums}
+nav{display:flex;flex-wrap:wrap;border-block:1px solid var(--ink);gap:4px 24px;align-items:center;padding:9px 0;margin-bottom:22px}
+nav a,footer a{font-weight:580;display:flex;align-items:center;min-height:44px}
+nav a:first-child{text-decoration-thickness:4px;text-decoration-color:#c69500}
+details{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px;padding:14px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.6rem;line-height:1}
+details[open] summary::after{content:"−"}
+summary .count{margin-left:auto;font-size:.91rem;font-variant-numeric:tabular-nums;color:var(--mid)}
+summary:hover h2{text-decoration:underline;text-decoration-color:#bc9500;text-underline-offset:5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:32px 18px;padding:8px 0 32px}
+figure{min-width:0;display:flex;flex-direction:column;margin:0;gap:9px}
+.view{display:flex;align-items:center;justify-content:center;height:295px;padding:12px;background:#e8e9e6;border-radius:8px}
+.view:hover{background:#dcded9}
+img{object-fit:contain;max-height:100%;max-width:100%;width:auto;height:auto}
+figcaption{overflow-wrap:anywhere;font-weight:560;line-height:1.35}
+small{font-size:.84rem;font-weight:450;display:block;color:var(--mid);margin:4px 0}
+footer{margin-top:28px;border-top:1px solid var(--ink)}
+@media(max-width:670px){.intro{grid-template-columns:1fr;gap:1.5rem;padding:2rem 0}summary{min-height:56px}.view{height:385px}nav{gap:2px 15px}}
+@media print{details:not([open]){display:none}figure{break-inside:avoid}.view{height:180px}}
+</style></head>
+<body id="top"><header>
+<div class="brand"><span class="mark" aria-hidden="true"></span><span><b>DJL</b> Travel</span></div>
+<div class="note">Internal QA · 14–15 December 2026</div>
+</header>
+<main><section class="intro"><div>
+<h1>Release evidence</h1><p><strong>Verification underway</strong></p>
+<p class="note">Local mock bookings only. The gallery includes earlier runs and the defects they revealed. Open the linked report for each build and outcome.</p>
+</div><dl class="stats">
+<div><dt>Reviewed screenshots</dt><dd>194</dd></div>
+<div><dt>iOS</dt><dd>68</dd></div>
+<div><dt>Android</dt><dd>71</dd></div>
+<div><dt>Desktop web</dt><dd>16</dd></div>
+<div><dt>Mobile web</dt><dd>34</dd></div>
+<div><dt>Staff web</dt><dd>5</dd></div>
+</dl></section><nav aria-label="Release records">
+<a href="BOARD.md">Progress tracker</a>
+<a href="OFFERS.md">Inventory</a>
+<a href="RECOVERY.md">Recovery</a>
+<a href="SECURITY.md">Access</a>
+<a href="WEB.md">Browser</a>
+<a href="BOUNDARIES.md">External limits</a>
+<a href="CAPTURES.csv">Image checksums</a>
+</nav><p class="note">Choose a section, then open an image at its original size.</p>
+<details id="large-text" open><summary><h2>Large text</h2><span class="count">16 images</span></summary><div class="grid">
+<figure><a class="view" href="../screenshots/android/RC-20261214/large-text/qa3-and-200-back.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/large-text/qa3-and-200-back.png" alt="Android · existing Shop parent" width="720" height="1280"></a>
+<figcaption>existing Shop parent<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/large-text/qa3-and-200-filter.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/large-text/qa3-and-200-filter.png" alt="Android · Flights" width="720" height="1280"></a>
+<figcaption>Flights<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/large-text/qa3-and-200-guest.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/large-text/qa3-and-200-guest.png" alt="Android · Account actions" width="720" height="1280"></a>
+<figcaption>Account actions<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/large-text/qa3-and-200-help-action.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/large-text/qa3-and-200-help-action.png" alt="Android · 200% text receipt actions" width="720" height="1280"></a>
+<figcaption>200% text receipt actions<small>Android · 720 × 1280 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/large-text/qa3-and-200-login-options.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/large-text/qa3-and-200-login-options.png" alt="Android · test travelers" width="720" height="1280"></a>
+<figcaption>test travelers<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/large-text/qa3-and-200-login.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/large-text/qa3-and-200-login.png" alt="Android · sign-in" width="720" height="1280"></a>
+<figcaption>sign-in<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/large-text/qa3-and-200-plane-only.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/large-text/qa3-and-200-plane-only.png" alt="Android · retained both airport codes" width="720" height="1280"></a>
+<figcaption>retained both airport codes<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/large-text/qa3-and-shop-200-trips.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/large-text/qa3-and-shop-200-trips.png" alt="Android · cold My Trips" width="720" height="1280"></a>
+<figcaption>cold My Trips<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/large-text/qa32-and-fr-before-break.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/large-text/qa32-and-fr-before-break.png" alt="Android · Word split between lines" width="640" height="1136"></a>
+<figcaption>Word split between lines<small>Android · 640 × 1136 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/large-text/qa32-and-fr-before-title.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/large-text/qa32-and-fr-before-title.png" alt="Android · Refund heading split" width="640" height="1136"></a>
+<figcaption>Refund heading split<small>Android · 640 × 1136 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/large-text/qa32-and-fr-profile.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/large-text/qa32-and-fr-profile.png" alt="Android · French guest Profile" width="640" height="1136"></a>
+<figcaption>French guest Profile<small>Android · 640 × 1136 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/large-text/qa32-android-shop-200-first.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/large-text/qa32-android-shop-200-first.png" alt="Android · the guest Trips tab" width="640" height="1136"></a>
+<figcaption>the guest Trips tab<small>Android · 640 × 1136 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/large-text/qa35-and-fr-after-break.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/large-text/qa35-and-fr-after-break.png" alt="Android · Word fits on one line" width="640" height="1136"></a>
+<figcaption>Word fits on one line<small>Android · 640 × 1136 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/large-text/qa35-and-fr-after-title.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/large-text/qa35-and-fr-after-title.png" alt="Android · Complete heading and answer" width="640" height="1136"></a>
+<figcaption>Complete heading and answer<small>Android · 640 × 1136 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/large-text/qa35-and-fr-guest-gate.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/large-text/qa35-and-fr-guest-gate.png" alt="Android · guest Trips" width="640" height="1136"></a>
+<figcaption>guest Trips<small>Android · 640 × 1136 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/large-text/qa35-and-standard-return.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/large-text/qa35-and-standard-return.png" alt="Android · last Shop URI" width="1080" height="2400"></a>
+<figcaption>last Shop URI<small>Android · 1080 × 2400 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+</div></details>
+<details id="install"><summary><h2>Installation</h2><span class="count">5 images</span></summary><div class="grid">
+<figure><a class="view" href="../screenshots/android/RC-20261214/install/qa19-and-first.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/install/qa19-and-first.png" alt="Android · Standalone first launch" width="1080" height="2400"></a>
+<figcaption>Standalone first launch<small>Android · 1080 × 2400 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/install/qa19-and-shop-cold2.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/install/qa19-and-shop-cold2.png" alt="Android · Trips" width="1080" height="2400"></a>
+<figcaption>Trips<small>Android · 1080 × 2400 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/install/qa19-and-shop-guest.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/install/qa19-and-shop-guest.png" alt="Android · the guest profile" width="1080" height="2400"></a>
+<figcaption>the guest profile<small>Android · 1080 × 2400 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/install/qa5-and-filter.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/install/qa5-and-filter.png" alt="Android · Refundable only" width="1080" height="2400"></a>
+<figcaption>Refundable only<small>Android · 1080 × 2400 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/install/qa5-and-guard.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/install/qa5-and-guard.png" alt="Android · Android guest checkout" width="1080" height="2400"></a>
+<figcaption>Android guest checkout<small>Android · 1080 × 2400 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+</div></details>
+<details id="environment"><summary><h2>Environment checks</h2><span class="count">4 images</span></summary><div class="grid">
+<figure><a class="view" href="../screenshots/staff_web/RC-20261214/environment/finance-en-320.png"><img loading="lazy" decoding="async" src="../screenshots/staff_web/RC-20261214/environment/finance-en-320.png" alt="Staff web · English" width="320" height="568"></a>
+<figcaption>English<small>Staff web · 320 × 568 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/staff_web/RC-20261214/environment/finance-es-320.png"><img loading="lazy" decoding="async" src="../screenshots/staff_web/RC-20261214/environment/finance-es-320.png" alt="Staff web · Spanish" width="320" height="568"></a>
+<figcaption>Spanish<small>Staff web · 320 × 568 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/staff_web/RC-20261214/environment/finance-fr-320.png"><img loading="lazy" decoding="async" src="../screenshots/staff_web/RC-20261214/environment/finance-fr-320.png" alt="Staff web · French" width="320" height="568"></a>
+<figcaption>French<small>Staff web · 320 × 568 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/staff_web/RC-20261214/environment/guest-en-1440.png"><img loading="lazy" decoding="async" src="../screenshots/staff_web/RC-20261214/environment/guest-en-1440.png" alt="Staff web · Signed out" width="1440" height="900"></a>
+<figcaption>Signed out<small>Staff web · 1440 × 900 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+</div></details>
+<details id="module"><summary><h2>Shop entry and navigation</h2><span class="count">34 images</span></summary><div class="grid">
+<figure><a class="view" href="../screenshots/android/RC-20261214/module/android-empty-itinerary.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/module/android-empty-itinerary.png" alt="Android · no existing bookings" width="355" height="789"></a>
+<figcaption>no existing bookings<small>Android · 355 × 789 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/module/android-mfa-challenge.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/module/android-mfa-challenge.png" alt="Android · fresh authenticator code" width="1080" height="2400"></a>
+<figcaption>fresh authenticator code<small>Android · 1080 × 2400 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/module/qa1-shop-android-back.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/module/qa1-shop-android-back.png" alt="Android · system Back returned to the retained basket" width="1080" height="2400"></a>
+<figcaption>system Back returned to the retained basket<small>Android · 1080 × 2400 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/module/qa1-shop-android-start.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/module/qa1-shop-android-start.png" alt="Android · opened Shop" width="1080" height="2400"></a>
+<figcaption>opened Shop<small>Android · 1080 × 2400 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/module/qa1-shop-android-trips-loaded.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/module/qa1-shop-android-trips-loaded.png" alt="Android · entered My Trips" width="1080" height="2400"></a>
+<figcaption>entered My Trips<small>Android · 1080 × 2400 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/module/qa2-shop-android-B.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/module/qa2-shop-android-B.png" alt="Android · Traveler B&#x27;s seeded stay" width="375" height="833"></a>
+<figcaption>Traveler B&#x27;s seeded stay<small>Android · 375 × 833 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/module/qa2-shop-android-cold.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/module/qa2-shop-android-cold.png" alt="Android · My Trips on a cold Android link" width="1080" height="2400"></a>
+<figcaption>My Trips on a cold Android link<small>Android · 1080 × 2400 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/module/qa2-shop-android-create.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/module/qa2-shop-android-create.png" alt="Android · registration" width="1080" height="2400"></a>
+<figcaption>registration<small>Android · 1080 × 2400 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/module/qa2-shop-android-factor-enabled.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/module/qa2-shop-android-factor-enabled.png" alt="Android · enabled MFA" width="1080" height="2400"></a>
+<figcaption>enabled MFA<small>Android · 1080 × 2400 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/module/qa2-shop-android-logout.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/module/qa2-shop-android-logout.png" alt="Android · signed out" width="1080" height="2400"></a>
+<figcaption>signed out<small>Android · 1080 × 2400 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/module/qa1-shop-ios-back.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/module/qa1-shop-ios-back.png" alt="iOS · Back retained one basket item" width="449" height="800"></a>
+<figcaption>Back retained one basket item<small>iOS · 449 × 800 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/module/qa1-shop-ios-decline-consent.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/module/qa1-shop-ios-decline-consent.png" alt="iOS · consent" width="449" height="800"></a>
+<figcaption>consent<small>iOS · 449 × 800 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/module/qa1-shop-ios-declined.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/module/qa1-shop-ios-declined.png" alt="iOS · Decline" width="449" height="800"></a>
+<figcaption>Decline<small>iOS · 449 × 800 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/module/qa1-shop-ios-fare.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/module/qa1-shop-ios-fare.png" alt="iOS · reviewing fare details" width="449" height="800"></a>
+<figcaption>reviewing fare details<small>iOS · 449 × 800 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/module/qa1-shop-ios-flights.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/module/qa1-shop-ios-flights.png" alt="iOS · seven YYZ–YVR fares" width="449" height="800"></a>
+<figcaption>seven YYZ–YVR fares<small>iOS · 449 × 800 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/module/qa1-shop-ios-home.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/module/qa1-shop-ios-home.png" alt="iOS · Home" width="449" height="800"></a>
+<figcaption>Home<small>iOS · 449 × 800 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/module/qa1-shop-ios-payment.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/module/qa1-shop-ios-payment.png" alt="iOS · first internal payment selection" width="449" height="800"></a>
+<figcaption>first internal payment selection<small>iOS · 449 × 800 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/module/qa1-shop-ios-profile.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/module/qa1-shop-ios-profile.png" alt="iOS · iPhone SE Profile" width="449" height="800"></a>
+<figcaption>iPhone SE Profile<small>iOS · 449 × 800 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/module/qa1-shop-ios-quote.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/module/qa1-shop-ios-quote.png" alt="iOS · Price" width="449" height="800"></a>
+<figcaption>Price<small>iOS · 449 × 800 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/module/qa1-shop-ios-receipt.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/module/qa1-shop-ios-receipt.png" alt="iOS · issued receipt" width="449" height="800"></a>
+<figcaption>issued receipt<small>iOS · 449 × 800 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/module/qa1-shop-ios-stepup.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/module/qa1-shop-ios-stepup.png" alt="iOS · challenge" width="449" height="800"></a>
+<figcaption>challenge<small>iOS · 449 × 800 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/module/qa1-shop-ios-terms.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/module/qa1-shop-ios-terms.png" alt="iOS · terms" width="449" height="800"></a>
+<figcaption>terms<small>iOS · 449 × 800 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/module/qa12-se-basket.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/module/qa12-se-basket.png" alt="iOS · the same one-item basket" width="449" height="800"></a>
+<figcaption>the same one-item basket<small>iOS · 449 × 800 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/module/qa12-se-deferred.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/module/qa12-se-deferred.png" alt="iOS · deferred Trips option" width="449" height="800"></a>
+<figcaption>deferred Trips option<small>iOS · 449 × 800 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/module/qa12-se-explore-cold.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/module/qa12-se-explore-cold.png" alt="iOS · Explore" width="449" height="800"></a>
+<figcaption>Explore<small>iOS · 449 × 800 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/module/qa12-se-home-cold.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/module/qa12-se-home-cold.png" alt="iOS · Home" width="449" height="800"></a>
+<figcaption>Home<small>iOS · 449 × 800 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/module/qa12-se-profile-cold.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/module/qa12-se-profile-cold.png" alt="iOS · Profile" width="449" height="800"></a>
+<figcaption>Profile<small>iOS · 449 × 800 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/module/qa12-se-trips-cold.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/module/qa12-se-trips-cold.png" alt="iOS · Trips" width="449" height="800"></a>
+<figcaption>Trips<small>iOS · 449 × 800 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/module/qa18-large-arrival.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/module/qa18-large-arrival.png" alt="iOS · Shop opened My Trips" width="1320" height="2868"></a>
+<figcaption>Shop opened My Trips<small>iOS · 1320 × 2868 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/module/qa18-large-standalone.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/module/qa18-large-standalone.png" alt="iOS · standalone showed the first-run tour" width="1320" height="2868"></a>
+<figcaption>standalone showed the first-run tour<small>iOS · 1320 × 2868 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/module/qa19-se-shop-home.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/module/qa19-se-shop-home.png" alt="iOS · Cold Shop Home" width="449" height="800"></a>
+<figcaption>Cold Shop Home<small>iOS · 449 × 800 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/module/qa19-se-standalone.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/module/qa19-se-standalone.png" alt="iOS · standalone onboarding" width="449" height="800"></a>
+<figcaption>standalone onboarding<small>iOS · 449 × 800 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/module/qa3-large-deferred.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/module/qa3-large-deferred.png" alt="iOS · deferred in Shop" width="1320" height="2868"></a>
+<figcaption>deferred in Shop<small>iOS · 1320 × 2868 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/module/qa3-large-trips-cold.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/module/qa3-large-trips-cold.png" alt="iOS · first-installed Trips URL" width="1320" height="2868"></a>
+<figcaption>first-installed Trips URL<small>iOS · 1320 × 2868 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+</div></details>
+<details id="identity"><summary><h2>Accounts and access</h2><span class="count">7 images</span></summary><div class="grid">
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/identity/account-a-library.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/identity/account-a-library.png" alt="Mobile web · Account A" width="390" height="844"></a>
+<figcaption>Account A<small>Mobile web · 390 × 844 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/identity/account-b-library.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/identity/account-b-library.png" alt="Mobile web · Account B" width="390" height="844"></a>
+<figcaption>Account B<small>Mobile web · 390 × 844 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/identity/foreign-receipt-denied.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/identity/foreign-receipt-denied.png" alt="Mobile web · denied foreign receipt" width="390" height="844"></a>
+<figcaption>denied foreign receipt<small>Mobile web · 390 × 844 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/identity/refund-troubleshooting.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/identity/refund-troubleshooting.png" alt="Mobile web · Refund troubleshooting" width="390" height="844"></a>
+<figcaption>Refund troubleshooting<small>Mobile web · 390 × 844 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/identity/qa3-se-a-saved.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/identity/qa3-se-a-saved.png" alt="iOS · A saved" width="449" height="800"></a>
+<figcaption>A saved<small>iOS · 449 × 800 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/identity/qa3-se-b-inbox.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/identity/qa3-se-b-inbox.png" alt="iOS · one seeded notice" width="449" height="800"></a>
+<figcaption>one seeded notice<small>iOS · 449 × 800 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/identity/qa3-se-b-unsaved.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/identity/qa3-se-b-unsaved.png" alt="iOS · B unsaved" width="449" height="800"></a>
+<figcaption>B unsaved<small>iOS · 449 × 800 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+</div></details>
+<details id="inventory"><summary><h2>Fares, stays and rentals</h2><span class="count">27 images</span></summary><div class="grid">
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/inventory/hotel-delay-390.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/inventory/hotel-delay-390.png" alt="Mobile web · under the search form at 390" width="390" height="850"></a>
+<figcaption>under the search form at 390<small>Mobile web · 390 × 850 · <a href="WEB.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/desktop_web/RC-20261214/inventory/hotel-delay-1440.png"><img loading="lazy" decoding="async" src="../screenshots/desktop_web/RC-20261214/inventory/hotel-delay-1440.png" alt="Desktop web · beside the pending filter column at 1440" width="1440" height="850"></a>
+<figcaption>beside the pending filter column at 1440<small>Desktop web · 1440 × 850 · <a href="WEB.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/inventory/qa19-and-fare.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/inventory/qa19-and-fare.png" alt="Android · Base USD 396 plus tax USD 58.50" width="1080" height="2400"></a>
+<figcaption>Base USD 396 plus tax USD 58.50<small>Android · 1080 × 2400 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/inventory/qa19-and-quote.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/inventory/qa19-and-quote.png" alt="Android · fresh quote" width="1080" height="2400"></a>
+<figcaption>fresh quote<small>Android · 1080 × 2400 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/inventory/qa3-and-air-fares.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/inventory/qa3-and-air-fares.png" alt="Android · Seven fares" width="720" height="1280"></a>
+<figcaption>Seven fares<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/inventory/qa3-and-air-price.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/inventory/qa3-and-air-price.png" alt="Android · final quote" width="720" height="1280"></a>
+<figcaption>final quote<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/inventory/qa3-and-air-repeat.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/inventory/qa3-and-air-repeat.png" alt="Android · New consent" width="720" height="1280"></a>
+<figcaption>New consent<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/inventory/qa3-and-air-rules.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/inventory/qa3-and-air-rules.png" alt="Android · cabin, bags and fee" width="720" height="1280"></a>
+<figcaption>cabin, bags and fee<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/inventory/qa3-and-air-terms.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/inventory/qa3-and-air-terms.png" alt="Android · next-day arrival" width="720" height="1280"></a>
+<figcaption>next-day arrival<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/inventory/qa3-and-air-verification.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/inventory/qa3-and-air-verification.png" alt="Android · test challenge" width="720" height="1280"></a>
+<figcaption>test challenge<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/inventory/qa3-and-belize-results.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/inventory/qa3-and-belize-results.png" alt="Android · eight results" width="720" height="1280"></a>
+<figcaption>eight results<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/inventory/qa3-and-change.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/inventory/qa3-and-change.png" alt="Android · Retained inputs" width="720" height="1280"></a>
+<figcaption>Retained inputs<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/inventory/qa3-and-check-approval.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/inventory/qa3-and-check-approval.png" alt="Android · enabled" width="720" height="1280"></a>
+<figcaption>enabled<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/inventory/qa3-and-decline.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/inventory/qa3-and-decline.png" alt="Android · 402 decline" width="720" height="1280"></a>
+<figcaption>402 decline<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/inventory/qa3-and-expired.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/inventory/qa3-and-expired.png" alt="Android · expired" width="720" height="1280"></a>
+<figcaption>expired<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/inventory/qa3-and-first.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/inventory/qa3-and-first.png" alt="Android · Tour and environment" width="1080" height="2400"></a>
+<figcaption>Tour and environment<small>Android · 1080 × 2400 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/inventory/qa3-and-fresh-terms.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/inventory/qa3-and-fresh-terms.png" alt="Android · USD 372 fresh quote" width="720" height="1280"></a>
+<figcaption>USD 372 fresh quote<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/inventory/qa3-and-lima-empty.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/inventory/qa3-and-lima-empty.png" alt="Android · no inventory" width="720" height="1280"></a>
+<figcaption>no inventory<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/inventory/qa3-and-lima.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/inventory/qa3-and-lima.png" alt="Android · dates and guests" width="720" height="1280"></a>
+<figcaption>dates and guests<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/inventory/qa3-and-new-terms.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/inventory/qa3-and-new-terms.png" alt="Android · Before consent" width="720" height="1280"></a>
+<figcaption>Before consent<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/inventory/qa3-and-palms-details-terms.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/inventory/qa3-and-palms-details-terms.png" alt="Android · Terrace King and local times" width="720" height="1280"></a>
+<figcaption>Terrace King and local times<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/inventory/qa3-and-palms.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/inventory/qa3-and-palms.png" alt="Android · USD 360 list total" width="720" height="1280"></a>
+<figcaption>USD 360 list total<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/inventory/qa3-and-requoted-consent.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/inventory/qa3-and-requoted-consent.png" alt="Android · consent cleared" width="720" height="1280"></a>
+<figcaption>consent cleared<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/inventory/qa3-and-restored-journeys.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/inventory/qa3-and-restored-journeys.png" alt="Android · Trip list" width="720" height="1280"></a>
+<figcaption>Trip list<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/inventory/qa3-and-return-sold-out.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/inventory/qa3-and-return-sold-out.png" alt="Android · preserved list position" width="720" height="1280"></a>
+<figcaption>preserved list position<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/inventory/qa3-and-sold-out.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/inventory/qa3-and-sold-out.png" alt="Android · 409 sold out" width="720" height="1280"></a>
+<figcaption>409 sold out<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/inventory/qa3-and-validation.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/inventory/qa3-and-validation.png" alt="Android · validation" width="720" height="1280"></a>
+<figcaption>validation<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+</div></details>
+<details id="recovery"><summary><h2>Payments and refunds</h2><span class="count">22 images</span></summary><div class="grid">
+<figure><a class="view" href="../screenshots/desktop_web/RC-20261214/recovery/book-hotel.png"><img loading="lazy" decoding="async" src="../screenshots/desktop_web/RC-20261214/recovery/book-hotel.png" alt="Desktop web · Web stay" width="1440" height="900"></a>
+<figcaption>Web stay<small>Desktop web · 1440 × 900 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/desktop_web/RC-20261214/recovery/check-flight.png"><img loading="lazy" decoding="async" src="../screenshots/desktop_web/RC-20261214/recovery/check-flight.png" alt="Desktop web · Browser flight" width="1440" height="900"></a>
+<figcaption>Browser flight<small>Desktop web · 1440 × 900 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/desktop_web/RC-20261214/recovery/check-hotel.png"><img loading="lazy" decoding="async" src="../screenshots/desktop_web/RC-20261214/recovery/check-hotel.png" alt="Desktop web · Web reopened the identical cancelled stay" width="1440" height="900"></a>
+<figcaption>Web reopened the identical cancelled stay<small>Desktop web · 1440 × 900 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/recovery/qa19-and-await-verification.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/recovery/qa19-and-await-verification.png" alt="Android · The verification step" width="1080" height="2400"></a>
+<figcaption>The verification step<small>Android · 1080 × 2400 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/recovery/qa19-and-b-isolation.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/recovery/qa19-and-b-isolation.png" alt="Android · Filtering B to flights" width="1080" height="2400"></a>
+<figcaption>Filtering B to flights<small>Android · 1080 × 2400 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/recovery/qa19-and-decline.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/recovery/qa19-and-decline.png" alt="Android · Decline" width="1080" height="2400"></a>
+<figcaption>Decline<small>Android · 1080 × 2400 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/recovery/qa19-and-ticket.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/recovery/qa19-and-ticket.png" alt="Android · a ticketed and paid receipt" width="1080" height="2400"></a>
+<figcaption>a ticketed and paid receipt<small>Android · 1080 × 2400 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/recovery/qa19-and-trips.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/recovery/qa19-and-trips.png" alt="Android · Upcoming" width="1080" height="2400"></a>
+<figcaption>Upcoming<small>Android · 1080 × 2400 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/recovery/qa3-and-200-receipt.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/recovery/qa3-and-200-receipt.png" alt="Android · issued flight" width="720" height="1280"></a>
+<figcaption>issued flight<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/recovery/qa3-and-booking-total.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/recovery/qa3-and-booking-total.png" alt="Android · total and luggage" width="720" height="1280"></a>
+<figcaption>total and luggage<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/recovery/qa3-and-checked.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/recovery/qa3-and-checked.png" alt="Android · controls locked" width="720" height="1280"></a>
+<figcaption>controls locked<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/recovery/qa3-and-issued.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/recovery/qa3-and-issued.png" alt="Android · issued ticket" width="720" height="1280"></a>
+<figcaption>issued ticket<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/recovery/qa3-and-refund-review.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/recovery/qa3-and-refund-review.png" alt="Android · Quote" width="720" height="1280"></a>
+<figcaption>Quote<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/recovery/qa3-and-reopened.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/recovery/qa3-and-reopened.png" alt="Android · reopened receipt" width="720" height="1280"></a>
+<figcaption>reopened receipt<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/recovery/qa3-se-air-detail.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/recovery/qa3-se-air-detail.png" alt="iOS · route and cabin" width="449" height="800"></a>
+<figcaption>route and cabin<small>iOS · 449 × 800 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/recovery/qa3-se-air-fee.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/recovery/qa3-se-air-fee.png" alt="iOS · base USD 396 and USD 58.50 taxes" width="449" height="800"></a>
+<figcaption>base USD 396 and USD 58.50 taxes<small>iOS · 449 × 800 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/recovery/qa3-se-air-interrupt.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/recovery/qa3-se-air-interrupt.png" alt="iOS · checking payment" width="750" height="1334"></a>
+<figcaption>checking payment<small>iOS · 750 × 1334 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/recovery/qa3-se-consent-off.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/recovery/qa3-se-consent-off.png" alt="iOS · Pay was disabled without consent" width="449" height="800"></a>
+<figcaption>Pay was disabled without consent<small>iOS · 449 × 800 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/recovery/qa3-se-recovered.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/recovery/qa3-se-recovered.png" alt="iOS · issued, paid receipt" width="449" height="800"></a>
+<figcaption>issued, paid receipt<small>iOS · 449 × 800 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/recovery/qa3-se-restored-pending.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/recovery/qa3-se-restored-pending.png" alt="iOS · One pending attempt" width="449" height="800"></a>
+<figcaption>One pending attempt<small>iOS · 449 × 800 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/recovery/qa3-se-stay-refund-paid.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/recovery/qa3-se-stay-refund-paid.png" alt="iOS · settled on iOS" width="449" height="800"></a>
+<figcaption>settled on iOS<small>iOS · 449 × 800 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/recovery/qa3-se-stay-refund-quote.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/recovery/qa3-se-stay-refund-quote.png" alt="iOS · Quote" width="449" height="800"></a>
+<figcaption>Quote<small>iOS · 449 × 800 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+</div></details>
+<details id="car-deadline"><summary><h2>Rental cutoffs</h2><span class="count">18 images</span></summary><div class="grid">
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/car-deadline/checkout-expired.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/car-deadline/checkout-expired.png" alt="Mobile web · Alert focused and Pay removed" width="390" height="2089"></a>
+<figcaption>Alert focused and Pay removed<small>Mobile web · 390 × 2089 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/car-deadline/checkout-free.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/car-deadline/checkout-free.png" alt="Mobile web · Free until the stated deadline" width="390" height="3017"></a>
+<figcaption>Free until the stated deadline<small>Mobile web · 390 × 3017 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/car-deadline/checkout-fresh-late.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/car-deadline/checkout-fresh-late.png" alt="Mobile web · USD 15 cancellation fee shown in both sections" width="390" height="2712"></a>
+<figcaption>USD 15 cancellation fee shown in both sections<small>Mobile web · 390 × 2712 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/car-deadline/toronto-expired.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/car-deadline/toronto-expired.png" alt="Mobile web · Pay removed" width="390" height="2089"></a>
+<figcaption>Pay removed<small>Mobile web · 390 × 2089 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/car-deadline/toronto-free.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/car-deadline/toronto-free.png" alt="Mobile web · Free" width="390" height="3017"></a>
+<figcaption>Free<small>Mobile web · 390 × 3017 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/car-deadline/toronto-fresh-late.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/car-deadline/toronto-fresh-late.png" alt="Mobile web · New fee" width="390" height="2694"></a>
+<figcaption>New fee<small>Mobile web · 390 × 2694 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/car-deadline/toronto-stable-expired.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/car-deadline/toronto-stable-expired.png" alt="Mobile web · Pay removed" width="390" height="2089"></a>
+<figcaption>Pay removed<small>Mobile web · 390 × 2089 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/car-deadline/toronto-stable-free.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/car-deadline/toronto-stable-free.png" alt="Mobile web · Free" width="390" height="2999"></a>
+<figcaption>Free<small>Mobile web · 390 × 2999 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/car-deadline/toronto-stable-fresh-late.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/car-deadline/toronto-stable-fresh-late.png" alt="Mobile web · Late fee" width="390" height="2694"></a>
+<figcaption>Late fee<small>Mobile web · 390 × 2694 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/desktop_web/RC-20261214/car-deadline/checkout-expired.png"><img loading="lazy" decoding="async" src="../screenshots/desktop_web/RC-20261214/car-deadline/checkout-expired.png" alt="Desktop web · Quote expired" width="1440" height="1263"></a>
+<figcaption>Quote expired<small>Desktop web · 1440 × 1263 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/desktop_web/RC-20261214/car-deadline/checkout-free.png"><img loading="lazy" decoding="async" src="../screenshots/desktop_web/RC-20261214/car-deadline/checkout-free.png" alt="Desktop web · Same free period" width="1440" height="1781"></a>
+<figcaption>Same free period<small>Desktop web · 1440 × 1781 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/desktop_web/RC-20261214/car-deadline/checkout-fresh-late.png"><img loading="lazy" decoding="async" src="../screenshots/desktop_web/RC-20261214/car-deadline/checkout-fresh-late.png" alt="Desktop web · Same new cancellation terms" width="1440" height="1696"></a>
+<figcaption>Same new cancellation terms<small>Desktop web · 1440 × 1696 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/desktop_web/RC-20261214/car-deadline/toronto-expired.png"><img loading="lazy" decoding="async" src="../screenshots/desktop_web/RC-20261214/car-deadline/toronto-expired.png" alt="Desktop web · Pay removed" width="1440" height="1244"></a>
+<figcaption>Pay removed<small>Desktop web · 1440 × 1244 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/desktop_web/RC-20261214/car-deadline/toronto-free.png"><img loading="lazy" decoding="async" src="../screenshots/desktop_web/RC-20261214/car-deadline/toronto-free.png" alt="Desktop web · Free" width="1440" height="1781"></a>
+<figcaption>Free<small>Desktop web · 1440 × 1781 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/desktop_web/RC-20261214/car-deadline/toronto-fresh-late.png"><img loading="lazy" decoding="async" src="../screenshots/desktop_web/RC-20261214/car-deadline/toronto-fresh-late.png" alt="Desktop web · New fee" width="1440" height="1696"></a>
+<figcaption>New fee<small>Desktop web · 1440 × 1696 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/desktop_web/RC-20261214/car-deadline/toronto-stable-expired.png"><img loading="lazy" decoding="async" src="../screenshots/desktop_web/RC-20261214/car-deadline/toronto-stable-expired.png" alt="Desktop web · Pay removed" width="1440" height="1244"></a>
+<figcaption>Pay removed<small>Desktop web · 1440 × 1244 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/desktop_web/RC-20261214/car-deadline/toronto-stable-free.png"><img loading="lazy" decoding="async" src="../screenshots/desktop_web/RC-20261214/car-deadline/toronto-stable-free.png" alt="Desktop web · Free" width="1440" height="1781"></a>
+<figcaption>Free<small>Desktop web · 1440 × 1781 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/desktop_web/RC-20261214/car-deadline/toronto-stable-fresh-late.png"><img loading="lazy" decoding="async" src="../screenshots/desktop_web/RC-20261214/car-deadline/toronto-stable-fresh-late.png" alt="Desktop web · Late fee" width="1440" height="1696"></a>
+<figcaption>Late fee<small>Desktop web · 1440 × 1696 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+</div></details>
+<details id="session"><summary><h2>Interrupted sessions</h2><span class="count">10 images</span></summary><div class="grid">
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/session/return-offline.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/session/return-offline.png" alt="Mobile web · traveler" width="390" height="844"></a>
+<figcaption>traveler<small>Mobile web · 390 × 844 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/session/sign-out-retry.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/session/sign-out-retry.png" alt="Mobile web · accessible retry" width="390" height="844"></a>
+<figcaption>accessible retry<small>Mobile web · 390 × 844 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/staff_web/RC-20261214/session/return-offline.png"><img loading="lazy" decoding="async" src="../screenshots/staff_web/RC-20261214/session/return-offline.png" alt="Staff web · staff" width="1280" height="900"></a>
+<figcaption>staff<small>Staff web · 1280 × 900 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/session/qa11-se-expired.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/session/qa11-se-expired.png" alt="iOS · Your session ended. Sign in again." width="449" height="800"></a>
+<figcaption>Your session ended. Sign in again.<small>iOS · 449 × 800 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/session/qa11-se-offline.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/session/qa11-se-offline.png" alt="iOS · Reopening Shop" width="449" height="800"></a>
+<figcaption>Reopening Shop<small>iOS · 449 × 800 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/session/qa12-se-guest-offline.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/session/qa12-se-guest-offline.png" alt="iOS · Trips was signed out" width="449" height="800"></a>
+<figcaption>Trips was signed out<small>iOS · 449 × 800 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/session/qa12-se-guest-restored.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/session/qa12-se-guest-restored.png" alt="iOS · Profile stayed signed out" width="449" height="800"></a>
+<figcaption>Profile stayed signed out<small>iOS · 449 × 800 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/session/qa12-se-offline.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/session/qa12-se-offline.png" alt="iOS · offline cover" width="449" height="800"></a>
+<figcaption>offline cover<small>iOS · 449 × 800 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/session/qa12-se-recovered.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/session/qa12-se-recovered.png" alt="iOS · the original details page" width="449" height="800"></a>
+<figcaption>the original details page<small>iOS · 449 × 800 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/session/qa38-se-idle-return.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/session/qa38-se-idle-return.png" alt="iOS · the empty sign-in form and session-ended notice" width="449" height="800"></a>
+<figcaption>the empty sign-in form and session-ended notice<small>iOS · 449 × 800 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+</div></details>
+<details id="help"><summary><h2>Booking help</h2><span class="count">13 images</span></summary><div class="grid">
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/help/en-offline-large.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/help/en-offline-large.png" alt="Mobile web · English" width="320" height="568"></a>
+<figcaption>English<small>Mobile web · 320 × 568 · <a href="WEB.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/help/es-offline-large.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/help/es-offline-large.png" alt="Mobile web · Spanish" width="320" height="568"></a>
+<figcaption>Spanish<small>Mobile web · 320 × 568 · <a href="WEB.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/help/fr-offline-large.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/help/fr-offline-large.png" alt="Mobile web · French" width="320" height="568"></a>
+<figcaption>French<small>Mobile web · 320 × 568 · <a href="WEB.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/help/zh-Hans-offline-large.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/help/zh-Hans-offline-large.png" alt="Mobile web · Simplified Chinese" width="320" height="568"></a>
+<figcaption>Simplified Chinese<small>Mobile web · 320 × 568 · <a href="WEB.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/help/zh-Hant-offline-large.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/help/zh-Hant-offline-large.png" alt="Mobile web · Traditional Chinese" width="320" height="568"></a>
+<figcaption>Traditional Chinese<small>Mobile web · 320 × 568 · <a href="WEB.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/help/qa19-and-support-topics.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/help/qa19-and-support-topics.png" alt="Android · reference-free six-topic page" width="1080" height="2400"></a>
+<figcaption>reference-free six-topic page<small>Android · 1080 × 2400 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/help/qa3-and-200-help.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/help/qa3-and-200-help.png" alt="Android · check-in guidance" width="720" height="1280"></a>
+<figcaption>check-in guidance<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/help/qa3-and-checkin.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/help/qa3-and-checkin.png" alt="Android · airline guidance" width="720" height="1280"></a>
+<figcaption>airline guidance<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/android/RC-20261214/help/qa3-and-refund-finish.png"><img loading="lazy" decoding="async" src="../screenshots/android/RC-20261214/help/qa3-and-refund-finish.png" alt="Android · receipt with refund guidance" width="720" height="1280"></a>
+<figcaption>receipt with refund guidance<small>Android · 720 × 1280 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/help/qa3-se-help-answer.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/help/qa3-se-help-answer.png" alt="iOS · flight help" width="449" height="800"></a>
+<figcaption>flight help<small>iOS · 449 × 800 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/help/qa3-se-offline-profile-help.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/help/qa3-se-offline-profile-help.png" alt="iOS · Profile help" width="449" height="800"></a>
+<figcaption>Profile help<small>iOS · 449 × 800 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/help/qa3-se-offline-refund.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/help/qa3-se-offline-refund.png" alt="iOS · Refund guidance" width="449" height="800"></a>
+<figcaption>Refund guidance<small>iOS · 449 × 800 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/help/qa3-se-offline-retry.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/help/qa3-se-offline-retry.png" alt="iOS · Retry preserved previous trips" width="449" height="800"></a>
+<figcaption>Retry preserved previous trips<small>iOS · 449 × 800 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+</div></details>
+<details id="locale"><summary><h2>Languages</h2><span class="count">25 images</span></summary><div class="grid">
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/locale/es-320-estimate.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/locale/es-320-estimate.png" alt="Mobile web · Spanish, 320 × 568" width="254" height="440"></a>
+<figcaption>Spanish, 320 × 568<small>Mobile web · 254 × 440 · <a href="WEB.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/locale/fr-375-estimate.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/locale/fr-375-estimate.png" alt="Mobile web · French, 375" width="309" height="418"></a>
+<figcaption>French, 375<small>Mobile web · 309 × 418 · <a href="WEB.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/locale/fr-375-expired.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/locale/fr-375-expired.png" alt="Mobile web · expiry returned keyboard focus to Review" width="343" height="495"></a>
+<figcaption>expiry returned keyboard focus to Review<small>Mobile web · 343 × 495 · <a href="WEB.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/locale/fr-375-settled.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/locale/fr-375-settled.png" alt="Mobile web · settled amount" width="343" height="248"></a>
+<figcaption>settled amount<small>Mobile web · 343 × 248 · <a href="WEB.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/locale/zh-Hans-360-estimate.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/locale/zh-Hans-360-estimate.png" alt="Mobile web · Simplified Chinese, 360" width="294" height="299"></a>
+<figcaption>Simplified Chinese, 360<small>Mobile web · 294 × 299 · <a href="WEB.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/locale/zh-Hant-390-estimate.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/locale/zh-Hant-390-estimate.png" alt="Mobile web · Traditional Chinese, 390" width="324" height="299"></a>
+<figcaption>Traditional Chinese, 390<small>Mobile web · 324 × 299 · <a href="WEB.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/desktop_web/RC-20261214/locale/en-1280-estimate.png"><img loading="lazy" decoding="async" src="../screenshots/desktop_web/RC-20261214/locale/en-1280-estimate.png" alt="Desktop web · English, 1280" width="330" height="373"></a>
+<figcaption>English, 1280<small>Desktop web · 330 × 373 · <a href="WEB.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/locale/qa21-se-home-type.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/locale/qa21-se-home-type.png" alt="iOS · English under a French launch" width="449" height="800"></a>
+<figcaption>English under a French launch<small>iOS · 449 × 800 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/locale/qa21-se-standalone-fr.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/locale/qa21-se-standalone-fr.png" alt="iOS · Caption cut off before Next" width="449" height="800"></a>
+<figcaption>Caption cut off before Next<small>iOS · 449 × 800 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/locale/qa23-se-home-fr.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/locale/qa23-se-home-fr.png" alt="iOS · Home" width="449" height="800"></a>
+<figcaption>Home<small>iOS · 449 × 800 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/locale/qa23-se-standalone-es.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/locale/qa23-se-standalone-es.png" alt="iOS · Last line partially hidden" width="449" height="800"></a>
+<figcaption>Last line partially hidden<small>iOS · 449 × 800 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/locale/qa23-se-standalone-fr.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/locale/qa23-se-standalone-fr.png" alt="iOS · Measured photo area" width="449" height="800"></a>
+<figcaption>Measured photo area<small>iOS · 449 × 800 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/locale/qa23-se-standalone-hans.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/locale/qa23-se-standalone-hans.png" alt="iOS · Heading and banner ended on single characters" width="449" height="800"></a>
+<figcaption>Heading and banner ended on single characters<small>iOS · 449 × 800 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/locale/qa23-se-trips-fr.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/locale/qa23-se-trips-fr.png" alt="iOS · My Trips" width="449" height="800"></a>
+<figcaption>My Trips<small>iOS · 449 × 800 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/locale/qa24-se-standalone-en.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/locale/qa24-se-standalone-en.png" alt="iOS · Entire first message and action" width="449" height="800"></a>
+<figcaption>Entire first message and action<small>iOS · 449 × 800 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/locale/qa24-se-standalone-es.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/locale/qa24-se-standalone-es.png" alt="iOS · Full text and next action" width="449" height="800"></a>
+<figcaption>Full text and next action<small>iOS · 449 × 800 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/locale/qa24-se-standalone-fr.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/locale/qa24-se-standalone-fr.png" alt="iOS · final spacing" width="449" height="800"></a>
+<figcaption>final spacing<small>iOS · 449 × 800 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/locale/qa24-se-standalone-hans.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/locale/qa24-se-standalone-hans.png" alt="iOS · Simplified" width="449" height="800"></a>
+<figcaption>Simplified<small>iOS · 449 × 800 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/locale/qa24-se-standalone-hant.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/locale/qa24-se-standalone-hant.png" alt="iOS · Traditional" width="449" height="800"></a>
+<figcaption>Traditional<small>iOS · 449 × 800 · <a href="OFFERS.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/locale/qa26-se-es-shop-estimate.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/locale/qa26-se-es-shop-estimate.png" alt="iOS · estimate" width="449" height="800"></a>
+<figcaption>estimate<small>iOS · 449 × 800 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/locale/qa26-se-es-shop-guest.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/locale/qa26-se-es-shop-guest.png" alt="iOS · Shop guest" width="449" height="800"></a>
+<figcaption>Shop guest<small>iOS · 449 × 800 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/locale/qa26-se-es-shop-refund.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/locale/qa26-se-es-shop-refund.png" alt="iOS · cancelled and refunded" width="449" height="800"></a>
+<figcaption>cancelled and refunded<small>iOS · 449 × 800 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/locale/qa26-se-fr-estimate.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/locale/qa26-se-fr-estimate.png" alt="iOS · quotation sheet" width="449" height="800"></a>
+<figcaption>quotation sheet<small>iOS · 449 × 800 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/locale/qa26-se-fr-expired.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/locale/qa26-se-fr-expired.png" alt="iOS · the warning and Review action" width="449" height="800"></a>
+<figcaption>the warning and Review action<small>iOS · 449 × 800 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/locale/qa28-se-es-shop-refund.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/locale/qa28-se-es-shop-refund.png" alt="iOS · reopened receipt" width="449" height="800"></a>
+<figcaption>reopened receipt<small>iOS · 449 × 800 · <a href="RECOVERY.md">Report</a></small></figcaption></figure>
+</div></details>
+<details id="contrast"><summary><h2>Contrast checks</h2><span class="count">9 images</span></summary><div class="grid">
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/contrast/car-detail.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/contrast/car-detail.png" alt="Mobile web · Car detail" width="390" height="844"></a>
+<figcaption>Car detail<small>Mobile web · 390 × 844 · <a href="WEB.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/contrast/car-results.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/contrast/car-results.png" alt="Mobile web · Cars, 390 px" width="390" height="844"></a>
+<figcaption>Cars, 390 px<small>Mobile web · 390 × 844 · <a href="WEB.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/contrast/create.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/contrast/create.png" alt="Mobile web · compact" width="390" height="844"></a>
+<figcaption>compact<small>Mobile web · 390 × 844 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/contrast/flight-captions.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/contrast/flight-captions.png" alt="Mobile web · Mobile flight caption" width="390" height="844"></a>
+<figcaption>Mobile flight caption<small>Mobile web · 390 × 844 · <a href="WEB.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/contrast/flight-detail.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/contrast/flight-detail.png" alt="Mobile web · Flight detail" width="390" height="844"></a>
+<figcaption>Flight detail<small>Mobile web · 390 × 844 · <a href="WEB.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/contrast/flights.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/contrast/flights.png" alt="Mobile web · Traditional Chinese, 320 px" width="320" height="568"></a>
+<figcaption>Traditional Chinese, 320 px<small>Mobile web · 320 × 568 · <a href="WEB.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/mobile_web/RC-20261214/contrast/hotel-detail.png"><img loading="lazy" decoding="async" src="../screenshots/mobile_web/RC-20261214/contrast/hotel-detail.png" alt="Mobile web · Hotel detail" width="390" height="844"></a>
+<figcaption>Hotel detail<small>Mobile web · 390 × 844 · <a href="WEB.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/desktop_web/RC-20261214/contrast/account.png"><img loading="lazy" decoding="async" src="../screenshots/desktop_web/RC-20261214/contrast/account.png" alt="Desktop web · desktop" width="1440" height="900"></a>
+<figcaption>desktop<small>Desktop web · 1440 × 900 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/desktop_web/RC-20261214/contrast/large.png"><img loading="lazy" decoding="async" src="../screenshots/desktop_web/RC-20261214/contrast/large.png" alt="Desktop web · Stays, 1440 px" width="1440" height="900"></a>
+<figcaption>Stays, 1440 px<small>Desktop web · 1440 × 900 · <a href="WEB.md">Report</a></small></figcaption></figure>
+</div></details>
+<details id="initial"><summary><h2>Original screens</h2><span class="count">4 images</span></summary><div class="grid">
+<figure><a class="view" href="../screenshots/ios/RC-20261214/initial/base-flights.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/initial/base-flights.png" alt="iOS · SE baseline flight control" width="449" height="800"></a>
+<figcaption>SE baseline flight control<small>iOS · 449 × 800 · <a href="SECURITY.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/initial/base-home.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/initial/base-home.png" alt="iOS · Home" width="449" height="800"></a>
+<figcaption>Home<small>iOS · 449 × 800 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/initial/base-ios.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/initial/base-ios.png" alt="iOS · iOS baseline launch" width="449" height="800"></a>
+<figcaption>iOS baseline launch<small>iOS · 449 × 800 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+<figure><a class="view" href="../screenshots/ios/RC-20261214/initial/base-results.png"><img loading="lazy" decoding="async" src="../screenshots/ios/RC-20261214/initial/base-results.png" alt="iOS · flight results" width="449" height="800"></a>
+<figcaption>flight results<small>iOS · 449 × 800 · <a href="BOARD.md">Report</a></small></figcaption></figure>
+</div></details>
+</main><footer><span class="note">RC-20261214 · Synthetic travelers and payments</span><a href="#top">Back to top ↑</a></footer></body></html>

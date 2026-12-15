@@ -1,0 +1,290 @@
+{
+  "build": {
+    "build": "mock-8d512c892a2677df",
+    "api": "e02a32f9a605226c",
+    "web": "ace2cd7c71308385",
+    "staff": "f340e549c11713a2",
+    "mobile": "e4d6fc35693e93cf",
+    "sampleHost": "1e53e58a426a68c3",
+    "contracts": "b683d6e9a2a5a75e"
+  },
+  "run": "20261215T115115Z",
+  "scope": "Isolated loopback mock, Chromium and Flutter tests",
+  "timingSeconds": 1824.4,
+  "outcomes": {
+    "pass": 30,
+    "skip": 9
+  },
+  "suites": [
+    {
+      "suite": "runner-self-test",
+      "result": "pass",
+      "seconds": 4.77,
+      "logSHA256": "d268f9ebc77aa3a863b6b5dc965e446f611e85a7ecf3add65cb9be1cc75177a1",
+      "measure": "unittest: 35 tests, OK"
+    },
+    {
+      "suite": "design-tokens",
+      "result": "pass",
+      "seconds": 0.87,
+      "logSHA256": "87deed24a57a5bbd3358e11665693226fcc6344e3b8e2a5709db2dd01815b78c",
+      "measure": "exit 0"
+    },
+    {
+      "suite": "tracker",
+      "result": "pass",
+      "seconds": 0.04,
+      "logSHA256": "f8901c2a79323e524ab75a4c09d24f79e98b09c33793e837f1b78056c26b1cbf",
+      "measure": "Valid tracker: 70 tasks, 12 journeys"
+    },
+    {
+      "suite": "handoff-unit",
+      "result": "pass",
+      "seconds": 0.2,
+      "logSHA256": "45d0b85c79df2f3b8686817b36af34354d003e2aade2751d9786d7c473401548",
+      "measure": "unittest: 20 tests, OK"
+    },
+    {
+      "suite": "contract-drift",
+      "result": "pass",
+      "seconds": 0.09,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "measure": "exit 0"
+    },
+    {
+      "suite": "qa-platform-unit",
+      "result": "pass",
+      "seconds": 14.29,
+      "logSHA256": "2c356d7473afcfbfbdbee0ffaa04684799e7bf53b9f6993a6e676887781b409d",
+      "measure": "tests 158, pass 158, fail 0"
+    },
+    {
+      "suite": "api-unit",
+      "result": "pass",
+      "seconds": 6.96,
+      "logSHA256": "acad84386a6b954041f34ea1f5585f245187c731d210f78968f6fd64ce254876",
+      "measure": "tests 580, pass 580, fail 0"
+    },
+    {
+      "suite": "api-unit-no-db",
+      "result": "pass",
+      "seconds": 7.02,
+      "logSHA256": "c3571fe7df9df511440e0fbdecd9454f1883350b3711d76a3c8021fd24fc733a",
+      "measure": "tests 580, pass 580, fail 0"
+    },
+    {
+      "suite": "api-contract",
+      "result": "pass",
+      "seconds": 7.31,
+      "logSHA256": "efafa338af081a9f69d0f5cde9b3d425eefbe44b7732b4837e28ccc99f6289b7",
+      "measure": "tests 806, pass 803, fail 0"
+    },
+    {
+      "suite": "security-unit",
+      "result": "pass",
+      "seconds": 3.35,
+      "logSHA256": "045d829bcf860e658587c2e1807b7b893496a7eee49511ccd201ef7fc28a138d",
+      "measure": "tests 86, pass 86, fail 0"
+    },
+    {
+      "suite": "web-vitest",
+      "result": "pass",
+      "seconds": 65.14,
+      "logSHA256": "3a11338e5197bf3eaba346556e9884ecad3e485973687d73e788928fa427f23e",
+      "measure": "vitest: 783 passed (783)"
+    },
+    {
+      "suite": "web-typecheck",
+      "result": "pass",
+      "seconds": 7.68,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "measure": "exit 0"
+    },
+    {
+      "suite": "staff-vitest",
+      "result": "pass",
+      "seconds": 16.9,
+      "logSHA256": "d8032776f76b6fa3f961f0c3ce603bb2fadca2cb52a85fe92b9ba79ee02fd8a9",
+      "measure": "vitest: 461 passed (461)"
+    },
+    {
+      "suite": "staff-typecheck",
+      "result": "pass",
+      "seconds": 3.2,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "measure": "exit 0"
+    },
+    {
+      "suite": "mobile-flutter",
+      "result": "pass",
+      "seconds": 1245.5,
+      "logSHA256": "1b6c2c3f1c0b3d1c35f362f00ca5539418a55c107547c00ff474c549076bf6aa"
+    },
+    {
+      "suite": "secret-boundary",
+      "result": "pass",
+      "seconds": 1.22,
+      "logSHA256": "b948ce2fc26e25db02b1b9fe690db35ae60216616d91336f98ac38374dfa34f0",
+      "measure": "PASS 6 active runtime secrets absent from 2524 source/evidence files and 116 compiled public JavaScript files."
+    },
+    {
+      "suite": "browser-focus-after-filter",
+      "result": "pass",
+      "seconds": 7.66,
+      "logSHA256": "0ab99d812c2d17bf606d86eeb7c1f07a5a66e7f05586d6a2fa38bf95fe805f72",
+      "measure": "PASS 1440px flights: keyboard Apply, Enter and Back retained search values and visible result focus."
+    },
+    {
+      "suite": "browser-traveler",
+      "result": "pass",
+      "seconds": 19.35,
+      "logSHA256": "bd2f76ef2cf70721d23a0d458cb6a8e098a9c9e7a168051c6690aa041510e59c",
+      "measure": "PASS 1440 px: keyboard skip, reduced-motion media, hotel fees, original dates, empty search, ambiguous airport, two-passenger return search, unavailable return"
+    },
+    {
+      "suite": "browser-language",
+      "result": "pass",
+      "seconds": 8.46,
+      "logSHA256": "7d88aed0ec789ff4097c9173551cd63d1a9ca5b6eccaf131c6843d54111cb6a3",
+      "measure": "PASS nested mobile menu"
+    },
+    {
+      "suite": "browser-navigation",
+      "result": "pass",
+      "seconds": 14.72,
+      "logSHA256": "e23b5e7f6aca3f393e0aecbd2a80de402add9370d5f544c8260b04d486ca7e6a",
+      "measure": "PASS zh-TW"
+    },
+    {
+      "suite": "browser-itinerary",
+      "result": "pass",
+      "seconds": 3.47,
+      "logSHA256": "bda24202c110a0bafdd6a955bc7d0e86993e4aa05d7c34d650ad502b870dc270",
+      "measure": "PASS itinerary navigation, scroll reversal, dismissal and updated passenger count"
+    },
+    {
+      "suite": "browser-sign-up",
+      "result": "pass",
+      "seconds": 10.51,
+      "logSHA256": "5766e127337909533d8571106d67a11eefbfa560a948e57ed1889f8de26b3311",
+      "measure": "PASS sign-up: password rule, create and land on dashboard, book a hotel, sign out, wrong password denied, email sign-in restores trips, duplicate email denied,"
+    },
+    {
+      "suite": "browser-responsive",
+      "result": "pass",
+      "seconds": 9.47,
+      "logSHA256": "b1d56ff0ca37c7eb6ab7d50ac1117afca7e5e991fa463bfb8e57c8c1cf087148"
+    },
+    {
+      "suite": "browser-a11y",
+      "result": "pass",
+      "seconds": 129.95,
+      "logSHA256": "8e626fce4e88f67d074631ddec8fd87fd17ddd62c26540f8d96bb68e6d38ce5a",
+      "measure": "PASS a11y: 0 failing, 0 not scanned, 0 baselined, 0 advisory (moderate/minor), 53 need manual review."
+    },
+    {
+      "suite": "browser-cancellation-cards",
+      "result": "pass",
+      "seconds": 25.49,
+      "logSHA256": "cae34a0e6605865adab4029474662b9176300800733792a5dc44a25844ddf37c",
+      "measure": "PASS cancellation-cards: 48/48 checks passed at 1440 px and 390 px."
+    },
+    {
+      "suite": "api-purchase-replay",
+      "result": "pass",
+      "seconds": 1.49,
+      "logSHA256": "1d3d7be04c983acffe23edef17716ce828e5807191f1f22f933afa6e42a76ca8",
+      "measure": "PASS purchase-replay: 25/25 checks passed."
+    },
+    {
+      "suite": "staff-live",
+      "result": "pass",
+      "seconds": 48.38,
+      "logSHA256": "8dc2c846f70384e08194fd62bcf84a899742c649c1ebdd1e5c97a78644a87471",
+      "measure": "PASS staff-live: 52/52 checks passed."
+    },
+    {
+      "suite": "cars-browser-journey",
+      "result": "pass",
+      "seconds": 112.41,
+      "logSHA256": "792189c6afc79f2e0b91a592a2ba1ace0b5aee341390b2eea0b727d9b3502f92",
+      "measure": "PASS cars: 68/68 checks passed at 1440 px and 390 px."
+    },
+    {
+      "suite": "cars-staff-records",
+      "result": "pass",
+      "seconds": 48.01,
+      "logSHA256": "38347ba46100ed23a78db51ae72c2bcc23ef870303525bc93c8357c3872fcd6a",
+      "measure": "PASS staff-cars: 26/26 checks passed."
+    },
+    {
+      "suite": "api-integration-db",
+      "kind": "needs-disposable-stack",
+      "result": "skip",
+      "seconds": 0.0,
+      "separate": "creates and drops its own djl_mock_* databases; run python3 infra/local/db-suites.py (disposable copy with its own PostgreSQL)"
+    },
+    {
+      "suite": "security-db",
+      "kind": "needs-disposable-stack",
+      "result": "skip",
+      "seconds": 0.0,
+      "separate": "creates its own djl_mock_* database; run python3 infra/local/db-suites.py (disposable copy with its own PostgreSQL)"
+    },
+    {
+      "suite": "reviewer-db",
+      "kind": "needs-disposable-stack",
+      "result": "skip",
+      "seconds": 0.0,
+      "separate": "creates its own djl_mock_* database; run python3 infra/local/db-suites.py (disposable copy with its own PostgreSQL)"
+    },
+    {
+      "suite": "clean-check",
+      "kind": "needs-disposable-stack",
+      "result": "skip",
+      "seconds": 0.0,
+      "separate": "builds and starts a disposable copy of the whole stack and publishes a staff batch to docs/qa; run python3 infra/local/clean-check.py"
+    },
+    {
+      "suite": "browser-privacy",
+      "kind": "needs-disposable-stack",
+      "result": "skip",
+      "seconds": 0.0,
+      "separate": "asserts DJL_PRIVACY_ISOLATED=1 and isolated web/DB ports; run python3 infra/local/db-suites.py (disposable copy and stack)"
+    },
+    {
+      "suite": "browser-flight-and-retry",
+      "kind": "needs-disposable-stack",
+      "result": "skip",
+      "seconds": 0.0,
+      "separate": "asserts DJL_CLEAN_UI=1 and a non-55439 database; run python3 infra/local/clean-check.py"
+    },
+    {
+      "suite": "browser-staff-clean",
+      "kind": "needs-disposable-stack",
+      "result": "skip",
+      "seconds": 0.0,
+      "separate": "enrolls seeded fixture aliases, so only on the clean-check stack (staff-live covers the live stack); run python3 infra/local/clean-check.py"
+    },
+    {
+      "suite": "browser-loading",
+      "kind": "manual",
+      "result": "skip",
+      "seconds": 0.0,
+      "separate": "starts its own delayed API and next dev server on free ports"
+    },
+    {
+      "suite": "browser-cross-client",
+      "kind": "manual",
+      "result": "skip",
+      "seconds": 0.0,
+      "separate": "multi-step rehearsal paired with native clients; needs an action argument"
+    },
+    {
+      "suite": "docs-qa-unchanged",
+      "result": "pass",
+      "seconds": 0.0,
+      "measure": "2 files unchanged"
+    }
+  ]
+}

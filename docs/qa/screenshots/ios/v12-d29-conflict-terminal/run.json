@@ -1,0 +1,121 @@
+{
+  "buildIdentifier": "mock-4340659d46079523 (python3 infra/local/build-id.py --json at 2026-12-11T06:58Z and again 07:36:39Z, unchanged; mobile fingerprint 1b504a5f94fac950, api f8c0a4836518e4ae, contracts 2349afcfbb4ca9aa) + frozen snapshot scratchpad/b3c/src, sha256 of apps/mobile lib+test 1d145126f83764f1905866dae635273cd1c3079650c76af0aba15e8c225fa099 (re-verified on src and on the private build copy scratchpad/b3c/ios-build at start and end) + DJL Travel 0.1.0 Debug, binary sha256 (installed bundle, hashed at start and end, equal to the build output): Runner 494e3b586e6072911ff00864d01d1b716ef92554ec554fa759a07aec5f6c2ef3, Runner.debug.dylib e96ccddd5c55a87fa84aff250bb01ee367b71a8029b75096b1faa4689580fb1c, App.framework/App e709d6bf1dcbc746e66969c78c9226bda2e2127fe68988a6b4f9878d34216947, flutter_assets/kernel_blob.bin 3df4bdc3eef6a415118a6b1bbac1024397256c96983517db753a5bb6d5f46b8d, Runner.app bundle digest 1c08dad9786d70ef590241e321648cf684f81fc1c7f737e83d9418e3ee00c4a8 (sha256 of the LC_ALL=C-sorted 'sha256  ./path' lines)",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300 serving build mock-4340659d46079523, PostgreSQL 55439) with the deterministic mock travel and payment providers and the seeded synthetic catalog, reached only through python3 infra/local/qa-delay-proxy.py --port 4397 --upstream http://127.0.0.1:4300 --rules scratchpad/b3c/ios-rules.json (pass-through {\"rules\": []} except while a hold or fault was being captured; the log is proxy-4397.log next to the case folders). Real wall clock, no clock pinning; this lane ran 2026-12-11T06:58Z-07:37Z (Dec 11 01:58-02:37 Toronto). Host and simulator time zone America/Toronto; the simulator status bar is overridden to 9:41. The stack and synthetic traveler_A were shared with other lanes at the same time (the Android lane), so read-backs filter on this lane's own trips (start snapshots taken before each case). The stack was never started, restarted, migrated or reset by this lane.",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator F6430619-030A-4DF2-A738-1A1FFDAAAD62, iOS 26.5, 402x874 pt, screenshots 1206x2622, light appearance",
+    "os": "iOS 26.5 (simulator)",
+    "api": "http://127.0.0.1:4397 (dart-define DJL_API_URL) -> iOS lane proxy -> http://127.0.0.1:4300",
+    "appBinary": "Runner.app Debug arm64-simulator, bundle com.djltravel.djlTravel 0.1.0, built by the iOS screens lane in scratchpad/b3c/ios-screens/dd/Build/Products/Debug-iphonesimulator from the private copy scratchpad/b3c/ios-build of the snapshot; the installed bundle was hashed at 06:58Z and 07:36Z and equals that build output, so it was not rebuilt or reinstalled (only relaunched for the Reduce Motion changes)",
+    "build": [
+      "rsync scratchpad/b3c/src -> scratchpad/b3c/ios-build (private copy; lib+test digest equal to the snapshot)",
+      "flutter pub get",
+      "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4397 (exit 1 at the known Flutter.framework lipo check, see scratchpad/wave2k/native-ios/build.sh)",
+      "xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator -destination id=F6430619-030A-4DF2-A738-1A1FFDAAAD62 ARCHS=arm64 ONLY_ACTIVE_ARCH=YES -derivedDataPath scratchpad/b3c/ios-screens/dd build (BUILD SUCCEEDED 2026-12-11T05:20:06Z)"
+    ],
+    "flutter": "3.38.5 stable",
+    "settings": "Text size 'large' (100%), Reduce Motion off, light appearance, hardware keyboard unless the run says otherwise; every change is in device-settings-changes.log and was restored before the lane ended"
+  },
+  "surface": "Native Flutter iOS app driven through the iOS Simulator tool (tap, swipe, text, button, set_keyboard); evidence PNGs from xcrun simctl io screenshot; short xcrun simctl io recordVideo clips only for frame measurements (deleted after the check; only a frame sheet with no reference on screen was kept where named)",
+  "roleAlias": "traveler_A (synthetic; signed in only with the debug 'Sign in as Traveler A' button; no password, no account creation)",
+  "criterion": "PM decision 29 (checkout terminal state for 409 QUOTE_USED and IDEMPOTENCY_CONFLICT: the API sentence with 'Check My Trips' and 'Back to results'; Check My Trips selects My Trips; another offer can then be bought normally) on the final iOS build; decision 125 (Back from a cancelled receipt lands on the detail)",
+  "journey": "Cars YYZ Jan 10-13 results: offer A Toyota Corolla -> checkout -> Pay answered 409 QUOTE_USED by the proxy (not forwarded) -> terminal -> Check My Trips -> My Trips tab (no Corolla) -> Explore shows the results -> offer B Toyota RAV4 quotes normally -> Pay answered 409 IDEMPOTENCY_CONFLICT (not forwarded) -> terminal -> Back to results (card in view) -> offer C Polestar 2 quotes and pays normally -> confirmed -> cancelled on its receipt -> refund settled -> Back -> Rental details",
+  "steps": [
+    {
+      "time": "2026-12-11T07:12:46.709Z",
+      "evidence": "01-offer-a-toyota-corolla-checkout-usd-142.38.png",
+      "step": "Offer A, Toyota Corolla or similar (prepaid, nonrefundable; it is never booked), Review final quote (POST /v1/quotes 201 07:12:37Z) -> Checkout: Final total USD 142.38, deposit CAD 250.00, 'No refund after booking.'"
+    },
+    {
+      "time": "2026-12-11T07:13:02.644Z",
+      "evidence": "02-offer-a-filled-consent-ticked-before-pay.png",
+      "step": "Lead driver 'QA Driver', Approved test payment, consent ticked; proxy rule POST /v1/bookings rewrite QUOTE_USED, forward false, x1."
+    },
+    {
+      "time": "2026-12-11T07:13:10.322Z",
+      "evidence": "03-quote-used-terminal-api-sentence-check-my-trips-back-to-results.png",
+      "step": "Pay -> proxy answered 409 QUOTE_USED (not forwarded, 07:13:03.346Z). Checkout keeps only the document face and shows 'This quote already belongs to a booking. Check My Trips.' with 'Check My Trips' and 'Back to results'; the price, form, payment and stub are gone. Rule cleared."
+    },
+    {
+      "time": "2026-12-11T07:13:18.259Z",
+      "evidence": "04-check-my-trips-selects-my-trips-tab.png",
+      "step": "Check My Trips -> the My Trips tab is selected (list kept its scroll from earlier)."
+    },
+    {
+      "time": "2026-12-11T07:13:25.793Z",
+      "evidence": "05-my-trips-top-no-corolla-trip-no-pending-panel.png",
+      "step": "Status-bar tap -> My Trips top: no Toyota Corolla trip and no pending-purchase panel."
+    },
+    {
+      "time": "2026-12-11T07:13:39.132Z",
+      "evidence": "06-explore-tab-shows-results-checkout-removed-from-stack.png",
+      "step": "Explore tab -> the car results (the checkout and detail were removed from the Explore stack)."
+    },
+    {
+      "time": "2026-12-11T07:14:06.620Z",
+      "evidence": "07-offer-b-toyota-rav4-checkout-quotes-normally-usd-233.91.png",
+      "step": "Offer B, Toyota RAV4 -> Review final quote (POST /v1/quotes 201 07:13:55Z) quotes normally: Checkout with Final total, form and Pay USD 233.91, no recovery state."
+    },
+    {
+      "time": "2026-12-11T07:14:16.416Z",
+      "evidence": "08-idempotency-conflict-terminal-api-sentence.png",
+      "step": "Lead driver, consent; rule IDEMPOTENCY_CONFLICT forward false x1; Pay -> 409 (not forwarded, 07:14:14.159Z) -> 'This purchase key already belongs to a different request.' with 'Check My Trips' and 'Back to results'. Rule cleared."
+    },
+    {
+      "time": "2026-12-11T07:14:23.004Z",
+      "evidence": "09-back-to-results-lands-on-results-rav4-card-in-view.png",
+      "step": "Back to results -> the car results with the Toyota RAV4 card in view."
+    },
+    {
+      "time": "2026-12-11T07:14:47.720Z",
+      "evidence": "10-offer-c-polestar-2-checkout-quotes-normally-usd-250.86.png",
+      "step": "Offer C, Polestar 2 -> Review final quote (POST /v1/quotes 201 07:14:40Z) -> Checkout Final total USD 250.86, free cancellation until Jan 9 10:00."
+    },
+    {
+      "time": "2026-12-11T07:15:09.370Z",
+      "evidence": "11-offer-c-bought-normally-receipt-confirmed.png",
+      "step": "Lead driver, consent, Pay -> POST /v1/bookings 202 (07:15:02.218Z) -> receipt 'Booking confirmed', Payment · Paid (reference masked)."
+    },
+    {
+      "time": "2026-12-11T07:15:28.180Z",
+      "evidence": "12-offer-c-cancellation-quote-free-refund-usd-250.86.png",
+      "step": "Scrolled, Review cancellation -> quote: Free cancellation, Fee USD 0.00, Refund USD 250.86."
+    },
+    {
+      "time": "2026-12-11T07:15:40.349Z",
+      "evidence": "13-offer-c-cancelled-refund-settled-usd-250.86.png",
+      "step": "Confirm (POST cancel 202 07:15:33Z) -> after the 4 s refresh: Payment Refunded, Refund settled, Refunded USD 250.86, 'This booking is cancelled. No further changes can be made.'"
+    },
+    {
+      "time": "2026-12-11T07:15:47.108Z",
+      "evidence": "14-back-from-cancelled-receipt-lands-on-rental-details-no-new-quote.png",
+      "step": "Back from the cancelled receipt -> Rental details for Polestar 2, not a new checkout; no POST /v1/quotes after the cancel (d125)."
+    },
+    {
+      "time": "2026-12-11T07:16:03.000Z",
+      "evidence": "15-api-readback-sanitized.txt",
+      "step": "Read-back: Polestar 2 cancelled, refunded, 25086/25086, settled; ledger orders 1, captures 1, refunds 1; no Toyota Corolla or RAV4 trip exists for traveler_A since the lane started; the proxy log shows both 409s were answered without forwarding."
+    }
+  ],
+  "expected": "QUOTE_USED and IDEMPOTENCY_CONFLICT each end checkout in the terminal state with the API's sentence, 'Check My Trips' and 'Back to results'; 'Check My Trips' selects My Trips; 'Back to results' returns to the results; nothing is booked for the refused purchases; another offer then quotes and buys normally; the bought offer is cancelled afterwards.",
+  "observed": "As expected. Both terminal states showed the API sentence with the two pills and no price, form or stub; Check My Trips selected My Trips and the Explore stack fell back to the results; Back to results showed the results with the RAV4 card in view; RAV4 and Polestar 2 quoted normally after the conflicts; Polestar 2 bought (USD 250.86, one 202) and was cancelled with a settled USD 250.86 refund; Back from that cancelled receipt landed on Rental details. No Corolla or RAV4 trip exists.",
+  "result": "pass",
+  "sanitization": "Every screenshot that showed the booking reference (the trip id) was taken to scratch, masked with a black box over the value (manual box in points, with a tesseract OCR pass as a backup), written here and the unmasked original deleted; each masked file was viewed after masking, and a tesseract scan of every kept PNG found no reference-shaped text. Clips were deleted after measuring. The trip ids live only in scratchpad/b3c/ios-trips.local.json (mode 600, never published). Read-backs print statuses and amounts only, ids replaced by [id]; the read-back session token was never printed or stored. The simulator pasteboard was overwritten after the Copy test. Typed values are synthetic ('QA Driver', 'QA Traveler', 'qa.traveler@example.invalid').",
+  "evidence": [
+    "01-offer-a-toyota-corolla-checkout-usd-142.38.png",
+    "02-offer-a-filled-consent-ticked-before-pay.png",
+    "03-quote-used-terminal-api-sentence-check-my-trips-back-to-results.png",
+    "04-check-my-trips-selects-my-trips-tab.png",
+    "05-my-trips-top-no-corolla-trip-no-pending-panel.png",
+    "06-explore-tab-shows-results-checkout-removed-from-stack.png",
+    "07-offer-b-toyota-rav4-checkout-quotes-normally-usd-233.91.png",
+    "08-idempotency-conflict-terminal-api-sentence.png",
+    "09-back-to-results-lands-on-results-rav4-card-in-view.png",
+    "10-offer-c-polestar-2-checkout-quotes-normally-usd-250.86.png",
+    "11-offer-c-bought-normally-receipt-confirmed.png",
+    "12-offer-c-cancellation-quote-free-refund-usd-250.86.png",
+    "13-offer-c-cancelled-refund-settled-usd-250.86.png",
+    "14-back-from-cancelled-receipt-lands-on-rental-details-no-new-quote.png",
+    "15-api-readback-sanitized.txt"
+  ]
+}

@@ -1,0 +1,56 @@
+# v12r11-car-book-cancel-refund read-back (read-only API as traveler_A through a short alias session closed at once; ids replaced by [id]) at 2026-12-11T20:48:21Z
+## new trips since the pre-pay snapshot
+car {"kind": "car", "title": "Kia Rio or similar", "status": "cancelled", "supplierStatus": "cancelled", "paymentStatus": "refunded", "currency": "USD", "totalMinor": 13221, "refundedMinor": 13221, "version": 5, "details.refundStatus": "settled", "details.startDate": "2027-01-24", "details.endDate": "2027-01-27"}
+count 1
+## GET /v1/trips/[id]
+GET /v1/trips/[id] 200
+{
+ "kind": "car",
+ "title": "Kia Rio or similar",
+ "status": "cancelled",
+ "supplierStatus": "cancelled",
+ "paymentStatus": "refunded",
+ "currency": "USD",
+ "totalMinor": 13221,
+ "refundedMinor": 13221,
+ "version": 5,
+ "details.refundStatus": "settled",
+ "details.startDate": "2027-01-24",
+ "details.endDate": "2027-01-27",
+ "details.cancellation": {
+  "tier": "none"
+ }
+}
+## read-only ledger
+{"status" : "cancelled", "supplier" : "cancelled", "payment" : "refunded", "risk" : "allow", "currency" : "USD", "totalMinor" : 13221, "orders" : 1, "captures" : 1, "refunds" : 1, "refundedMinor" : 13221, "auditEvents" : 2}
+## proxy log 20:42:30Z-20:49:00Z (no POST /v1/bookings at the refused tap)
+2026-12-11T20:44:35Z v12r11-car-book-cancel-refund pay tapped with empty lead driver
+2026-12-11T20:43:36.501Z rules loaded: 1 rule(s), use counts reset; 1: GET /v1/cars -> hold-answer 2500ms x1
+2026-12-11T20:43:39.013Z GET /v1/cars hold-answer 2500ms: 200 (2512 ms)
+2026-12-11T20:44:07.329Z rules loaded: 0 rule(s), use counts reset
+2026-12-11T20:44:07.334Z POST /v1/quotes pass: 201 (5 ms)
+2026-12-11T20:44:07.349Z GET /v1/account pass: 200 (3 ms)
+2026-12-11T20:45:10.000Z rules loaded: 1 rule(s), use counts reset; 1: GET /v1/trips/* -> hold-answer 4000ms x1
+2026-12-11T20:45:10.011Z POST /v1/bookings pass: 202 (11 ms)
+2026-12-11T20:45:14.096Z GET /v1/trips/[id] hold-answer 4000ms: 200 (4011 ms)
+2026-12-11T20:45:18.118Z GET /v1/trips/[id] pass: 200 (5 ms)
+2026-12-11T20:45:43.020Z rules loaded: 0 rule(s), use counts reset
+2026-12-11T20:45:43.023Z GET /v1/account pass: 200 (3 ms)
+2026-12-11T20:45:43.029Z GET /v1/trips/[id] pass: 200 (7 ms)
+2026-12-11T20:46:17.490Z GET /v1/trips pass: 200 (12 ms)
+2026-12-11T20:46:20.642Z GET /v1/trips pass: 200 (6 ms)
+2026-12-11T20:46:20.993Z GET /v1/trips pass: 200 (5 ms)
+2026-12-11T20:46:59.919Z GET /v1/trips pass: 200 (13 ms)
+2026-12-11T20:47:01.309Z GET /v1/trips pass: 200 (5 ms)
+2026-12-11T20:47:01.674Z GET /v1/trips pass: 200 (4 ms)
+2026-12-11T20:47:15.833Z GET /v1/trips/[id] pass: 200 (4 ms)
+2026-12-11T20:47:32.456Z POST /v1/trips/[id]/cancellation-quote pass: 201 (4 ms)
+2026-12-11T20:47:53.369Z rules loaded: 1 rule(s), use counts reset; 1: GET /v1/trips/* -> hold-answer 7000ms x1
+2026-12-11T20:47:53.376Z POST /v1/trips/[id]/cancel pass: 202 (36 ms)
+2026-12-11T20:48:04.416Z GET /v1/trips/[id] hold-answer 7000ms: 200 (7008 ms)
+2026-12-11T20:48:09.691Z rules loaded: 0 rule(s), use counts reset
+2026-12-11T20:48:09.701Z GET /v1/trips pass: 200 (10 ms)
+2026-12-11T20:48:12.479Z GET /v1/trips pass: 200 (5 ms)
+2026-12-11T20:48:12.842Z GET /v1/trips pass: 200 (4 ms)
+2026-12-11T20:48:20.326Z GET /v1/trips pass: 200 (4 ms)
+2026-12-11T20:48:20.713Z GET /v1/trips pass: 200 (5 ms)

@@ -1,0 +1,31 @@
+# v12r13-hotel-book-cancel read-back (2026-12-12T19:57:28Z); read-only SQL on the shared database (BEGIN READ ONLY); trip id withheld
+## traveler_A bookings created since the journey mark (kind|status|count; other lanes share traveler_A)
+hotel|cancelled|1
+## this journey's trip (identified from the on-screen reference by whose.py, never printed)
+{"kind" : "hotel", "status" : "cancelled", "supplier" : "cancelled", "payment" : "captured", "risk" : "allow", "currency" : "USD", "totalMinor" : 48600, "scenario" : "standard", "orders" : 1, "captures" : 1, "refunds" : 1, "refundedMinor" : 46100}
+## proxy log for the journey window (ids as [id]; no query strings)
+2026-12-12T19:49:59.876Z rules loaded: 0 rule(s), use counts reset
+2026-12-12T19:49:59.994Z POST /v1/session pass: 200 (120 ms)
+2026-12-12T19:50:00.689Z GET /v1/account pass: 200 (18 ms)
+2026-12-12T19:50:53.030Z GET /v1/account pass: 200 (18 ms)
+2026-12-12T19:51:50.954Z GET /v1/hotels pass: 200 (18 ms)
+2026-12-12T19:52:29.480Z POST /v1/quotes pass: 201 (36 ms)
+2026-12-12T19:52:29.524Z GET /v1/account pass: 200 (12 ms)
+2026-12-12T19:53:14.969Z rules loaded: 1 rule(s), use counts reset; 1: GET /v1/trips/* -> hold-answer 4000ms x1
+2026-12-12T19:53:15.021Z POST /v1/bookings pass: 202 (53 ms)
+2026-12-12T19:53:19.943Z GET /v1/trips/[id] hold-answer 4000ms: 200 (4012 ms)
+2026-12-12T19:54:14.649Z rules loaded: 0 rule(s), use counts reset
+2026-12-12T19:54:14.702Z GET /v1/trips pass: 200 (53 ms)
+2026-12-12T19:54:26.064Z GET /v1/trips pass: 200 (52 ms)
+2026-12-12T19:54:26.792Z GET /v1/trips pass: 200 (27 ms)
+2026-12-12T19:54:27.512Z GET /v1/trips pass: 200 (17 ms)
+2026-12-12T19:55:04.176Z GET /v1/trips pass: 200 (46 ms)
+2026-12-12T19:55:17.697Z GET /v1/trips/[id] pass: 200 (19 ms)
+2026-12-12T19:55:29.386Z POST /v1/trips/[id]/cancellation-quote pass: 201 (21 ms)
+2026-12-12T19:55:55.765Z rules loaded: 1 rule(s), use counts reset; 1: GET /v1/trips/* -> hold-answer 7000ms x1
+2026-12-12T19:55:55.806Z POST /v1/trips/[id]/cancel pass: 202 (43 ms)
+2026-12-12T19:56:06.914Z GET /v1/trips/[id] hold-answer 7000ms: 200 (7006 ms)
+2026-12-12T19:56:25.511Z rules loaded: 0 rule(s), use counts reset
+2026-12-12T19:56:25.553Z GET /v1/trips pass: 200 (42 ms)
+2026-12-12T19:57:03.542Z GET /v1/trips/[id] pass: 200 (13 ms)
+2026-12-12T19:57:13.617Z GET /v1/trips pass: 200 (39 ms)

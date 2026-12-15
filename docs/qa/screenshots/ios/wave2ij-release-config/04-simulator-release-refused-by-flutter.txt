@@ -1,0 +1,9 @@
+# Literal request: Release for the simulator. Both routes are refused by Flutter's toolchain, so the Release/Profile checks above use iphoneos with CODE_SIGNING_ALLOWED=NO.
+$ flutter build ios --simulator --release --dart-define=DJL_API_URL=http://127.0.0.1:4300
+Release mode is not supported for simulators.
+exit 1
+
+$ xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release -sdk iphonesimulator ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build
+Target aot_assembly_release failed: Exception: release/profile builds are only supported for physical devices. attempted to build for simulator.
+** BUILD FAILED **
+exit 65

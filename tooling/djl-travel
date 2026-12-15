@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""A relocatable entrypoint. Resolve from this file, never from the host Git root."""
+import argparse, os, pathlib, shutil, subprocess, sys
+root=pathlib.Path(__file__).resolve().parents[1]
+def run(*cmd,folder='.',environment=None):
+    subprocess.run(cmd,check=True,cwd=root/folder,env=environment)
+def directory(check=False):
+    source=root/'packages/travel-data/duffel-airports.json'
+    for rel in ['apps/mobile/assets/duffel-airports.json','apps/web/src/features/flights/duffel-airports.json']:
+        p=root/rel
+        if p.is_symlink():sys.exit('Cross-application link refused: '+rel)
+        if check:
+            if not p.is_file() or p.read_bytes()!=source.read_bytes():sys.exit('Airport data drift: '+rel)
+        else:shutil.copyfile(source,p)
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('action',choices='doctor install start stop api restart-api restart-web migrate seed status generate check test build verify preview publish rollback history'.split())
+    parser.add_argument('revision',nargs='?')
+    parser.add_argument('--sandbox',action='store_true')
+    parser.add_argument('--platform',action='store_true')
+    parser.add_argument('--instance',default=os.getenv('DJL_INSTANCE',''))
+    args=parser.parse_args()
+    if args.instance:os.environ['DJL_INSTANCE']=args.instance
+    if args.platform:os.environ['DJL_PLATFORM_ENABLED']='1'
+    sys.path.insert(0,str(root/'infra/local'))
+    import stack
+    def stackcmd(action):
+        run(sys.executable,'-B','infra/local/stack.py',action,*(['--sandbox'] if args.sandbox and action in ['api','start','restart-api','restart-web','migrate','build'] else []))
+    def publish(mode):
+        if mode=='preview':run('node','services/api/scripts/publish-discovery.mjs',mode);return
+        if args.sandbox:stack.load_sandbox()
+        stack.setup()
+        run('node','services/api/scripts/publish-discovery.mjs',mode,*([args.revision] if args.revision else []),environment=stack.env())
+    a=args.action
+    if a=='doctor':
+        for tool in ['node','npm','flutter','psql','pg_ctl','initdb','magick']:
+            print(tool,shutil.which(tool) or 'missing')
+        print('Travel root:',root)
+    elif a in ['preview','publish','rollback','history']:publish(a)
+    elif a in ['generate','check']:
+        directory(a=='check')
+        if a=='check':run(sys.executable,'-B','packages/contracts/build-contract.py','--check')
+        stackcmd(a)
+    elif a in ['test','verify']:
+        directory(True);stackcmd('check')
+        run('npm','test',folder='services/api')
+        run('npm','run','test:platform',folder='services/api')
+        for app in ('web','staff'):run('npm','test',folder='apps/'+app)
+        for app in ('mobile','travel_host'):
+            run('flutter','analyze',folder='apps/'+app)
+            run('flutter','test',folder='apps/'+app)
+        if a=='verify':run(sys.executable,'tooling/verify-portability.py')
+    elif a=='install':
+        stackcmd(a)
+        for app in ('mobile','travel_host'):run('flutter','pub','get',folder='apps/'+app)
+    elif a=='build':
+        stackcmd(a)
+        run('flutter','build','bundle','--debug',folder='apps/mobile')
+    else:stackcmd(a)
+if __name__=='__main__':main()

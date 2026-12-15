@@ -1,0 +1,41 @@
+Read-only checks as traveler_A (own short synthetic session, closed afterwards), 2026-12-11T07:16:03Z. Ids replaced by [id].
+
+Offer C (Polestar 2, bought normally, then cancelled):
+GET /v1/trips/[id] 200
+{
+ "kind": "car",
+ "title": "Polestar 2 or similar",
+ "status": "cancelled",
+ "supplierStatus": "cancelled",
+ "paymentStatus": "refunded",
+ "currency": "USD",
+ "totalMinor": 25086,
+ "refundedMinor": 25086,
+ "version": 5,
+ "details.refundStatus": "settled",
+ "details.startDate": "2027-01-10",
+ "details.endDate": "2027-01-13",
+ "details.cancellation": {
+  "tier": "none"
+ }
+}
+
+Ledger offer C (read-only):
+{"status" : "cancelled", "supplier" : "cancelled", "payment" : "refunded", "risk" : "allow", "currency" : "USD", "totalMinor" : 25086, "orders" : 1, "captures" : 1, "refunds" : 1, "refundedMinor" : 25086, "auditEvents" : 2}
+
+New trips for traveler_A since this lane's start snapshot whose title is Toyota Corolla or Toyota RAV4 (must be none):
+0
+
+Proxy log 07:12:30Z-07:15:50Z (iOS lane proxy 4397):
+2026-12-11T07:12:37.649Z POST /v1/quotes pass: 201 (4 ms)
+2026-12-11T07:13:03.346Z rules loaded: 1 rule(s), use counts reset; 1: POST /v1/bookings -> rewrite 409 QUOTE_USED (not forwarded) x1
+2026-12-11T07:13:03.346Z POST /v1/bookings rewrite 409 QUOTE_USED (not forwarded): answered 409 QUOTE_USED (not forwarded) (1 ms)
+2026-12-11T07:13:11.048Z rules loaded: 0 rule(s), use counts reset
+2026-12-11T07:13:55.389Z POST /v1/quotes pass: 201 (7 ms)
+2026-12-11T07:14:14.158Z rules loaded: 1 rule(s), use counts reset; 1: POST /v1/bookings -> rewrite 409 IDEMPOTENCY_CONFLICT (not forwarded) x1
+2026-12-11T07:14:14.159Z POST /v1/bookings rewrite 409 IDEMPOTENCY_CONFLICT (not forwarded): answered 409 IDEMPOTENCY_CONFLICT (not forwarded) (1 ms)
+2026-12-11T07:14:40.594Z rules loaded: 0 rule(s), use counts reset
+2026-12-11T07:14:40.599Z POST /v1/quotes pass: 201 (5 ms)
+2026-12-11T07:15:02.218Z POST /v1/bookings pass: 202 (12 ms)
+2026-12-11T07:15:26.483Z POST /v1/trips/[id]/cancellation-quote pass: 201 (3 ms)
+2026-12-11T07:15:33.170Z POST /v1/trips/[id]/cancel pass: 202 (6 ms)

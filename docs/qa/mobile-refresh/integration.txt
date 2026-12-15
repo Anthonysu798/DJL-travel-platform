@@ -1,0 +1,13 @@
+✔ guest and account scopes, explicit merge, single use, replay and expiry (139.111792ms)
+✔ history opt-in, bounded encrypted owner rows, deletion and consent withdrawal (44.0315ms)
+✔ lifecycle inbox commits with booking, refund and rental changes, deduplicates and respects ownership (21.520667ms)
+✔ watch claims, supplier observations, currency, six-hour checks, 5% drops, daily cap, deletion (19.056625ms)
+✔ published catalog: real images, translations, retry, ranking, rollback and isolated guest inbox (14305.726375ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15674.90625

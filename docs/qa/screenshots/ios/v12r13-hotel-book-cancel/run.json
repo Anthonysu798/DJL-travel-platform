@@ -1,0 +1,148 @@
+{
+  "buildIdentifier": "mock-ce1f85fe6ab72ec7 (scratchpad/r13/final/build-id.json; mobile fingerprint 5b2ee653bdb73a8f, api f8c0a4836518e4ae, web d20d7afbd7284506, staff 916ac7490e39dc7a, contracts 2349afcfbb4ca9aa) + frozen snapshot scratchpad/r13/final/src, sha256 of apps/mobile lib+test b05b2db0f70b5a71fb975d7fc6cbed0f9eade2331981f721fd4b40b7827975b7 (scratchpad/r13/final/digest.txt; equal on src and on the private build copy scratchpad/r13/build/ios before the build and at the end) + DJL Travel 0.1.0 Debug, binary sha256 (installed bundle hashed at 05:24Z and 07:44Z, equal to the build output): Runner.app bundle digest c8115284293bbe13c73f964a2ea50d8632ae2f51ffcfb6e2982f31ef7711d114, Runner 0946cea443662332a7b03fd4d227cb3b82aab9309f4dcdedc1a17ac8e9158b3e, Runner.debug.dylib 366558ab601bb5fffe67828c747dfd2e0824e7f6945b1ce4b0b8e64673dd464c, App.framework/App 25d43529961b22fb2f739e1d67836351c8f4eade04b912129b58a5a476baf1d0, flutter_assets/kernel_blob.bin 49b41c3569f3eb54b85c26e20a5aba606517be72f5b4f65480ef469d08882336",
+  "binarySha256": "c8115284293bbe13c73f964a2ea50d8632ae2f51ffcfb6e2982f31ef7711d114",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439) with the deterministic mock travel and payment providers and the seeded synthetic catalog, reached only through python3 infra/local/qa-delay-proxy.py --port 4397 --upstream http://127.0.0.1:4300 --rules scratchpad/r13/ios-rules.json ({\"rules\": []} except while a listed hold was armed; proxy-4397-r13.log next to the case folders). Real wall clock, no clock pinning; journeys ran 2026-12-12T07:14Z-07:43Z (Dec 12 02:14-02:43 Toronto). Host and simulator time zone America/Toronto; status bar overridden to 9:41 (cleared at the end). The stack and traveler_A were shared with other lanes, so read-backs select only the bookings created within 3 s of this lane's own POST /v1/bookings times in its proxy log. The stack was never started, restarted, migrated, reset or swept.",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator F6430619-030A-4DF2-A738-1A1FFDAAAD62, iOS 26.5, 402x874 pt, screenshots 1206x2622, light appearance",
+    "os": "iOS 26.5 (simulator)",
+    "api": "http://127.0.0.1:4397 (dart-define DJL_API_URL) -> iOS lane proxy -> http://127.0.0.1:4300",
+    "appBinary": "Runner.app Debug arm64-simulator, bundle com.djltravel.djlTravel 0.1.0, built by this lane into scratchpad/r13/ios-r13/dd/Build/Products/Debug-iphonesimulator from the private copy scratchpad/r13/build/ios of the R13 snapshot; installed 05:18Z, reinstalled 05:24Z after the device integration tests",
+    "build": [
+      "rsync -a scratchpad/r13/final/src/ scratchpad/r13/build/ios/ (lib+test digest equal to the snapshot)",
+      "flutter pub get",
+      "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4397 (exit 1 at the known Flutter.framework lipo check, as in R11; Generated.xcconfig DART_DEFINES decodes to DJL_API_URL=http://127.0.0.1:4397)",
+      "xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator -destination id=F6430619-030A-4DF2-A738-1A1FFDAAAD62 ARCHS=arm64 ONLY_ACTIVE_ARCH=YES -derivedDataPath scratchpad/r13/ios-r13/dd build (BUILD SUCCEEDED 2026-12-12T05:17:39Z)"
+    ],
+    "flutter": "3.38.5 stable",
+    "settings": "Text size 'large' (100%), Reduce Motion off, Increase Contrast off, light appearance; software keyboard shown (com.apple.keyboard.preferences AutomaticMinimizationEnabled false from 05:45Z, restored to true at 07:43Z); every change is in device-settings-changes-r13.log and was restored before the lane ended",
+    "driver": "Maestro 2.1.0 through its MCP server (run_flow, inspect_view_hierarchy) kept open by scratchpad/r13/ios-r13/bin/mcpbridge.py; every flow is in scratchpad/r13/maestro/ios-flows.log"
+  },
+  "surface": "Native Flutter iOS app on the running iPhone 17 Pro simulator, driven through Maestro (tap by accessibility label or point, swipe, inputText, hideKeyboard, Home key) with the view hierarchy read before each step; evidence PNGs from xcrun simctl io screenshot; on every frame the rows whose text names the booking reference were black-boxed across the full width before the file was written (the unmasked frame only existed as a scratch file deleted at once), and each receipt frame was viewed after masking",
+  "roleAlias": "traveler_A (synthetic; signed in only with the debug 'Sign in as Traveler A' button at 07:14:46Z, signed out at 07:43:31Z (DELETE /v1/session 200); no password, no account creation; traveler name and email left empty (optional) except the synthetic lead driver 'QA Driver' on the car checkout)",
+  "criterion": "V12 hotel journey on the R13 build (PM decisions 137 (1) and 138 (3)): starting from the new Explore form, refundable hotel at least 3 days out, final quote, approved test payment, receipt pending then confirmed, My Trips once, cancellation with the tracker Cancellation requested then cancelled, refund settled",
+  "journey": "Explore > Hotels (new full-width rows): Vancouver from the destination picker, Mon Jan 11 - Wed Jan 13 2027, 1 guest -> Search hotels -> Stays in Vancouver -> Coal Harbour House detail -> Review final quote -> checkout (approved test payment, consent) -> Pay -> receipt pending -> Refresh -> confirmed -> Back lands on detail -> My Trips listed once -> receipt -> Review cancellation -> Confirm -> Cancellation requested -> Booking cancelled / Refund settled",
+  "expected": "A refundable hotel at least 3 days out books once with an approved test payment from the new Explore form; the receipt goes pending -> confirmed without the title or ledger moving; Back from the receipt lands on the detail; My Trips lists it once; the cancellation quote shows the fee and refund; after Confirm the tracker reads Cancellation requested and then Booking cancelled with the refund settled; one order, one capture, one refund.",
+  "observed": "As expected. Coal Harbour House, Harbour View Queen, Vancouver, Jan 11-13 2027, 1 guest, USD 542.00; POST /v1/bookings 202 (07:16:14Z); receipt Booking confirmation pending (Payment Authorized, first trip read held 2.5 s) then Booking confirmed (Payment Paid) with the title and details in place; Back from the receipt landed on Hotel details; My Trips listed it once at the top of Upcoming (Jan 11); quote fee USD 25.00, refund USD 517.00; after Confirm (POST cancel 202 07:17:33Z, trip reads held 3 s) the tracker read Cancellation requested with Refunded USD 0.00 and the stay times struck, then Booking cancelled with Refund settled and Refunded USD 517.00 (the refund settled before the next frame, so Refund pending was not caught as the current step). Read-back: cancelled, captured, 54200 total, 51700 refunded, orders 1, captures 1, refunds 1.",
+  "result": "pass",
+  "previousRun": "artifacts/local/native-final-r10/ios/journeys/v12r11-hotel-book-cancel",
+  "steps": [
+    {
+      "time": "2026-12-12T07:15:12.916Z",
+      "evidence": "01-explore-hotels-form-vancouver-jan11-13-1-guest.png",
+      "step": "Explore > Hotels (new full-width rows): Destination Vancouver chosen in the destination picker, Check-in Mon Jan 11 2027, Check-out Wed Jan 13 2027, 2 nights, Guests 1 guest; Search hotels full width",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:15:23.773Z",
+      "evidence": "02-results-stays-in-vancouver.png",
+      "step": "Search hotels -> results Stays in Vancouver, 1 stay (Coal Harbour House, Harbour View Queen)",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:15:34.212Z",
+      "evidence": "03-hotel-detail-coal-harbour-usd-542-review-final-quote.png",
+      "step": "Card -> Hotel details: Coal Harbour House, Harbour View Queen, Mon Jan 11 - Wed Jan 13 2027, 2 nights, 1 guest; dock USD 542.00 with Review final quote; cancellation USD 25.00 fee before the deadline",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:15:46.550Z",
+      "evidence": "04-checkout-final-total-usd-542.png",
+      "step": "Review final quote (POST /v1/quotes) -> Checkout: Final total USD 542.00, quote expiry, cancellation USD 25.00 fee until Sun Jan 10 2027 15:00 (Vancouver time)",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:16:07.351Z",
+      "evidence": "05-checkout-approved-payment-consent-ticked-pay-enabled.png",
+      "step": "Approved test payment selected; consent I accept the total of USD 542.00 and the booking terms. ticked; Pay USD 542.00 enabled (traveler name and email optional, left empty)",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:16:18.975Z",
+      "evidence": "06-receipt-booking-confirmation-pending-payment-authorized.png",
+      "step": "Pay (POST /v1/bookings) -> Trip receipt: booking confirmation pending, Payment Authorized; booking reference row masked",
+      "maskedRows": 1
+    },
+    {
+      "time": "2026-12-12T07:16:32.742Z",
+      "evidence": "07-receipt-booking-confirmed-same-layout.png",
+      "step": "Refresh status -> Booking confirmed, Payment Paid; title and details keep their places; booking reference row masked",
+      "maskedRows": 1
+    },
+    {
+      "time": "2026-12-12T07:16:38.734Z",
+      "evidence": "08-back-from-receipt-lands-on-hotel-detail.png",
+      "step": "Back from the receipt lands on Hotel details for Coal Harbour House (no new quote)",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:17:01.100Z",
+      "evidence": "09-my-trips-coal-harbour-listed-once-confirmed.png",
+      "step": "My Trips (My Trips selected on the capsule): Upcoming Coal Harbour House, Jan 11 - Jan 13, Booking confirmed, listed once",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:17:20.060Z",
+      "evidence": "10-receipt-cancellation-block-review-cancellation.png",
+      "step": "Opened the trip from My Trips; receipt scrolled to the Cancellation block with the USD 25.00 fee tier and Review cancellation",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:17:28.937Z",
+      "evidence": "11-cancellation-quote-fee-25-refund-517.png",
+      "step": "Review cancellation (POST cancellation-quote) -> Cancellation quote sheet: Fee USD 25.00, Refund to original payment USD 517.00, quote expiry, Confirm cancellation / Keep booking",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:17:37.595Z",
+      "evidence": "12-after-confirm-tracker-cancellation-requested.png",
+      "step": "Confirm cancellation (POST cancel) -> receipt: tracker Cancellation requested current, Refunded USD 0.00, stay times struck (trip read held 3 s by the proxy)",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:17:48.242Z",
+      "evidence": "13-booking-cancelled-refund-settled-refunded-usd-517.png",
+      "step": "Held trip read answered (5 s later) -> tracker Booking cancelled, Refund pending passed, Refund settled current, Refunded USD 517.00; Cancellation reads This booking is cancelled. No further changes can be made. (the refund settled before this frame, so Refund pending was not seen as the current step)",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:18:12.350Z",
+      "evidence": "14-after-refresh-refund-settled-unchanged-usd-517.png",
+      "step": "Refresh status after scrolling up, then back to the tracker: Refund settled, Refunded USD 517.00, Payment Paid (partial refund after the USD 25.00 fee); nothing moved",
+      "maskedRows": 0
+    }
+  ],
+  "sanitization": {
+    "references": "Booking references and trip ids appear in no file name, log or unmasked image; receipt rows naming the reference were masked (black box) when captured and viewed after masking; a tesseract pass over every journey PNG found no Booking reference label and no reference-shaped token",
+    "proxyLog": "ids replaced by [id]; no query, header, cookie, token or body",
+    "readback": "read-only PostgreSQL transaction (BEGIN READ ONLY; scratchpad/r13/ios-r13/bin/readback.py) printing kind, title, states, amounts and counts only; no ids, owner ids or traveler fields"
+  },
+  "evidence": [
+    "01-explore-hotels-form-vancouver-jan11-13-1-guest.png",
+    "02-results-stays-in-vancouver.png",
+    "03-hotel-detail-coal-harbour-usd-542-review-final-quote.png",
+    "04-checkout-final-total-usd-542.png",
+    "05-checkout-approved-payment-consent-ticked-pay-enabled.png",
+    "06-receipt-booking-confirmation-pending-payment-authorized.png",
+    "07-receipt-booking-confirmed-same-layout.png",
+    "08-back-from-receipt-lands-on-hotel-detail.png",
+    "09-my-trips-coal-harbour-listed-once-confirmed.png",
+    "10-receipt-cancellation-block-review-cancellation.png",
+    "11-cancellation-quote-fee-25-refund-517.png",
+    "12-after-confirm-tracker-cancellation-requested.png",
+    "13-booking-cancelled-refund-settled-refunded-usd-517.png",
+    "14-after-refresh-refund-settled-unchanged-usd-517.png",
+    "zz-api-readback-sanitized.txt"
+  ],
+  "case": "v12r13-hotel-book-cancel",
+  "publish": {
+    "source": "artifacts/local/native-final-r13/ios/journeys/v12r13-hotel-book-cancel/ (run.json and every file beside it)",
+    "publishedOn": "2026-12-12",
+    "copiedFiles": "every PNG and the read-back text copied byte for byte (sha256 equal to the lane files)",
+    "runJsonChanges": [
+      "none; copied as written by the lane"
+    ],
+    "sanitizationCheck": "tesseract OCR over all 14 PNGs found no email address, no UUID-like or long hex string, no \"Booking reference\" label and no token word; every checkout, receipt, cancellation, tracker and My Trips still was viewed individually (downscaled with sips -Z 1200 into scratchpad/r13/pubcheck/ind) and the rest in contact sheets; the masked reference blocks were checked at full resolution on sample receipts. Nothing needed masking at publish.",
+    "publishMasks": []
+  }
+}

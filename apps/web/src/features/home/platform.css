@@ -1,0 +1,16 @@
+.djl-discovery .home-head{align-items:center;flex-wrap:wrap;gap:16px}
+.discovery-strip,.discovery-plans{display:flex;gap:16px;overflow:auto;padding:6px 2px 20px;scroll-snap-type:x proximity}
+.discovery-strip article{position:relative;flex:0 0 clamp(220px,24vw,320px);scroll-snap-align:start}
+.discovery-strip article a{position:relative;display:flex;flex-direction:column;justify-content:end;aspect-ratio:1/1.13;color:var(--color-surface);background:var(--color-harbor);border-radius:18px;padding:22px;overflow:hidden;isolation:isolate}
+.discovery-strip img,.discovery-strip article a::after{content:"";position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.discovery-strip article a::after{background:linear-gradient(transparent 35%,color-mix(in srgb,var(--color-harbor) 86%,transparent));z-index:-1}
+.discovery-strip strong{font-size:1.45rem;letter-spacing:-.025em}
+.discovery-strip button{position:absolute;top:12px;right:12px;width:44px;height:44px;background:var(--color-surface);border-radius:50%;font-size:24px;cursor:pointer}
+.discovery-strip button[aria-pressed=true]{color:var(--color-danger)}
+.djl-library{padding-block:24px;max-width:860px}
+.djl-library h1,.djl-library h2,.djl-discovery .home-title{margin:18px 0 10px;font-weight:700;letter-spacing:-.035em}
+.djl-library h1{font-size:2.2rem}.djl-library h2{font-size:1.4rem}
+.djl-library>div{border-bottom:1px solid var(--color-line);padding-block:12px}
+.djl-library button,.discovery-plans>*{cursor:pointer;background:var(--color-muted);color:var(--color-foreground);font-weight:600;border-radius:24px;padding:12px 18px;white-space:nowrap;margin:4px}
+.discovery-plans button[aria-pressed=true],.djl-library button:hover{background:var(--color-foreground);color:var(--color-surface)}
+.djl-library a{text-decoration:underline;margin-right:12px}

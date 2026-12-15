@@ -1,0 +1,26 @@
+{
+  "buildIdentifier": "audits the R10 build mock-554f833db79a00c8 (lib+test 28013a98…) and the final (R11) build mock-ebdf40e564b9031c (lib+test 039c8172…) against the b3c base",
+  "fixtureAndClock": "static read-only audit of frozen source trees and capture indexes, 2026-12-11",
+  "environment": {
+    "platform": "both (iOS and Android captures); filed under ios because docs/qa/screenshots holds one folder per surface and has no \"both\" surface"
+  },
+  "surface": "source diff and capture-index cross-check (no running app)",
+  "roleAlias": "none",
+  "criterion": "decision 135 (8): every changed lib file between b3c and the final build is covered by a delta capture on both platforms (V12-MOB-QA.3)",
+  "steps": [
+    "diff -rq b3c to R10 and R10 to final lib trees",
+    "map changed symbols to capture indexes index-r10/index-r11 and journeys",
+    "record uncovered changes and reasons"
+  ],
+  "expected": "every changed file and symbol is captured or its gap is named",
+  "observed": "see code-diff-audit.md",
+  "result": "informational",
+  "source": {
+    "path": "scratchpad/b3f/code-diff-audit.md (workflow scratchpad, not in the repo)",
+    "sha256": "19d6b6dd0c502d4e73ac78e880ce4cd1e01d4f4a959c0366ddfadca20c8d65b5"
+  },
+  "sanitization": "Copied verbatim except one absolute local path prefix replaced by the repo-relative path artifacts/local/native-final-r10 (published sha256 c8c66969c5cc31ef9caef49ec83cdd0fca13ca8d4fc2c6edd39dda170ce6261a). No credentials, emails or ids.",
+  "evidence": [
+    "code-diff-audit.md"
+  ]
+}

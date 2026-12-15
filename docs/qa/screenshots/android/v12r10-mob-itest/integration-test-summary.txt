@@ -1,0 +1,19 @@
+V12 R11 device integration tests (android), final build mock-ebdf40e564b9031c (mobile b368570c12d6c448)
+started 2026-12-11T20:25:13Z  finished 2026-12-11T20:27:27Z  exit 0
+total: 11 passed, 0 failed, 0 skipped
+
+booking_journey_test.dart: 2 passed, 0 failed, 0 skipped
+  - sign in, book a hotel and a flight, see both in My Trips
+  - sign in, book a car, cancel it and see it in My Trips
+picker_close_test.dart: 2 passed, 0 failed, 0 skipped
+  - the airport pickers close once and the app keeps answering, with the text size changed mid-session
+  - the counter picker closes once and the app keeps answering, with the text size changed mid-session
+install_check_test.dart: 1 passed, 0 failed, 0 skipped
+  - the install marker has a place on this device, and the check clears on a fresh install and keeps on a relaunch
+predictive_back_test.dart: 6 passed, 0 failed, 0 skipped
+  - predictive Back from hotel detail: the preview shows the results, the commit lands on them with the card in view
+  - a cancelled predictive Back keeps hotel detail open
+  - predictive Back from fare detail: the preview shows the results, the commit lands on them with the card in view
+  - a cancelled predictive Back keeps fare detail open
+  - predictive Back from vehicle detail: the preview shows the results, the commit lands on them with the card in view
+  - a cancelled predictive Back keeps vehicle detail open

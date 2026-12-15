@@ -1,0 +1,195 @@
+Platform,Topic,Report,Path,Width,Height,SHA-256
+Android,Large text,OFFERS.md,../screenshots/android/RC-20261214/large-text/qa3-and-200-back.png,720,1280,af114b4774b9414685b557b2dc39314d3e7840d524ec7e09de7371572ae65ccf
+Android,Large text,OFFERS.md,../screenshots/android/RC-20261214/large-text/qa3-and-200-filter.png,720,1280,2c496903cd09e18e01c561e06b67d3f6ddfd77be55e66c889de46ec89cc5ed2f
+Android,Large text,OFFERS.md,../screenshots/android/RC-20261214/large-text/qa3-and-200-guest.png,720,1280,9272c690bd0fd0c3916d695bedd515feb656c5c13fc6786e832c43d038388b42
+Android,Large text,SECURITY.md,../screenshots/android/RC-20261214/large-text/qa3-and-200-help-action.png,720,1280,7b07b7ac862753444a539dcae5ee38d2b9b773e5aa0450dccb1a490529ed33bc
+Android,Large text,OFFERS.md,../screenshots/android/RC-20261214/large-text/qa3-and-200-login-options.png,720,1280,50062f7a53dc3337d5dcc886cdbc6cf7dc251fc201beaffcd95a815a89e3ba9f
+Android,Large text,OFFERS.md,../screenshots/android/RC-20261214/large-text/qa3-and-200-login.png,720,1280,0e14c484adac958b4bb313693588e1207027afb673bb88feae2a0f28f50dee2a
+Android,Large text,OFFERS.md,../screenshots/android/RC-20261214/large-text/qa3-and-200-plane-only.png,720,1280,8f3396768663377935d066b10a4e26432833fc75269db8e6242196f2a873de19
+Android,Large text,OFFERS.md,../screenshots/android/RC-20261214/large-text/qa3-and-shop-200-trips.png,720,1280,fed33e3c8188e879b9144f78265f74794d61be84a02f119c5c84e6c23bc2f6b8
+Android,Large text,OFFERS.md,../screenshots/android/RC-20261214/large-text/qa32-and-fr-before-break.png,640,1136,98ce7a591d0d6a2ec0b49afa27a75b0f1b72f4953185a064fa873a71660523cf
+Android,Large text,OFFERS.md,../screenshots/android/RC-20261214/large-text/qa32-and-fr-before-title.png,640,1136,1f1c9bd425f181255ede9890759dcc933a300c0b6adbe8179b113facec8db656
+Android,Large text,BOARD.md,../screenshots/android/RC-20261214/large-text/qa32-and-fr-profile.png,640,1136,f4d45422e645820f2baae4a389fbb84d4b639e35824355ac1eb1bd0cdcbefaf1
+Android,Large text,BOARD.md,../screenshots/android/RC-20261214/large-text/qa32-android-shop-200-first.png,640,1136,82964c5182185939098a14cfd89312c4d6c2be8d636eb8b02c05c8c35e5ab068
+Android,Large text,OFFERS.md,../screenshots/android/RC-20261214/large-text/qa35-and-fr-after-break.png,640,1136,1c7aab4ebf18869baf7e2425705ce0fecccd5dfe4ef5bd8f87dab3b593809e89
+Android,Large text,OFFERS.md,../screenshots/android/RC-20261214/large-text/qa35-and-fr-after-title.png,640,1136,67b0dbe0dd38553205dfba34a1ba7bcb1595d2c203f1867540a36230b9af4e51
+Android,Large text,OFFERS.md,../screenshots/android/RC-20261214/large-text/qa35-and-fr-guest-gate.png,640,1136,2caa08cdeac6d5ebf32b3e9b85152fc54496594657bee968713383c84d5bb516
+Android,Large text,OFFERS.md,../screenshots/android/RC-20261214/large-text/qa35-and-standard-return.png,1080,2400,8f5c144f106c371e650112c12c9587308e85bbe680a151b57232031de1fbeb6e
+Android,Installation,SECURITY.md,../screenshots/android/RC-20261214/install/qa19-and-first.png,1080,2400,a915a34daa2f7725cf52f3cbc84fa2e66f5355b0ec86a222fe3c9e1073bd252e
+Android,Installation,SECURITY.md,../screenshots/android/RC-20261214/install/qa19-and-shop-cold2.png,1080,2400,d4551567c7276eacea6aab65cc6887852d284b257dbd7842d46e0d113df69d84
+Android,Installation,SECURITY.md,../screenshots/android/RC-20261214/install/qa19-and-shop-guest.png,1080,2400,5e15439a7bc664c47b31127104bb7649548509aa02e991bb63e47873d7fecddf
+Android,Installation,BOARD.md,../screenshots/android/RC-20261214/install/qa5-and-filter.png,1080,2400,691c876c24eed4fd15c15f33c3a143e1cd3834dd69fc8b065f17d57e83ee1f15
+Android,Installation,SECURITY.md,../screenshots/android/RC-20261214/install/qa5-and-guard.png,1080,2400,eb0b34b9d482ee82e9014370e6e0a48ab7beedc310083cba5e19e85e618ebabf
+Staff web,Environment checks,SECURITY.md,../screenshots/staff_web/RC-20261214/environment/finance-en-320.png,320,568,efd7a5fc6ee2a48aa8bb61610ae7d92d52394538c50f96ce5ceb5629c83e1fbb
+Staff web,Environment checks,SECURITY.md,../screenshots/staff_web/RC-20261214/environment/finance-es-320.png,320,568,ae5a96779b64cbe18a3976d1b02c4537051b8b3566ca027d65d64e128afe2f06
+Staff web,Environment checks,SECURITY.md,../screenshots/staff_web/RC-20261214/environment/finance-fr-320.png,320,568,a170d8bf4abaa78acc22b285d1e922f49cf7bc16a960d2859bf3dabc87bb67d9
+Staff web,Environment checks,BOARD.md,../screenshots/staff_web/RC-20261214/environment/guest-en-1440.png,1440,900,ea34a50e8a59148385793749678c8ea5d33c0a9594c5d2ea2e78b3a85ad8ff07
+Android,Shop entry and navigation,BOARD.md,../screenshots/android/RC-20261214/module/android-empty-itinerary.png,355,789,fc2ab5eb9fc6e1f9e84bd257739948d2aa5b53c40c21442d730e63a98cadac94
+Android,Shop entry and navigation,BOARD.md,../screenshots/android/RC-20261214/module/android-mfa-challenge.png,1080,2400,0e39e98e3ff11adfc415b210e01a45feb92f245a0edbdabf68017b0aa2dd9e7f
+Android,Shop entry and navigation,BOARD.md,../screenshots/android/RC-20261214/module/qa1-shop-android-back.png,1080,2400,d35b5f6bf68ce874632a39e4148fc928bd6c787f552bd927e1592ae1b18f753e
+Android,Shop entry and navigation,BOARD.md,../screenshots/android/RC-20261214/module/qa1-shop-android-start.png,1080,2400,6544eddacbe3e33335ceba43c5e2b345db1b0075c169b5b35b49c379db44eaca
+Android,Shop entry and navigation,BOARD.md,../screenshots/android/RC-20261214/module/qa1-shop-android-trips-loaded.png,1080,2400,0dad77824d4a583a895ab49e4f7099edc70bed7b3e4a34f8415b4511c520e608
+Android,Shop entry and navigation,BOARD.md,../screenshots/android/RC-20261214/module/qa2-shop-android-B.png,375,833,8e36bc8f2654d6d8ca81dd21be51c7908f70ad2aa20c98e6d0599bf093657547
+Android,Shop entry and navigation,BOARD.md,../screenshots/android/RC-20261214/module/qa2-shop-android-cold.png,1080,2400,55d6c31afbd1a71a5d560ade887f0483b2d40e8676f095565aa02d0b707b1c3a
+Android,Shop entry and navigation,BOARD.md,../screenshots/android/RC-20261214/module/qa2-shop-android-create.png,1080,2400,31a5c2ad037c586f9cc0aaeedb9433163232b9351a6a3562c2b5fd9dd1549e61
+Android,Shop entry and navigation,BOARD.md,../screenshots/android/RC-20261214/module/qa2-shop-android-factor-enabled.png,1080,2400,e84d83de8be94549eb3567450fceddf7322825b3b2a08194eef710b51623a0bd
+Android,Shop entry and navigation,BOARD.md,../screenshots/android/RC-20261214/module/qa2-shop-android-logout.png,1080,2400,54de80fc2f280234a7ba76c2c43902c0833df5c89257d1a4d9abc425b632cfa6
+iOS,Shop entry and navigation,BOARD.md,../screenshots/ios/RC-20261214/module/qa1-shop-ios-back.png,449,800,d40c4956e6a0d553fe38c8f33e0703d258d79aa356c5eae0a0f935c95d21cfe2
+iOS,Shop entry and navigation,BOARD.md,../screenshots/ios/RC-20261214/module/qa1-shop-ios-decline-consent.png,449,800,609d38eb11cb07d85a316df99a94e2eb395b255f288759d5ac38e1e5bdda5017
+iOS,Shop entry and navigation,RECOVERY.md,../screenshots/ios/RC-20261214/module/qa1-shop-ios-declined.png,449,800,ff1b0d699eaf7df8ca2786380d0eb8526ed757b79d02c0728092cd1d29c8d342
+iOS,Shop entry and navigation,BOARD.md,../screenshots/ios/RC-20261214/module/qa1-shop-ios-fare.png,449,800,2585c3640c54af996a335dd9e7f686a8b22a47b4bbfc2d3502c0aa1e6508c27a
+iOS,Shop entry and navigation,BOARD.md,../screenshots/ios/RC-20261214/module/qa1-shop-ios-flights.png,449,800,aea04edaac040624f677fd15dbd3f4d0f33388c50ea28b42399e1ee34fe66fee
+iOS,Shop entry and navigation,BOARD.md,../screenshots/ios/RC-20261214/module/qa1-shop-ios-home.png,449,800,3c8b8cb20f1923820da4bd92f0ae6ade2662ecc1a6af32402b9b3242bc61fab4
+iOS,Shop entry and navigation,SECURITY.md,../screenshots/ios/RC-20261214/module/qa1-shop-ios-payment.png,449,800,f79e371752a14a12255d86aca19b865fdab394ffce720eebdcabe60a56ddb915
+iOS,Shop entry and navigation,BOARD.md,../screenshots/ios/RC-20261214/module/qa1-shop-ios-profile.png,449,800,f50d356595d5e7fac13b78a1c132b7284f3440804f8480b2c4e536298ed56cf5
+iOS,Shop entry and navigation,BOARD.md,../screenshots/ios/RC-20261214/module/qa1-shop-ios-quote.png,449,800,0d80195bcb44d5aa944d44ba78d67132cf1bb1e1c3e6ef7f5f24a10eb61a44f1
+iOS,Shop entry and navigation,RECOVERY.md,../screenshots/ios/RC-20261214/module/qa1-shop-ios-receipt.png,449,800,12035cb3899781c006c2b1a99e9002205c09f30596101c0a52be99fa5087d549
+iOS,Shop entry and navigation,RECOVERY.md,../screenshots/ios/RC-20261214/module/qa1-shop-ios-stepup.png,449,800,16a9996822e7a1d120fc3ab30728061a795941346d3960995c0dafd3230749b4
+iOS,Shop entry and navigation,BOARD.md,../screenshots/ios/RC-20261214/module/qa1-shop-ios-terms.png,449,800,e3ce1e5aa32aea7c5ec5de7218bba7f7a236ddbe4f18c0b3d8ad28f08ffef5fb
+iOS,Shop entry and navigation,SECURITY.md,../screenshots/ios/RC-20261214/module/qa12-se-basket.png,449,800,8a0742a7e03db37636df51adf5c6c6e0f957ec674f0c9519848347c5bcb73824
+iOS,Shop entry and navigation,SECURITY.md,../screenshots/ios/RC-20261214/module/qa12-se-deferred.png,449,800,3a7f69669dea777a95c55c8270f1b976dd3fc6f9641a87b138df12725ac129b2
+iOS,Shop entry and navigation,SECURITY.md,../screenshots/ios/RC-20261214/module/qa12-se-explore-cold.png,449,800,9f966edb75f9ec86aaa19023e100cb5aad010159b9bae99c84e5c78a2c9f3d42
+iOS,Shop entry and navigation,SECURITY.md,../screenshots/ios/RC-20261214/module/qa12-se-home-cold.png,449,800,028226b30b935399c3991246a7ae277d4370f21f521b849ff0fb8534386a5808
+iOS,Shop entry and navigation,SECURITY.md,../screenshots/ios/RC-20261214/module/qa12-se-profile-cold.png,449,800,a00f7ce311a7c62f5d9002e8a63a08f76b2ed45b8f39dee586f56d6a26af25b1
+iOS,Shop entry and navigation,SECURITY.md,../screenshots/ios/RC-20261214/module/qa12-se-trips-cold.png,449,800,36f9fb1dcc726c89fdc5b20383b2e9ea1d06b7285ae532c2e0a931e71cfd560a
+iOS,Shop entry and navigation,SECURITY.md,../screenshots/ios/RC-20261214/module/qa18-large-arrival.png,1320,2868,6e84c38289610b25f9e1be7352a54b70800865c4ae9f2251094e0fa15ec61c0c
+iOS,Shop entry and navigation,SECURITY.md,../screenshots/ios/RC-20261214/module/qa18-large-standalone.png,1320,2868,46c64cf3f9c15f72b456420f1ebe12fa05d30249ce16784d45a358c5e9fab24c
+iOS,Shop entry and navigation,SECURITY.md,../screenshots/ios/RC-20261214/module/qa19-se-shop-home.png,449,800,11ea471a66cf755173c08b9ca5b46402741b8fc381fcd512e5409e7f8e890f55
+iOS,Shop entry and navigation,SECURITY.md,../screenshots/ios/RC-20261214/module/qa19-se-standalone.png,449,800,6f8a588806c750b25368bc0e9c9479180e9cc6b9f46b38d3f1dab69548de8266
+iOS,Shop entry and navigation,RECOVERY.md,../screenshots/ios/RC-20261214/module/qa3-large-deferred.png,1320,2868,1309ea909146dde1f0206b558a8645ce81768c673d5dc74f91abdc793ca35f3e
+iOS,Shop entry and navigation,RECOVERY.md,../screenshots/ios/RC-20261214/module/qa3-large-trips-cold.png,1320,2868,932a45bfd3963636df4e0e18b2c72d2df6d8e9fbb56c1ac4526a58d72d5ac82f
+Mobile web,Accounts and access,BOARD.md,../screenshots/mobile_web/RC-20261214/identity/account-a-library.png,390,844,3cae8a351561fb8461e94c58dfe3abf59d82ed1e7f59d3eaa87396509061f7b1
+Mobile web,Accounts and access,BOARD.md,../screenshots/mobile_web/RC-20261214/identity/account-b-library.png,390,844,183bc2a454206a6c4d032cecc13470aabbd62b643c7cb6bf486a7a1770025f35
+Mobile web,Accounts and access,BOARD.md,../screenshots/mobile_web/RC-20261214/identity/foreign-receipt-denied.png,390,844,aebfa13923469aef9e94639aeee5abf3cfa3a1b04af254b746bc4e03941ffb51
+Mobile web,Accounts and access,RECOVERY.md,../screenshots/mobile_web/RC-20261214/identity/refund-troubleshooting.png,390,844,39da89c7acc9d0bdea6d8a99d5fb06d7eed8c8fd3835ffb095bd014566ce0d05
+iOS,Accounts and access,RECOVERY.md,../screenshots/ios/RC-20261214/identity/qa3-se-a-saved.png,449,800,b9fd4f3dcd5767a9da4de149fe284ffcb387cd57be01e41db640be09882cf072
+iOS,Accounts and access,RECOVERY.md,../screenshots/ios/RC-20261214/identity/qa3-se-b-inbox.png,449,800,49a9693a18fead82d92d19a80cd832b909d29ca4adbb0f9e6fcefcf3d0f15621
+iOS,Accounts and access,RECOVERY.md,../screenshots/ios/RC-20261214/identity/qa3-se-b-unsaved.png,449,800,54c8054e659cc94616c94d294a3847a5dbaf2ceaf16c2b533eb93459f50f1050
+Mobile web,"Fares, stays and rentals",WEB.md,../screenshots/mobile_web/RC-20261214/inventory/hotel-delay-390.png,390,850,943151c6537164dbfa4d2d670a5af6caf9a7efe1a79ab7a0c48c8c1166a062de
+Desktop web,"Fares, stays and rentals",WEB.md,../screenshots/desktop_web/RC-20261214/inventory/hotel-delay-1440.png,1440,850,7fe03da38c8820271653a00cc3db84c656f706a76daec206f32966d88209051d
+Android,"Fares, stays and rentals",RECOVERY.md,../screenshots/android/RC-20261214/inventory/qa19-and-fare.png,1080,2400,f6b0b608603cdde6db85e7b1a25e24451c7264dde10e1931e7f55591b805a152
+Android,"Fares, stays and rentals",RECOVERY.md,../screenshots/android/RC-20261214/inventory/qa19-and-quote.png,1080,2400,c397ffdf23607e83f4a7d58b55d217b20cb8964768b4a2528f75c29181340f26
+Android,"Fares, stays and rentals",OFFERS.md,../screenshots/android/RC-20261214/inventory/qa3-and-air-fares.png,720,1280,72da09a0d73e3e2916f28912922eb3a70f157ed2e423d7a8e8195724b236e24e
+Android,"Fares, stays and rentals",OFFERS.md,../screenshots/android/RC-20261214/inventory/qa3-and-air-price.png,720,1280,fbbf185bac92f717d08c166a90cdaef7a6f8d99908b6d8eab48730e401e1e072
+Android,"Fares, stays and rentals",OFFERS.md,../screenshots/android/RC-20261214/inventory/qa3-and-air-repeat.png,720,1280,18014aa38d38bd0e78054ec33e6118ae7919a79e64a3fa185a085ab34f532d81
+Android,"Fares, stays and rentals",OFFERS.md,../screenshots/android/RC-20261214/inventory/qa3-and-air-rules.png,720,1280,7b7de11da0e32e93d559d86a265e18bca967d4a0af866d424319f201d01f57a6
+Android,"Fares, stays and rentals",OFFERS.md,../screenshots/android/RC-20261214/inventory/qa3-and-air-terms.png,720,1280,a19551b1c75a71320ffd18f7cfbe077c7815c74eee8045ef616e453a5ebf9437
+Android,"Fares, stays and rentals",OFFERS.md,../screenshots/android/RC-20261214/inventory/qa3-and-air-verification.png,720,1280,449cbc66a484d14c249418f32501ce77bc66149f2a2f256db25a0d398a95dcc4
+Android,"Fares, stays and rentals",OFFERS.md,../screenshots/android/RC-20261214/inventory/qa3-and-belize-results.png,720,1280,90ce3e0325089f6ef409ae13b0e634e76743cbd15fcb7e3e474a0960563f09f4
+Android,"Fares, stays and rentals",OFFERS.md,../screenshots/android/RC-20261214/inventory/qa3-and-change.png,720,1280,cf29777dc76bda67cef06623a6c8368a393eec9750ccac631dfe9a2ea13bbce8
+Android,"Fares, stays and rentals",OFFERS.md,../screenshots/android/RC-20261214/inventory/qa3-and-check-approval.png,720,1280,7887bd40410d39c292022ee1b0a17114b9e6f2e3a82afb29ddebb608eef4719e
+Android,"Fares, stays and rentals",OFFERS.md,../screenshots/android/RC-20261214/inventory/qa3-and-decline.png,720,1280,2c9904170dc1aa7d80d6ed53da69f73f76adb3f67b5e623fceac2f4bfa7fda6e
+Android,"Fares, stays and rentals",OFFERS.md,../screenshots/android/RC-20261214/inventory/qa3-and-expired.png,720,1280,7c014ac9a629d8a60a9266cecd5546b10cd26faff6658b8457c2ab474ccb35ee
+Android,"Fares, stays and rentals",OFFERS.md,../screenshots/android/RC-20261214/inventory/qa3-and-first.png,1080,2400,f3633e6bffd6251a23153db520929b3ead0684391bb8dd5fc1563faae6dcff1e
+Android,"Fares, stays and rentals",OFFERS.md,../screenshots/android/RC-20261214/inventory/qa3-and-fresh-terms.png,720,1280,f4468a3b7dd3aedad396141d8681db920c37a587f4b3fb26ff328d35f7962768
+Android,"Fares, stays and rentals",OFFERS.md,../screenshots/android/RC-20261214/inventory/qa3-and-lima-empty.png,720,1280,943861f5106d5c8d45086daeb3de4db7d190d97ee7bda3d524a3b33935401ce9
+Android,"Fares, stays and rentals",OFFERS.md,../screenshots/android/RC-20261214/inventory/qa3-and-lima.png,720,1280,4c0a8ed49a07932c8b9a4c6802374096bb6769f85cf1d2315c558dc819866c2b
+Android,"Fares, stays and rentals",OFFERS.md,../screenshots/android/RC-20261214/inventory/qa3-and-new-terms.png,720,1280,66f8bb4b05e8b1a079fc7c5790d36ee34065f7d58d6963fc38c3576814dc73a7
+Android,"Fares, stays and rentals",OFFERS.md,../screenshots/android/RC-20261214/inventory/qa3-and-palms-details-terms.png,720,1280,682a3e54226cc7fe2c851d8d1c1518a825755bf6fb8c4d2de05307666ccd90bc
+Android,"Fares, stays and rentals",OFFERS.md,../screenshots/android/RC-20261214/inventory/qa3-and-palms.png,720,1280,b7d535a081c846d31223326b9dd74886759d8623d74ac7631483e2d068ac9d30
+Android,"Fares, stays and rentals",OFFERS.md,../screenshots/android/RC-20261214/inventory/qa3-and-requoted-consent.png,720,1280,4bde54840d356b7ce48032f5c304eeef0294c423a5d709049f41feca116c61dd
+Android,"Fares, stays and rentals",OFFERS.md,../screenshots/android/RC-20261214/inventory/qa3-and-restored-journeys.png,720,1280,651d2dac7a3516ded362cda03beaedcf12c3f4c247d0b1521b0738fa1f23166b
+Android,"Fares, stays and rentals",OFFERS.md,../screenshots/android/RC-20261214/inventory/qa3-and-return-sold-out.png,720,1280,942581acea539402f11f1d187a71b2a50ec3190e5b63be695c9a26e90766a27b
+Android,"Fares, stays and rentals",OFFERS.md,../screenshots/android/RC-20261214/inventory/qa3-and-sold-out.png,720,1280,7391d8fcce8ff9959f6bab667e58ec0a71b268de3fb6f25dab327a160bde03e1
+Android,"Fares, stays and rentals",OFFERS.md,../screenshots/android/RC-20261214/inventory/qa3-and-validation.png,720,1280,0fa54bead9e6e9e8e898444bbc92ec2a612f92dffeb50859b7703d392a9a9b8b
+Desktop web,Payments and refunds,RECOVERY.md,../screenshots/desktop_web/RC-20261214/recovery/book-hotel.png,1440,900,55eacdd1f0251f4503d813507484525cc3fc01836afa444963d6998a62ec0a5e
+Desktop web,Payments and refunds,RECOVERY.md,../screenshots/desktop_web/RC-20261214/recovery/check-flight.png,1440,900,78e4bda74ce93571d1580f05928795016d6679e6dd46efeac6da077e53cc5ec1
+Desktop web,Payments and refunds,RECOVERY.md,../screenshots/desktop_web/RC-20261214/recovery/check-hotel.png,1440,900,6fe8240808e9a473973ac3cb49f03668e298902989879469f932ef9f4646a2c0
+Android,Payments and refunds,RECOVERY.md,../screenshots/android/RC-20261214/recovery/qa19-and-await-verification.png,1080,2400,e2b2e06bf459048841b9a5c323b42c9f1943197fb2653188c62311bdeb350d5b
+Android,Payments and refunds,RECOVERY.md,../screenshots/android/RC-20261214/recovery/qa19-and-b-isolation.png,1080,2400,d5f68734f10226522a485a6c8bbdf8c5ba2300d76a91f53c3dad6cd0a85a3de7
+Android,Payments and refunds,RECOVERY.md,../screenshots/android/RC-20261214/recovery/qa19-and-decline.png,1080,2400,b9415d81f47878429a11026a78243f4f2cabd736f520a2afc04d0f81cdd4505f
+Android,Payments and refunds,RECOVERY.md,../screenshots/android/RC-20261214/recovery/qa19-and-ticket.png,1080,2400,82da9669934022e629b8648780f0313d3120550d979bb6cce36a7f523ea4aa56
+Android,Payments and refunds,RECOVERY.md,../screenshots/android/RC-20261214/recovery/qa19-and-trips.png,1080,2400,a44142edbaeab5aabb5db85b99e0809ac78f973229a5c9653136aee844bc8212
+Android,Payments and refunds,OFFERS.md,../screenshots/android/RC-20261214/recovery/qa3-and-200-receipt.png,720,1280,a5f6c32c2ab7289c495c4fc6a28770fd66de0bd8bc8f9eb77218935d3ef67144
+Android,Payments and refunds,OFFERS.md,../screenshots/android/RC-20261214/recovery/qa3-and-booking-total.png,720,1280,03b533365a17f0431e26b69a052059907ef9c6e7aad3f08ae5742eb46b24d304
+Android,Payments and refunds,OFFERS.md,../screenshots/android/RC-20261214/recovery/qa3-and-checked.png,720,1280,53db31093f34b389c12e67a68e69605c27d02a04af373bf8b0e606c70c42f347
+Android,Payments and refunds,OFFERS.md,../screenshots/android/RC-20261214/recovery/qa3-and-issued.png,720,1280,9602722db00c957c7ed1a3f7f23047777eddaaeb4fd76d32df1211b543d45151
+Android,Payments and refunds,OFFERS.md,../screenshots/android/RC-20261214/recovery/qa3-and-refund-review.png,720,1280,f48f80c862b1949e55d114b98ae0c600c00a20c30c48f5cd1df6c5a289f3d98b
+Android,Payments and refunds,OFFERS.md,../screenshots/android/RC-20261214/recovery/qa3-and-reopened.png,720,1280,73405a47507bb6672c1ef4ae8f54eebd60e921a2816b8e92e79c0b0b68b4b1c3
+iOS,Payments and refunds,RECOVERY.md,../screenshots/ios/RC-20261214/recovery/qa3-se-air-detail.png,449,800,8a59376b7b9aa4016805af40c3631997cab73ace7485442753b37001297c61f5
+iOS,Payments and refunds,RECOVERY.md,../screenshots/ios/RC-20261214/recovery/qa3-se-air-fee.png,449,800,7aaaec471f84c3ed81df840d08123605de25d95b58033505fe1811b5b5e07854
+iOS,Payments and refunds,RECOVERY.md,../screenshots/ios/RC-20261214/recovery/qa3-se-air-interrupt.png,750,1334,69930fdc0cbfa2b4f2717455f4ad3c5b2dfc81bddd6fe0b6d485d92f02bea96f
+iOS,Payments and refunds,RECOVERY.md,../screenshots/ios/RC-20261214/recovery/qa3-se-consent-off.png,449,800,56530de6ab763938f44e8cc18b03b7778f7ec8d3a48c90df2f6b6966b4c8cf3a
+iOS,Payments and refunds,RECOVERY.md,../screenshots/ios/RC-20261214/recovery/qa3-se-recovered.png,449,800,794a470696043a36c89449104b599eca25c529adedd62869b59e5ec719d8e2ad
+iOS,Payments and refunds,RECOVERY.md,../screenshots/ios/RC-20261214/recovery/qa3-se-restored-pending.png,449,800,b199853b036d3bd3937346a0918735beaec663475f3e1bf9136836c04bb2cfbb
+iOS,Payments and refunds,RECOVERY.md,../screenshots/ios/RC-20261214/recovery/qa3-se-stay-refund-paid.png,449,800,dca98b56ffd4033cf68ae2989997acaf0d5c97e1edafb7900d18544c9083cf53
+iOS,Payments and refunds,RECOVERY.md,../screenshots/ios/RC-20261214/recovery/qa3-se-stay-refund-quote.png,449,800,f904abcf16b7b6bb4e0b8009654322b5392fa7f6552e3d11e2816559b0889115
+Mobile web,Rental cutoffs,OFFERS.md,../screenshots/mobile_web/RC-20261214/car-deadline/checkout-expired.png,390,2089,dce2a5b105eefcf08b28c2f5db4f7749d07da29ee5e23d3d75ec9d2ea3e0b33e
+Mobile web,Rental cutoffs,OFFERS.md,../screenshots/mobile_web/RC-20261214/car-deadline/checkout-free.png,390,3017,638d95dee752901f68f584bec2413874492e0c8b952ee096ff87a668ba2c388e
+Mobile web,Rental cutoffs,OFFERS.md,../screenshots/mobile_web/RC-20261214/car-deadline/checkout-fresh-late.png,390,2712,6cc06471b97a02b462b7c7d8ae7dc53e919ed15191a7b7106e5653707f279451
+Mobile web,Rental cutoffs,OFFERS.md,../screenshots/mobile_web/RC-20261214/car-deadline/toronto-expired.png,390,2089,b7cea32ff5ef462583d342e7d5eae4c28a7f07b928b2f841211f1521e05039b5
+Mobile web,Rental cutoffs,OFFERS.md,../screenshots/mobile_web/RC-20261214/car-deadline/toronto-free.png,390,3017,ccfbcf6b83ac53146556159b690216e261321063b55b015103ea0d89bd3a00be
+Mobile web,Rental cutoffs,OFFERS.md,../screenshots/mobile_web/RC-20261214/car-deadline/toronto-fresh-late.png,390,2694,31895db50f84d06632806f1b230598270d556539d1daa9e7dfe4d0f81af102a7
+Mobile web,Rental cutoffs,OFFERS.md,../screenshots/mobile_web/RC-20261214/car-deadline/toronto-stable-expired.png,390,2089,184b5ebdfc8b72e3775114c8c69a6b5d062e94105bfd12ebfacc12e0002136d2
+Mobile web,Rental cutoffs,OFFERS.md,../screenshots/mobile_web/RC-20261214/car-deadline/toronto-stable-free.png,390,2999,75525ea51be546e8ea5c7b6a7f024c9181a9e23cd3ef78e8f7fc8aae60ba340a
+Mobile web,Rental cutoffs,OFFERS.md,../screenshots/mobile_web/RC-20261214/car-deadline/toronto-stable-fresh-late.png,390,2694,b9ba115b1a526eec13bfd2a78f3668228a74b43eeba019c8d9ad5cf6b2264e66
+Desktop web,Rental cutoffs,OFFERS.md,../screenshots/desktop_web/RC-20261214/car-deadline/checkout-expired.png,1440,1263,e657f587c6692381ab124d57fc62fb05a5afb151dd868dc35b259d4f17ecd16c
+Desktop web,Rental cutoffs,OFFERS.md,../screenshots/desktop_web/RC-20261214/car-deadline/checkout-free.png,1440,1781,3e885b23e428c790efd2ddecbc62112ae09e41c9606c0bb731a80ed1a6598d82
+Desktop web,Rental cutoffs,OFFERS.md,../screenshots/desktop_web/RC-20261214/car-deadline/checkout-fresh-late.png,1440,1696,55b72d39d5424e2f7f9045c6329efcbf05e5479c88889267ebfe9dc2b55f7b91
+Desktop web,Rental cutoffs,OFFERS.md,../screenshots/desktop_web/RC-20261214/car-deadline/toronto-expired.png,1440,1244,29781998518460301e691a1ff6d2a1595296e8542ff12ed1fb68de51d29f558c
+Desktop web,Rental cutoffs,OFFERS.md,../screenshots/desktop_web/RC-20261214/car-deadline/toronto-free.png,1440,1781,c93b4014adefccf022116f0a0b9c9f1b6f234b80d8206f2ad96bb5b964339957
+Desktop web,Rental cutoffs,OFFERS.md,../screenshots/desktop_web/RC-20261214/car-deadline/toronto-fresh-late.png,1440,1696,c225549f98e1159b941691369141ad99c23398164676b7b763e2c1351d997065
+Desktop web,Rental cutoffs,OFFERS.md,../screenshots/desktop_web/RC-20261214/car-deadline/toronto-stable-expired.png,1440,1244,e40ab0d834f72b2e32f729b054c9aba57bb91bcbf74bcbec0c099b6d6cab58f4
+Desktop web,Rental cutoffs,OFFERS.md,../screenshots/desktop_web/RC-20261214/car-deadline/toronto-stable-free.png,1440,1781,348d0cb2c6a35686ac8953a3a4974e769e2fc3a322b150f586acd55575abe80e
+Desktop web,Rental cutoffs,OFFERS.md,../screenshots/desktop_web/RC-20261214/car-deadline/toronto-stable-fresh-late.png,1440,1696,9e016d6e57f8350cdf74219862dd62a4c75f22f6cbe45243d3f5b29ac8bd9f82
+Mobile web,Interrupted sessions,SECURITY.md,../screenshots/mobile_web/RC-20261214/session/return-offline.png,390,844,e41282484985e23b7a290971cfcb26f4919316776b0a298b76273c52efea7275
+Mobile web,Interrupted sessions,SECURITY.md,../screenshots/mobile_web/RC-20261214/session/sign-out-retry.png,390,844,4bf82065eed79ff4e8540301b8d07c71c7a15efa5193c35e16bfad51e6add854
+Staff web,Interrupted sessions,SECURITY.md,../screenshots/staff_web/RC-20261214/session/return-offline.png,1280,900,fac10b92df3e2d87c1add605a3c59bcff0d6460fc1a896f6842feb1a6ab5b9c9
+iOS,Interrupted sessions,BOARD.md,../screenshots/ios/RC-20261214/session/qa11-se-expired.png,449,800,dd71e4350ddf96665cc570e715a1f4d0b87250b7131e3a872496b2a1f22d0371
+iOS,Interrupted sessions,SECURITY.md,../screenshots/ios/RC-20261214/session/qa11-se-offline.png,449,800,bdf4da1575f4a2c22533daa08156ed733b8a5d67cc9fc7516727b16c216b2756
+iOS,Interrupted sessions,SECURITY.md,../screenshots/ios/RC-20261214/session/qa12-se-guest-offline.png,449,800,71fc720e53dc902e68fe9e9238f90733e6182f343df2f30e07608704943e46ef
+iOS,Interrupted sessions,SECURITY.md,../screenshots/ios/RC-20261214/session/qa12-se-guest-restored.png,449,800,8d069f19bd5d0903de96b6e2d33810dc104a2ad9155f3a14b1847ac50c461ef8
+iOS,Interrupted sessions,SECURITY.md,../screenshots/ios/RC-20261214/session/qa12-se-offline.png,449,800,c6db3230131a02c8e7de7970d8a44fd82704e531ef0290b4dc60ce029a8a24b5
+iOS,Interrupted sessions,SECURITY.md,../screenshots/ios/RC-20261214/session/qa12-se-recovered.png,449,800,ef2f3c2cb353125f4d2b0ad2973d2689378ae38e77b28ba19e91098e94f20c72
+iOS,Interrupted sessions,SECURITY.md,../screenshots/ios/RC-20261214/session/qa38-se-idle-return.png,449,800,24e15147a3914c15cc49897c71b8a64794284d77b660df7a86cd281eb5aef382
+Mobile web,Booking help,WEB.md,../screenshots/mobile_web/RC-20261214/help/en-offline-large.png,320,568,20f0a35db8e172bc154da8c03050ce0785ca94818712e116aab37dfc63a68893
+Mobile web,Booking help,WEB.md,../screenshots/mobile_web/RC-20261214/help/es-offline-large.png,320,568,f6fcf18524fdfdaaa3b96338bd7a990bcaaf37ec51d61d6fd1a37e01bc8eae8e
+Mobile web,Booking help,WEB.md,../screenshots/mobile_web/RC-20261214/help/fr-offline-large.png,320,568,5d4f772d0fe92d3b0e94dd50f47a40df644c99bedf568c5fb9b453b840b8990d
+Mobile web,Booking help,WEB.md,../screenshots/mobile_web/RC-20261214/help/zh-Hans-offline-large.png,320,568,9e3e9b153327c54d631f33e913826fb16a12d1f35beacfe02cae384215585a4c
+Mobile web,Booking help,WEB.md,../screenshots/mobile_web/RC-20261214/help/zh-Hant-offline-large.png,320,568,77cbe9d95ec71c8fe3ddb9a30135efb003548c820797fb3d472a2bc68559d9b2
+Android,Booking help,RECOVERY.md,../screenshots/android/RC-20261214/help/qa19-and-support-topics.png,1080,2400,71033d3e7c9d36ea71dbadd5366c79845c0885ae72e5a36acb61a2f1122f5cb4
+Android,Booking help,OFFERS.md,../screenshots/android/RC-20261214/help/qa3-and-200-help.png,720,1280,f02f55a88aeeb7bc9dd5980e995da16a75d0f5ed15f01740a5573f99f0b98526
+Android,Booking help,OFFERS.md,../screenshots/android/RC-20261214/help/qa3-and-checkin.png,720,1280,e3dc001cc1f24e61ab067796d118b9e7e758a1e549009903363052e4cb259fee
+Android,Booking help,OFFERS.md,../screenshots/android/RC-20261214/help/qa3-and-refund-finish.png,720,1280,c04d0b79856f0a0dfd484db916aeba6ae35b8789a640dfbb7f88a7082404269c
+iOS,Booking help,RECOVERY.md,../screenshots/ios/RC-20261214/help/qa3-se-help-answer.png,449,800,6b82a0f9e393c8fb0ce3723397d7083b7ae75952bcee1f85e50e615c23e553bb
+iOS,Booking help,RECOVERY.md,../screenshots/ios/RC-20261214/help/qa3-se-offline-profile-help.png,449,800,076c9c41c885eeaab18d209f270d5c7722f574ee15475bca8391f705499c1b60
+iOS,Booking help,RECOVERY.md,../screenshots/ios/RC-20261214/help/qa3-se-offline-refund.png,449,800,17056e3f28f08d787868968bcd8a2ad0fa6ae1b8551e247299a16adab3488bc1
+iOS,Booking help,RECOVERY.md,../screenshots/ios/RC-20261214/help/qa3-se-offline-retry.png,449,800,eb73e535589bb240a7fd18194648c57bb53bb53a01522984c2a02a5bcd178a62
+Mobile web,Languages,WEB.md,../screenshots/mobile_web/RC-20261214/locale/es-320-estimate.png,254,440,7ca83fc6d320151ca7d719dc686b526987d52c2ab401dc41363e055df9539c7c
+Mobile web,Languages,WEB.md,../screenshots/mobile_web/RC-20261214/locale/fr-375-estimate.png,309,418,d02b0397df6d6c9691f61483af9ff502b84d40bef7171fb5d367edcc335764bb
+Mobile web,Languages,WEB.md,../screenshots/mobile_web/RC-20261214/locale/fr-375-expired.png,343,495,68e4466b55c586f1446004a399bb2157fdc2262a897c082d0f7ed8b220f04513
+Mobile web,Languages,WEB.md,../screenshots/mobile_web/RC-20261214/locale/fr-375-settled.png,343,248,83aead43f46bc5f8244d2e5e00427383f81ac6e662a48ee5a6043dbc503dae15
+Mobile web,Languages,WEB.md,../screenshots/mobile_web/RC-20261214/locale/zh-Hans-360-estimate.png,294,299,15b2e02f74da56818ed9ab19c2815579ab6173f646d9ba888f19d2c139cffd62
+Mobile web,Languages,WEB.md,../screenshots/mobile_web/RC-20261214/locale/zh-Hant-390-estimate.png,324,299,25710111b1098aaf14b9c4c49bf873a73eb536d34d679173d0876811b2e62e3c
+Desktop web,Languages,WEB.md,../screenshots/desktop_web/RC-20261214/locale/en-1280-estimate.png,330,373,955d6cfc2764a0887a5833d052c59d7d1eed4b63467c817008eab2be1347c08c
+iOS,Languages,OFFERS.md,../screenshots/ios/RC-20261214/locale/qa21-se-home-type.png,449,800,42084e70edf3e410514f8c1ebc19fd3cf03369a83ad058a2e08b57ced26e15da
+iOS,Languages,OFFERS.md,../screenshots/ios/RC-20261214/locale/qa21-se-standalone-fr.png,449,800,ef936b62528407aa32b56edf39dfdb3ec6b9339fd34e6631be3255706697dc26
+iOS,Languages,OFFERS.md,../screenshots/ios/RC-20261214/locale/qa23-se-home-fr.png,449,800,cf597642844c1aa4cfaf84fa703772bf8cb41450f647084c3060a5e40794a444
+iOS,Languages,OFFERS.md,../screenshots/ios/RC-20261214/locale/qa23-se-standalone-es.png,449,800,db466cd55dcc208bf5c6e2c2d229741ff6758685ea7050fd047b5e23d559287f
+iOS,Languages,OFFERS.md,../screenshots/ios/RC-20261214/locale/qa23-se-standalone-fr.png,449,800,1a487ee23c20dfc3ed71eec802e30c0b1901eaee9ad5ec2f6b0615c6dde2e953
+iOS,Languages,OFFERS.md,../screenshots/ios/RC-20261214/locale/qa23-se-standalone-hans.png,449,800,90fddd8c63bf2cfdcca31ac106c202566efb1dfd02ff420cd0acfb1ffcebdf76
+iOS,Languages,OFFERS.md,../screenshots/ios/RC-20261214/locale/qa23-se-trips-fr.png,449,800,bd787e4d51a0570f544d2c8b6e4f1bf70a9bf567631ffd0c60f05f6a73ed77d9
+iOS,Languages,OFFERS.md,../screenshots/ios/RC-20261214/locale/qa24-se-standalone-en.png,449,800,2691f1d2d6cb6fbd1e9023ba96ff28c1682fd4701a201108f79aef9f649d2da2
+iOS,Languages,OFFERS.md,../screenshots/ios/RC-20261214/locale/qa24-se-standalone-es.png,449,800,63eef51a1efc0d16534f4ec529c786f4f866c7915cad1e24022356ed5ccd9e4b
+iOS,Languages,OFFERS.md,../screenshots/ios/RC-20261214/locale/qa24-se-standalone-fr.png,449,800,a2d129b8b4a139e24d9bef93f22272423e266e8660cc267f51a9ffc45061f11d
+iOS,Languages,OFFERS.md,../screenshots/ios/RC-20261214/locale/qa24-se-standalone-hans.png,449,800,2dd4180d46cc68ac0fbb0da0955ef02b2fef97f57f97dd87649d55ad104a79e2
+iOS,Languages,OFFERS.md,../screenshots/ios/RC-20261214/locale/qa24-se-standalone-hant.png,449,800,f87ffbdcb9a60321cfc6e2dcdf9f4c844367a328c37318e6be9d35675521bc70
+iOS,Languages,RECOVERY.md,../screenshots/ios/RC-20261214/locale/qa26-se-es-shop-estimate.png,449,800,78b8f4eb7397cbbf14294e150cb91607bb9d3a789e5583598306a6e8324176c0
+iOS,Languages,RECOVERY.md,../screenshots/ios/RC-20261214/locale/qa26-se-es-shop-guest.png,449,800,834819723cf3adf46ca900f78f895f71d600719aab2a9e47d7997b51b9f76191
+iOS,Languages,RECOVERY.md,../screenshots/ios/RC-20261214/locale/qa26-se-es-shop-refund.png,449,800,ef4bf2d6c00005975f90dfc2b22a48f44060e771d8384c36283e75991ce638d5
+iOS,Languages,RECOVERY.md,../screenshots/ios/RC-20261214/locale/qa26-se-fr-estimate.png,449,800,cb2a4c15aa0c17bdaca5c4d36e243c8a171b0ddc1b4586f34dd70e6fa79110eb
+iOS,Languages,RECOVERY.md,../screenshots/ios/RC-20261214/locale/qa26-se-fr-expired.png,449,800,eb249a80ff8e592117b86bfe1f5a0d0ead1f780b3834cdbf3d2b7cebc2d68717
+iOS,Languages,RECOVERY.md,../screenshots/ios/RC-20261214/locale/qa28-se-es-shop-refund.png,449,800,3241a4769e88e771b8a6e9fdea1d4c3c128be2b21cd646e3467a82d57cfee833
+Mobile web,Contrast checks,WEB.md,../screenshots/mobile_web/RC-20261214/contrast/car-detail.png,390,844,601a5813557e8b0dd28c140d73966ae1655336446cf6f0f919488ca728e04e27
+Mobile web,Contrast checks,WEB.md,../screenshots/mobile_web/RC-20261214/contrast/car-results.png,390,844,815b7c13b4c337079fc49a8f82cfdec5b3ad855b1e0739ba72c80cafad1eea1a
+Mobile web,Contrast checks,SECURITY.md,../screenshots/mobile_web/RC-20261214/contrast/create.png,390,844,4e69a4635b91c0269d28df708c02c66d117c39852d2d8e4e2a2a93208d00391e
+Mobile web,Contrast checks,WEB.md,../screenshots/mobile_web/RC-20261214/contrast/flight-captions.png,390,844,05d63142d800e7dca02bc4f7b9bc4c3371c995c3d1a1774f321fa73816d4838e
+Mobile web,Contrast checks,WEB.md,../screenshots/mobile_web/RC-20261214/contrast/flight-detail.png,390,844,8d8c48f4af4cf655878c4d85a6ce985eeaeb695c0146fa575f25cdd156e6c8e3
+Mobile web,Contrast checks,WEB.md,../screenshots/mobile_web/RC-20261214/contrast/flights.png,320,568,81d0b8b2577486b8c42d972007e85a34aa8bf82af3717ae143bc5af9b4612210
+Mobile web,Contrast checks,WEB.md,../screenshots/mobile_web/RC-20261214/contrast/hotel-detail.png,390,844,4f9d0809f2c1b8e4f5e2d181f75dccf4c45535d803b9c53df40f02de2c479307
+Desktop web,Contrast checks,SECURITY.md,../screenshots/desktop_web/RC-20261214/contrast/account.png,1440,900,02a72178e4247da56572354d483ea5506fd0448a2ab09967920608cafeb15416
+Desktop web,Contrast checks,WEB.md,../screenshots/desktop_web/RC-20261214/contrast/large.png,1440,900,72a990dd979ce443358e5959293388af4506efebe34ed4e961a282e91de9d305
+iOS,Original screens,SECURITY.md,../screenshots/ios/RC-20261214/initial/base-flights.png,449,800,2c8a51283fca5d11ba4ee6514dc42bfcc1f7a5eb9edf1c792d4366e6ea3fcbbe
+iOS,Original screens,BOARD.md,../screenshots/ios/RC-20261214/initial/base-home.png,449,800,c926dc47832c642ab4d5db94f9283a7cf0007cd54bc64c64972d27eef04b1c0a
+iOS,Original screens,BOARD.md,../screenshots/ios/RC-20261214/initial/base-ios.png,449,800,7a99d14fa88638719251a1fe2d003fb1014a783d8f873ab50bd95987cd0fa4ee
+iOS,Original screens,BOARD.md,../screenshots/ios/RC-20261214/initial/base-results.png,449,800,ba4154a85caf998a46d5b9d6f1114553ffebf4361988934bee9eacee528f8141

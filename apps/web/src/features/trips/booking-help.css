@@ -1,0 +1,46 @@
+.booking-questions {
+  width: min(100%, 46rem);
+  container-type: inline-size;
+}
+.booking-questions details {
+  border-bottom: 1px solid var(--atlas-line);
+  scroll-margin-block-start: 88px;
+}
+.booking-questions summary {
+  display: flex;
+  gap: 1rem;
+  min-height: 3.75rem;
+  padding: .875rem .25rem;
+  list-style: none;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.booking-questions summary::-webkit-details-marker { display: none; }
+.booking-questions summary span { min-width: 0; overflow-wrap: anywhere; }
+.booking-questions summary svg { flex: none; }
+.booking-questions summary svg:last-child { margin-inline-start: auto; }
+.booking-questions summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.booking-questions details[open] summary svg:last-child { rotate: 45deg; }
+.booking-questions p {
+  max-width: 70ch;
+  margin: 0;
+  padding: 0 1rem 1.25rem 2.56rem;
+  color: var(--voyage-copy);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+/* At larger reading sizes an icon-width indent can take a third of the
+   phone. Keep the full line for the answer and preserve the open control. */
+@container (max-width: 22em) {
+  /* A rotated 18px Plus extends almost 4px beyond each side of its box. */
+  .booking-questions summary { gap: 10px; padding-inline: 0 4px; }
+  .booking-questions p { padding-inline: 0; }
+}
+@container (max-width: 13em) {
+  .booking-questions summary svg:first-child { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .booking-questions summary svg:last-child { transition: rotate .18s var(--ease-out); }
+}

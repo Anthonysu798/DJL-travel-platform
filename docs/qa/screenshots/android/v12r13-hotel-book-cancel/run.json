@@ -1,0 +1,133 @@
+{
+  "buildIdentifier": {
+    "repoBuildId": "mock-ce1f85fe6ab72ec7 (r13/final/build-id.json: build mock-ce1f85fe6ab72ec7, api f8c0a4836518e4ae, web d20d7afbd7284506, staff 916ac7490e39dc7a, mobile 5b2ee653bdb73a8f, contracts 2349afcfbb4ca9aa)",
+    "snapshotDigest": "b05b2db0f70b5a71fb975d7fc6cbed0f9eade2331981f721fd4b40b7827975b7 (r13/final/digest.txt, sha256 over apps/mobile lib and test in the frozen snapshot; re-computed equal in the private copy r13/build/android before the run and at the end)",
+    "mobileFingerprint": "5b2ee653bdb73a8f",
+    "binarySha256": "e12f27ef9af64b79bf7c5d60569b2a5a5a4427351b2d45689765d74dbdc51bdb (app-debug.apk in r13/build/android; the installed base.apk hashed equal with sha256sum on the emulator at 15:10Z, 16:35Z, 17:12Z and 18:50Z)"
+  },
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439; not started, restarted, migrated or reset by this lane) with the deterministic mock travel and payment providers and the seeded synthetic catalog (The Harbourfront, standard scenario). Real wall clock, no clock pinning (journey 2026-12-12T19:49Z-19:57Z; host and emulator time zone America/Toronto). Traveler A is shared with other lanes, so My Trips also holds earlier rounds' trips.",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro (emulator-5554), 1280x2856 at 480 dpi, gesture navigation, time zone America/Toronto, light mode; restarted headless (-no-window) by this lane at 17:48Z so macOS App Nap could not throttle it",
+    "os": "Android 16 (API 36)",
+    "api": "http://10.0.2.2:4398 (DJL_API_URL baked into the APK) -> python3 infra/local/qa-delay-proxy.py --port 4398 --upstream http://127.0.0.1:4300 --rules r13/android-rules.json --log r13/qa/android/proxy.log (this platform's proxy, pid 3118; pass-through {\"rules\": []} except where a step says otherwise) -> shared API 127.0.0.1:4300",
+    "appBinary": "com.djltravel.djl_travel 0.1.0 debug, build/app/outputs/flutter-apk/app-debug.apk from the R13 snapshot copy, sha256 e12f27ef9af64b79bf7c5d60569b2a5a5a4427351b2d45689765d74dbdc51bdb",
+    "build": "rsync -a r13/final/src/ r13/build/android/; in apps/mobile: flutter pub get --offline; flutter build apk --debug --no-pub --dart-define=DJL_API_URL=http://10.0.2.2:4398 (exit 0, log r13/qa/android/build.log)"
+  },
+  "surface": "Native Flutter Android app on the emulator, driven through the UI with adb input (tap, swipe, keyevent, text) and read with uiautomator dumps (UUIDs and emails redacted in every printed or stored dump); evidence PNGs from the emulator console screenshot or adb exec-out screencap -p, masked before keeping",
+  "roleAlias": "traveler_A through the debug 'Sign in as Traveler A' button (no password, no account creation); shared seeded synthetic traveler",
+  "criterion": "Native Android hotel booking journey on the R13 build (V12 gate, decision 137 (1) and 138 (3)), starting from the new Explore C form: refundable hotel at least 3 days out, detail, final quote, checkout (Approved test payment), receipt pending then confirmed, Back behaviour (decision 125 (4)), My Trips lists it once, Review cancellation, confirm, tracker Cancellation requested then cancelled, refund settled",
+  "journey": "Account > Sign in as Traveler A > Explore (Hotels tab) > Destination row: Toronto; Check-in row: Dates sheet Mon Jan 18 - Wed Jan 20 2027; 1 guest > Search hotels > The Harbourfront > Review final quote > Checkout > Pay > receipt pending > confirmed > Back > Back > My Trips > trip > Review cancellation > Confirm > Cancellation requested > cancelled, refund settled > My Trips",
+  "steps": [
+    {
+      "step": "Signed out at the start (Account: Sign in card). Account > Sign in > 'Sign in as Traveler A' (debug button; no password, no account creation)",
+      "time": "2026-12-12T19:50:06Z"
+    },
+    {
+      "step": "Explore C (the form is the page): Hotels tab; Destination row > picker > Toronto; Check-in row > Dates sheet taps Mon Jan 18 and Wed Jan 20 2027 > Done; Guests 1 guest; the full-width Search hotels button",
+      "evidence": "02-explore-hotels-form-toronto-jan18-20-1-guest.png",
+      "time": "2026-12-12T19:51:39Z"
+    },
+    {
+      "step": "Search hotels -> 'Stays in Toronto', '2 stays'; The Harbourfront 'USD 25.00 fee until Sun, Jan 17, 2027 · 15:00 (Toronto time)', stay total USD 486.00",
+      "evidence": "03-results-stays-in-toronto-harbourfront-refundable.png",
+      "time": "2026-12-12T19:52:04Z"
+    },
+    {
+      "step": "Open The Harbourfront -> Hotel details; stub 'USD 486.00, 2 nights · Jan 18 – 20' with Review final quote",
+      "evidence": "04-hotel-detail-harbourfront.png",
+      "time": "2026-12-12T19:52:23Z"
+    },
+    {
+      "step": "Review final quote -> Checkout: Final total USD 486.00, cancellation 'USD 25.00 fee until Sun, Jan 17, 2027 · 15:00 (Toronto time)'; Pay USD 486.00 disabled until consent",
+      "evidence": "05-checkout-final-total-usd-486.png",
+      "time": "2026-12-12T19:52:38Z"
+    },
+    {
+      "step": "'Approved test payment' preselected; consent 'I accept the total of USD 486.00 and the booking terms.' ticked; Pay USD 486.00 enabled (traveler name and email left empty, as in R11)",
+      "evidence": "06-checkout-approved-consent-ticked-pay-usd-486.png",
+      "time": "2026-12-12T19:53:03Z"
+    },
+    {
+      "step": "Proxy GET /v1/trips/* hold-answer 4000 ms x1; Pay (POST /v1/bookings) -> receipt while the trip read is held (reference masked)",
+      "evidence": "07-receipt-booking-confirmation-pending-authorized.png",
+      "time": "2026-12-12T19:53:20Z"
+    },
+    {
+      "step": "Held read answered -> 'Booking confirmed', Payment · Paid (reference masked)",
+      "evidence": "08-receipt-booking-confirmed-paid.png",
+      "time": "2026-12-12T19:53:32Z"
+    },
+    {
+      "step": "System Back from the receipt -> Hotel details with 'Review final quote' (not checkout)",
+      "evidence": "09-back-from-receipt-lands-on-hotel-details-not-checkout.png",
+      "time": "2026-12-12T19:53:54Z"
+    },
+    {
+      "step": "System Back -> 'Stays in Toronto' with The Harbourfront card in view",
+      "evidence": "10-back-again-lands-on-results-harbourfront-in-view.png",
+      "time": "2026-12-12T19:54:05Z"
+    },
+    {
+      "step": "My Trips: Upcoming 'The Harbourfront, Booking confirmed, Jan 18 to Jan 20' (scan of the list: one distinct entry with that label)",
+      "evidence": "11-my-trips-upcoming-harbourfront-jan18-20-confirmed.png",
+      "time": "2026-12-12T19:55:07Z"
+    },
+    {
+      "step": "Open the trip (whose.py: the on-screen reference is this lane's hotel trip), Review cancellation -> sheet: Fee USD 25.00, Refund to original payment USD 461.00, tier 'USD 25.00 fee until Sun, Jan 17, 2027 · 15:00 (Toronto time)', Quote expires 15:00 (Toronto time), Confirm cancellation and Keep booking",
+      "evidence": "12-cancellation-quote-sheet-fee-usd-25-refund-usd-461.png",
+      "time": "2026-12-12T19:55:42Z"
+    },
+    {
+      "step": "Proxy GET /v1/trips/* hold-answer 7000 ms x1; Confirm cancellation (POST cancel) -> tracker with 'Cancellation requested' as the current step while the trip read is held",
+      "evidence": "13-tracker-cancellation-requested.png",
+      "time": "2026-12-12T19:56:01Z"
+    },
+    {
+      "step": "Held read answered -> booking cancelled with the refund state shown",
+      "evidence": "14-after-held-read-booking-cancelled-refund.png",
+      "time": "2026-12-12T19:56:18Z"
+    },
+    {
+      "step": "Back -> My Trips: under 'Cancelled and declined', 'The Harbourfront, Booking cancelled, Refund settled, Jan 18 to Jan 20' (no longer under Upcoming); list scrolled to it",
+      "evidence": "15-my-trips-harbourfront-jan18-20-cancelled-refund-settled.png",
+      "time": "2026-12-12T19:57:20Z"
+    },
+    {
+      "step": "API read-back and read-only ledger: one booking of this journey (hotel, cancelled, captured, USD 486.00, refunded 46100); 1 order, 1 capture, 1 refund; proxy log of the window (16-api-readback-ledger-proxy-log-sanitized.txt)",
+      "time": "2026-12-12T19:57:29Z"
+    }
+  ],
+  "expected": "One booking from the Explore C form; receipt pending then confirmed; Back lands on hotel detail then results (no checkout, no new quote); My Trips once; cancellation quote with the fee tier; tracker Cancellation requested, then cancelled with the refund settled; exactly one capture and one refund.",
+  "observed": "As expected. The Explore C rows opened their pickers (destination picker, dates sheet) and the full-width Search hotels pushed the results. One POST /v1/bookings 202; receipt 'Booking confirmation pending', Payment · Authorized while the trip read was held 4 s, then 'Booking confirmed', Payment · Paid. Back landed on Hotel details with Review final quote, then on 'Stays in Toronto' with The Harbourfront card in view (no POST /v1/quotes after 19:52:29Z). My Trips listed 'The Harbourfront, Booking confirmed, Jan 18 to Jan 20' once. Cancellation quote: Fee USD 25.00, Refund USD 461.00. Confirm: 'Cancellation requested, Refunded USD 0.00' while the read was held 7 s, then 'Booking cancelled, Refund pending, Refund settled, Refunded USD 461.00'. As in R11, Refund pending was not a resting state (the mock settled before the first read). Ledger: 1 order, 1 capture, 1 refund 46100; one traveler_A booking created in the window.",
+  "result": "pass",
+  "sanitization": "Every booking reference and email is covered by a black box before the PNG is written (dump-node boxes for UUID and email text plus an OCR pass for UUID-like tokens); the unmasked grab is deleted at once and each kept PNG was viewed. UI dumps print [id] and [email] only. API read-backs keep kinds, statuses, counts and amounts only. Trip ids only in r13/qa/android/trips.local.json (mode 600, never published, deleted at the end). No session material, token, cookie or personal data in any file; names and email typed are synthetic (QA Traveler, QA Driver, [synthetic email, withheld at publish]).",
+  "evidence": [
+    "02-explore-hotels-form-toronto-jan18-20-1-guest.png",
+    "03-results-stays-in-toronto-harbourfront-refundable.png",
+    "04-hotel-detail-harbourfront.png",
+    "05-checkout-final-total-usd-486.png",
+    "06-checkout-approved-consent-ticked-pay-usd-486.png",
+    "07-receipt-booking-confirmation-pending-authorized.png",
+    "08-receipt-booking-confirmed-paid.png",
+    "09-back-from-receipt-lands-on-hotel-details-not-checkout.png",
+    "10-back-again-lands-on-results-harbourfront-in-view.png",
+    "11-my-trips-upcoming-harbourfront-jan18-20-confirmed.png",
+    "12-cancellation-quote-sheet-fee-usd-25-refund-usd-461.png",
+    "13-tracker-cancellation-requested.png",
+    "14-after-held-read-booking-cancelled-refund.png",
+    "15-my-trips-harbourfront-jan18-20-cancelled-refund-settled.png",
+    "16-api-readback-ledger-proxy-log-sanitized.txt"
+  ],
+  "publish": {
+    "source": "artifacts/local/native-final-r13/android/journeys/v12r13-hotel-book-cancel/ (run.json and every file beside it)",
+    "publishedOn": "2026-12-12",
+    "copiedFiles": "every PNG and the read-back text copied byte for byte (sha256 equal to the lane files)",
+    "runJsonChanges": [
+      "1 text value(s) naming the synthetic contact email typed in the journey were changed to \"[synthetic email, withheld at publish]\" (no email address is published, even a synthetic one)",
+      "evidence lists the sanitized read-back file 16-api-readback-ledger-proxy-log-sanitized.txt (present in the lane folder and named in the last step, but missing from the lane's evidence list)"
+    ],
+    "sanitizationCheck": "tesseract OCR over all 14 PNGs found no email address, no UUID-like or long hex string, no \"Booking reference\" label and no token word; every checkout, receipt, cancellation, tracker and My Trips still was viewed individually (downscaled with sips -Z 1200 into scratchpad/r13/pubcheck/ind) and the rest in contact sheets; the masked reference blocks were checked at full resolution on sample receipts. Nothing needed masking at publish.",
+    "publishMasks": []
+  }
+}

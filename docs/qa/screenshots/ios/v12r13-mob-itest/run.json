@@ -1,0 +1,64 @@
+{
+  "buildIdentifier": "R13 build mock-ce1f85fe6ab72ec7 (scratchpad/r13/final/build-id.json; mobile fingerprint 5b2ee653bdb73a8f, api f8c0a4836518e4ae, web d20d7afbd7284506, staff 916ac7490e39dc7a, contracts 2349afcfbb4ca9aa; frozen snapshot scratchpad/r13/final/src, apps/mobile lib+test digest b05b2db0f70b5a71fb975d7fc6cbed0f9eade2331981f721fd4b40b7827975b7, lib 27f4abed7af89f9081ac3e67fbdb6ca1a6b7e70faa5aecc300adfdeead40744a); Runner.app Debug arm64-simulator bundle digest c8115284293bbe13c73f964a2ea50d8632ae2f51ffcfb6e2982f31ef7711d114 (Runner 0946cea443662332a7b03fd4d227cb3b82aab9309f4dcdedc1a17ac8e9158b3e, Runner.debug.dylib 366558ab601bb5fffe67828c747dfd2e0824e7f6945b1ce4b0b8e64673dd464c, App.framework/App 25d43529961b22fb2f739e1d67836351c8f4eade04b912129b58a5a476baf1d0, kernel_blob.bin 49b41c3569f3eb54b85c26e20a5aba606517be72f5b4f65480ef469d08882336); the installed bundle hashed equal to the build output at 05:24Z and 07:44Z. The integration-test runner was built and installed by flutter test from a private rsync copy (scratchpad/r13/build/ios-itest, lib+test digest equal to the snapshot) and removed after the run; the lane debug build was reinstalled at 05:24:26Z and hashed equal.",
+  "fixtureAndClock": "in-memory synthetic backend inside the tests (no network); host clock 2026-12-12T05:20:51Z to 2026-12-12T05:23:45Z (predictive_back extra run to 05:24:22Z)",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator, iOS 26.5, content size large, Reduce Motion off, Increase Contrast off",
+    "command": "flutter test integration_test/booking_journey_test.dart integration_test/picker_close_test.dart integration_test/install_check_test.dart -d <iPhone 17 Pro simulator> --dart-define=DJL_API_URL=http://127.0.0.1:4300 --reporter expanded"
+  },
+  "surface": "Flutter integration_test on the iOS simulator",
+  "roleAlias": "synthetic in-memory traveler",
+  "criterion": "V12-MOB-QA.1 and decision 137 (1) as applied to the R13 build by decision 138 (3): the device integration tests pass on the build the V12 gate is recorded on",
+  "steps": [
+    {
+      "file": "booking_journey_test.dart",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "tests": [
+        "sign in, book a hotel and a flight, see both in My Trips",
+        "sign in, book a car, cancel it and see it in My Trips"
+      ]
+    },
+    {
+      "file": "picker_close_test.dart",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "tests": [
+        "the airport pickers close once and the app keeps answering, with the text size changed mid-session",
+        "the counter picker closes once and the app keeps answering, with the text size changed mid-session"
+      ]
+    },
+    {
+      "file": "install_check_test.dart",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "tests": [
+        "the install marker has a place on this device, and the check clears on a fresh install and keeps on a relaunch"
+      ]
+    },
+    {
+      "file": "predictive_back_test.dart (extra run, same private copy and simulator)",
+      "passed": 0,
+      "failed": 0,
+      "skipped": 6,
+      "tests": [],
+      "note": "Android-only by design: every case is skipped off Android; 'All tests skipped.', exit 0"
+    }
+  ],
+  "expected": "every test in the listed files passes",
+  "observed": "+5 -0: All tests passed! (booking_journey 2/2, picker_close 2/2, install_check 1/1); predictive_back 0 passed, 6 skipped on iOS by design",
+  "result": "pass",
+  "sourceLogs": [
+    "artifacts/local/native-final-r13/ios/itest/integration_test.log",
+    "artifacts/local/native-final-r13/ios/itest/predictive_back_test.log",
+    "artifacts/local/native-final-r13/ios/itest/summary.json",
+    "artifacts/local/native-final-r13/ios/itest/run.json"
+  ],
+  "sanitization": "Summary only: test names and counts. The raw logs (absolute build paths, tool output) stay in artifacts/local.",
+  "evidence": [
+    "integration-test-summary.txt"
+  ]
+}

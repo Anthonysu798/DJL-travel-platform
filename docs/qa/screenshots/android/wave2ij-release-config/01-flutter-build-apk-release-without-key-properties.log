@@ -1,0 +1,32 @@
+# flutter build apk --release in a scratch copy of apps/mobile (rsync without build/, .dart_tool/, android/key.properties; packages/ symlinked)
+# DJL_ANDROID_KEYSTORE_PATH/PASSWORD and DJL_ANDROID_KEY_ALIAS/PASSWORD unset with env -u; flutter Flutter 3.38.5 • channel stable • https://github.com/flutter/flutter.git
+2026-12-09T13:38:43Z
+cwd=<scratch>/relcopy/apps/mobile
+key.properties present: no
+Resolving dependencies...
+Downloading packages...
+Got dependencies!
+27 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Running Gradle task 'assembleRelease'...                        
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Release signing is not configured. Provide android/key.properties with storeFile, storePassword, keyAlias and keyPassword, or set DJL_ANDROID_KEYSTORE_PATH, DJL_ANDROID_KEYSTORE_PASSWORD, DJL_ANDROID_KEY_ALIAS and DJL_ANDROID_KEY_PASSWORD. Release builds are never signed with the debug key.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 2s
+Running Gradle task 'assembleRelease'...                         2,866ms
+Gradle task assembleRelease failed with exit code 1
+exit=1
+2026-12-09T13:38:49Z
+
+# release outputs in the scratch copy after the failed build (no app-release.apk was produced; the only APK later in that copy is a separate diagnostic DEBUG build):
+build/app/outputs/flutter-apk/app-release.apk: absent
+build/app/outputs/apk/release: absent

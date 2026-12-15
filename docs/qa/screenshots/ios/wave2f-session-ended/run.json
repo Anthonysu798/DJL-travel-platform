@@ -1,0 +1,29 @@
+{
+  "buildIdentifier": "mock-8194cf5c30ba4361 (python3 infra/local/build-id.py at 2026-12-07T21:35Z) + DJL Travel 0.1.0 (build 0.1.0) debug, contract v1.2.2 / djl_contracts 1.2.2",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439) with the deterministic mock travel/payment providers and seeded synthetic catalog. Real wall clock, no clock pinning; runs 2026-12-07T21:38Z-23:15Z (16:38-18:15 Toronto, EST). Device time zone America/New_York (iOS) / America/Toronto (Android).",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator, iOS 26.5 (SIMULATOR-UDID-REDACTED)",
+    "api": "http://127.0.0.1:4300 (Debug default + --dart-define=DJL_API_URL=http://127.0.0.1:4300)",
+    "appBinary": "Runner.app Debug arm64-simulator; Runner sha256 deec34e12782fe29233998b9fd965e90315e68ab90d91b42d7185e1e79451d35; App.framework/App sha256 a62b14ce0120f693896cdaef44a6f4ffa3f40d2fcba7218a307c4c41f028afd8",
+    "build": "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4300 (fails on Flutter.framework fat-binary check, as documented), then xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator -destination id=SIMULATOR-UDID-REDACTED ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build"
+  },
+  "surface": "Native Flutter iOS app (Runner.app) driven through the iOS Simulator tool (tap/swipe/touch_path/text/screenshot)",
+  "roleAlias": "traveler-ios (fresh synthetic account native-ios-<hex>@example.invalid created by in-app Create account; credentials only in credentials.local.json)",
+  "journey": "Decision 15: auth failure (expired traveler session) at launch and during quote shows 'Your session ended. Sign in again.' and returns to sign-in; no silent route pop",
+  "steps": [
+    "Launch the new build over the previous wave's install (stale stored session)",
+    "Later, let the session idle past the API's ~15-minute idle limit while a car detail/checkout is open, then tap Review final quote / Request fresh quote",
+    "Sign in again in place"
+  ],
+  "expected": "Each auth failure shows 'Your session ended. Sign in again.' with the sign-in form; never a silent pop back to results.",
+  "observed": "01 at launch: Account > Sign in with 'Your session ended. Sign in again.'. 02 Review final quote at 22:15Z after ~19 min idle -> checkout showed the sign-in form with 'Your session ended. Sign in again.' (route kept, not popped); signing in returned to the same checkout with a fresh quote (03). 04 'Request fresh quote' at 22:30Z after 15 min idle -> same in-place sign-in with the message; after sign-in the fresh quote rendered. The Wave 2e silent pop did not reproduce on either platform.",
+  "result": "pass",
+  "evidence": [
+    "01-launch-stale-session-sign-in.png",
+    "02-review-quote-after-idle-session-ended-sign-in.png",
+    "03-after-sign-in-checkout-resumes.png",
+    "04-fresh-quote-after-15min-idle-session-ended.png"
+  ],
+  "sanitization": "Booking references blacked out on every receipt image (verified by viewing); no email, password or session material in any image; the sign-up screens were not captured."
+}

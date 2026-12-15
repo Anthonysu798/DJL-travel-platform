@@ -1,0 +1,19 @@
+V12 R13 device integration tests (android), R13 build mock-ce1f85fe6ab72ec7 (mobile 5b2ee653bdb73a8f, api f8c0a4836518e4ae, contracts 2349afcfbb4ca9aa; apps/mobile lib+test digest b05b2db0f70b5a71fb975d7fc6cbed0f9eade2331981f721fd4b40b7827975b7)
+started 2026-12-12T20:27:37Z  finished 2026-12-12T20:31:59Z  every file exit 0
+total: 11 passed, 0 failed, 0 skipped (4 files, run one file at a time)
+
+booking_journey_test.dart: 2 passed, 0 failed, 0 skipped (2026-12-12T20:27:37Z to 2026-12-12T20:28:46Z, exit 0)
+  - sign in, book a car, cancel it and see it in My Trips
+  - sign in, book a hotel and a flight, see both in My Trips
+picker_close_test.dart: 2 passed, 0 failed, 0 skipped (2026-12-12T20:28:46Z to 2026-12-12T20:30:00Z, exit 0)
+  - the airport pickers close once and the app keeps answering, with the text size changed mid-session
+  - the counter picker closes once and the app keeps answering, with the text size changed mid-session
+install_check_test.dart: 1 passed, 0 failed, 0 skipped (2026-12-12T20:30:00Z to 2026-12-12T20:30:49Z, exit 0)
+  - the install marker has a place on this device, and the check clears on a fresh install and keeps on a relaunch
+predictive_back_test.dart: 6 passed, 0 failed, 0 skipped (2026-12-12T20:30:49Z to 2026-12-12T20:31:59Z, exit 0)
+  - a cancelled predictive Back keeps fare detail open
+  - a cancelled predictive Back keeps hotel detail open
+  - a cancelled predictive Back keeps vehicle detail open
+  - predictive Back from fare detail: the preview shows the results, the commit lands on them with the card in view
+  - predictive Back from hotel detail: the preview shows the results, the commit lands on them with the card in view
+  - predictive Back from vehicle detail: the preview shows the results, the commit lands on them with the card in view

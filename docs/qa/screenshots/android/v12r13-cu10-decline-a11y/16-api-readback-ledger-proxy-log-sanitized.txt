@@ -1,0 +1,18 @@
+# v12r13-cu10-decline-a11y read-back (2026-12-12T20:17:04Z); read-only SQL on the shared database (BEGIN READ ONLY); trip id withheld
+## traveler_A bookings created since the pre-checkout mark (kind|status|count): the declined attempt created none
+hotel|cancelled|1
+## this journey's trip (whose.py) after the clean-up cancellation; before it: 1 order, 1 capture, 0 refunds
+{"kind" : "hotel", "status" : "cancelled", "supplier" : "cancelled", "payment" : "captured", "risk" : "allow", "currency" : "USD", "totalMinor" : 48600, "scenario" : "standard", "orders" : 1, "captures" : 1, "refunds" : 1, "refundedMinor" : 46100}
+## proxy log (ids as [id]): the single 402 and the single 202
+2026-12-12T20:11:43.191Z GET /v1/hotels pass: 200 (10 ms)
+2026-12-12T20:12:31.631Z POST /v1/quotes pass: 201 (32 ms)
+2026-12-12T20:12:31.660Z GET /v1/account pass: 200 (19 ms)
+2026-12-12T20:13:50.969Z POST /v1/bookings pass: 402 (20 ms)
+2026-12-12T20:15:14.982Z GET /v1/account pass: 200 (11 ms)
+2026-12-12T20:15:39.460Z rules loaded: 2 rule(s), use counts reset; 1: POST /v1/bookings -> hold-answer 3000ms x1; 2: GET /v1/trips/* -> hold-answer 3000ms x1
+2026-12-12T20:15:42.496Z POST /v1/bookings hold-answer 3000ms: 202 (3038 ms)
+2026-12-12T20:15:45.735Z GET /v1/trips/[id] hold-answer 3000ms: 200 (3008 ms)
+2026-12-12T20:16:35.430Z rules loaded: 0 rule(s), use counts reset
+2026-12-12T20:16:35.444Z POST /v1/trips/[id]/cancellation-quote pass: 201 (16 ms)
+2026-12-12T20:16:44.595Z POST /v1/trips/[id]/cancel pass: 202 (16 ms)
+2026-12-12T20:16:48.646Z GET /v1/trips/[id] pass: 200 (21 ms)

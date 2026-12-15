@@ -1,0 +1,36 @@
+{
+  "buildIdentifier": "mock-e4ad8b3029ffc7f1 (python3 infra/local/build-id.py at 2026-12-08T02:16Z and again 02:43Z) + DJL Travel 0.1.0 (build 0.1.0) debug, contract v1.2.2",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439) just rebuilt by the QA package; deterministic mock travel/payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning; runs 2026-12-08T02:18Z-02:44Z (Mon Dec 7 2026 21:18-21:44 Toronto). Device time zone America/New_York on iOS (same offset as Toronto) / America/Toronto on Android. Stack shared with other packages running at the same time (other /v1/flights, /v1/quotes and /v1/bookings traffic appears in api.log).",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro (emulator-5554), Android 16, 1280x2856, tz America/Toronto",
+    "api": "http://10.0.2.2:4300 (--dart-define=DJL_API_URL=http://10.0.2.2:4300)",
+    "appBinary": "app-debug.apk sha256 21df33ce45f3ad9b5d1ee1fc316cf64957d2129502663483578466f7af1e0038 (package com.djltravel.djl_travel, versionName 0.1.0, versionCode 1)",
+    "build": "flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4300 (~02:17Z); old package uninstalled, adb install -r -t (installed 02:27:50Z)"
+  },
+  "surface": "Native Flutter Android app driven with adb shell input tap/text/swipe/keyevent, uiautomator dump, adb exec-out screencap; emulator console 'network delay' to slow the response",
+  "roleAlias": "traveler-android (fresh synthetic account native-android-<hex>@example.invalid created by in-app Account > Create account at ~02:29Z; credentials typed from wave2h/credentials.local.json (mode 600) with adb input text, never shown in images or logs)",
+  "journey": "PM decision 25 on Android: flights 'Refundable only' stays enabled and selected during and after its re-search; the count changes",
+  "steps": [
+    "Explore > Flights, YYZ -> BZE one way Thu Jan 7 2027, 1 passenger; Search flights (02:31:10Z); scroll to results (01: '7 fares'); uiautomator dump (02)",
+    "adb emu network delay 4000:4000; tap 'Refundable only' at 02:31:32.50Z; screencap immediately (03, finished 02:31:34.14Z); uiautomator dump started right after (04)",
+    "Wait 8 s; screencap (05) and uiautomator dump (06)",
+    "Sanitized api.log excerpt (07)",
+    "Further attempts to freeze the in-flight tree: network delay 8000/11000 ms, network speed 8 kbps, racing a background uiautomator dump against the tap at 1.0-2.5 s offsets (13 tries), and 'uiautomator events'; none produced a dump of the in-flight tree",
+    "Emulator network shaping reset (delay none, speed full) before the next journey"
+  ],
+  "expected": "7 -> 6 fares via a new server request; the chip node stays enabled=true and selected during the search and after it; the count changes.",
+  "observed": "Before: '7 fares', chip node content-desc 'Refundable only' enabled=true selected=false (01, 02). During the search (03): 'Searching flights' button greyed out with the progress bar, while the 'Refundable only' chip is on screen in full colour with its check mark (selected, not disabled styling); the result count and list are hidden during the search. After (05, 06): '6 fares', chip node enabled=true focusable=true selected=true. The uiautomator dump started during the search (04) waits for UI idle, so it captured the post-search tree (6 fares, chip enabled=true selected=true), not the in-flight tree. API: GET /v1/flights at 02:31:32.630Z for the tap (07). Observation: during the search the list collapses and the page scroll offset clamps to the top (chip moved from y=1215 to y=2043 px in a re-scrolled page); the chip node itself is kept.",
+  "result": "pass",
+  "notes": "enabled=true DURING the search is shown visually (03) but not by a uiautomator node dump: uiautomator dump waits for idle and the indeterminate progress bar keeps the UI busy until the answer arrives, and the emulator's network delay/throttle did not hold the host-loopback (10.0.2.2) response long enough to get past that. Next executable step if a node-level proof is required: a diagnostic APK pointed at a host delay proxy (e.g. DJL_API_URL=http://10.0.2.2:4399 forwarding to 4300 after 10 s) plus an integration_test that reads the chip's SemanticsNode while the request is pending.",
+  "sanitization": "No personal data; dumps of the Explore page only (checked for '@': none); API excerpt has correlation ids removed.",
+  "evidence": [
+    "01-flights-results-7-fares-unfiltered.png",
+    "02-uiautomator-before-chip-tap.xml",
+    "03-during-search-screen.png",
+    "04-uiautomator-dump-started-during-search-captured-after-idle.xml",
+    "05-after-search-6-fares-chip-selected.png",
+    "06-uiautomator-after-search.xml",
+    "07-api-log-flight-requests.txt"
+  ]
+}

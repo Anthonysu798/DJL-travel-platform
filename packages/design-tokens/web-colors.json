@@ -1,0 +1,21 @@
+{
+  "ink": "#242336",
+  "paper": "#FCFAF6",
+  "surface": "#FFFFFF",
+  "secondaryText": "#5B5863",
+  "border": "#DEDAD6",
+  "controlBorder": "#89838A",
+  "muted": "#F2EEE9",
+  "accent": "#AE3A1B",
+  "accentText": "#FFFFFF",
+  "accentHover": "#872B17",
+  "tint": "#FAE8DB",
+  "onTint": "#74351D",
+  "inverse": "#28283F",
+  "onInverse": "#FFFAF4",
+  "inverseAccent": "#FFD8BB",
+  "focus": "#424785",
+  "error": "#98283E",
+  "errorSurface": "#FBECEF",
+  "errorBorder": "#C38591"
+}

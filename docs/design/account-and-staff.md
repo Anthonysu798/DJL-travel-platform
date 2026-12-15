@@ -1,0 +1,11 @@
+# Account and staff dashboards
+
+The three dashboard references supplied on December 13 guided the full-height rail, white navigation bar, split workspace and clickable chart. Traveler discovery keeps the suitcase and passport artwork from the DJL mobile asset set. The staff sign-in image is the existing DJL airliner artwork. All three images are local. No third-party reference artwork ships in the interfaces.
+
+The team’s [web account research](marketplace-redesign.md) records [Navan’s profile navigation](https://mobbin.com/screens/7d992d12-6653-45af-8b29-dd2ac45e6e5c) and [Expedia’s account menu](https://mobbin.com/screens/7c0048d9-ac37-448d-9dcf-eb1d04e61de3). The [mobile account research](mobile-research/r1-auth-account-states.md) includes [Trip.com’s account flow](https://mobbin.com/flows/cbc2d4e8-2cb8-4a31-9b8d-4b8ef5012f0b). In the browser, the traveler can change sections with a hash link or the avatar menu. A native modal drawer replaces the rail on narrow screens. The staff console keeps the queue and workspace one tap away. These are the project’s existing research references.
+
+The signed-in account uses shadcn Card, Button, Input, Checkbox, Field and DropdownMenu. The booking list shows travel dates, includes separate pay-at-counter reservations and links to their expanded itinerary. A booking must be confirmed or ticketed to appear on the calendar. The overview splits refund amounts by currency. Searching and filtering run locally on the loaded summaries. The profile uses the same opt-in save and clear behavior as checkout.
+
+The staff dashboard uses shadcn Card, Input, Button and Badge with a separate session and application origin. The first queue page is selected using the server permission rules. The chart receives a small projection of that page. Selecting a legend entry narrows the displayed rows. Switching the grouping clears the filter. The queue search submits the exact reference to the original server route. Record actions, reauthentication and permissions remain server-owned.
+
+The shared dashboard roles are in packages/design-tokens/dashboard.css. The traveler palette moved to packages/design-tokens/journey.css with the existing colors preserved. The generator now uses the current flight-path SVG as the web launcher source. The staff tab retains its distinct compass icon.

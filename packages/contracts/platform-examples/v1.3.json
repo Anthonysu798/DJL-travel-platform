@@ -1,0 +1,8 @@
+{
+  "FavoriteList": {"items":[{"domain":"travel","type":"destination","id":"banff"}]},
+  "MergeFavorites": {"consent":true},
+  "TravelerPreferences": {"syncHistory":true},
+  "HistoryEntryRequest": {"vertical":"flight","place":"YYZ-YVR","start":"2027-02-16","party":1},
+  "FareWatchRequest": {"origin":"YYZ","destination":"YVR","startDate":"2027-02-16","cabin":"economy","guests":1},
+  "NotificationPage": {"items":[],"nextCursor":null,"unreadCount":0}
+}

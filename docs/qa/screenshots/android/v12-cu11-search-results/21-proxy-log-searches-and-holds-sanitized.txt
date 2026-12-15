@@ -1,0 +1,10 @@
+# v12-cu11-search-results proxy log 10:00:00Z-2026-12-11T10:06:33Z (searches and holds; no purchase)
+2026-12-11T10:00:31.527Z rules loaded: 1 rule(s), use counts reset; 1: GET /v1/hotels -> hold-answer 4000ms x1
+2026-12-11T10:00:35.531Z GET /v1/hotels hold-answer 4000ms: 200 (4005 ms)
+2026-12-11T10:01:02.285Z rules loaded: 1 rule(s), use counts reset; 1: GET /v1/hotels -> hold-answer 4000ms x1
+2026-12-11T10:01:06.296Z GET /v1/hotels hold-answer 4000ms: 200 (4010 ms)
+2026-12-11T10:03:33.886Z rules loaded: 0 rule(s), use counts reset
+2026-12-11T10:03:33.889Z GET /v1/hotels pass: 200 (4 ms)
+2026-12-11T10:04:03.033Z GET /v1/hotels pass: 200 (1 ms)
+2026-12-11T10:05:32.234Z rules loaded: 1 rule(s), use counts reset; 1: GET /v1/flights -> hold-answer 4000ms x1
+2026-12-11T10:05:36.240Z GET /v1/flights hold-answer 4000ms: 200 (4006 ms)

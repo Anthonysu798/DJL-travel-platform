@@ -1,0 +1,26 @@
+{
+  "buildIdentifier": "mock-8f2e034885d168eb (python3 infra/local/build-id.py at 2026-12-08T00:21Z) + DJL Travel 0.1.0 (build 0.1.0) debug, contract v1.2.2",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439) with deterministic mock travel/payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning; runs 2026-12-08T00:20Z onward (Mon Dec 7 2026 19:20 Toronto, EST onward). Device time zone America/New_York (iOS, same offset as Toronto) / America/Toronto (Android).",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro (emulator-5554), 1280x2856, tz America/Toronto",
+    "api": "http://10.0.2.2:4300 (--dart-define=DJL_API_URL=http://10.0.2.2:4300, host loopback to the live stack)",
+    "appBinary": "app-debug.apk sha256 9b851ecc6cfb6c9c6970437399149ff0b7f06f851e56429dc700dd6eeb868b45 (package com.djltravel.djl_travel)",
+    "build": "flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4300 (2026-12-08T00:21Z); adb install -r -t"
+  },
+  "surface": "Native Flutter Android app (app-debug.apk) driven with adb shell input tap/text/swipe/keyevent, uiautomator dump and adb exec-out screencap",
+  "roleAlias": "traveler-android (fresh synthetic account native-android-<hex>@example.invalid created by in-app Create account; credentials only in wave2g/credentials.local.json, mode 600)",
+  "journey": "Tier none on Android: nonrefundable car and flight details show a non-empty cancellation policy",
+  "steps": [
+    "Cars results (Dec 8-11) > Toyota Corolla 'Prepaid, nonrefundable' > Rental details > Cancellation (01)",
+    "Flights YYZ-BZE Thu Jan 7 2027 one way > Coastal Airways Economy Light > Fare details (02)"
+  ],
+  "expected": "Policy present and non-empty for tier none.",
+  "observed": "Car: 'Cancellation' then 'Prepaid rate | Nonrefundable once booked.' (01). Flight: 'Cancellation | No refund after booking.' (02).",
+  "result": "pass",
+  "sanitization": "No personal data.",
+  "evidence": [
+    "01-car-corolla-prepaid-detail-cancellation-policy.png",
+    "02-flight-economy-light-detail-no-refund-after-booking.png"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "buildIdentifier": "mock-961ee296a04a26f1 (API) + DJL Travel 0.1.0 Debug, proxy variant (only DJL_API_URL differs from the main build; hashes in environment.appBinary)",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300 serving build mock-961ee296a04a26f1 after the QA rebuild; PostgreSQL 55439) with deterministic mock travel and payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning; runs 2026-12-09T13:38Z-13:57Z (Wed Dec 9 2026 08:38-08:57 Toronto). Host and simulator time zone America/Toronto, locale en_CA. Stack shared with other packages (the Android native agent and suites) at the same time, so api.log contains their traffic too.",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator, iOS 26.5 (Xcode 27.0, 27A266a)",
+    "api": "http://127.0.0.1:4391, a local test proxy (<scratch>/proxy/delay_proxy.py, copy in the evidence folder) that forwards every request to the live API http://127.0.0.1:4300 unchanged except GET /v1/hotels|/v1/cars|/v1/flights with refundable=true, which it delayed 8 s or answered 503 UPSTREAM_UNAVAILABLE on demand",
+    "appBinary": "Runner.app Debug arm64-simulator built from a scratch mirror of apps/mobile (lib/, ios/Runner, pbxproj, pubspec.lock identical to the repo) with --dart-define=DJL_API_URL=http://127.0.0.1:4391; sha256 Runner 34d4033a54af5d374717b8948e2cfd2894abb04424ec66123ea84d09bbb20a0e, App.framework/App 683c39740eea4ba44c978d452f1f94d7097b8f15a5c1c4a4988faad802e93f0b, kernel_blob.bin bce41c87e965a917e3c26680f05abe46d8cfc1aca5b8c38a37462c84d82a7281",
+    "build": "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4391 in the mirror (fat-binary check exit 1), then xcodebuild Debug iphonesimulator ARCHS=arm64 ONLY_ACTIVE_ARCH=YES -derivedDataPath <scratch>/dd-debug-proxy (BUILD SUCCEEDED ~13:53Z); installed over the main build for this run only and the main build reinstalled afterwards (13:57Z)"
+  },
+  "surface": "Native Flutter iOS app driven through the iOS Simulator tool (tap/swipe/text/screenshot); evidence PNGs from xcrun simctl io screenshot",
+  "roleAlias": "traveler-ios (fresh synthetic account native-ios-<hex>@example.invalid created by in-app Account > Create account at ~13:39Z; iOS 'Use Strong Password' and 'Save Password' prompts declined; credentials only in wave2ij/ios/credentials.local.json, mode 600)",
+  "criterion": "PM decision 30 (a) updating state and (b) failure/Retry on hotels, native iOS (supplementary: the main build answers too fast to show (a))",
+  "journey": "Hotels: 'Refundable only' with an 8 s server delay, then with an injected 503, then Retry",
+  "steps": [
+    "Hotels 'Toronto' Jan 8-10 2027, 1 guest -> '2 stays' (01)",
+    "Proxy mode delay:8; tap 'Refundable only' (13:54:06Z) -> screenshot 7 s before the answer (02)",
+    "After the answer -> '1 stay', chip selected (03)",
+    "Proxy mode pass; tap the chip off -> '2 stays' (04)",
+    "Proxy mode fail; tap 'Refundable only' (13:54:37Z) -> 503 (05)",
+    "Proxy mode pass; tap 'Retry' (13:55:00Z) -> (06)",
+    "Proxy log (07), proxy source (08); chip position measured at x=30 pt with <scratch>/chipbox.py"
+  ],
+  "expected": "(a) While the re-search runs the previous count, list and filter row stay on screen, marked as updating, and the chip does not move. (b) On a 5xx the previous results and filter row stay, the chip reverts to its previous value, an inline error with Retry appears near the count, and Retry works.",
+  "observed": "(a) During the delayed request: count still '2 stays', the previous Harbourfront card stays on screen dimmed, a progress bar sits under the chips, 'Search hotels' reads 'Searching hotels' and is disabled, chip already shows selected (02). Chip at 584.3-619.3 pt in 01, 02 and 03 and the first card top at 640.7 pt in all three, so nothing moved; after the answer '1 stay' (03). (b) After the 503: '2 stays' and the previous list kept, chip reverted to unselected, inline notice 'This action could not be completed. Try again.' with a 'Retry' button directly under the count (05). Retry -> '1 stay', notice gone, chip selected and drawn with a focus ring (06). Note: in (b) the notice is inserted above the filter row, so the chip row moves down by about 106 pt (outline at 690.3-725.3 pt in 05) while the notice shows.",
+  "result": "pass",
+  "notes": "Decision 30(b) as written ('inline error with Retry near the count; focus stays on the chip') is met; the 106 pt shift of the chip row in the failure state is reported to the PM as an open question, not as a failure. Screen-reader focus and announcements could not be inspected with the available tools; the visible focus ring after Retry is the only focus evidence.",
+  "sanitization": "No personal data in the images (signed-out search); proxy log has path, mode and status only.",
+  "evidence": [
+    "01-results-2-stays-before-tap.png",
+    "02-updating-previous-results-kept-chip-same-row.png",
+    "03-settled-1-stay-chip-selected.png",
+    "04-before-failing-tap-2-stays-chip-off.png",
+    "05-503-previous-results-kept-chip-reverted-inline-error-retry.png",
+    "06-retry-1-stay-chip-selected-focus-ring-error-cleared.png",
+    "07-proxy-log.txt",
+    "08-delay_proxy.py.txt"
+  ]
+}

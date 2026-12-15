@@ -1,0 +1,338 @@
+{
+  "suite": "cars-deadline",
+  "pickup": "2026-12-16 07:30 Toronto",
+  "passed": 66,
+  "failed": 0,
+  "steps": [
+    {
+      "width": 1440,
+      "step": "before the deadline the detail dates the free step and shows the Refundable chip",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "before the deadline the checkout quote is in the free tier",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "before the deadline the detail's free step is in a polite live region",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "before the deadline the result card shows the Refundable chip and the generic terms",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "detail-free: copy rules and no 12-hour time",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "detail-free: no horizontal scroll",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "before the deadline the detail dates the free step and shows the Refundable chip",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "before the deadline the checkout quote is in the free tier",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "before the deadline the detail's free step is in a polite live region",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "before the deadline the result card shows the Refundable chip and the generic terms",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "detail-free: copy rules and no 12-hour time",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "detail-free: no horizontal scroll",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "checkout-free: copy rules and no 12-hour time",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "checkout-free: copy rules and no 12-hour time",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "checkout-free: no horizontal scroll",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "checkout-free: no horizontal scroll",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "results-free: copy rules and no 12-hour time",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "results-free: no horizontal scroll",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "results-free: copy rules and no 12-hour time",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "results-free: no horizontal scroll",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "at the deadline the detail drops the promise and says free cancellation ended (no reload)",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "at the deadline the detail drops the promise and says free cancellation ended (no reload)",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "at the deadline the checkout quote expires: alert focused, no Pay button",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "at the deadline the detail drops the Refundable chip and the generic terms (ended counts as late)",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "at the deadline the checkout quote expires: alert focused, no Pay button",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "at the deadline the detail drops the Refundable chip and the generic terms (ended counts as late)",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "at the deadline the detail's ended step is in a polite live region",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "at the deadline the detail's ended step is in a polite live region",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "at the deadline the expired checkout says free cancellation ended, with no chip and no generic terms",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "at the deadline the expired checkout says free cancellation ended, with no chip and no generic terms",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "detail-ended: copy rules and no 12-hour time",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "detail-ended: copy rules and no 12-hour time",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "detail-ended: no horizontal scroll",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "detail-ended: no horizontal scroll",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "checkout-expired: copy rules and no 12-hour time",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "checkout-expired: no horizontal scroll",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "checkout-expired: copy rules and no 12-hour time",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "checkout-expired: no horizontal scroll",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "after the deadline the result card shown again says \"Free cancellation has ended.\" with no chip and no generic terms",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "results-back-after-deadline: copy rules and no 12-hour time",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "results-back-after-deadline: no horizontal scroll",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "after the deadline the result card shown again says \"Free cancellation has ended.\" with no chip and no generic terms",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "results-back-after-deadline: copy rules and no 12-hour time",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "results-back-after-deadline: no horizontal scroll",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "after the deadline the reloaded result card shows the late line with no chip and no generic terms",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "results-fresh-late: copy rules and no 12-hour time",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "results-fresh-late: no horizontal scroll",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "after the deadline the reloaded result card shows the late line with no chip and no generic terms",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "results-fresh-late: copy rules and no 12-hour time",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "results-fresh-late: no horizontal scroll",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "the fresh quote is in the late tier with the USD 15.00 fee",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "after the fresh late quote the checkout (review and summary) shows no \"Free cancellation until\" text",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "after the fresh late quote the checkout shows no Refundable chip",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "after the fresh late quote the checkout no longer asks for a fresh quote",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "the checkout summary follows the fresh late quote: late line, no chip, no generic terms, no fresh-quote request",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "the fresh quote expiry names the local counter city, date and clock",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "checkout-fresh-late: copy rules and no 12-hour time",
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "step": "checkout-fresh-late: no horizontal scroll",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "the fresh quote is in the late tier with the USD 15.00 fee",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "after the fresh late quote the checkout (review and summary) shows no \"Free cancellation until\" text",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "after the fresh late quote the checkout shows no Refundable chip",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "after the fresh late quote the checkout no longer asks for a fresh quote",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "the checkout summary follows the fresh late quote: late line, no chip, no generic terms, no fresh-quote request",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "the fresh quote expiry names the local counter city, date and clock",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "checkout-fresh-late: copy rules and no 12-hour time",
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "step": "checkout-fresh-late: no horizontal scroll",
+      "result": "pass"
+    }
+  ]
+}

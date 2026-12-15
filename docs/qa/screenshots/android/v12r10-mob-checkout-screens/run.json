@@ -1,0 +1,380 @@
+{
+  "buildIdentifier": "stills ending -r10: R10 build mock-554f833db79a00c8 (mobile fingerprint 7f97d93da2832980; frozen snapshot b3f/src lib+test digest 28013a9836879a6b579213bd6149545f94c00bc7872684804bcc1067b2f2a5ea, lib 5eccab1a2d700db0390bde64a4b4d381411592e6961befda11f08d4525768b82); app-debug.apk (com.djltravel.djl_travel 0.1.0) sha256 51dce8d4b80ca72e7120307ec1c6ce9f5852a608d54fb3d9b13050872f09b473",
+  "fixtureAndClock": "Shared live local stack (API 4300, PostgreSQL 55439) with the seeded synthetic catalogue and mock providers; never started, restarted, migrated or reset by the capture lanes. Traveler A through the debug \"Sign in as Traveler A\" button only (no password, no account creation). Synthetic traveler details \"Sam Example\" were saved for the checkout and saved-details steps and removed at the end. Every booking a lane made was cancelled with its refund settled. R10: device and host clock, no pinning; captures 2026-12-11 15:14Z-16:37Z (10:14-11:37 Toronto)",
+  "environment": {
+    "platform": "android",
+    "device": "Pixel_9_Pro AVD emulator-5554, Android 16 (API 36), gesture navigation, 1280x2856 @480 dpi (about 427 dp); files named -360dp use wm size 1080x2400 (360 dp)",
+    "api": "http://10.0.2.2:4398 = python3 infra/local/qa-delay-proxy.py --port 4398 (pass-through except while a listed proxyRule was captured) in front of the shared API on 4300",
+    "appBinary": "app-debug.apk built from a private rsync copy of the frozen snapshot of each round",
+    "build": [
+      "flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4398"
+    ]
+  },
+  "surface": "Native Flutter app on the Android emulator, stills from adb screencap",
+  "roleAlias": "traveler_A (debug Sign in as Traveler A) and signed out",
+  "textScales": "100% = font_scale 1.0; 150% = 1.5; 175% = 1.75; 200% = 2.0 (text310 = 3.1 where named); -rm = Remove animations (the three animator scales at 0)",
+  "sourceLane": "artifacts/local/native-final-r10/android/screens (index-r10.json)",
+  "criterion": "V12-MOB-CHECKOUT.1 and V12-MOB-CHECKOUT.2, delta items of decision 134: quote refused (429) and Request fresh quote, held Pay with its countdown and ended room (FAB-2/FAM-4), the price details sheet with Pay held, amounts kept together in sentences (134 (3)), the pending purchase after a dropped Pay. Contributes to V12-MOB-QA.3.",
+  "journey": "Delta stills for this task from the V12 R10 round (build mock-554f833db79a00c8) and R11 round (final build mock-ebdf40e564b9031c), 14 stills; counts by round, reduced motion and text scale: {\"R10 1.0\": 10, \"R10 2.0\": 4}. Each step names the build its still came from, its state, text scale, proxy rule and the paired previous (b3c/r9) file.",
+  "steps": [
+    {
+      "evidence": "49-checkout-quote-429-countdown-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "checkout",
+      "state": "final quote answered 429 Retry-After 15: checkout quote stage held with the countdown",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "POST",
+        "path": "/v1/quotes",
+        "status": 429,
+        "retryAfter": 15,
+        "times": 1
+      },
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:52:33Z",
+      "specSection": "6.10, 6.15",
+      "deltaItem": "checkout_page.dart quote refused with Retry-After: during the wait",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "49-checkout-quote-429-ended-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "checkout",
+      "state": "countdown ended: 'Request fresh quote' enabled; no empty line under the action",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "POST",
+        "path": "/v1/quotes",
+        "status": 429,
+        "retryAfter": 15,
+        "times": 1
+      },
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:52:49Z",
+      "specSection": "6.10, 6.15",
+      "deltaItem": "checkout_page.dart: ended wait, no empty line under Pay/Request fresh quote",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "49-checkout-quoted-after-fresh-quote-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "checkout",
+      "state": "Request fresh quote after the wait succeeded: quoted checkout, dock with the price stub; no empty line under the action (room gone)",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "pairedPrevious": "native-final-r9/android/screens/49-checkout-quoted-text100.png",
+      "time": "2026-12-11T15:53:06Z",
+      "specSection": "6.10, 6.15",
+      "deltaItem": "checkout_page.dart: Request fresh quote, room gone",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "52-checkout-consent-pay-ready-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "checkout",
+      "state": "consent ticked: Pay USD 486.00 enabled in the dock with the price stub",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "pairedPrevious": "native-final-r9/android/screens/52-checkout-consent-pay-ready-text100.png",
+      "time": "2026-12-11T15:53:31Z",
+      "specSection": "6.10",
+      "deltaItem": "checkout_page.dart price stub",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false,
+      "publishMask": true
+    },
+    {
+      "evidence": "31-checkout-price-details-sheet-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "checkout-price-details-sheet",
+      "state": "price details sheet opened from the checkout dock stub",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:53:33Z",
+      "specSection": "6.7, 6.10",
+      "deltaItem": "checkout_page.dart price details sheet; ui/quote.dart",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false,
+      "publishMask": true
+    },
+    {
+      "evidence": "31-checkout-price-details-sheet-pay-429-countdown-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "checkout-price-details-sheet",
+      "state": "Pay in the price details sheet answered 429 Retry-After 15 (injected, nothing booked): Pay held with the countdown",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "POST",
+        "path": "/v1/bookings",
+        "status": 429,
+        "retryAfter": 15,
+        "times": 1
+      },
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:53:49Z",
+      "specSection": "6.10, 6.15",
+      "deltaItem": "checkout_page.dart held Pay: during the wait",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false,
+      "publishMask": true
+    },
+    {
+      "evidence": "31-checkout-price-details-sheet-pay-429-ended-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "checkout-price-details-sheet",
+      "state": "countdown ended: Pay enabled, the line keeps its room empty",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "POST",
+        "path": "/v1/bookings",
+        "status": 429,
+        "retryAfter": 15,
+        "times": 1
+      },
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:54:04Z",
+      "specSection": "6.10, 6.15",
+      "deltaItem": "FAB-2 ended keeps the room",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false,
+      "publishMask": true
+    },
+    {
+      "evidence": "52-checkout-consent-pay-ready-text200-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "checkout",
+      "state": "200%: Pay ready after the ended wait (notice kept above the dock)",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "pairedPrevious": "native-final-r9/android/screens/52-checkout-consent-pay-ready-text200.png",
+      "time": "2026-12-11T15:54:21Z",
+      "specSection": "6.10, 7.2",
+      "deltaItem": "checkout_page.dart price stub at 200%",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "49-checkout-quoted-text200-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "checkout",
+      "state": "200%: quoted checkout: Final total 'USD' and figure whole",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "pairedPrevious": "native-final-r9/android/screens/49-checkout-quoted-text200.png",
+      "time": "2026-12-11T15:55:11Z",
+      "specSection": "6.10, 7.2",
+      "deltaItem": "checkout_page.dart; ui/quote.dart",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "52-checkout-consent-pay-ready-dock-text200-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "checkout",
+      "state": "200%: consent ticked; stacked dock with the price stub and Pay",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "pairedPrevious": "native-final-r9/android/screens/52-checkout-consent-pay-ready-text200.png",
+      "time": "2026-12-11T15:55:29Z",
+      "specSection": "6.10, 7.2",
+      "deltaItem": "checkout_page.dart price stub at 200%",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "31-checkout-price-details-sheet-text200-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "checkout-price-details-sheet",
+      "state": "200%: price details sheet from the checkout stub",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "pairedPrevious": "native-final-r9/android/screens/31-hotel-price-details-sheet-text200.png",
+      "time": "2026-12-11T15:55:32Z",
+      "specSection": "6.7, 6.10, 7.2",
+      "deltaItem": "checkout_page.dart; ui/quote.dart",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "49-checkout-car-quoted-top-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "checkout",
+      "state": "car checkout quoted: vehicle summary with counter and pick-up/drop-off lines, Final total",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "pairedPrevious": null,
+      "time": "2026-12-11T16:17:37Z",
+      "specSection": "6.9, 6.10",
+      "deltaItem": "car_kind_view.dart checkout counter lines",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "49-checkout-car-quoted-terms-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "checkout",
+      "state": "car checkout: cancellation tier and deposit terms",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": null,
+      "pairedPrevious": null,
+      "time": "2026-12-11T16:17:43Z",
+      "specSection": "6.9, 6.10",
+      "deltaItem": "car_kind_view.dart; ui/quote.dart",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "58-checkout-payment-uncertain-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "checkout",
+      "state": "Pay held at the proxy until the client gave up (never forwarded, nothing booked): unknown-outcome state with Retry same purchase",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "proxyRule": {
+        "method": "POST",
+        "path": "/v1/bookings",
+        "holdRequestMs": 120000,
+        "times": 1
+      },
+      "pairedPrevious": "native-final-r9/android/screens/58-checkout-payment-uncertain-text100.png",
+      "time": "2026-12-11T16:28:13Z",
+      "specSection": "6.10, 6.15",
+      "deltaItem": "checkout_page.dart same-purchase retry",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    }
+  ],
+  "expected": "Every delta state renders whole at the listed text sizes and with reduced motion, matching docs/design/mobile.md section 6, PM decisions 134 and 135 and the approved comps: no clipping or overlap in reserved rooms, ended countdowns keep their room empty until the notice leaves, money and status text exact.",
+  "observed": {
+    "reviewerVerdicts": [
+      "Scope: R11 index has no money-slice screens (pickers only). Money slice = R10 delta (screens/index-r10.json) + R11 journeys + itest (11/11 pass).",
+      "Not captured (R10): FIOS-M1 repriced notice (no fixture), 135(4) staff refund/recovery_required receipts, 150% for checkout/receipts/sheets/saved/MyTrips, second traveler 134(4), sign-in email primary hold. CU03 not run on android (surfaces mobile_web+iOS).",
+      "E (52 pay ready 200% r9 vs r10): r10 still is scrolled higher (final total, quote stamp, tier); no split money, KeptText 'USD 486.00' ok. Not a like-for-like pair.",
+      "F (31 price-details pay 429 100%): actually the checkout dock: 'Too many attempts.' above dock, Pay pill greyed, 'Try again in 14 seconds.' under dock; ended: room kept empty, Pay Lemon. FAB-2 fixed on checkout Pay.",
+      "K (65 docked refresh 429 200%): docked Error notice, countdown, greyed Retry; ended: room kept, Retry enabled; Refresh status link greyed during wait. FAB-2 fixed.",
+      "L (49 checkout quote 429 100%): 'Request fresh quote' held in dock, countdown under dock; ended: room kept. FAB-2 fixed.",
+      "U (CU12 07 / CU10 08 200%): refund outage receipt: Booking cancelled done, Refund pending current; decline notice at top of payment group 200%, payments cleared, consent unticked. OK.",
+      "V (CU10 13/15 200%): 'Checking payment' Lemon pill with progress; receipt 200% confirmed: reserved gaps between status lines (decision 120/135(6) reserved rooms) - not a defect.",
+      "M (72 list 429 200%): countdown + greyed Retry, ended room kept. ok.",
+      "Tests: test/features/r11_t_test.dart covers 135(7) C-5 surfaces + WaitLine source scan (not run by me)."
+    ],
+    "reviewerSource": "Independent impeccable finish review of this round, money slice on android (working notes scratchpad/b3f/rev/finish-android-money-notes.md, read from the stills and both source trees)",
+    "laneItemsChecked": [],
+    "laneFindings": [],
+    "notCaptured": [
+      "[R10] {\"state\": \"Checkout repriced notice (FIOS-M1, USD with six-digit totals)\", \"reason\": \"No fixture reprices a quote; needs a server price change.\"}",
+      "[R10] {\"state\": \"Pending purchase panel: Retry same purchase succeeding after the wait (room gone)\", \"reason\": \"Would create a booking; the panel was instead cleared by the explicit sign-out check. Room-gone-after-success is shown on results, Explore tickets, checkout, receipt, My Trips and saved details.\"}",
+      "[R10] {\"state\": \"150% for checkout, receipts, sheets, saved details and My Trips; 175% for hotel Updating results\", \"reason\": \"Time: 150% covered for results (all three), Explore tickets, hotel countdown, car Sort/Filters. Others at 100% and 200%.\"}",
+      "[R10] {\"state\": \"iOS AX5 and a separate reduce-motion flag\", \"reason\": \"iOS only / API 36 has no separate flag; -rm = the three animator scales at 0.\"}",
+      "[R10] {\"state\": \"360 dp phone\", \"reason\": \"Only the Pixel_9_Pro AVD (about 427 dp) was used.\"}"
+    ]
+  },
+  "result": "pass",
+  "resultReason": "No open item from the Android finish (money) review: FAB-2 on checkout Pay and quote refusal pass, KeptText amounts stay together.",
+  "sanitization": "Copied from the capture lanes, which masked every visible booking reference with a black box before keeping each PNG (unmasked originals deleted). The publish step OCR-scanned every PNG for reference-shaped hex strings, known trip ids, emails and token words, viewed every receipt, checkout, trips, account and saved-details still individually (downscaled to 1200 px) and every other still in 18-image contact sheets. 4 still(s) showed a synthetic contact email in a field and were masked with a black box in this published copy (publishMasks); the artifacts/local originals are unchanged. Masked display values (s•••••@example.com) are the app's own masking and were kept. Synthetic data only; no session material, credentials, logs with headers or raw videos.",
+  "publishMasks": [
+    {
+      "platform": "android",
+      "folder": "v12r10-mob-checkout-screens",
+      "file": "52-checkout-consent-pay-ready-text100-r10.png",
+      "boxPx": [
+        [
+          98,
+          1189,
+          1190,
+          1267
+        ]
+      ],
+      "reason": "synthetic contact email (sam.example@example.com or qa.traveler@example.invalid) visible in a field; black box added in the published copy only, the artifacts/local original is unchanged"
+    },
+    {
+      "platform": "android",
+      "folder": "v12r10-mob-checkout-screens",
+      "file": "31-checkout-price-details-sheet-text100-r10.png",
+      "boxPx": [
+        [
+          98,
+          1189,
+          1190,
+          1267
+        ]
+      ],
+      "reason": "synthetic contact email (sam.example@example.com or qa.traveler@example.invalid) visible in a field; black box added in the published copy only, the artifacts/local original is unchanged"
+    },
+    {
+      "platform": "android",
+      "folder": "v12r10-mob-checkout-screens",
+      "file": "31-checkout-price-details-sheet-pay-429-countdown-text100-r10.png",
+      "boxPx": [
+        [
+          98,
+          1189,
+          1190,
+          1267
+        ]
+      ],
+      "reason": "synthetic contact email (sam.example@example.com or qa.traveler@example.invalid) visible in a field; black box added in the published copy only, the artifacts/local original is unchanged"
+    },
+    {
+      "platform": "android",
+      "folder": "v12r10-mob-checkout-screens",
+      "file": "31-checkout-price-details-sheet-pay-429-ended-text100-r10.png",
+      "boxPx": [
+        [
+          98,
+          1189,
+          1190,
+          1267
+        ]
+      ],
+      "reason": "synthetic contact email (sam.example@example.com or qa.traveler@example.invalid) visible in a field; black box added in the published copy only, the artifacts/local original is unchanged"
+    }
+  ],
+  "evidence": [
+    "31-checkout-price-details-sheet-pay-429-countdown-text100-r10.png",
+    "31-checkout-price-details-sheet-pay-429-ended-text100-r10.png",
+    "31-checkout-price-details-sheet-text100-r10.png",
+    "31-checkout-price-details-sheet-text200-r10.png",
+    "49-checkout-car-quoted-terms-text100-r10.png",
+    "49-checkout-car-quoted-top-text100-r10.png",
+    "49-checkout-quote-429-countdown-text100-r10.png",
+    "49-checkout-quote-429-ended-text100-r10.png",
+    "49-checkout-quoted-after-fresh-quote-text100-r10.png",
+    "49-checkout-quoted-text200-r10.png",
+    "52-checkout-consent-pay-ready-dock-text200-r10.png",
+    "52-checkout-consent-pay-ready-text100-r10.png",
+    "52-checkout-consent-pay-ready-text200-r10.png",
+    "58-checkout-payment-uncertain-text100-r10.png"
+  ]
+}

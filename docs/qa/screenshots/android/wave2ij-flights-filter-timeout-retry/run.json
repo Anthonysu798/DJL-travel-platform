@@ -1,0 +1,39 @@
+{
+  "buildIdentifier": "mock-961ee296a04a26f1 (python3 infra/local/build-id.py at 2026-12-09T13:38Z and again 13:58Z) + DJL Travel 0.1.0 (versionName 0.1.0, versionCode 1) debug, contract v1.2.2, Flutter 3.38.5; app-debug.apk sha256 33c2a17949a181485399ba461bfdde4d6f11286d9f16e6f1e68c0f477fb52ae3; diagnostic app-debug.apk (same source, DJL_API_URL=http://10.0.2.2:4399) sha256 a865f186fecd6ea6717ee455acee53c4d0de1c06120141d73c3260402a89dc8b",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, process started 2026-12-09T12:55:46Z, PostgreSQL 55439) rebuilt by the QA package; deterministic mock travel/payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning; Android runs 2026-12-09T13:38Z-14:05Z (Wed Dec 9 2026 08:38-09:05 Toronto). Device time zone America/Toronto. The stack served other agents at the same time (iOS native agent, QA suites), so api.log holds other clients' traffic too.",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro, Android 16 (API 36, google_apis_playstore arm64-v8a), 1280x2856, tz America/Toronto",
+    "api": "http://10.0.2.2:4399 -> host delay proxy (scratch tools/delay_proxy.py, 127.0.0.1:4399) -> live API 127.0.0.1:4300",
+    "appBinary": "diagnostic app-debug.apk sha256 a865f186fecd6ea6717ee455acee53c4d0de1c06120141d73c3260402a89dc8b (same source and package; only DJL_API_URL differs)",
+    "build": "flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4399 in a scratch copy of apps/mobile (13:46:20Z-13:47:00Z); adb install -r -t at 13:49:38Z (session is stored per API origin, so the traveler signed in again on this build)"
+  },
+  "surface": "Native Flutter Android app driven with adb shell input tap/text/swipe/keyevent, uiautomator dump and adb exec-out screencap, each with a perl alarm time limit; request held 15 s by the host delay proxy (above the app's 12 s timeout, lib/core/travel_api.dart:49)",
+  "roleAlias": "traveler-android (fresh synthetic account native-android-<hex>@example.invalid created by in-app Account > Create account at 13:39:38Z; credentials generated into wave2ij/android/credentials.local.json (mode 600) and typed with adb input text; never shown in images, dumps or logs); signed in again on the diagnostic build at 13:50:51Z",
+  "journey": "PM decision 30b on Android flights: a 'Refundable only' re-search that times out keeps the previous results and filter row, reverts the chip, shows an inline error with Retry near the count; Retry applies the filter",
+  "steps": [
+    "Explore > Flights, YYZ -> BZE Sat Jan 9 2027, Search flights; '7 fares', chip off at y 1243-1387 (01, 02)",
+    "Proxy hold set to 15 s; tap 'Refundable only' at 13:51:21.578Z; screencap 1.4 s later (03); uiautomator dump from +1.4 s to +4.9 s (04); screencap at +6.9 s (05)",
+    "App timed out at ~+12 s; proxy log: client closed during the hold, request dropped, never forwarded (10); screencap (06) and dump (07) after the timeout",
+    "Proxy hold reset to 0; tap Retry at 13:52:20Z; screencap (08) and dump (09) 2.5 s later; api.log shows only the retry's GET /v1/flights at 13:52:21.388Z in that window (11)"
+  ],
+  "expected": "While held: '7 fares' and the list stay, 'Updating results', chip enabled and selected. After the timeout: '7 fares' and the same cards still listed, chip back to off, inline error with Retry next to the count, filter row still on screen, focus not moved elsewhere. Retry with the network back: the filter applies (6 fares), chip selected and focused.",
+  "observed": "In-flight dump (04): '7 fares', chip enabled+selected at y 1243-1387, 'Updating results' container over the cards, cards not clickable. After the 12 s timeout (06, 07): '7 fares' and the same cards (Air Meridian, Coastal Airways) listed and clickable; chip 'Refundable only' selected=false (reverted), enabled; inline notice 'Connection interrupted. Check your connection and try again.' directly under the count with a 'Retry' button; Nonstop and Lowest total chips still shown. No node other than the FlutterView root holds input focus (focus did not move to the notice or Retry). After Retry (08, 09): '6 fares', chip selected=true and focused=true at y 1243-1387 (focus ring visible), notice gone.",
+  "result": "pass",
+  "notes": "Emulator network shaping does not reach this app's traffic on this AVD: with 'adb emu network delay 6000:6000' the chip re-search reached the API 0.3 s after the tap and answered within 5 s; with delay 3000:3000 (and with Wi-Fi off, on mobile data) an nc request from the device to 10.0.2.2:4300 returned in under 1 s; 'network speed 8:8' let a 7.8 kB answer through in 0.1 s. So the timeout was produced by a host-side proxy on 127.0.0.1:4399 that holds the request (or the answer) for N seconds; requests whose client gave up during the hold are dropped and never reach the API. Layout observation: the failure notice is inserted between the count and the filter row, so the filter row moves down 378 px (chip y 1243 -> 1621) while the error shows and back when Retry succeeds. TalkBack accessibility focus is not observable with adb input (wave2h talkback-refundable-chips blocker), so 'focus stays on the chip' is shown only as input focus not moving elsewhere and Retry returning input focus to the chip. The lime border in 03/05/06/08 is Android's default focus highlight on the FlutterView (the device left touch mode after adb key events), not app UI.",
+  "sanitization": "Explore page only; dumps checked for '@' (0). Proxy and api.log excerpts have no ids, query strings or correlation ids.",
+  "evidence": [
+    "01-before-7-fares-chip-off.png",
+    "02-uiautomator-before.xml",
+    "03-updating-1.4s-after-tap-7-fares-kept-chip-selected.png",
+    "04-uiautomator-in-flight-dump-1.4s-to-4.9s-updating-results.xml",
+    "05-updating-6.9s-after-tap-still-7-fares.png",
+    "06-after-12s-timeout-7-fares-kept-chip-reverted-inline-error-retry.png",
+    "07-uiautomator-after-timeout.xml",
+    "08-after-retry-6-fares-chip-selected.png",
+    "09-uiautomator-after-retry.xml",
+    "10-delay-proxy-log.txt",
+    "11-api-log-flights-requests.txt"
+  ],
+  "evidenceDir": "artifacts/local/native-evidence/wave2ij/android/flights-filter-timeout-retry"
+}

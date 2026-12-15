@@ -1,0 +1,2305 @@
+{
+  "buildIdentifier": "R13 build mock-ce1f85fe6ab72ec7 (r13/final/build-id.json; mobile fingerprint 5b2ee653bdb73a8f, api f8c0a4836518e4ae, web d20d7afbd7284506, staff 916ac7490e39dc7a, contracts 2349afcfbb4ca9aa; frozen snapshot r13/final/src, apps/mobile lib+test digest b05b2db0f70b5a71fb975d7fc6cbed0f9eade2331981f721fd4b40b7827975b7, re-computed equal at the end in r13/final/src, r13/build/android and r13/build/itest-android); app-debug.apk (com.djltravel.djl_travel 0.1.0) sha256 e12f27ef9af64b79bf7c5d60569b2a5a5a4427351b2d45689765d74dbdc51bdb (the installed base.apk hashed equal at 15:10Z, 16:35Z, 17:12Z, 17:49Z, 20:32Z and 22:05Z)",
+  "fixtureAndClock": "Shared live local stack (API 4300, PostgreSQL 55439) with the seeded synthetic catalogue and the mock providers; never started, restarted, migrated or reset by the capture lane. The screens part made reads only, plus the debug sign-in and sign-out of Traveler A for the signed-in captures; proxy-injected answers (sample search 503, POST /v1/session 429, holds on searches) were never forwarded as writes. Host and device clock, no pinning; these stills were taken 2026-12-12T05:42:29Z to 2026-12-12T21:56:58Z (America/Toronto is UTC-5). Two sessions: the first lane (05:35Z-08:39Z) and a resume lane (15:09Z-22:05Z) that kept every complete still; the emulator was restarted from this lane at 17:10Z when it was found throttled.",
+  "environment": {
+    "platform": "android",
+    "device": "Pixel_9_Pro AVD emulator-5554, Android 16 (API 36), 1280x2856 @480 dpi (about 427 dp); files named -360dp use wm size 1080x2400 (360 dp); gesture navigation unless the file name says -3button; time zone America/Toronto; light mode",
+    "api": "http://10.0.2.2:4398 (DJL_API_URL baked into the APK) = python3 infra/local/qa-delay-proxy.py --port 4398 --upstream http://127.0.0.1:4300 (this platform's proxy, pass-through {\"rules\": []} except while a listed proxyRule was armed) in front of the shared API on 4300",
+    "appBinary": "app-debug.apk built from a private rsync copy (r13/build/android) of the frozen R13 snapshot",
+    "build": [
+      "rsync -a r13/final/src/ r13/build/android/",
+      "flutter pub get --offline",
+      "flutter build apk --debug --no-pub --dart-define=DJL_API_URL=http://10.0.2.2:4398 (exit 0)"
+    ],
+    "flutter": "3.38.5 stable",
+    "driver": "adb input (tap, swipe, keyevent, text) and uiautomator dumps; measurements from dump bounds in physical px (3 px per dp)"
+  },
+  "surface": "Native Flutter app on the Android emulator, driven with adb input and read with uiautomator dumps (UUID-like and email text redacted in every dump); stills from the emulator console screenshot at the physical size, or adb exec-out screencap under the 360 dp override",
+  "roleAlias": "signed out for every still except the signed-in My Trips and Account captures (traveler_A through the debug \"Sign in as Traveler A\" button only; no password, no account creation)",
+  "textScales": "100% = font_scale 1.0; 150% = 1.5; 175% = 1.75; 200% = 2.0; -360dp = wm size 1080x2400 (360 dp); -rm = the three animator scales at 0 (Remove animations); -3button = 3-button navigation",
+  "sourceLane": "artifacts/local/native-final-r13/android/screens (index-r13.json)",
+  "criterion": "V12-MOB-SHELL.1 as changed by PM decision 138 (1) (the tab bar becomes one centred floating capsule sized to its three labelled tabs on iOS and Android phones), R13 item 1: the capsule is centred, the Lemon pill marks the selected tab on Explore, My Trips and Account, content scrolls under it and the last content of every page rests above it, at 100%, 150%, 175% and 200% text and with reduced motion (and with 3-button navigation and at 360 dp). Contributes to V12-MOB-QA.3 on the R13 build (decision 138 (3)).",
+  "journey": "All R13 item 1 stills from the V12 R13 capture lane on build mock-ce1f85fe6ab72ec7 (75 stills; counts by text scale, width and reduced motion: {\"1.0\": 14, \"1.0 rm\": 5, \"1.5\": 14, \"1.75\": 14, \"2.0\": 14, \"2.0 360dp\": 14}). Each step names the build, the state, text scale, width, proxy rule, the paired previous (b3c/r9) file where one exists, the lane measurement and the lane verdict.",
+  "steps": [
+    {
+      "evidence": "02-explore-top-hotels-3button-end-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore",
+      "state": "Explore scrolled to the very end with 3-button navigation",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T17:26:45Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          220,
+          2493,
+          1060,
+          2682
+        ],
+        "lastContent": "Paris, France. 1 stay, from USD 286.00 a night",
+        "lastBottomPx": 2394,
+        "capsuleTopPx": 2493,
+        "gapPx": 99,
+        "gapDp": 33.0,
+        "navBarTopPx": 2712
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "ceded664c1048147212580a14a0f049cac62c9408e2c1f551bcb55cd7611c749"
+    },
+    {
+      "evidence": "02-explore-top-hotels-3button-end-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore",
+      "state": "Explore scrolled to the very end with 3-button navigation",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:55:06Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          108,
+          2469,
+          1173,
+          2682
+        ],
+        "lastContent": "Paris, France. 1 stay, from USD 286.00 a night",
+        "lastBottomPx": 2370,
+        "capsuleTopPx": 2469,
+        "gapPx": 99,
+        "gapDp": 33.0,
+        "navBarTopPx": 2712
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "3d443d00dce306da1f30c084472819a4c7cf2fdfcf15c1ce02f976eb969461cf"
+    },
+    {
+      "evidence": "02-explore-top-hotels-3button-end-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore",
+      "state": "Explore scrolled to the very end with 3-button navigation",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:56:21Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          108,
+          2469,
+          1173,
+          2682
+        ],
+        "lastContent": "Paris, France. 1 stay, from USD 286.00 a night",
+        "lastBottomPx": 2370,
+        "capsuleTopPx": 2469,
+        "gapPx": 99,
+        "gapDp": 33.0,
+        "navBarTopPx": 2712
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "8b91078f982eca328342c85f4c89135191856d9a11e30080a5c5a76fbbd90f2e"
+    },
+    {
+      "evidence": "02-explore-top-hotels-3button-end-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore",
+      "state": "Explore scrolled to the very end with 3-button navigation",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T20:59:56Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          66,
+          2013,
+          1014,
+          2226
+        ],
+        "lastContent": "Paris, France. 1 stay, from USD 286.00 a night",
+        "lastBottomPx": 1914,
+        "capsuleTopPx": 2013,
+        "gapPx": 99,
+        "gapDp": 33.0,
+        "navBarTopPx": 2256
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "461ef6c47c2432bf3027d0386466a85dfd10de4ac46f4d2bab06e310ef7cab98"
+    },
+    {
+      "evidence": "02-explore-top-hotels-3button-end-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore",
+      "state": "Explore scrolled to the very end with 3-button navigation",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T17:28:02Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          108,
+          2469,
+          1173,
+          2682
+        ],
+        "lastContent": "Paris, France. 1 stay, from USD 286.00 a night",
+        "lastBottomPx": 2370,
+        "capsuleTopPx": 2469,
+        "gapPx": 99,
+        "gapDp": 33.0,
+        "navBarTopPx": 2712
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "f13569b3a3e850de34ece33a912126d570ee1a4b3055d2907239fc1f9961b4f7"
+    },
+    {
+      "evidence": "02-explore-top-hotels-3button-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore",
+      "state": "Explore at the top with 3-button navigation: the capsule clears the button bar",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T17:26:36Z",
+      "r13Item": "1",
+      "measured": {
+        "capsulePx": [
+          220,
+          2493,
+          1060,
+          2682
+        ],
+        "navBarTopPx": 2712,
+        "capsuleToNavBarDp": 10.0,
+        "selectedTab": [
+          "Explore, Tab 1 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "bcbba7e0b3916f68324614f79507f83191c4ae73302a4da01f94df6a156c4666"
+    },
+    {
+      "evidence": "02-explore-top-hotels-3button-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore",
+      "state": "Explore at the top with 3-button navigation: the capsule clears the button bar",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:54:57Z",
+      "r13Item": "1",
+      "measured": {
+        "capsulePx": [
+          108,
+          2469,
+          1173,
+          2682
+        ],
+        "navBarTopPx": 2712,
+        "capsuleToNavBarDp": 10.0,
+        "selectedTab": [
+          "Explore, Tab 1 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "7789fc9d63925157641af82cf777674b35200ca0767ffddf0b1208afa228c1c7"
+    },
+    {
+      "evidence": "02-explore-top-hotels-3button-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore",
+      "state": "Explore at the top with 3-button navigation: the capsule clears the button bar",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:56:12Z",
+      "r13Item": "1",
+      "measured": {
+        "capsulePx": [
+          108,
+          2469,
+          1173,
+          2682
+        ],
+        "navBarTopPx": 2712,
+        "capsuleToNavBarDp": 10.0,
+        "selectedTab": [
+          "Explore, Tab 1 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "98791100f05960b9e8b35fd699efd58e1e4c02b500343c96052a8d015c2bff3c"
+    },
+    {
+      "evidence": "02-explore-top-hotels-3button-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore",
+      "state": "Explore at the top with 3-button navigation: the capsule clears the button bar",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T20:59:47Z",
+      "r13Item": "1",
+      "measured": {
+        "capsulePx": [
+          66,
+          2013,
+          1014,
+          2226
+        ],
+        "navBarTopPx": 2256,
+        "capsuleToNavBarDp": 10.0,
+        "selectedTab": [
+          "Explore, Tab 1 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "ad6ccb7396e7cf639254d4a5bad196bb4fe8b30bbb94d0f19e27fcb97285aad4"
+    },
+    {
+      "evidence": "02-explore-top-hotels-3button-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore",
+      "state": "Explore at the top with 3-button navigation: the capsule clears the button bar",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T17:27:52Z",
+      "r13Item": "1",
+      "measured": {
+        "capsulePx": [
+          108,
+          2469,
+          1173,
+          2682
+        ],
+        "navBarTopPx": 2712,
+        "capsuleToNavBarDp": 10.0,
+        "selectedTab": [
+          "Explore, Tab 1 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "6720591e25b11d843bea56e32f5daadafb756afaec329556a4eb0a9e08305269"
+    },
+    {
+      "evidence": "05-explore-hotels-boards-end-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore-hotels",
+      "state": "scrolled to the very end: the last content ends above the capsule",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/05-explore-hotels-boards-end-text100.png",
+      "time": "2026-12-12T05:48:25Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          220,
+          2595,
+          1060,
+          2784
+        ],
+        "lastContent": "Paris, France. 1 stay, from USD 286.00 a night",
+        "lastBottomPx": 2496,
+        "capsuleTopPx": 2595,
+        "gapPx": 99,
+        "gapDp": 33.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "bdfd31a2faa9f372a164fd375d2081d55080985eae49f41f487841a9ea509c23"
+    },
+    {
+      "evidence": "05-explore-hotels-boards-end-text100-rm-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore-hotels",
+      "state": "scrolled to the very end: the last content ends above the capsule",
+      "textScale": 1.0,
+      "reducedMotion": true,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/05-explore-hotels-boards-end-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T06:45:51Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          220,
+          2595,
+          1060,
+          2784
+        ],
+        "lastContent": "Paris, France. 1 stay, from USD 286.00 a night",
+        "lastBottomPx": 2496,
+        "capsuleTopPx": 2595,
+        "gapPx": 99,
+        "gapDp": 33.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "8b54501c71e15afd4b944f257a398e1ef23181c8b7ae7bedefb7f0b246dcd843"
+    },
+    {
+      "evidence": "05-explore-hotels-boards-end-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore-hotels",
+      "state": "scrolled to the very end: the last content ends above the capsule",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/05-explore-hotels-boards-end-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T05:56:07Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          108,
+          2571,
+          1173,
+          2784
+        ],
+        "lastContent": "Paris, France. 1 stay, from USD 286.00 a night",
+        "lastBottomPx": 2472,
+        "capsuleTopPx": 2571,
+        "gapPx": 99,
+        "gapDp": 33.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "7f41b73370eac743bca7cf00fbf3eda8f991849c76fb24ec9ad8d3d573373bd9"
+    },
+    {
+      "evidence": "05-explore-hotels-boards-end-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore-hotels",
+      "state": "scrolled to the very end: the last content ends above the capsule",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/05-explore-hotels-boards-end-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T06:03:09Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          108,
+          2571,
+          1173,
+          2784
+        ],
+        "lastContent": "Paris, France. 1 stay, from USD 286.00 a night",
+        "lastBottomPx": 2472,
+        "capsuleTopPx": 2571,
+        "gapPx": 99,
+        "gapDp": 33.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "825852bf52c97c2f2baa0ae3f22d27b5dc7eb507aa57c3bb7c54e6f572d3e1bf"
+    },
+    {
+      "evidence": "05-explore-hotels-boards-end-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore-hotels",
+      "state": "scrolled to the very end: the last content ends above the capsule",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/05-explore-hotels-boards-end-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T06:35:41Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          66,
+          2115,
+          1014,
+          2328
+        ],
+        "lastContent": "Paris, France. 1 stay, from USD 286.00 a night",
+        "lastBottomPx": 2016,
+        "capsuleTopPx": 2115,
+        "gapPx": 99,
+        "gapDp": 33.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "9fd3bfb1fe4970cfe90b948c08b50f6ace8fe37ef7c606460e2815b50f2bd7a3"
+    },
+    {
+      "evidence": "05-explore-hotels-boards-end-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore-hotels",
+      "state": "scrolled to the very end: the last content ends above the capsule",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/05-explore-hotels-boards-end-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T06:14:53Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          108,
+          2571,
+          1173,
+          2784
+        ],
+        "lastContent": "Paris, France. 1 stay, from USD 286.00 a night",
+        "lastBottomPx": 2472,
+        "capsuleTopPx": 2571,
+        "gapPx": 99,
+        "gapDp": 33.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "570fce488587387866ae8b0df88291c55c3ea5a7ed319de1ba97193eb193d77d"
+    },
+    {
+      "evidence": "06-explore-flights-ticket-end-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore-flights",
+      "state": "scrolled to the very end: the last content ends above the capsule",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T05:50:41Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          220,
+          2595,
+          1060,
+          2784
+        ],
+        "lastContent": "22:30 Sat, Feb 6 YVR to 00:50 Sun, Feb 7 YYC, Next day, Nonstop, 1 h 20 min, Air Meridian,",
+        "lastBottomPx": 2499,
+        "capsuleTopPx": 2595,
+        "gapPx": 96,
+        "gapDp": 32.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "0fda5f9c66c45485ee5d71816e5185332375ea9f7bbe4609dc8a380934ddb49f"
+    },
+    {
+      "evidence": "06-explore-flights-ticket-end-text100-rm-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore-flights",
+      "state": "scrolled to the very end: the last content ends above the capsule",
+      "textScale": 1.0,
+      "reducedMotion": true,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T06:47:40Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          220,
+          2595,
+          1060,
+          2784
+        ],
+        "lastContent": "22:30 Sat, Feb 6 YVR to 00:50 Sun, Feb 7 YYC, Next day, Nonstop, 1 h 20 min, Air Meridian,",
+        "lastBottomPx": 2499,
+        "capsuleTopPx": 2595,
+        "gapPx": 96,
+        "gapDp": 32.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "d65aa345ccd73b6f4d53bb9093735173bc9840de83c092424dd72c1d688a7d99"
+    },
+    {
+      "evidence": "06-explore-flights-ticket-end-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore-flights",
+      "state": "scrolled to the very end: the last content ends above the capsule",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T05:57:45Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          108,
+          2571,
+          1173,
+          2784
+        ],
+        "lastContent": "22:30 Sat, Feb 6 YVR to 00:50 Sun, Feb 7 YYC, Next day, Nonstop, 1 h 20 min, Air Meridian,",
+        "lastBottomPx": 2475,
+        "capsuleTopPx": 2571,
+        "gapPx": 96,
+        "gapDp": 32.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "8cd50dc0933b77cf6ba1f4b958ec06559536f320a3a252c62b78f48e92a5fd2b"
+    },
+    {
+      "evidence": "06-explore-flights-ticket-end-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore-flights",
+      "state": "scrolled to the very end: the last content ends above the capsule",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T06:04:36Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          108,
+          2571,
+          1173,
+          2784
+        ],
+        "lastContent": "22:30 Sat, Feb 6 YVR to 00:50 Sun, Feb 7 YYC, Next day, Nonstop, 1 h 20 min, Air Meridian,",
+        "lastBottomPx": 2475,
+        "capsuleTopPx": 2571,
+        "gapPx": 96,
+        "gapDp": 32.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "ec4602b54503cc484cbe8b1739276ae54488488bf67706348f5f08bb546105e3"
+    },
+    {
+      "evidence": "06-explore-flights-ticket-end-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore-flights",
+      "state": "scrolled to the very end: the last content ends above the capsule",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T06:38:33Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          66,
+          2115,
+          1014,
+          2328
+        ],
+        "lastContent": "22:30 Sat, Feb 6 YVR to 00:50 Sun, Feb 7 YYC, Next day, Nonstop, 1 h 20 min, Air Meridian,",
+        "lastBottomPx": 2019,
+        "capsuleTopPx": 2115,
+        "gapPx": 96,
+        "gapDp": 32.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "25bf2fe72ac6689078b69f33665694a16b1882d523256a001d4f8dbc79aa62a8"
+    },
+    {
+      "evidence": "06-explore-flights-ticket-end-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore-flights",
+      "state": "scrolled to the very end: the last content ends above the capsule",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/06-explore-flights-ticket-end-text200.png",
+      "time": "2026-12-12T06:16:31Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          108,
+          2571,
+          1173,
+          2784
+        ],
+        "lastContent": "22:30 Sat, Feb 6 YVR to 00:50 Sun, Feb 7 YYC, Next day, Nonstop, 1 h 20 min, Air Meridian,",
+        "lastBottomPx": 2475,
+        "capsuleTopPx": 2571,
+        "gapPx": 96,
+        "gapDp": 32.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "4256070fed504d15a5e4c58924b60ea9025ba454f586addb04703fe8e0b37114"
+    },
+    {
+      "evidence": "08-explore-cars-end-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore-cars",
+      "state": "scrolled to the very end: the last content ends above the capsule",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T05:52:06Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          220,
+          2595,
+          1060,
+          2784
+        ],
+        "lastContent": "LHR · London time\nLondon Heathrow Airport",
+        "lastBottomPx": 2499,
+        "capsuleTopPx": 2595,
+        "gapPx": 96,
+        "gapDp": 32.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "dcd4c345d917b875f76b50b30d2ec1021e388ced343546f9c351af5d8d0e28af"
+    },
+    {
+      "evidence": "08-explore-cars-end-text100-rm-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore-cars",
+      "state": "scrolled to the very end: the last content ends above the capsule",
+      "textScale": 1.0,
+      "reducedMotion": true,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T06:48:32Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          220,
+          2595,
+          1060,
+          2784
+        ],
+        "lastContent": "LHR · London time\nLondon Heathrow Airport",
+        "lastBottomPx": 2499,
+        "capsuleTopPx": 2595,
+        "gapPx": 96,
+        "gapDp": 32.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "273bf07b80ccb02134171cbcdac3d7ddc496858dfb1ea206e43f6b739edcf254"
+    },
+    {
+      "evidence": "08-explore-cars-end-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore-cars",
+      "state": "scrolled to the very end: the last content ends above the capsule",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T05:58:37Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          108,
+          2571,
+          1173,
+          2784
+        ],
+        "lastContent": "LHR · London time\nLondon Heathrow Airport",
+        "lastBottomPx": 2475,
+        "capsuleTopPx": 2571,
+        "gapPx": 96,
+        "gapDp": 32.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "4e405c8fdd4657666f77b24d255697776a2ba78648922790ef76b9d289a98fbf"
+    },
+    {
+      "evidence": "08-explore-cars-end-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore-cars",
+      "state": "scrolled to the very end: the last content ends above the capsule",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T06:05:29Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          108,
+          2571,
+          1173,
+          2784
+        ],
+        "lastContent": "LHR · London time\nLondon Heathrow Airport",
+        "lastBottomPx": 2475,
+        "capsuleTopPx": 2571,
+        "gapPx": 96,
+        "gapDp": 32.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "b21bf0ff87dd7e608da28cd5ea2a91b7cb6992156d26d3365ac361dfe4fdbc2c"
+    },
+    {
+      "evidence": "08-explore-cars-end-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore-cars",
+      "state": "scrolled to the very end: the last content ends above the capsule",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T06:39:46Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          66,
+          2115,
+          1014,
+          2328
+        ],
+        "lastContent": "LHR · London time\nLondon Heathrow Airport",
+        "lastBottomPx": 2019,
+        "capsuleTopPx": 2115,
+        "gapPx": 96,
+        "gapDp": 32.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "3ccdffeee1e8195b65798ef1159632e9be981a9f30bb8abc8b45994ad221b4fd"
+    },
+    {
+      "evidence": "08-explore-cars-end-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore-cars",
+      "state": "scrolled to the very end: the last content ends above the capsule",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T06:17:35Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          108,
+          2571,
+          1173,
+          2784
+        ],
+        "lastContent": "LHR · London time\nLondon Heathrow Airport",
+        "lastBottomPx": 2475,
+        "capsuleTopPx": 2571,
+        "gapPx": 96,
+        "gapDp": 32.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "570100859ee9c40ccd363c20579111dda2df8a30c90dbec203f4ea40b1120ffa"
+    },
+    {
+      "evidence": "33-account-signed-out-3button-end-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account",
+      "state": "Account scrolled to the very end with 3-button navigation",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T17:27:22Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          220,
+          2493,
+          1060,
+          2682
+        ],
+        "lastContent": "About",
+        "lastBottomPx": 1473,
+        "capsuleTopPx": 2493,
+        "gapPx": 1020,
+        "gapDp": 340.0,
+        "navBarTopPx": 2712
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "6fdedffc8d4ae20d5507641ab4b3afb03fd7bee10763f7f8e919b16007ec7316"
+    },
+    {
+      "evidence": "33-account-signed-out-3button-end-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account",
+      "state": "Account scrolled to the very end with 3-button navigation",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:55:42Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          108,
+          2469,
+          1173,
+          2682
+        ],
+        "lastContent": "About",
+        "lastBottomPx": 1566,
+        "capsuleTopPx": 2469,
+        "gapPx": 903,
+        "gapDp": 301.0,
+        "navBarTopPx": 2712
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "99028d88da69499c94bed10178745836a8b5f1966e85545cad77c96f0d015a28"
+    },
+    {
+      "evidence": "33-account-signed-out-3button-end-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account",
+      "state": "Account scrolled to the very end with 3-button navigation",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:56:58Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          108,
+          2469,
+          1173,
+          2682
+        ],
+        "lastContent": "About",
+        "lastBottomPx": 1617,
+        "capsuleTopPx": 2469,
+        "gapPx": 852,
+        "gapDp": 284.0,
+        "navBarTopPx": 2712
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "c7de0bd9754c7f3c6ceab2924337614b3ae71eb465ea50b121030ee1ce9740c1"
+    },
+    {
+      "evidence": "33-account-signed-out-3button-end-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account",
+      "state": "Account scrolled to the very end with 3-button navigation",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:00:33Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          66,
+          2013,
+          1014,
+          2226
+        ],
+        "lastContent": "About",
+        "lastBottomPx": 1917,
+        "capsuleTopPx": 2013,
+        "gapPx": 96,
+        "gapDp": 32.0,
+        "navBarTopPx": 2256
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "ea8c3ee0906ec3fa987f9f8673cb5a83be8154a48abc5d688f9f72916b2efaf0"
+    },
+    {
+      "evidence": "33-account-signed-out-3button-end-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account",
+      "state": "Account scrolled to the very end with 3-button navigation",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T17:28:38Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          108,
+          2469,
+          1173,
+          2682
+        ],
+        "lastContent": "About",
+        "lastBottomPx": 1974,
+        "capsuleTopPx": 2469,
+        "gapPx": 495,
+        "gapDp": 165.0,
+        "navBarTopPx": 2712
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "27fc1b236fda6607c3678e2a852e8bdc2104a67137bfae68aec081d1fe3ab2c4"
+    },
+    {
+      "evidence": "33-account-signed-out-3button-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account",
+      "state": "Account at the top with 3-button navigation: the capsule clears the button bar",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T17:27:13Z",
+      "r13Item": "1",
+      "measured": {
+        "capsulePx": [
+          220,
+          2493,
+          1060,
+          2682
+        ],
+        "navBarTopPx": 2712,
+        "capsuleToNavBarDp": 10.0,
+        "selectedTab": [
+          "Account, Tab 3 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "6fdedffc8d4ae20d5507641ab4b3afb03fd7bee10763f7f8e919b16007ec7316"
+    },
+    {
+      "evidence": "33-account-signed-out-3button-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account",
+      "state": "Account at the top with 3-button navigation: the capsule clears the button bar",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:55:33Z",
+      "r13Item": "1",
+      "measured": {
+        "capsulePx": [
+          108,
+          2469,
+          1173,
+          2682
+        ],
+        "navBarTopPx": 2712,
+        "capsuleToNavBarDp": 10.0,
+        "selectedTab": [
+          "Account, Tab 3 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "00cb6477fc0ea7b70848f85339121c9ad4721cc91e495f24ffcc9e03ea5ed7f1"
+    },
+    {
+      "evidence": "33-account-signed-out-3button-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account",
+      "state": "Account at the top with 3-button navigation: the capsule clears the button bar",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:56:49Z",
+      "r13Item": "1",
+      "measured": {
+        "capsulePx": [
+          108,
+          2469,
+          1173,
+          2682
+        ],
+        "navBarTopPx": 2712,
+        "capsuleToNavBarDp": 10.0,
+        "selectedTab": [
+          "Account, Tab 3 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "45cf47cc74ed6ceb6c0a2bae831e1f408b787c9051f5d4af7446bad02f9457cf"
+    },
+    {
+      "evidence": "33-account-signed-out-3button-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account",
+      "state": "Account at the top with 3-button navigation: the capsule clears the button bar",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:00:24Z",
+      "r13Item": "1",
+      "measured": {
+        "capsulePx": [
+          66,
+          2013,
+          1014,
+          2226
+        ],
+        "navBarTopPx": 2256,
+        "capsuleToNavBarDp": 10.0,
+        "selectedTab": [
+          "Account, Tab 3 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "da8f3d005f7d0ae0d776388ae9505068e178de47b886a4317da6faf46859744e"
+    },
+    {
+      "evidence": "33-account-signed-out-3button-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account",
+      "state": "Account at the top with 3-button navigation: the capsule clears the button bar",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T17:28:29Z",
+      "r13Item": "1",
+      "measured": {
+        "capsulePx": [
+          108,
+          2469,
+          1173,
+          2682
+        ],
+        "navBarTopPx": 2712,
+        "capsuleToNavBarDp": 10.0,
+        "selectedTab": [
+          "Account, Tab 3 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "27fc1b236fda6607c3678e2a852e8bdc2104a67137bfae68aec081d1fe3ab2c4"
+    },
+    {
+      "evidence": "33-account-signed-out-end-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account-signed-out",
+      "state": "scrolled to the very end (or not scrollable)",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T05:42:50Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          220,
+          2595,
+          1060,
+          2784
+        ],
+        "lastContent": "About",
+        "lastBottomPx": 1473,
+        "capsuleTopPx": 2595,
+        "gapPx": 1122,
+        "gapDp": 374.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "7ab3f5c337671f0b2b35e70e9e3a2420e557420352cb5a1bf979cd9bf02a5b54"
+    },
+    {
+      "evidence": "33-account-signed-out-end-text100-rm-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account-signed-out",
+      "state": "scrolled to the very end (or not scrollable)",
+      "textScale": 1.0,
+      "reducedMotion": true,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T06:50:06Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          220,
+          2595,
+          1060,
+          2784
+        ],
+        "lastContent": "About",
+        "lastBottomPx": 1473,
+        "capsuleTopPx": 2595,
+        "gapPx": 1122,
+        "gapDp": 374.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "18112538f1bbe1f07ec5252ac969f51c5254849f4a498a5b2bee8ef353841e22"
+    },
+    {
+      "evidence": "33-account-signed-out-end-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account-signed-out",
+      "state": "scrolled to the very end (or not scrollable)",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T06:00:31Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          108,
+          2571,
+          1173,
+          2784
+        ],
+        "lastContent": "About",
+        "lastBottomPx": 1566,
+        "capsuleTopPx": 2571,
+        "gapPx": 1005,
+        "gapDp": 335.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "78f4c3fe65a392dcffc005f799bd9b86d9c98c5603fe6e3c204474534b804ccc"
+    },
+    {
+      "evidence": "33-account-signed-out-end-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account-signed-out",
+      "state": "scrolled to the very end (or not scrollable)",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T06:07:01Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          108,
+          2571,
+          1173,
+          2784
+        ],
+        "lastContent": "About",
+        "lastBottomPx": 1617,
+        "capsuleTopPx": 2571,
+        "gapPx": 954,
+        "gapDp": 318.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "111a430205689848f4b952910b2e4ea19d2b324ed905e6285bf2a139316493e8"
+    },
+    {
+      "evidence": "33-account-signed-out-end-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account-signed-out",
+      "state": "scrolled to the very end (or not scrollable)",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T06:41:38Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          66,
+          2115,
+          1014,
+          2328
+        ],
+        "lastContent": "About",
+        "lastBottomPx": 2019,
+        "capsuleTopPx": 2115,
+        "gapPx": 96,
+        "gapDp": 32.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "c7fe0ee8532d7c877c2b3ad1cbf11acf7901017a569824a954bbdd2397814719"
+    },
+    {
+      "evidence": "33-account-signed-out-end-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account-signed-out",
+      "state": "scrolled to the very end (or not scrollable)",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T06:20:32Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          108,
+          2571,
+          1173,
+          2784
+        ],
+        "lastContent": "About",
+        "lastBottomPx": 1974,
+        "capsuleTopPx": 2571,
+        "gapPx": 597,
+        "gapDp": 199.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "acdd24e3ac88894c848dd5f2b856e142f439c8a69a3730f7f5f8c506b6d5cbc9"
+    },
+    {
+      "evidence": "33-account-signed-out-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account-signed-out",
+      "state": "top; Account selected in the capsule",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/33-account-signed-out-text100.png",
+      "time": "2026-12-12T05:42:29Z",
+      "r13Item": "1",
+      "measured": {
+        "selectedTab": [
+          "Account, Tab 3 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "9b1d1256412e6e406efaf32e3ef01ae8476983d58361fc211cde5437231ef943"
+    },
+    {
+      "evidence": "33-account-signed-out-text100-rm-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account-signed-out",
+      "state": "top; Account selected in the capsule",
+      "textScale": 1.0,
+      "reducedMotion": true,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/33-account-signed-out-text100-rm.png",
+      "time": "2026-12-12T06:49:41Z",
+      "r13Item": "1",
+      "measured": {
+        "selectedTab": [
+          "Account, Tab 3 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "13e4a3e797967f3c03534d70a07456f91214c94c1cc1769db5769d351831402b"
+    },
+    {
+      "evidence": "33-account-signed-out-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account-signed-out",
+      "state": "top; Account selected in the capsule",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/33-account-signed-out-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T06:00:17Z",
+      "r13Item": "1",
+      "measured": {
+        "selectedTab": [
+          "Account, Tab 3 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "78f4c3fe65a392dcffc005f799bd9b86d9c98c5603fe6e3c204474534b804ccc"
+    },
+    {
+      "evidence": "33-account-signed-out-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account-signed-out",
+      "state": "top; Account selected in the capsule",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/33-account-signed-out-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T06:06:42Z",
+      "r13Item": "1",
+      "measured": {
+        "selectedTab": [
+          "Account, Tab 3 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "d30e71447600192249b49b93649829623f2894ff1be7a87fd69581ab22605548"
+    },
+    {
+      "evidence": "33-account-signed-out-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account-signed-out",
+      "state": "top; Account selected in the capsule",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/33-account-signed-out-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T06:41:14Z",
+      "r13Item": "1",
+      "measured": {
+        "selectedTab": [
+          "Account, Tab 3 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "08c107f058d77bf2a5fd89ce585439662144ce1773ef6a364b53d99bde8943e8"
+    },
+    {
+      "evidence": "33-account-signed-out-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account-signed-out",
+      "state": "top; Account selected in the capsule",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/33-account-signed-out-text200.png",
+      "time": "2026-12-12T06:19:41Z",
+      "r13Item": "1",
+      "measured": {
+        "selectedTab": [
+          "Account, Tab 3 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "2f35e9dfe596bee9e1a1ef87566865ab844a65cb8f433e6f28519e6f6bd63f9e"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-3button-end-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips",
+      "state": "My Trips scrolled to the very end with 3-button navigation",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T17:27:04Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          220,
+          2493,
+          1060,
+          2682
+        ],
+        "lastContent": "Sign in to book, see your trips and manage cancellations.\nCoast to coast, and beyond\n11 ci",
+        "lastBottomPx": 2397,
+        "capsuleTopPx": 2493,
+        "gapPx": 96,
+        "gapDp": 32.0,
+        "navBarTopPx": 2712
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "f0cead1131e1a84137ae614bc1ef06775b8e684f966b6431f99b39ff455bc977"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-3button-end-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips",
+      "state": "My Trips scrolled to the very end with 3-button navigation",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:55:24Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          108,
+          2469,
+          1173,
+          2682
+        ],
+        "lastContent": "Sign in to book, see your trips and manage cancellations.\nCoast to coast, and beyond\n11 ci",
+        "lastBottomPx": 2373,
+        "capsuleTopPx": 2469,
+        "gapPx": 96,
+        "gapDp": 32.0,
+        "navBarTopPx": 2712
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "7f691c522b67ac46548ed07fecda46d7f33bd59f3b86737c8fb6ae80037748be"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-3button-end-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips",
+      "state": "My Trips scrolled to the very end with 3-button navigation",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:56:39Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          108,
+          2469,
+          1173,
+          2682
+        ],
+        "lastContent": "Sign in to book, see your trips and manage cancellations.\nCoast to coast, and beyond\n11 ci",
+        "lastBottomPx": 2373,
+        "capsuleTopPx": 2469,
+        "gapPx": 96,
+        "gapDp": 32.0,
+        "navBarTopPx": 2712
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "14a0497671de3ecc32ee151717288c0b5a2371d64ebf75e00c32dd860d87fba3"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-3button-end-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips",
+      "state": "My Trips scrolled to the very end with 3-button navigation",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:00:15Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          66,
+          2013,
+          1014,
+          2226
+        ],
+        "lastContent": "Sign in to book, see your trips and manage cancellations.\nCoast to coast, and beyond\n11 ci",
+        "lastBottomPx": 1917,
+        "capsuleTopPx": 2013,
+        "gapPx": 96,
+        "gapDp": 32.0,
+        "navBarTopPx": 2256
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "b0f27b3567ea82db9ecd9abfd83a158b5e450f151f10f7a1a5bc08f76d03fb83"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-3button-end-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips",
+      "state": "My Trips scrolled to the very end with 3-button navigation",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T17:28:20Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          108,
+          2469,
+          1173,
+          2682
+        ],
+        "lastContent": "Sign in to book, see your trips and manage cancellations.\nCoast to coast, and beyond\n11 ci",
+        "lastBottomPx": 2373,
+        "capsuleTopPx": 2469,
+        "gapPx": 96,
+        "gapDp": 32.0,
+        "navBarTopPx": 2712
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "6bf6b863792a712ca9b03555efc5a30cf2fc7b65cb035b7033912d33053e5d68"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-3button-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips",
+      "state": "My Trips at the top with 3-button navigation: the capsule clears the button bar",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T17:26:55Z",
+      "r13Item": "1",
+      "measured": {
+        "capsulePx": [
+          220,
+          2493,
+          1060,
+          2682
+        ],
+        "navBarTopPx": 2712,
+        "capsuleToNavBarDp": 10.0,
+        "selectedTab": [
+          "My Trips, Tab 2 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "7a52c6a898a1f57502f9895884f015dd41cd558a7ac96c25c4e822765e7a8bc3"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-3button-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips",
+      "state": "My Trips at the top with 3-button navigation: the capsule clears the button bar",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:55:15Z",
+      "r13Item": "1",
+      "measured": {
+        "capsulePx": [
+          108,
+          2469,
+          1173,
+          2682
+        ],
+        "navBarTopPx": 2712,
+        "capsuleToNavBarDp": 10.0,
+        "selectedTab": [
+          "My Trips, Tab 2 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "f8363b3d6edd3e93b7e1767af626e1a613bbc2255c760fb3d97af1ab2a0e6a61"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-3button-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips",
+      "state": "My Trips at the top with 3-button navigation: the capsule clears the button bar",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:56:30Z",
+      "r13Item": "1",
+      "measured": {
+        "capsulePx": [
+          108,
+          2469,
+          1173,
+          2682
+        ],
+        "navBarTopPx": 2712,
+        "capsuleToNavBarDp": 10.0,
+        "selectedTab": [
+          "My Trips, Tab 2 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "4146d33998d4aa7ada64be44dd31ef351af8cf95e44ca67cf6eb4b6e76033806"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-3button-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips",
+      "state": "My Trips at the top with 3-button navigation: the capsule clears the button bar",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:00:06Z",
+      "r13Item": "1",
+      "measured": {
+        "capsulePx": [
+          66,
+          2013,
+          1014,
+          2226
+        ],
+        "navBarTopPx": 2256,
+        "capsuleToNavBarDp": 10.0,
+        "selectedTab": [
+          "My Trips, Tab 2 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "524a175fa81e6de0ce49a79c5222c01a06b2c8989b5657e86f973986f9aaf5f9"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-3button-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips",
+      "state": "My Trips at the top with 3-button navigation: the capsule clears the button bar",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T17:28:11Z",
+      "r13Item": "1",
+      "measured": {
+        "capsulePx": [
+          108,
+          2469,
+          1173,
+          2682
+        ],
+        "navBarTopPx": 2712,
+        "capsuleToNavBarDp": 10.0,
+        "selectedTab": [
+          "My Trips, Tab 2 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "60d67aec34657c4176e4a141a6af762280af4be66d46eee4c05f2cd34b1e609f"
+    },
+    {
+      "evidence": "40-account-signed-in-end-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account-signed-in",
+      "state": "signed in, scrolled to the very end (Sign out row): the last content ends above the capsule",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/40-account-signed-in-text100.png",
+      "time": "2026-12-12T17:24:43Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          220,
+          2595,
+          1060,
+          2784
+        ],
+        "lastContent": "Sign out",
+        "lastBottomPx": 1731,
+        "capsuleTopPx": 2595,
+        "gapPx": 864,
+        "gapDp": 288.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "c3fb0c1a423eb4b3fc7b4c6e7e80b156757dd95feca610531702b43b7693d452"
+    },
+    {
+      "evidence": "40-account-signed-in-end-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account-signed-in",
+      "state": "signed in, scrolled to the very end (Sign out row): the last content ends above the capsule",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/40-account-signed-in-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T20:57:56Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          108,
+          2571,
+          1173,
+          2784
+        ],
+        "lastContent": "Sign out",
+        "lastBottomPx": 1818,
+        "capsuleTopPx": 2571,
+        "gapPx": 753,
+        "gapDp": 251.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "1598a66cb645cd863cc130e7022a9c9f2981cf44aef96a9764fa5ff67f47acdb"
+    },
+    {
+      "evidence": "40-account-signed-in-end-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account-signed-in",
+      "state": "signed in, scrolled to the very end (Sign out row): the last content ends above the capsule",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/40-account-signed-in-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T20:58:51Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          108,
+          2571,
+          1173,
+          2784
+        ],
+        "lastContent": "Sign out",
+        "lastBottomPx": 1854,
+        "capsuleTopPx": 2571,
+        "gapPx": 717,
+        "gapDp": 239.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "4c3662ee1ba3d8d902ccf1ed58cb9927280cb178be319ad467e4071f909a799e"
+    },
+    {
+      "evidence": "40-account-signed-in-end-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account-signed-in",
+      "state": "signed in, scrolled to the very end (Sign out row): the last content ends above the capsule",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/40-account-signed-in-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T20:57:02Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          66,
+          2115,
+          1014,
+          2328
+        ],
+        "lastContent": "Sign out",
+        "lastBottomPx": 1995,
+        "capsuleTopPx": 2115,
+        "gapPx": 120,
+        "gapDp": 40.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "8c7470c8219e0a771b40216666ca874aefaede4125de796426374714b8acc808"
+    },
+    {
+      "evidence": "40-account-signed-in-end-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account-signed-in",
+      "state": "signed in, scrolled to the very end (Sign out row): the last content ends above the capsule",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/40-account-signed-in-text200.png",
+      "time": "2026-12-12T17:25:40Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          108,
+          2571,
+          1173,
+          2784
+        ],
+        "lastContent": "Sign out",
+        "lastBottomPx": 1896,
+        "capsuleTopPx": 2571,
+        "gapPx": 675,
+        "gapDp": 225.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "99e193fd379543033062e40ae9d98c4c57e00cbbbdd88649a84b2fe7b648e967"
+    },
+    {
+      "evidence": "40-account-signed-in-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account-signed-in",
+      "state": "signed in: Account top; Account selected in the capsule",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/40-account-signed-in-text100.png",
+      "time": "2026-12-12T17:24:34Z",
+      "r13Item": "1",
+      "measured": {
+        "selectedTab": [
+          "Account, Tab 3 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "c3fb0c1a423eb4b3fc7b4c6e7e80b156757dd95feca610531702b43b7693d452"
+    },
+    {
+      "evidence": "40-account-signed-in-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account-signed-in",
+      "state": "signed in: Account top; Account selected in the capsule",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/40-account-signed-in-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T20:57:47Z",
+      "r13Item": "1",
+      "measured": {
+        "selectedTab": [
+          "Account, Tab 3 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "87d0dfc9f7fd970132bf34b49da7b0f04455f6d31c8ddecb641c5613a265606d"
+    },
+    {
+      "evidence": "40-account-signed-in-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account-signed-in",
+      "state": "signed in: Account top; Account selected in the capsule",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/40-account-signed-in-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T20:58:43Z",
+      "r13Item": "1",
+      "measured": {
+        "selectedTab": [
+          "Account, Tab 3 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "4c3662ee1ba3d8d902ccf1ed58cb9927280cb178be319ad467e4071f909a799e"
+    },
+    {
+      "evidence": "40-account-signed-in-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account-signed-in",
+      "state": "signed in: Account top; Account selected in the capsule",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/40-account-signed-in-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T20:56:53Z",
+      "r13Item": "1",
+      "measured": {
+        "selectedTab": [
+          "Account, Tab 3 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "f58185c8028e606f4ea6357463cf4dde49f55d03ff625919ced8b5347bd8bc23"
+    },
+    {
+      "evidence": "40-account-signed-in-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "account-signed-in",
+      "state": "signed in: Account top; Account selected in the capsule",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/40-account-signed-in-text200.png",
+      "time": "2026-12-12T17:25:31Z",
+      "r13Item": "1",
+      "measured": {
+        "selectedTab": [
+          "Account, Tab 3 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "99e193fd379543033062e40ae9d98c4c57e00cbbbdd88649a84b2fe7b648e967"
+    },
+    {
+      "evidence": "72-my-trips-upcoming-end-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-in",
+      "state": "signed in, scrolled to the very end: the last content ends above the capsule",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T17:24:25Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          220,
+          2595,
+          1060,
+          2784
+        ],
+        "lastContent": "Load more trips",
+        "lastBottomPx": 2499,
+        "capsuleTopPx": 2595,
+        "gapPx": 96,
+        "gapDp": 32.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "563f80119be6ebda1c6ac5a36358e3f698c78e9a61f711f26c652bc670080415"
+    },
+    {
+      "evidence": "72-my-trips-upcoming-end-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-in",
+      "state": "signed in, scrolled to the very end: the last content ends above the capsule",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T20:57:37Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          108,
+          2571,
+          1173,
+          2784
+        ],
+        "lastContent": "Load more trips",
+        "lastBottomPx": 2475,
+        "capsuleTopPx": 2571,
+        "gapPx": 96,
+        "gapDp": 32.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "6d5a4ae84ed5f0fb18c31dc040664387906fcc240276165c58a5bdb9c2e37e0d"
+    },
+    {
+      "evidence": "72-my-trips-upcoming-end-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-in",
+      "state": "signed in, scrolled to the very end: the last content ends above the capsule",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T20:58:33Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          108,
+          2571,
+          1173,
+          2784
+        ],
+        "lastContent": "Load more trips",
+        "lastBottomPx": 2475,
+        "capsuleTopPx": 2571,
+        "gapPx": 96,
+        "gapDp": 32.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "baac6831c091035019233bb9c69cedf94b9a0e808baa80f21c761572e1bf99f7"
+    },
+    {
+      "evidence": "72-my-trips-upcoming-end-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-in",
+      "state": "signed in, scrolled to the very end: the last content ends above the capsule",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T20:56:43Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          66,
+          2115,
+          1014,
+          2328
+        ],
+        "lastContent": "Load more trips",
+        "lastBottomPx": 2019,
+        "capsuleTopPx": 2115,
+        "gapPx": 96,
+        "gapDp": 32.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "6724e2a3cfec208b01a42b886aa1c742839f1e2be044ff031eb7eacf965eb55a"
+    },
+    {
+      "evidence": "72-my-trips-upcoming-end-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-in",
+      "state": "signed in, scrolled to the very end: the last content ends above the capsule",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/72-my-trips-scrolled-text200.png",
+      "time": "2026-12-12T17:25:22Z",
+      "r13Item": "1",
+      "measured": {
+        "capsule": [
+          108,
+          2571,
+          1173,
+          2784
+        ],
+        "lastContent": "Load more trips",
+        "lastBottomPx": 2475,
+        "capsuleTopPx": 2571,
+        "gapPx": 96,
+        "gapDp": 32.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "d1f3ef2b41abcfb0b7438c64c39d1aa7b209e1d7cb9c515e926f4760b907c237"
+    }
+  ],
+  "expected": "One centred floating capsule with three labelled tabs on every top-level page; the Lemon pill on the selected tab; the capsule never moves while content scrolls under it; the last content of each page ends above it; Increase Contrast and reduced motion honoured; nothing clipped at any text size.",
+  "observed": {
+    "reviewerVerdicts": [
+      "finish-android-browse: img12 s12-t1-capsule (tab pill frames normal+rm): pill slides (one stretched in-between frame), label bolds first; rm switches in one frame. Capsule stays fixed. OK.",
+      "finish-android-browse: img15 s15-tabs-200-360 (My Trips signed-out/in end, Account signed-in, Account 3-button @200/360): capsule labels fit at cap, Lemon pill, clears 3-button bar; last content above capsule. OK.",
+      "finish-android-money: - 04 signed-in trips 100/200/360/end360: fine; pills wrap in-pill at 360/200; Load more trips 32dp above capsule.",
+      "finish-android-money: - 05 account out 100/360-200, in 100/end-360-200: fine, Sign out 40dp above capsule.",
+      "finish-android-money: - 18 3button end 360/200 trips+account fine; place results 360/200 fine. 19/20: after Back from place results, Explore rests with brand row (100%) / 'Explore Canada' title (360/200) drawn over the status-bar clock with NO scrim; normal scrolled Explore (05-...-end) has a status-bar scrim that washes content (R9 too)."
+    ]
+  },
+  "result": "pass",
+  "resultReason": "The Android finish reviews (browse and money) passed every R13 item 1 still: the capsule replaces the Material bar on phones, Lemon pill on the selected tab, content under the capsule, the last content above it with gesture and 3-button navigation, at 360 dp and at 200%. Not captured: the navigation rail from 600 dp (R13 says unchanged).",
+  "sanitization": "Copied byte for byte from the capture lane (each file's sha256 equals the lane index). The lane wrote each PNG only after its masking pass (dump-node boxes over UUID-like and email text plus an OCR pass for UUID-like tokens) and deleted the unmasked grab. The publish step OCR-scanned every published PNG with tesseract for email addresses, UUID-like and long hex strings, the \"Booking reference\" label and token words (none found), viewed every My Trips, Account and Sign in still individually (downscaled with sips -Z 1200 into scratchpad/r13/pubcheck/ind) and every other still in 18-image contact sheets (scratchpad/r13/pubcheck/sheets). Nothing needed masking at publish. Synthetic data only; no session material, credentials, *.local.json, logs with headers or raw videos.",
+  "publishMasks": [],
+  "evidence": [
+    "02-explore-top-hotels-3button-end-text100-r13.png",
+    "02-explore-top-hotels-3button-end-text150-r13.png",
+    "02-explore-top-hotels-3button-end-text175-r13.png",
+    "02-explore-top-hotels-3button-end-text200-360dp-r13.png",
+    "02-explore-top-hotels-3button-end-text200-r13.png",
+    "02-explore-top-hotels-3button-text100-r13.png",
+    "02-explore-top-hotels-3button-text150-r13.png",
+    "02-explore-top-hotels-3button-text175-r13.png",
+    "02-explore-top-hotels-3button-text200-360dp-r13.png",
+    "02-explore-top-hotels-3button-text200-r13.png",
+    "05-explore-hotels-boards-end-text100-r13.png",
+    "05-explore-hotels-boards-end-text100-rm-r13.png",
+    "05-explore-hotels-boards-end-text150-r13.png",
+    "05-explore-hotels-boards-end-text175-r13.png",
+    "05-explore-hotels-boards-end-text200-360dp-r13.png",
+    "05-explore-hotels-boards-end-text200-r13.png",
+    "06-explore-flights-ticket-end-text100-r13.png",
+    "06-explore-flights-ticket-end-text100-rm-r13.png",
+    "06-explore-flights-ticket-end-text150-r13.png",
+    "06-explore-flights-ticket-end-text175-r13.png",
+    "06-explore-flights-ticket-end-text200-360dp-r13.png",
+    "06-explore-flights-ticket-end-text200-r13.png",
+    "08-explore-cars-end-text100-r13.png",
+    "08-explore-cars-end-text100-rm-r13.png",
+    "08-explore-cars-end-text150-r13.png",
+    "08-explore-cars-end-text175-r13.png",
+    "08-explore-cars-end-text200-360dp-r13.png",
+    "08-explore-cars-end-text200-r13.png",
+    "33-account-signed-out-3button-end-text100-r13.png",
+    "33-account-signed-out-3button-end-text150-r13.png",
+    "33-account-signed-out-3button-end-text175-r13.png",
+    "33-account-signed-out-3button-end-text200-360dp-r13.png",
+    "33-account-signed-out-3button-end-text200-r13.png",
+    "33-account-signed-out-3button-text100-r13.png",
+    "33-account-signed-out-3button-text150-r13.png",
+    "33-account-signed-out-3button-text175-r13.png",
+    "33-account-signed-out-3button-text200-360dp-r13.png",
+    "33-account-signed-out-3button-text200-r13.png",
+    "33-account-signed-out-end-text100-r13.png",
+    "33-account-signed-out-end-text100-rm-r13.png",
+    "33-account-signed-out-end-text150-r13.png",
+    "33-account-signed-out-end-text175-r13.png",
+    "33-account-signed-out-end-text200-360dp-r13.png",
+    "33-account-signed-out-end-text200-r13.png",
+    "33-account-signed-out-text100-r13.png",
+    "33-account-signed-out-text100-rm-r13.png",
+    "33-account-signed-out-text150-r13.png",
+    "33-account-signed-out-text175-r13.png",
+    "33-account-signed-out-text200-360dp-r13.png",
+    "33-account-signed-out-text200-r13.png",
+    "37-my-trips-signed-out-3button-end-text100-r13.png",
+    "37-my-trips-signed-out-3button-end-text150-r13.png",
+    "37-my-trips-signed-out-3button-end-text175-r13.png",
+    "37-my-trips-signed-out-3button-end-text200-360dp-r13.png",
+    "37-my-trips-signed-out-3button-end-text200-r13.png",
+    "37-my-trips-signed-out-3button-text100-r13.png",
+    "37-my-trips-signed-out-3button-text150-r13.png",
+    "37-my-trips-signed-out-3button-text175-r13.png",
+    "37-my-trips-signed-out-3button-text200-360dp-r13.png",
+    "37-my-trips-signed-out-3button-text200-r13.png",
+    "40-account-signed-in-end-text100-r13.png",
+    "40-account-signed-in-end-text150-r13.png",
+    "40-account-signed-in-end-text175-r13.png",
+    "40-account-signed-in-end-text200-360dp-r13.png",
+    "40-account-signed-in-end-text200-r13.png",
+    "40-account-signed-in-text100-r13.png",
+    "40-account-signed-in-text150-r13.png",
+    "40-account-signed-in-text175-r13.png",
+    "40-account-signed-in-text200-360dp-r13.png",
+    "40-account-signed-in-text200-r13.png",
+    "72-my-trips-upcoming-end-text100-r13.png",
+    "72-my-trips-upcoming-end-text150-r13.png",
+    "72-my-trips-upcoming-end-text175-r13.png",
+    "72-my-trips-upcoming-end-text200-360dp-r13.png",
+    "72-my-trips-upcoming-end-text200-r13.png"
+  ],
+  "notCaptured": [
+    {
+      "state": "Android navigation rail from 600 dp (R13 item 1 says unchanged)",
+      "reason": "not in this lane's run (phone widths only: 427 dp and 360 dp)",
+      "next": "adb shell wm size 1920x2856 (640 dp at 480 dpi) and capture Explore, My Trips and Account; restore wm size reset"
+    },
+    {
+      "state": "reduced-motion (-rm) stills at 150%, 175%, 200% and 360 dp",
+      "reason": "as in R11, -rm stills were taken at 100% for the tab bar, Explore, My Trips, Account and Sign in states; reduced motion is covered at 100% by the five -rm motion clips",
+      "next": "optional"
+    }
+  ]
+}

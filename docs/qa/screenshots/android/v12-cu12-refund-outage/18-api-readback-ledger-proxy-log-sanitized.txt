@@ -1,0 +1,49 @@
+# v12-cu12-refund-outage read-back (read-only, traveler_A; ids replaced by [id]) at 2026-12-11T09:59:19Z
+## new trips since the pre-pay snapshot
+v12-cu12-refund-outage {"kind": "hotel", "title": "Reef Lodge", "status": "cancelled", "supplierStatus": "cancelled", "paymentStatus": "captured", "currency": "USD", "totalMinor": 32400, "refundedMinor": 29900, "version": 5, "details.refundStatus": "settled", "details.startDate": "2027-01-23", "details.endDate": "2027-01-25", "details.guests": 1, "details.nights": 2, "details.room": "Reef King", "details.destination": "Belize City", "details.stayTotalMinor": 32400, "details.propertyFeeMinor": 0}
+count 1
+## ledger after purchase
+{"status" : "confirmed", "supplier" : "accepted", "payment" : "captured", "risk" : "allow", "currency" : "USD", "totalMinor" : 32400, "orders" : 1, "captures" : 1, "refunds" : 0, "refundedMinor" : 0, "auditEvents" : 1}
+## ledger about 130 s after cancelling under the refund outage
+{"status" : "cancelled", "supplier" : "cancelled", "payment" : "captured", "risk" : "allow", "currency" : "USD", "totalMinor" : 32400, "orders" : 1, "captures" : 1, "refunds" : 0, "refundedMinor" : 0, "auditEvents" : 3}
+## ledger right after restore-refunds
+{"status" : "cancelled", "supplier" : "cancelled", "payment" : "captured", "risk" : "allow", "currency" : "USD", "totalMinor" : 32400, "orders" : 1, "captures" : 1, "refunds" : 1, "refundedMinor" : 29900, "auditEvents" : 4}
+## GET /v1/trips/[id] final
+GET /v1/trips/[id] 200
+{
+ "kind": "hotel",
+ "title": "Reef Lodge",
+ "status": "cancelled",
+ "supplierStatus": "cancelled",
+ "paymentStatus": "captured",
+ "currency": "USD",
+ "totalMinor": 32400,
+ "refundedMinor": 29900,
+ "version": 5,
+ "details.refundStatus": "settled",
+ "details.startDate": "2027-01-23",
+ "details.endDate": "2027-01-25",
+ "details.guests": 1,
+ "details.nights": 2,
+ "details.room": "Reef King",
+ "details.destination": "Belize City",
+ "details.stayTotalMinor": 32400,
+ "details.propertyFeeMinor": 0,
+ "details.cancellation": {
+  "tier": "none"
+ }
+}
+## ledger final
+{"status" : "cancelled", "supplier" : "cancelled", "payment" : "captured", "risk" : "allow", "currency" : "USD", "totalMinor" : 32400, "orders" : 1, "captures" : 1, "refunds" : 1, "refundedMinor" : 29900, "auditEvents" : 4}
+## proxy log 09:53:00Z-10:00:30Z (count of trip reads while pending, then extract)
+45
+2026-12-11T09:53:40.289Z POST /v1/quotes pass: 201 (3 ms)
+2026-12-11T09:53:40.329Z GET /v1/account pass: 200 (3 ms)
+2026-12-11T09:54:18.619Z rules loaded: 1 rule(s), use counts reset; 1: GET /v1/trips/* -> hold-answer 7000ms x1
+2026-12-11T09:54:18.629Z POST /v1/bookings pass: 202 (10 ms)
+2026-12-11T09:54:25.711Z GET /v1/trips/[id] hold-answer 7000ms: 200 (7008 ms)
+2026-12-11T09:54:58.091Z rules loaded: 0 rule(s), use counts reset
+2026-12-11T09:55:12.509Z POST /v1/trips/[id]/cancellation-quote pass: 201 (4 ms)
+2026-12-11T09:55:24.779Z POST /v1/trips/[id]/cancel pass: 202 (7 ms)
+2026-12-11T09:58:10.920Z GET /v1/trips pass: 200 (10 ms)
+2026-12-11T09:59:10.210Z GET /v1/trips pass: 200 (10 ms)

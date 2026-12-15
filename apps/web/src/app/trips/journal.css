@@ -1,0 +1,1136 @@
+/* Keep the shared header intact on all trip routes. */
+body:has(.logbook) {
+  background: var(--voyage-paper);
+}
+.logbook {
+  --atlas-muted: var(--voyage-copy);
+  --atlas-ink: var(--voyage-ink);
+  --atlas-wash: var(--voyage-linen);
+  --atlas-line: var(--voyage-line);
+  --color-secondary: var(--voyage-copy);
+  --color-foreground: var(--voyage-ink);
+  --color-line: var(--voyage-line);
+  --color-accent: var(--voyage-ink);
+  --color-accent-hover: var(--voyage-hover);
+  --color-muted: var(--voyage-linen);
+  --color-tint: var(--voyage-cream);
+  --color-on-tint: var(--voyage-ink);
+}
+.journal-guest {
+  width: min(1480px, 100% - clamp(32px, 4vw, 64px));
+  margin: clamp(16px, 1.7vw, 26px) auto 0;
+}
+.postcards {
+  --color-focus: var(--voyage-gold);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--voyage-ink);
+  color: var(--voyage-paper);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: clamp(480px, 40vw, 598px);
+  padding: clamp(38px, 4.8vw, 74px) clamp(36px, 5vw, 84px) clamp(28px, 3vw, 44px);
+  gap: 44px;
+}
+.journal-scenes,
+.journal-scenes img,
+.journal-scenes::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.journal-scenes {
+  z-index: -1;
+  pointer-events: none;
+}
+.journal-scenes img {
+  opacity: 0;
+  object-fit: cover;
+  object-position: 64% 18%;
+}
+.journal-scenes img[data-current="true"] {
+  opacity: 1;
+}
+.journal-scenes::after {
+  content: "";
+  background:
+    linear-gradient(90deg, rgb(8 7 5 / 0.63), rgb(8 7 5 / 0.46) 32%, transparent 68%),
+    linear-gradient(0deg, rgb(8 7 5 / 0.92), transparent 36%);
+}
+.journal-intro {
+  align-self: center;
+}
+.logbook .journal-intro h1 {
+  font-weight: 650;
+  font-size: clamp(4rem, 7vw, 6.75rem);
+  letter-spacing: -0.06em;
+  line-height: 1.03;
+}
+.journal-trail {
+  color: var(--voyage-gold);
+  width: 1.62em;
+  margin-left: 0.2em;
+  display: inline-block;
+  vertical-align: baseline;
+}
+.journal-intro h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+.journal-intro p {
+  font-size: clamp(1.06rem, 1.4vw, 1.25rem);
+  max-width: min(44ch, 50vw);
+  line-height: 1.55;
+  text-wrap: balance;
+  margin: 20px 0 30px;
+  text-shadow: 0 1px 5px rgb(0 0 0 / 0.44);
+}
+.journal-intro .voyage-actions {
+  gap: 14px;
+}
+.journal-intro :is(.voyage-action, .voyage-text) {
+  min-height: 52px;
+  border-radius: 12px;
+  justify-content: center;
+  padding: 12px 26px;
+  font-size: 1rem;
+}
+.journal-intro .voyage-action {
+  color: var(--voyage-ink);
+  background: var(--voyage-gold);
+  gap: 18px;
+}
+.logbook .journal-intro .voyage-action svg {
+  color: inherit;
+}
+.journal-intro .voyage-action:hover {
+  background: var(--journey-sun-hover);
+}
+.journal-intro .voyage-text {
+  border: 1px solid rgb(255 255 255 / 0.64);
+  background: rgb(12 10 6 / 0.23);
+}
+.journal-intro .voyage-text:hover {
+  background: var(--voyage-paper);
+  color: var(--voyage-ink);
+}
+.journal-strip,
+.photo-switch,
+.print-front,
+.print-caption strong,
+.print-caption span {
+  display: flex;
+  align-items: center;
+}
+.journal-strip {
+  justify-content: space-between;
+  gap: 24px;
+}
+.photo-switch {
+  gap: 10px;
+}
+.photo-switch button {
+  padding: 0;
+  color: inherit;
+  display: grid;
+  place-items: center;
+  background: none;
+}
+.scene-step {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.48);
+}
+.scene-step:first-child {
+  margin-right: 6px;
+}
+.scene-step:last-child {
+  margin-left: 6px;
+}
+.photo-switch .scene-step:hover {
+  background: var(--voyage-paper);
+  color: var(--voyage-ink);
+}
+.photo-switch .journal-thumb {
+  width: clamp(66px, 6.1vw, 96px);
+  height: clamp(48px, 4.2vw, 64px);
+  border-radius: 11px;
+  border: 2px solid transparent;
+  padding: 2px;
+}
+.journal-thumb img {
+  border-radius: 7px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: 80% 50%;
+  opacity: 0.78;
+}
+.journal-thumb[aria-pressed="true"] {
+  border-color: var(--voyage-gold);
+}
+.journal-thumb:is([aria-pressed="true"], :hover) img {
+  opacity: 1;
+}
+.print-front {
+  gap: 17px;
+  line-height: 1.25;
+  border-radius: 5px;
+  padding-block: 4px;
+}
+.print-front > svg {
+  color: var(--voyage-gold);
+  flex: none;
+}
+.print-caption {
+  display: grid;
+  justify-items: end;
+  gap: 7px;
+}
+.print-caption strong {
+  gap: 6px;
+  font-size: 1.125rem;
+  font-weight: 590;
+  text-align: end;
+}
+.print-caption strong svg {
+  flex: none;
+  color: var(--voyage-gold);
+}
+.print-caption span {
+  gap: 10px;
+  font-size: 0.82rem;
+  font-weight: 550;
+  letter-spacing: 0.08em;
+}
+.print-caption span svg {
+  rotate: 45deg;
+}
+.print-front:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.trip-help {
+  padding-top: clamp(45px, 5vw, 80px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr);
+  gap: 6%;
+  align-items: start;
+}
+.journal-assistance {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  align-items: center;
+  padding: clamp(20px, 2.6vw, 38px) 0 clamp(20px, 2.6vw, 38px) clamp(20px, 2.6vw, 38px);
+  min-height: 222px;
+}
+.journal-assistance img {
+  width: 108%;
+  max-width: none;
+  margin-left: -10%;
+  outline: none;
+  pointer-events: none;
+}
+.journal-assistance h2 {
+  font-size: clamp(1.8rem, 2.55vw, 2.4rem);
+  text-wrap: balance;
+}
+.journal-assistance .voyage-text {
+  margin-top: 18px;
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: var(--voyage-edge);
+}
+.journal-assistance a:hover {
+  text-decoration-color: currentColor;
+}
+.trip-help details {
+  border-bottom: 1px solid var(--voyage-line);
+}
+.trip-help summary {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 18px;
+  min-height: 74px;
+  padding: 12px 4px;
+  font-size: 1.08rem;
+  font-weight: 550;
+  letter-spacing: -0.015em;
+}
+.trip-help summary::-webkit-details-marker {
+  display: none;
+}
+.trip-help summary svg {
+  flex: none;
+}
+.trip-help summary svg:last-child {
+  margin-left: auto;
+  transition: rotate 0.2s var(--ease-out);
+}
+.trip-help details[open] summary svg:last-child {
+  rotate: 45deg;
+}
+.trip-help summary:hover,
+.trip-help details[open] summary svg {
+  color: var(--voyage-bronze);
+}
+.trip-help p {
+  padding: 8px 30px 24px 44px;
+  color: var(--voyage-copy);
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .journal-scenes img {
+    transition: opacity 0.55s ease;
+  }
+  .journal-scenes img[data-current="true"] {
+    animation: settle-view 1.3s var(--ease-out);
+  }
+  .print-caption {
+    animation: scene-caption 0.38s var(--ease-out);
+  }
+  .journal-trail path:first-child {
+    animation: draw-route 1.2s var(--ease-out);
+  }
+  .journal-thumb:hover {
+    transform: translateY(-3px);
+  }
+  @keyframes settle-view {
+    from {
+      transform: scale(1.035);
+    }
+  }
+  @keyframes scene-caption {
+    from {
+      opacity: 0.45;
+      transform: translateY(5px);
+    }
+  }
+  @keyframes draw-route {
+    from {
+      stroke-dashoffset: 80;
+    }
+  }
+}
+@media (max-width: 1000px) {
+  .trip-help {
+    grid-template-columns: 1fr 1.18fr;
+    gap: 4%;
+  }
+  .journal-assistance h2 {
+    font-size: 1.65rem;
+  }
+  .photo-switch {
+    gap: 4px;
+  }
+  .journal-scenes::after {
+    background:
+      linear-gradient(90deg, rgb(0 0 0 / 0.74), rgb(0 0 0 / 0.47) 42%, transparent 85%),
+      linear-gradient(0deg, rgb(0 0 0 / 0.88), transparent 32%);
+  }
+}
+@media (max-width: 760px) {
+  .trip-help {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding-top: 28px;
+  }
+  .journal-assistance {
+    min-height: 0;
+    padding: 18px 0 18px 22px;
+    grid-template-columns: 1fr min(44%, 180px);
+  }
+  .journal-assistance .voyage-text {
+    margin-top: 6px;
+    font-size: 0.875rem;
+  }
+  .trip-help summary {
+    text-wrap: balance;
+    gap: 12px;
+    min-height: 66px;
+    font-size: 1rem;
+  }
+  .trip-help p {
+    padding: 8px 10px 20px 38px;
+    font-size: 0.95rem;
+  }
+  .postcards {
+    min-height: 0;
+    padding: 0 22px 24px;
+    gap: 28px;
+    grid-template-rows: auto auto;
+    border-radius: 15px;
+  }
+  .journal-scenes {
+    height: clamp(265px, 65vw, 345px);
+  }
+  .journal-scenes img {
+    object-position: 87% center;
+  }
+  .journal-scenes::after {
+    background: linear-gradient(0deg, var(--voyage-ink), transparent 48%);
+  }
+  .journal-intro {
+    margin-top: clamp(212px, 52vw, 284px);
+  }
+  .logbook .journal-intro h1 {
+    font-size: clamp(2.5rem, 10.8vw, 3.7rem);
+  }
+  .journal-trail {
+    width: 1.3em;
+  }
+  .journal-intro p {
+    font-size: 1rem;
+    margin: 14px 0 22px;
+    max-width: 46ch;
+  }
+  .journal-intro .voyage-actions {
+    gap: 10px;
+  }
+  .journal-intro :is(.voyage-action, .voyage-text) {
+    min-height: 46px;
+    font-size: 0.92rem;
+    padding: 10px 13px;
+    gap: 9px;
+    flex: auto;
+  }
+  .journal-strip {
+    flex-direction: column-reverse;
+    gap: 0;
+    align-items: stretch;
+  }
+  .journal-strip > div:last-child {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+  }
+  .print-front {
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 11px;
+    background: rgb(10 9 6 / 0.74);
+    border-radius: 9px;
+  }
+  .print-caption strong {
+    font-size: 0.85rem;
+  }
+  .print-caption span {
+    display: none;
+  }
+  .print-front > svg {
+    width: 16px;
+  }
+  .photo-switch {
+    width: 100%;
+    max-width: 440px;
+    margin: auto;
+    justify-content: space-between;
+  }
+  .photo-switch .journal-thumb {
+    width: clamp(44px, 12.6vw, 74px);
+    height: clamp(44px, 10vw, 54px);
+  }
+  .scene-step:is(:first-child, :last-child) {
+    margin: 0;
+    border: none;
+    width: 44px;
+  }
+}
+@media (max-width: 380px) {
+  .postcards {
+    padding-inline: 16px;
+  }
+  .photo-switch {
+    gap: 1px;
+    width: calc(100% + 18px);
+    margin-inline: -9px;
+  }
+  .journal-trail {
+    width: 1em;
+  }
+  .logbook .journal-intro h1 {
+    font-size: 10.8vw;
+  }
+  .journal-assistance {
+    padding-left: 16px;
+    grid-template-columns: 1fr 36%;
+  }
+  .journal-assistance h2 {
+    font-size: 1.45rem;
+  }
+}
+
+.journal-content {
+  padding-top: clamp(32px, 4vw, 54px);
+}
+.journal-heading,
+.trip-controls,
+.trip-views,
+.trip-views button,
+.trip-search,
+.journal-route,
+.journal-info p,
+.journal-info .record-name,
+.journal-support,
+.ac-between,
+.ac-between > div,
+.journal-aside .ac-agenda > *,
+.journal-aside .ac-days > * {
+  display: flex;
+  align-items: center;
+}
+.journal-heading,
+.trip-controls {
+  gap: 18px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.journal-heading {
+  margin-bottom: 36px;
+}
+.journal-heading h1 {
+  font-size: clamp(2.5rem, 4.5vw, 4rem);
+  letter-spacing: -0.04em;
+}
+.journal-heading p {
+  margin-top: 9px;
+  color: var(--voyage-copy);
+  font-size: 1.06rem;
+}
+.journal-grid {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(298px, 28%);
+  gap: clamp(24px, 3vw, 46px);
+}
+.trip-controls {
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--voyage-line);
+}
+.trip-views {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.trip-views button {
+  font-weight: 590;
+  gap: 9px;
+  font-size: 0.9rem;
+  background: none;
+  min-height: 44px;
+  padding: 0 15px;
+  border-radius: 10px;
+  color: var(--voyage-copy);
+  border: 0;
+}
+.trip-views button:hover {
+  background: var(--voyage-linen);
+}
+.trip-views button[aria-pressed="true"] {
+  background: var(--voyage-ink);
+  color: var(--voyage-gold);
+}
+.trip-views span {
+  font-size: 0.81rem;
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+}
+.trip-search {
+  min-height: 44px;
+  gap: 8px;
+  padding: 0 14px;
+  border: 1px solid var(--voyage-line);
+  border-radius: 10px;
+  color: var(--voyage-copy);
+  max-width: 100%;
+}
+.trip-search:focus-within {
+  outline: 2px solid var(--voyage-ink);
+  outline-offset: 2px;
+}
+.trip-search input {
+  font-size: 0.91rem;
+  min-width: 0;
+  width: 100%;
+  outline: 0;
+  background: none;
+  color: var(--voyage-ink);
+}
+.trip-search input::placeholder {
+  color: var(--voyage-muted);
+}
+.booking-stream {
+  container: trips / inline-size;
+}
+.logbook .trip-month {
+  margin: 29px 0 16px;
+  font-size: 1.18rem;
+  letter-spacing: -0.02em;
+}
+.journal-record.trip-card,
+.journal-rental {
+  border: 1px solid var(--voyage-line);
+  border-radius: 16px;
+  box-shadow: none;
+  margin-block-end: 14px;
+  overflow-wrap: anywhere;
+  background: var(--voyage-paper);
+  transition: border-color 0.18s;
+}
+.journal-record.trip-card:is(:hover, :focus-within),
+.journal-rental:is(:hover, :focus-within) {
+  border-color: var(--voyage-edge);
+}
+.journal-record.trip-card,
+.journal-rental .ticket-summary {
+  display: grid;
+  grid-template-columns: clamp(120px, 18cqi, 158px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 18px;
+}
+.journal-rental .ticket-summary .vehicle-art,
+.journal-record .trip-photo,
+.journal-record .trip-icon {
+  border-radius: 10px;
+  height: 115px;
+  width: 100%;
+  grid-column: auto;
+  grid-row: auto;
+}
+.journal-record .trip-photo {
+  object-fit: cover;
+}
+.journal-rental .ticket-summary .vehicle-art {
+  height: auto;
+  align-self: center;
+  aspect-ratio: 1.56;
+  background-color: var(--voyage-linen);
+}
+.journal-route {
+  gap: 10px;
+  font-size: 1.3rem;
+  line-height: 1.22;
+  letter-spacing: -0.03em;
+  flex-wrap: wrap;
+}
+.journal-route strong {
+  font-weight: 660;
+}
+.journal-route svg {
+  color: var(--voyage-bronze);
+  rotate: 45deg;
+}
+.journal-info .record-name {
+  margin: 0;
+  gap: 7px;
+  font-size: 1.16rem;
+  letter-spacing: -0.02em;
+}
+.journal-info .journal-route + .record-name {
+  font-weight: 500;
+  font-size: 0.89rem;
+  margin-top: 7px;
+  letter-spacing: 0;
+  color: var(--voyage-copy);
+}
+.journal-info .carrier-logo {
+  width: 22px;
+  height: 22px;
+  border-radius: 0;
+  box-shadow: none;
+  border: none;
+}
+.journal-info .carrier-logo img {
+  width: 100%;
+  height: 100%;
+}
+.logbook .ticket-info {
+  grid-column: auto;
+  min-width: 0;
+}
+.logbook .ticket-info h3 {
+  font-size: 1.1rem;
+  font-weight: 630;
+  line-height: 1.3;
+}
+.logbook .trip-meta,
+.logbook .ticket-dates,
+.journal-info p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+  font-size: 0.84rem;
+  color: var(--voyage-copy);
+}
+.journal-info p,
+.logbook .ticket-dates {
+  margin: 8px 0 0;
+  line-height: 1.4;
+}
+.logbook .trip-meta {
+  margin-bottom: 10px;
+  gap: 10px;
+}
+.logbook .ticket-journey {
+  width: 30px;
+  gap: 2px;
+}
+.logbook .ticket-amount {
+  align-self: center;
+  display: grid;
+  gap: 4px;
+  justify-items: end;
+  max-width: 175px;
+}
+.logbook .ticket-amount > b {
+  font-size: 1.14rem;
+  font-weight: 640;
+  color: var(--voyage-ink);
+  white-space: normal;
+}
+.logbook .ticket-amount :is(small, span),
+.logbook .ticket-info small {
+  color: var(--voyage-muted);
+  font-size: 0.8rem;
+}
+.logbook .ticket-amount a {
+  margin-top: 7px;
+  color: var(--voyage-ink);
+  background: var(--voyage-gold);
+  min-height: 42px;
+  border: 0;
+  box-shadow: none;
+  border-radius: 9px;
+}
+.logbook .ticket-amount a:hover {
+  color: var(--voyage-paper);
+  background: var(--voyage-ink);
+}
+.logbook .status,
+.logbook .rental-ticket .booking-state {
+  font-size: 0.76rem;
+  line-height: 1.35;
+  font-weight: 610;
+  background: var(--voyage-peach);
+  color: var(--voyage-copper);
+  border: 0;
+  border-radius: 7px;
+  padding: 4px 9px;
+}
+.logbook .status:is([data-status="ticketed"], [data-status="confirmed"], [data-status="settled"]),
+.logbook .rental-ticket[data-state="confirmed"] .booking-state {
+  background: var(--voyage-ink);
+  color: var(--voyage-gold);
+}
+.logbook .status[data-status="cancelled"],
+.logbook .rental-ticket[data-state="cancelled"] .booking-state {
+  background: var(--voyage-linen);
+  color: var(--voyage-copy);
+}
+.logbook .rental-ticket summary {
+  padding: 10px 20px;
+  color: var(--voyage-ink);
+  font-size: 0.875rem;
+}
+.logbook .rental-ticket details[open] summary {
+  border-radius: 0;
+  background: var(--voyage-linen);
+}
+.logbook .rental-detail {
+  gap: 22px;
+  padding: 20px;
+}
+.logbook .cost-bar span:first-child,
+.logbook .cost-lines div:first-child i {
+  background: var(--voyage-ink);
+}
+.trip-blank {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+  padding: 60px 15px;
+}
+.trip-blank button {
+  background: none;
+  border: 0;
+  color: var(--voyage-ink);
+  font-weight: 650;
+  min-height: 44px;
+}
+.journal-aside {
+  display: grid;
+  gap: 16px;
+  position: sticky;
+  top: 98px;
+}
+.journal-aside .ac-calendar {
+  border: none;
+  border-radius: 16px;
+  background: var(--voyage-linen);
+  color: var(--voyage-ink);
+  padding: 22px;
+  gap: 10px;
+}
+.journal-aside .ac-between {
+  justify-content: space-between;
+}
+.journal-aside h2 {
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+}
+.journal-aside button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  width: 34px;
+  height: 34px;
+  color: inherit;
+  border-radius: 50%;
+}
+.journal-aside button:hover {
+  background: var(--voyage-paper);
+}
+.journal-aside .ac-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px 0;
+  font-size: 0.81rem;
+  margin: 0 0 3px;
+}
+.journal-aside .ac-days > * {
+  height: 34px;
+  justify-content: center;
+  width: 34px;
+  margin: auto;
+}
+.journal-aside .ac-days b {
+  font-size: 0.75rem;
+  color: var(--voyage-muted);
+  font-weight: 560;
+}
+.journal-aside .ac-days [data-outside="true"] {
+  color: var(--voyage-muted);
+}
+.journal-aside .ac-days [aria-current] {
+  outline: 1px solid var(--voyage-ink);
+  border-radius: 50%;
+}
+.journal-aside .ac-days button {
+  background: var(--voyage-sand);
+  color: var(--voyage-hover);
+  font-weight: 650;
+}
+.journal-aside .ac-days button:is(:hover, [aria-pressed="true"]) {
+  background: var(--voyage-ink);
+  color: var(--voyage-gold);
+}
+.journal-aside .ac-days button:after {
+  display: none;
+}
+.journal-aside .ac-agenda {
+  padding-top: 14px;
+  border-top: 1px solid var(--voyage-line);
+  font-size: 0.8rem;
+  display: grid;
+  gap: 10px;
+  color: var(--voyage-copy);
+}
+.journal-aside .ac-agenda > * {
+  gap: 8px;
+}
+.journal-aside .ac-agenda svg {
+  flex: none;
+}
+.journal-aside .ac-agenda a {
+  min-height: 36px;
+}
+.journal-aside .ac-agenda a:hover {
+  color: var(--voyage-bronze);
+}
+.journal-aside .ac-agenda a span {
+  white-space: normal;
+  line-height: 1.4;
+  flex: 1;
+}
+.journal-support {
+  gap: 10px;
+  background: var(--voyage-cream);
+  color: var(--voyage-hover);
+  padding: 21px;
+  font-size: 0.94rem;
+  font-weight: 610;
+  border-radius: 12px;
+}
+.journal-support svg:last-child {
+  margin-left: auto;
+}
+.journal-support:hover {
+  background: var(--voyage-sand);
+}
+.journal-detail .panel {
+  border: 1px solid var(--voyage-line);
+  box-shadow: none;
+  border-radius: 16px;
+  padding: 24px;
+}
+.journal-detail .panel-raised {
+  background: var(--voyage-linen);
+}
+.journal-detail .trip-icon {
+  background: var(--voyage-cream);
+  color: var(--voyage-ink);
+}
+.journal-detail .page-title {
+  font-size: clamp(1.85rem, 4vw, 3.25rem);
+}
+.journal-detail .details-main {
+  gap: 16px;
+}
+.journal-detail .trip-facts dd {
+  overflow-wrap: anywhere;
+}
+.journal-detail .costs .total {
+  color: var(--voyage-ink);
+}
+.journal-detail .panel-head {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (max-width: 1050px) {
+  .journal-grid {
+    grid-template-columns: 100%;
+  }
+  .journal-aside {
+    position: static;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+@media (max-width: 760px) {
+  .journal-heading {
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  .journal-heading p {
+    font-size: 0.95rem;
+  }
+  .journal-heading .voyage-action {
+    min-height: 44px;
+  }
+  .journal-aside {
+    grid-template-columns: 100%;
+  }
+  .trip-controls {
+    gap: 10px;
+  }
+  .trip-views {
+    gap: 0;
+  }
+  .trip-views button {
+    padding: 0 11px;
+    font-size: 0.875rem;
+  }
+  .trip-search {
+    width: 100%;
+  }
+  .trip-search input {
+    font-size: 16px;
+  }
+  .journal-detail .panel {
+    padding: 16px;
+  }
+}
+@media (max-width: 440px) {
+  .trip-views button {
+    padding: 0 8px;
+    gap: 5px;
+    font-size: 0.81rem;
+  }
+  .journal-aside .ac-calendar {
+    padding: 14px;
+  }
+}
+@container trips (max-width:710px) {
+  .journal-record.trip-card,
+  .journal-rental .ticket-summary {
+    grid-template-columns: 96px minmax(0, 1fr);
+    padding: 16px;
+    gap: 16px;
+    align-items: start;
+  }
+  .journal-record .trip-photo,
+  .journal-record .trip-icon {
+    height: 90px;
+  }
+  .logbook .ticket-amount {
+    grid-column: 1/-1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    max-width: none;
+    justify-content: flex-start;
+    padding-top: 14px;
+    border-top: 1px solid var(--voyage-line);
+  }
+  .logbook .ticket-amount b {
+    font-size: 1.12rem;
+  }
+  .logbook .ticket-amount a {
+    margin: 0 0 0 auto;
+  }
+  .logbook .ticket-amount span {
+    margin-left: auto;
+  }
+  .journal-route {
+    font-size: 1.14rem;
+    gap: 8px;
+  }
+  .logbook .rental-detail {
+    grid-template-columns: 100%;
+  }
+}
+@container trips (max-width:460px) {
+  .journal-record.trip-card,
+  .journal-rental .ticket-summary {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 15px;
+  }
+  .journal-record .trip-photo {
+    height: 126px;
+  }
+  .journal-record .trip-icon {
+    display: none;
+  }
+  .logbook .ticket-info {
+    grid-column: 1;
+  }
+  .logbook .ticket-summary .vehicle-art {
+    width: 148px;
+    margin: auto;
+  }
+  .logbook .ticket-amount {
+    gap: 7px;
+    justify-content: space-between;
+  }
+  .logbook .ticket-amount small {
+    display: none;
+  }
+  .logbook .rental-detail {
+    padding: 16px;
+  }
+  .logbook .ticket-dates {
+    gap: 4px;
+  }
+}
+.journal-detail .receipt-mast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 22px;
+  padding: 28px;
+  border-radius: 16px;
+  background: var(--voyage-cream);
+}
+.receipt-mast .carrier-logo,
+.receipt-mast .trip-icon {
+  width: 60px;
+  height: 60px;
+  background: var(--voyage-paper);
+  border: 0;
+  box-shadow: none;
+}
+.receipt-mast .page-title {
+  font-size: clamp(1.45rem, 2.2vw, 2.2rem);
+}
+.receipt-route {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--voyage-ink);
+  font-size: 1.75rem;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.receipt-route span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--voyage-ink);
+}
+.receipt-route span:before,
+.receipt-route span:after {
+  content: "";
+  width: 45px;
+  border-top: 1px dashed var(--voyage-edge);
+}
+.receipt-route svg,
+.journal-detail .segment-plane {
+  rotate: 45deg;
+}
+.journal-detail .flight-line .segment-plane {
+  background: var(--voyage-ink);
+  color: var(--voyage-gold);
+}
+.journal-detail .flight-line {
+  background: var(--voyage-edge);
+}
+.journal-detail .flight-time {
+  font-size: 1.65rem;
+}
+.journal-detail .trip-facts {
+  row-gap: 20px;
+}
+.journal-detail .details-grid .section-title {
+  font-size: 1.4rem;
+}
+.journal-detail .panel-raised .costs {
+  margin-top: 14px;
+}
+.journal-detail .panel-raised .costs > div {
+  padding-block: 12px;
+}
+.journal-detail .cancel-decision {
+  scroll-margin-block-start: 88px;
+}
+.journal-detail .cancel-decision .costs > div {
+  padding-block: 4px;
+}
+.journal-detail .cancel-decision .costs dd {
+  text-align: end;
+}
+@media (max-width: 760px) {
+  .journal-detail .receipt-mast {
+    padding: 18px;
+  }
+  .receipt-mast .carrier-logo,
+  .receipt-mast .trip-icon {
+    width: 46px;
+    height: 46px;
+  }
+  .receipt-route {
+    font-size: 1.4rem;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+  }
+  .receipt-route span:before,
+  .receipt-route span:after {
+    width: 30px;
+  }
+  .journal-detail .flight-time {
+    font-size: 1.15rem;
+  }
+}

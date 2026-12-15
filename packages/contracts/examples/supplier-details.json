@@ -1,0 +1,50 @@
+{
+  "quote": {
+    "id": "6f1c2a1e-8a4b-4c1e-9b8f-2d6f0c3e5a71",
+    "offerId": "flight-0000example",
+    "currency": "USD",
+    "totalMinor": 84100,
+    "expiresAt": "2027-01-03T12:15:00.000Z",
+    "terms": "This fare is nonrefundable.",
+    "travelerRequirements": {
+      "travelers": 2,
+      "fields": ["title", "givenName", "familyName", "gender", "bornOn"],
+      "contact": ["contactEmail", "contactPhone"],
+      "bornOnEarliest": "1907-02-07",
+      "bornOnLatest": "2009-02-07"
+    }
+  },
+  "purchase": {
+    "quoteId": "6f1c2a1e-8a4b-4c1e-9b8f-2d6f0c3e5a71",
+    "acceptedTotalMinor": 84100,
+    "paymentToken": "tok_mock_success",
+    "contactEmail": "avery@example.com",
+    "contactPhone": "+14165550123",
+    "travelers": [
+      { "title": "ms", "givenName": "Avery", "familyName": "Example", "gender": "f", "bornOn": "1990-04-12" },
+      { "title": "mr", "givenName": "Jordan", "familyName": "Example", "gender": "m", "bornOn": "1988-11-02" }
+    ]
+  },
+  "trip": {
+    "id": "0d9b7c2e-31f4-4d7a-8e0b-5c2f9a1b7e44",
+    "kind": "flight",
+    "title": "Synthetic Air",
+    "status": "ticketed",
+    "supplierStatus": "accepted",
+    "paymentStatus": "captured",
+    "riskStatus": "allow",
+    "currency": "USD",
+    "totalMinor": 84100,
+    "refundedMinor": 0,
+    "version": 3,
+    "terms": "This fare is nonrefundable.",
+    "details": { "passengerName": "Avery Example", "capabilities": ["book", "receipt"] },
+    "supplierReferences": {
+      "confirmationCode": "SYN001",
+      "documents": [
+        { "type": "e_ticket", "reference": "9990000000010" },
+        { "type": "e_ticket", "reference": "9990000000011" }
+      ]
+    }
+  }
+}

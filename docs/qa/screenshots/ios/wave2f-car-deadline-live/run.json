@@ -1,0 +1,38 @@
+{
+  "buildIdentifier": "mock-8194cf5c30ba4361 (python3 infra/local/build-id.py at 2026-12-07T21:35Z) + DJL Travel 0.1.0 (build 0.1.0) debug, contract v1.2.2 / djl_contracts 1.2.2",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439) with the deterministic mock travel/payment providers and seeded synthetic catalog. Real wall clock, no clock pinning; runs 2026-12-07T21:38Z-23:15Z (16:38-18:15 Toronto, EST). Device time zone America/New_York (iOS) / America/Toronto (Android).",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator, iOS 26.5 (SIMULATOR-UDID-REDACTED)",
+    "api": "http://127.0.0.1:4300 (Debug default + --dart-define=DJL_API_URL=http://127.0.0.1:4300)",
+    "appBinary": "Runner.app Debug arm64-simulator; Runner sha256 deec34e12782fe29233998b9fd965e90315e68ab90d91b42d7185e1e79451d35; App.framework/App sha256 a62b14ce0120f693896cdaef44a6f4ffa3f40d2fcba7218a307c4c41f028afd8",
+    "build": "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4300 (fails on Flutter.framework fat-binary check, as documented), then xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator -destination id=SIMULATOR-UDID-REDACTED ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build"
+  },
+  "surface": "Native Flutter iOS app (Runner.app) driven through the iOS Simulator tool (tap/swipe/touch_path/text/screenshot)",
+  "roleAlias": "traveler-ios (fresh synthetic account native-ios-<hex>@example.invalid created by in-app Create account; credentials only in credentials.local.json)",
+  "journey": "PM decisions 8/9 live deadline: free deadline (pick-up - 24 h) passes while the page is open; iOS keeps CHECKOUT open, Android keeps DETAIL open",
+  "steps": [
+    "Explore > Cars: pick-up YYZ Tue Dec 8 2026 17:30, drop-off Fri Dec 11 2026 10:00 (free deadline Mon Dec 7 17:30 Toronto = 22:30Z); the form first rejected the stale 32-day drop-off with 'Choose a rental of 1 to 30 days.'",
+    "Search; results (Polestar 2 'Free cancellation') at 22:04Z",
+    "22:14Z open Polestar 2 detail ('Free cancellation / Until Mon, Dec 7, 2026 \u00b7 17:30 (Toronto time)')",
+    "22:15Z Review final quote -> the 15-minute idle session had ended: checkout showed 'Your session ended. Sign in again.' in place (no pop); signed in -> checkout with 'Quote expires Mon, Dec 7, 2026 \u00b7 17:30 (Toronto time)' (bounded at the deadline) and 'Cancellation Free until Mon, Dec 7, 2026 \u00b7 17:30 (Toronto time)'",
+    "Leave checkout open without touching it until 22:30:10Z; screenshot",
+    "Tap 'Request fresh quote' (session had idled out again -> sign in) -> fresh quote; scroll to the accept/Pay summary",
+    "Back to detail (re-rendered after the deadline); Back to the results list (re-rendered)"
+  ],
+  "expected": "At 17:30 Toronto the open page switches without reload: detail shows 'Free cancellation ended at Mon, Dec 7, 2026 \u00b7 17:30 (Toronto time). Get a fresh quote to see the current terms.', no generic terms sentence and no Refundable chip; checkout shows the expired-quote state with no Pay; a fresh quote shows the late tier ('USD 15.00 fee until pick-up ...', 'Free cancellation has ended.') in quote review and summary with no generic terms and no 'Get a fresh quote' sentence; result cards re-rendered after the deadline read 'Free cancellation has ended'.",
+  "observed": "22:30:10Z (no reload): 'This offer expired. Request a fresh quote or choose another offer.', 'Free cancellation ended at Mon, Dec 7, 2026 \u00b7 17:30 (Toronto time). Get a fresh quote to see the current terms.', only 'Request fresh quote', no Pay and no traveler/payment form (05). Fresh quote: 'Quote expires Mon, Dec 7, 2026 \u00b7 17:45 (Toronto time)', 'Cancellation USD 15.00 fee until pick-up at Tue, Dec 8, 2026 \u00b7 17:30 (Toronto time)', 'Free cancellation has ended.'; the generic 'Free cancellation until 24 hours before pick-up...' sentence is gone; no 'Get a fresh quote' sentence; the accept line/Pay follow the fresh quote (USD 250.86) (06, 07). Detail after the deadline: ended sentence in the timeline, the generic terms sentence under Rental total is gone (08). Results list: Polestar 2 and BMW 3 Series cards read 'Free cancellation has ended' (09). Mobile renders no Refundable chip on detail, checkout or results at any time, so the chip criterion is satisfied by absence. The mobile checkout has no separate summary panel; the quote block above the accept/Pay row is the summary and follows the fresh quote.",
+  "result": "pass",
+  "evidence": [
+    "01-search-pickup-dec8-1730.png",
+    "02-results-before-deadline-free-cancellation.png",
+    "03-detail-before-deadline-free-until-1730.png",
+    "04-checkout-before-deadline-quote-expires-1730.png",
+    "05-checkout-after-deadline-expired-no-pay.png",
+    "06-fresh-quote-late-tier-no-generic-terms.png",
+    "07-fresh-quote-summary-late-tier-pay-available.png",
+    "08-detail-after-deadline-ended-no-generic-terms.png",
+    "09-results-after-deadline-free-cancellation-has-ended.png"
+  ],
+  "sanitization": "Booking references blacked out on every receipt image (verified by viewing); no email, password or session material in any image; the sign-up screens were not captured."
+}

@@ -1,0 +1,127 @@
+{
+  "buildIdentifier": "mock-4340659d46079523 (python3 infra/local/build-id.py --json at 2026-12-11T06:58Z and again 07:36:39Z, unchanged; mobile fingerprint 1b504a5f94fac950, api f8c0a4836518e4ae, contracts 2349afcfbb4ca9aa) + frozen snapshot scratchpad/b3c/src, sha256 of apps/mobile lib+test 1d145126f83764f1905866dae635273cd1c3079650c76af0aba15e8c225fa099 (re-verified on src and on the private build copy scratchpad/b3c/ios-build at start and end) + DJL Travel 0.1.0 Debug, binary sha256 (installed bundle, hashed at start and end, equal to the build output): Runner 494e3b586e6072911ff00864d01d1b716ef92554ec554fa759a07aec5f6c2ef3, Runner.debug.dylib e96ccddd5c55a87fa84aff250bb01ee367b71a8029b75096b1faa4689580fb1c, App.framework/App e709d6bf1dcbc746e66969c78c9226bda2e2127fe68988a6b4f9878d34216947, flutter_assets/kernel_blob.bin 3df4bdc3eef6a415118a6b1bbac1024397256c96983517db753a5bb6d5f46b8d, Runner.app bundle digest 1c08dad9786d70ef590241e321648cf684f81fc1c7f737e83d9418e3ee00c4a8 (sha256 of the LC_ALL=C-sorted 'sha256  ./path' lines)",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300 serving build mock-4340659d46079523, PostgreSQL 55439) with the deterministic mock travel and payment providers and the seeded synthetic catalog, reached only through python3 infra/local/qa-delay-proxy.py --port 4397 --upstream http://127.0.0.1:4300 --rules scratchpad/b3c/ios-rules.json (pass-through {\"rules\": []} except while a hold or fault was being captured; the log is proxy-4397.log next to the case folders). Real wall clock, no clock pinning; this lane ran 2026-12-11T06:58Z-07:37Z (Dec 11 01:58-02:37 Toronto). Host and simulator time zone America/Toronto; the simulator status bar is overridden to 9:41. The stack and synthetic traveler_A were shared with other lanes at the same time (the Android lane), so read-backs filter on this lane's own trips (start snapshots taken before each case). The stack was never started, restarted, migrated or reset by this lane.",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator F6430619-030A-4DF2-A738-1A1FFDAAAD62, iOS 26.5, 402x874 pt, screenshots 1206x2622, light appearance",
+    "os": "iOS 26.5 (simulator)",
+    "api": "http://127.0.0.1:4397 (dart-define DJL_API_URL) -> iOS lane proxy -> http://127.0.0.1:4300",
+    "appBinary": "Runner.app Debug arm64-simulator, bundle com.djltravel.djlTravel 0.1.0, built by the iOS screens lane in scratchpad/b3c/ios-screens/dd/Build/Products/Debug-iphonesimulator from the private copy scratchpad/b3c/ios-build of the snapshot; the installed bundle was hashed at 06:58Z and 07:36Z and equals that build output, so it was not rebuilt or reinstalled (only relaunched for the Reduce Motion changes)",
+    "build": [
+      "rsync scratchpad/b3c/src -> scratchpad/b3c/ios-build (private copy; lib+test digest equal to the snapshot)",
+      "flutter pub get",
+      "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4397 (exit 1 at the known Flutter.framework lipo check, see scratchpad/wave2k/native-ios/build.sh)",
+      "xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator -destination id=F6430619-030A-4DF2-A738-1A1FFDAAAD62 ARCHS=arm64 ONLY_ACTIVE_ARCH=YES -derivedDataPath scratchpad/b3c/ios-screens/dd build (BUILD SUCCEEDED 2026-12-11T05:20:06Z)"
+    ],
+    "flutter": "3.38.5 stable",
+    "settings": "Text size 'large' (100%), Reduce Motion off, light appearance, hardware keyboard unless the run says otherwise; every change is in device-settings-changes.log and was restored before the lane ended"
+  },
+  "surface": "Native Flutter iOS app driven through the iOS Simulator tool (tap, swipe, text, button, set_keyboard); evidence PNGs from xcrun simctl io screenshot; short xcrun simctl io recordVideo clips only for frame measurements (deleted after the check; only a frame sheet with no reference on screen was kept where named)",
+  "roleAlias": "traveler_A (synthetic; signed in only with the debug 'Sign in as Traveler A' button; no password, no account creation)",
+  "criterion": "CU03 on iOS (Reprice, sold-out and recovery; fixture rate_changes_then_expires and sold_out): no stale total is charged; dates and occupancy persist; the successful booking matches the newly accepted terms. Also d111/d123 (status-bar tap over results pushed on Explore) and d106/d120 on a second hotel purchase.",
+  "journey": "Explore Hotels Belize City Jan 10-12 2027, 2 guests -> 8 stays -> The Palms Waterfront (reprice fixture) Review final quote -> changed quote USD 372.00 with the previous total USD 360.00, consent unticked, Pay disabled -> leave without accepting -> My Trips and API: no new trip -> Caye House (sold-out fixture) Review final quote -> 409 'This offer is unavailable…' with 'Choose another room' -> results with Jan 10-12 and 2 guests kept -> Grand Resort & Residences fresh quote USD 316.00 -> accept -> pay -> pending -> confirmed -> cancelled (fee USD 25, refund USD 291 settled)",
+  "steps": [
+    {
+      "time": "2026-12-11T07:17:11.467Z",
+      "evidence": "01-explore-hotels-belize-city-jan-10-12-2-guests.png",
+      "step": "Explore Hotels: destination 'Belize City' (typed, Done), Sun Jan 10 - Tue Jan 12 2027 (2 nights), guests stepped to 2 in the guests sheet."
+    },
+    {
+      "time": "2026-12-11T07:17:19.142Z",
+      "evidence": "02-results-8-stays-in-belize-city-2-guests.png",
+      "step": "Search -> 'Stays in Belize City', 8 stays, totals for 2 nights; Grand Resort & Residences first (USD 316.00, 'Property photo unavailable' placeholder)."
+    },
+    {
+      "time": "2026-12-11T07:17:35.170Z",
+      "evidence": "03-results-palms-waterfront-usd-360-and-caye-house.png",
+      "step": "Scrolled: The Palms Waterfront, Terrace King, USD 25.00 fee until Jan 9, Stay total USD 360.00 (USD 180.00 a night); Caye House below."
+    },
+    {
+      "time": "2026-12-11T07:17:47.361Z",
+      "evidence": "04-palms-changed-final-quote-usd-372-previous-usd-360-unit-split-at-line-end.png",
+      "step": "Palms -> detail -> Review final quote (POST /v1/quotes 201 07:17:37Z) -> Checkout Final total USD 372.00 with the notice 'New quote. The previous total was USD 360.00.' In that notice the currency code ends one line and the figure starts the next ('USD' / '360.00') at 100% text (finding)."
+    },
+    {
+      "time": "2026-12-11T07:17:56.610Z",
+      "evidence": "05-palms-consent-unticked-pay-usd-372-disabled.png",
+      "step": "Scrolled: consent 'I accept the total of USD 372.00 and the booking terms.' unticked, Pay USD 372.00 disabled."
+    },
+    {
+      "time": "2026-12-11T07:18:15.530Z",
+      "evidence": "06-my-trips-after-leaving-palms-no-palms-trip.png",
+      "step": "Left without accepting (Back to detail, Back to results), My Trips: no Palms trip and no pending panel; API: no new trip since the CU03 snapshot (count 0 at 07:18:15Z)."
+    },
+    {
+      "time": "2026-12-11T07:18:32.369Z",
+      "evidence": "07-caye-house-sold-out-409-offer-unavailable-choose-another-room.png",
+      "step": "Explore -> Caye House -> Review final quote -> POST /v1/quotes 409 (07:18:25Z) -> checkout shows 'This offer is unavailable. Go back to choose another.' with only the stay summary and a 'Choose another room' action in the dock."
+    },
+    {
+      "time": "2026-12-11T07:18:40.716Z",
+      "evidence": "08-choose-another-room-returns-to-results-jan-10-12-2-guests-kept.png",
+      "step": "Choose another room -> back on 'Stays in Belize City' at the same scroll with 'Sun, Jan 10 - Tue, Jan 12 · 2 guests' kept; no new GET /v1/hotels."
+    },
+    {
+      "time": "2026-12-11T07:18:50.523Z",
+      "evidence": "09-status-bar-tap-scrolls-results-over-explore-first-tap-d123.png",
+      "step": "A 0.15 s status-bar tap scrolled these results (pushed over Explore) to the top on the first tap (d111/d123)."
+    },
+    {
+      "time": "2026-12-11T07:19:01.241Z",
+      "evidence": "10-grand-resort-fresh-quote-usd-316-2-guests-jan-10-12.png",
+      "step": "Grand Resort & Residences -> Review final quote (POST /v1/quotes 201 07:18:53Z) -> fresh quote: Bay View King · 2 guests, Sun Jan 10 - Tue Jan 12 2027, Final total USD 316.00, fee USD 25.00 until Jan 9 15:00 (Belize time)."
+    },
+    {
+      "time": "2026-12-11T07:19:14.815Z",
+      "evidence": "11-grand-resort-consent-accepted-usd-316-pay-enabled.png",
+      "step": "Consent 'I accept the total of USD 316.00 …' ticked, Approved test payment, Pay USD 316.00 enabled. GET /v1/trips/* held 2500 ms x2."
+    },
+    {
+      "time": "2026-12-11T07:19:16.909Z",
+      "evidence": "12-receipt-booking-confirmation-pending-2-guests.png",
+      "step": "Pay -> POST /v1/bookings 202 (07:19:15.495Z) -> 'Booking confirmation pending', Payment · Authorized, 'Updated 02:19', 2 guests, Accepted total USD 316.00 (reference masked)."
+    },
+    {
+      "time": "2026-12-11T07:19:31.852Z",
+      "evidence": "13-receipt-booking-confirmed-same-layout.png",
+      "step": "Second held read (07:19:24Z) -> 'Booking confirmed', Payment · Paid: the two-line title, reference block, booking details and ledger keep their y (compare 12)."
+    },
+    {
+      "time": "2026-12-11T07:20:01.036Z",
+      "evidence": "14-cancellation-quote-fee-25-refund-291.png",
+      "step": "Review cancellation -> quote: Fee USD 25.00, Refund to original payment USD 291.00."
+    },
+    {
+      "time": "2026-12-11T07:20:13.257Z",
+      "evidence": "15-cancelled-refund-settled-usd-291.png",
+      "step": "Confirm (POST cancel 202 07:20:06Z) -> after the 4 s refresh: Refund settled, Refunded USD 291.00, times struck, 'This booking is cancelled. No further changes can be made.'"
+    },
+    {
+      "time": "2026-12-11T07:20:20.000Z",
+      "evidence": "16-api-readback-sanitized.txt",
+      "step": "Read-back: the only new trip since 07:17Z is this Grand Resort stay: 2 guests, Jan 10-12, total 31600 (the accepted USD 316.00), refunded 29100, settled; ledger orders 1, captures 1, refunds 1. No Palms or Caye House trip."
+    }
+  ],
+  "expected": "No stale total is charged. Dates/occupancy persist and the successful booking matches the newly accepted terms.",
+  "observed": "As expected. Palms repriced to USD 372.00 from USD 360.00 with consent unticked and Pay disabled; leaving created no trip. Caye House answered 409 sold out with 'Choose another room', which returned to the results with Jan 10-12 and 2 guests kept. Grand Resort was freshly quoted at USD 316.00, accepted and bought once (one POST /v1/bookings 202) for 2 guests on Jan 10-12; it was then cancelled with USD 25.00 fee and USD 291.00 settled refund. Ledger 1 order, 1 capture, 1 refund. One low finding: the reprice notice splits 'USD' from '360.00' across lines at 100%.",
+  "result": "pass",
+  "sanitization": "Every screenshot that showed the booking reference (the trip id) was taken to scratch, masked with a black box over the value (manual box in points, with a tesseract OCR pass as a backup), written here and the unmasked original deleted; each masked file was viewed after masking, and a tesseract scan of every kept PNG found no reference-shaped text. Clips were deleted after measuring. The trip ids live only in scratchpad/b3c/ios-trips.local.json (mode 600, never published). Read-backs print statuses and amounts only, ids replaced by [id]; the read-back session token was never printed or stored. The simulator pasteboard was overwritten after the Copy test. Typed values are synthetic ('QA Driver', 'QA Traveler', 'qa.traveler@example.invalid').",
+  "evidence": [
+    "01-explore-hotels-belize-city-jan-10-12-2-guests.png",
+    "02-results-8-stays-in-belize-city-2-guests.png",
+    "03-results-palms-waterfront-usd-360-and-caye-house.png",
+    "04-palms-changed-final-quote-usd-372-previous-usd-360-unit-split-at-line-end.png",
+    "05-palms-consent-unticked-pay-usd-372-disabled.png",
+    "06-my-trips-after-leaving-palms-no-palms-trip.png",
+    "07-caye-house-sold-out-409-offer-unavailable-choose-another-room.png",
+    "08-choose-another-room-returns-to-results-jan-10-12-2-guests-kept.png",
+    "09-status-bar-tap-scrolls-results-over-explore-first-tap-d123.png",
+    "10-grand-resort-fresh-quote-usd-316-2-guests-jan-10-12.png",
+    "11-grand-resort-consent-accepted-usd-316-pay-enabled.png",
+    "12-receipt-booking-confirmation-pending-2-guests.png",
+    "13-receipt-booking-confirmed-same-layout.png",
+    "14-cancellation-quote-fee-25-refund-291.png",
+    "15-cancelled-refund-settled-usd-291.png",
+    "16-api-readback-sanitized.txt"
+  ]
+}

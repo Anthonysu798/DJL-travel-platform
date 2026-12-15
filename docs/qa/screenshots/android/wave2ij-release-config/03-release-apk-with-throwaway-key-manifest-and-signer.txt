@@ -1,0 +1,27 @@
+# Control: release variant built from the same source in a separate scratch copy with a THROWAWAY keystore (keytool, 2-day validity, CN=Throwaway QA Release Key, O=Synthetic; key.properties mode 600 in scratch, deleted afterwards).
+# flutter build apk --release --dart-define=DJL_API_URL=https://api.example.invalid (13:58:3xZ-13:59:28Z) -> app-release.apk sha256 439d292ef2f056d0718f2ed551a0a383934a1ba99ee49aad12dfacae70c82bb2
+
+Running Gradle task 'assembleRelease'...                        
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 2088 bytes (99.9% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Running Gradle task 'assembleRelease'...                           56.6s
+✓ Built build/app/outputs/flutter-apk/app-release.apk (54.3MB)
+exit=0
+2026-12-09T13:59:28Z
+
+# aapt2 dump xmltree --file AndroidManifest.xml app-release.apk, <application> attributes:
+      E: application (line=33)
+        A: http://schemas.android.com/apk/res/android:label(0x01010001)="DJL Travel" (Raw: "DJL Travel")
+        A: http://schemas.android.com/apk/res/android:icon(0x01010002)=@0x7f0a0000
+        A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.app.Application" (Raw: "android.app.Application")
+        A: http://schemas.android.com/apk/res/android:allowBackup(0x01010280)=false
+        A: http://schemas.android.com/apk/res/android:extractNativeLibs(0x010104ea)=false
+        A: http://schemas.android.com/apk/res/android:appComponentFactory(0x0101057a)="androidx.core.app.CoreComponentFactory" (Raw: "androidx.core.app.CoreComponentFactory")
+
+# matches in the release manifest for usesCleartextTraffic|networkSecurityConfig|debuggable: 0
+# matches in the debug manifest (02) for usesCleartextTraffic: 1
+
+# apksigner verify --print-certs:
+release: Signer #1 certificate DN: CN=Throwaway QA Release Key, O=Synthetic
+debug:   Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+
+# aapt dump badging application-debuggable: release=0 debug=1

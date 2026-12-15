@@ -1,0 +1,20 @@
+{
+  "carRates": {
+    "testLocation": true,
+    "items": [
+      {
+        "supplier": "Duffel Test Drive",
+        "vehicle": "Successful Prepaid Booking",
+        "category": "compact",
+        "transmission": "automatic",
+        "seats": 5,
+        "currency": "GBP",
+        "totalMinor": 9462,
+        "paymentType": "prepaid"
+      }
+    ]
+  },
+  "rentalQuoteRequest": {
+    "rateKey": "e6a9ac00-0000-4000-8000-000000000001"
+  }
+}

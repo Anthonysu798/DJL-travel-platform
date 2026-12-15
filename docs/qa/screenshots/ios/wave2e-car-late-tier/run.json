@@ -1,0 +1,33 @@
+{
+  "buildIdentifier": "mock-994c166416d1ebc0 (infra/local/build-id.py; matches test-runs/20261207T184807Z) + DJL Travel 0.1.0 debug",
+  "contract": "v1.2.2 (packages/contracts, Dart djl_contracts 1.2.2)",
+  "fixtureAndClock": "Live local stack on contract 1.2.2 with the deterministic mock travel/payment providers (seeded synthetic catalog). Real wall clock, no clock pinning: runs between 2026-12-07T18:59Z and 19:40Z (13:59-14:40 Toronto time, EST). Device time zone America/New_York on both targets.",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator, iOS 26.5 (SIMULATOR-UDID-REDACTED)",
+    "api": "http://127.0.0.1:4300 (live shared stack, /readyz ready)",
+    "appBinary": "Runner sha256 bee5104872fb3ca05a979395c479d32d4590db7cd982c0143ea6b231570fe7da"
+  },
+  "surface": "Native Flutter iOS app (Runner.app, Debug, arm64 simulator) driven through the iOS Simulator tool (tap/swipe/text/screenshot)",
+  "roleAlias": "traveler-ios (fresh synthetic account native-ios-<hex>@example.invalid created in-app; credentials only in credentials.local.json)",
+  "journey": "Car whose pick-up is inside 24 h shows the late tier (USD 15.00), no free-until text, no Refundable chip",
+  "steps": [
+    "Explore > Cars; pick-up YYZ Tue Dec 8 2026 10:00 (about 20 h after the run), drop-off Dec 20 10:00",
+    "Search cars; read the Kia Rio results card",
+    "Open the detail; check chips row and Cancellation timeline and Price and terms",
+    "Review final quote; read cancellation lines (no purchase)",
+    "Back to results; toggle Free cancellation only"
+  ],
+  "expected": "Late tier with USD 15.00 fee everywhere before purchase; no 'Free cancellation until' text, no Refundable chip, no generic offer.terms sentence; Free cancellation only filter drops the late-tier offers.",
+  "observed": "Pick-up Tue Dec 8 2026 10:00 (about 20 h ahead). Results card: 'Free cancellation has ended · USD 15.00 to cancel'. Detail: no Refundable chip (chips: seats, bag, doors, Automatic, Air conditioning), timeline 'Free cancellation has ended' (hollow), 'USD 15.00 fee / Cancelling now, until pick-up at Tue, Dec 8, 2026 · 10:00 (Toronto time)', 'No refund'; no 'Free cancellation until' text and no generic offer.terms sentence under Price and terms. Quote review: 'USD 15.00 fee until pick-up at Tue, Dec 8, 2026 · 10:00 (Toronto time)' + 'Free cancellation has ended.', no generic terms. 'Free cancellation only' filter -> '0 cars' / 'No cars match.'",
+  "result": "pass",
+  "evidence": [
+    "01-search-yyz-pickup-dec8-1000.png",
+    "02-results-late-tier-card.png",
+    "03-detail-top-no-refundable-chip.png",
+    "04-detail-late-tier-usd15-no-generic-terms.png",
+    "05-quote-review-late-tier-no-generic-terms.png",
+    "06-free-cancellation-only-filter-0-cars.png"
+  ],
+  "sanitization": "Booking references blacked out on every receipt image; no email, password or session material visible in any image."
+}

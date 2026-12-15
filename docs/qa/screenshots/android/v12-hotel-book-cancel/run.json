@@ -1,0 +1,146 @@
+{
+  "buildIdentifier": {
+    "repoBuildId": "mock-4340659d46079523 (python3 infra/local/build-id.py --json at 2026-12-11T09:11Z: build mock-4340659d46079523, api f8c0a4836518e4ae, web 93a45bc79d00af40, staff 916ac7490e39dc7a, mobile 1b504a5f94fac950, contracts 2349afcfbb4ca9aa)",
+    "snapshotDigest": "1d145126f83764f1905866dae635273cd1c3079650c76af0aba15e8c225fa099 (sha256 of apps/mobile lib and test in the frozen snapshot b3c/src; re-computed equal in the private copy b3c/android-build at 09:11Z)",
+    "mobileFingerprint": "1b504a5f94fac950",
+    "binarySha256": "e0e96c5afc5efadf511a4399cc4e8a266f2f799ded0c9a891dbab6f8bee94e64 (app-debug.apk in b3c/android-build; the installed base.apk on the emulator hashed equal with sha256sum at 09:11Z)"
+  },
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439; not started, restarted, migrated or reset by this lane) with the deterministic mock travel and payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning (run window 2026-12-11T09:11Z onward; host and emulator time zone America/Toronto, so the app shows Dec 11 early morning). Traveler A is shared with the other lanes, so My Trips and the API also hold earlier rounds' trips.",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro (emulator-5554), 1280x2856 at 480 dpi, gesture navigation, time zone America/Toronto, light mode",
+    "os": "Android 16 (API 36)",
+    "api": "http://10.0.2.2:4398 (DJL_API_URL baked into the APK) -> python3 infra/local/qa-delay-proxy.py --port 4398 --upstream http://127.0.0.1:4300 --rules b3c/android-rules.json --log b3c/aj/proxy.log (restarted by this lane at 09:12:30Z; pass-through {\"rules\": []} except where a step says otherwise) -> shared API 127.0.0.1:4300",
+    "appBinary": "com.djltravel.djl_travel 0.1.0 debug, build/app/outputs/flutter-apk/app-debug.apk, sha256 e0e96c5afc5efadf511a4399cc4e8a266f2f799ded0c9a891dbab6f8bee94e64 (built and installed from the private snapshot copy by an earlier B3c Android lane at 05:19Z (log b3c/aw/build.log, hash b3c/aw/apk.sha256); not rebuilt or reinstalled by this lane after its hash matched)",
+    "build": "rsync of the frozen snapshot b3c/src to the private copy b3c/android-build; in apps/mobile: flutter pub get; flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4398 (exit 0, log b3c/aw/build.log)"
+  },
+  "surface": "Native Flutter Android app on the emulator, driven through the UI with adb input (tap, swipe, keyevent) and read with uiautomator dumps (every UUID redacted on disk); evidence PNGs from adb exec-out screencap -p, masked before keeping; frame strips from adb shell screenrecord, masked, with the recording deleted",
+  "roleAlias": "traveler_A through the debug 'Sign in as Traveler A' button (no password, no account creation); shared seeded synthetic traveler",
+  "criterion": "Native Android hotel booking journey on the final build: search a refundable hotel at least 3 days out, results, detail, Review final quote, checkout (consent, Approved test payment), receipt pending then confirmed (decisions 106 and 120 with GET /v1/trips/* held about 2500 ms at the proxy), Back behaviour (decisions 105, 125 (4)), My Trips lists it once, Review cancellation, the cancellation quote, confirm, refund pending then settled (decisions 103, 120, 127 (8), 130), My Trips shows it cancelled once; also the receipt refresh-failure notice (decision 127 (1)) and the selectable reference (decision 101)",
+  "journey": "Explore > Hotels > Toronto Sat Jan 23 - Mon Jan 25 2027, 1 guest > results > The Harbourfront > Review final quote > Checkout > Pay > Trip receipt > Back > results > My Trips > trip > Review cancellation > Confirm > refund settled > My Trips",
+  "steps": [
+    {
+      "step": "Account was signed out ('Your session ended. Sign in again.'). Account > Sign in > 'Sign in as Traveler A' (POST /v1/session 200 09:13:42Z). My Trips had no pending-purchase panel and no Upcoming trip.",
+      "evidence": null
+    },
+    {
+      "step": "Explore > Hotels ticket: Destination Toronto; Dates sheet Sat Jan 23 - Mon Jan 25 2027 (2 nights, 43 days out); 1 guest",
+      "evidence": "01-explore-hotels-ticket-toronto-jan23-25-1-guest.png",
+      "time": "2026-12-11T09:14:23Z"
+    },
+    {
+      "step": "Search hotels (GET /v1/hotels 200) -> 'Stays in Toronto', chips Refundable only and Lowest total in one row, '2 stays · Totals for 2 nights, taxes included'; The Harbourfront card 'USD 25.00 fee until Fri, Jan 22, 2027 · 15:00 (Toronto time)', Stay total USD 486.00",
+      "evidence": "02-results-2-stays-harbourfront-refundable-usd-25-fee.png",
+      "time": "2026-12-11T09:14:40Z"
+    },
+    {
+      "step": "Open The Harbourfront -> Hotel details: Waterfront pill, Lake View King 15:00 Sat Jan 23 to 11:00 Mon Jan 25 (Toronto time), stub 'USD 486.00, 2 nights · Jan 23 – 25' with 'Review final quote'",
+      "evidence": "03-hotel-detail-harbourfront-usd-486.png",
+      "time": "2026-12-11T09:14:50Z"
+    },
+    {
+      "step": "Scroll: Cancellation (When you book USD 486.00 paid online; Cancelling now USD 25.00 fee until Fri, Jan 22, 2027 · 15:00 (Toronto time)); one Price details ledger: per night USD 243.00, base USD 430.00, taxes USD 56.00, Stay total 2 nights · 1 guest USD 486.00",
+      "evidence": "04-hotel-detail-cancellation-and-price-details.png",
+      "time": "2026-12-11T09:15:03Z"
+    },
+    {
+      "step": "Review final quote (POST /v1/quotes 201 09:15:05Z) -> Checkout quoted normally (no recovery state): Final total USD 486.00, Quote expires Fri, Dec 11, 2026 · 04:30 (Toronto time), cancellation tier; the dock shows 'The Harbourfront' whole with 'Jan 23 – 25 · 2 nights', Pay sized to its label and disabled",
+      "evidence": "05-checkout-final-total-usd-486-quote-expires-dock-title-whole.png",
+      "time": "2026-12-11T09:15:17Z"
+    },
+    {
+      "step": "Name and email left empty (optional for hotels); 'Approved test payment' preselected; consent 'I accept the total of USD 486.00 and the booking terms.' ticked -> 'Pay USD 486.00' enabled",
+      "evidence": "06-checkout-approved-test-payment-consent-ticked-pay-usd-486.png",
+      "time": "2026-12-11T09:15:33Z"
+    },
+    {
+      "step": "Proxy GET /v1/trips/* hold-answer 2500 ms x2; Pay (single POST /v1/bookings 202 at 09:15:38.975Z), screen recorded. Frames (5 fps, masked): the filled checkout stays intact with 'Pay USD 486.00' until the receipt fades over it (no reset or empty flash, decision 106); the receipt draws 'Booking confirmation pending', Payment · Authorized, Booking confirmation pending and 'Updated 04:15' already laid out; it sits settled about 9 s (two held reads); at confirmation only values change ('Booking confirmed', Payment · Paid, Payment Paid). A pixel diff of the last pending and first confirmed frames changes only rows inside the pill/status rows, the Payment value and the Cancellation block's body; the title, reference block, Booking details, Accepted total and the 'Cancellation' heading keep their y (decision 120)",
+      "evidence": "07-pay-to-receipt-frames-checkout-intact-crossfade-pending-settled-confirmed-nothing-moves-d106-d120.png",
+      "time": "2026-12-11T09:16:24Z"
+    },
+    {
+      "step": "Confirmed receipt: reference block (masked) with Copy, Booking details, Payment Paid, Accepted total USD 486.00, Cancellation 'Cancelling now' tier",
+      "evidence": "08-receipt-booking-confirmed-paid-usd-486-reference-masked.png",
+      "time": "2026-12-11T09:16:37Z"
+    },
+    {
+      "step": "Long-press the reference -> selection and the system toolbar (Copy, Share, Select all, Read aloud): selectable (decision 101)",
+      "evidence": "09-receipt-reference-long-press-selection-toolbar-d101.png",
+      "time": "2026-12-11T09:16:47Z"
+    },
+    {
+      "step": "Proxy GET /v1/trips/* inject 503 x1; Refresh status -> a notice 'Our travel partner is not answering. Try again in a moment.' with Retry docks at the bottom above the navigation bar; title (y 858), status header and ledger unmoved (decision 127 (1), 100%)",
+      "evidence": "10-receipt-refresh-failure-notice-docked-at-bottom-title-header-unmoved-d127-1.png",
+      "time": "2026-12-11T09:17:08Z"
+    },
+    {
+      "step": "Rules back to pass-through; Retry -> GET /v1/trips/[id] 200, 'Updated 04:17', the notice leaves, title still at y 858",
+      "evidence": "11-retry-read-succeeds-notice-leaves-header-unmoved.png",
+      "time": "2026-12-11T09:17:23Z"
+    },
+    {
+      "step": "Two system Back presses (the first also cleared the text selection) -> 'Stays in Toronto' with The Harbourfront card in view. No checkout opened and no POST /v1/quotes after the receipt (proxy log). The intermediate Hotel details page was not captured in this case (see the flight and car cases)",
+      "evidence": "12-two-back-presses-from-receipt-land-on-results-card-in-view-no-checkout.png",
+      "time": "2026-12-11T09:17:41Z"
+    },
+    {
+      "step": "My Trips: Upcoming lists 'The Harbourfront, Booking confirmed, Jan 23 to Jan 25' once; trip id recorded locally (b3c/android-trips.local.json, mode 600)",
+      "evidence": "13-my-trips-upcoming-harbourfront-jan23-25-confirmed-listed-once.png",
+      "time": "2026-12-11T09:17:54Z"
+    },
+    {
+      "step": "Open the trip, scroll: Cancellation 'Cancelling now' tier, 'Review cancellation', Booking help",
+      "evidence": "14-trip-receipt-from-my-trips-cancellation-review-cancellation.png",
+      "time": "2026-12-11T09:18:09Z"
+    },
+    {
+      "step": "Review cancellation (POST cancellation-quote 201) -> sheet: The Harbourfront Jan 23 – 25; Fee USD 25.00; Refund to original payment USD 461.00; tier note; Quote expires 04:23 (Toronto time); Confirm cancellation and Keep booking after the money rows",
+      "evidence": "15-cancellation-quote-sheet-fee-usd-25-refund-usd-461.png",
+      "time": "2026-12-11T09:18:21Z"
+    },
+    {
+      "step": "Proxy GET /v1/trips/* hold-answer 3000 ms x2; Confirm cancellation (POST cancel 202 09:18:31.752Z), recorded at 10 fps: the closing sheet keeps title, fee, refund, tier and the Confirm spinner through its slide-out, no 'Review cancellation' flash (NF4/M3); the receipt behind shows the tracker 'Booking cancelled / Refund pending / Refund settled' with 'Refunded USD 0.00' and the Booking details times struck as soon as it is cancelled; once the sheet is gone nothing moves (decision 127 (8)); the Cancellation document reads 'Cancellation requested. This receipt updates when the supplier confirms.' (decision 130)",
+      "evidence": "16-confirm-cancellation-frames-sheet-keeps-quote-while-closing-then-tracker-refund-pending-usd-0-times-struck.png",
+      "time": "2026-12-11T09:19:09Z"
+    },
+    {
+      "step": "Held read answered -> 'Refund settled', Refunded USD 461.00; tracker bounds [108,1704..2298] identical pending and settled, Cancellation card still at y 2406, now 'This booking is cancelled. No further changes can be made.' (decisions 103, 120, 130)",
+      "evidence": "17-refund-settled-refunded-usd-461-tracker-same-bounds-cancelled-sentence-d130.png",
+      "time": "2026-12-11T09:19:21Z"
+    },
+    {
+      "step": "Back -> My Trips: no Upcoming; Cancelled and declined lists 'The Harbourfront, Booking cancelled, Refund settled, Jan 23 to Jan 25' once",
+      "evidence": "18-my-trips-harbourfront-jan23-25-cancelled-refund-settled-listed-once.png",
+      "time": "2026-12-11T09:19:34Z"
+    },
+    {
+      "step": "API read-back as the same traveler and read-only ledger: exactly one new trip since the pre-pay snapshot; cancelled, payment captured, USD 486.00, refunded 46100, refundStatus settled; 1 order, 1 capture, 1 refund; proxy log of the window",
+      "evidence": "19-api-readback-ledger-proxy-log-sanitized.txt"
+    }
+  ],
+  "expected": "Results, detail and checkout show the stay total and terms in USD; checkout never resets before the receipt; the receipt shows pending then confirmed with nothing from the title down moving; Back from the receipt never opens checkout; My Trips lists it once; the cancellation quote shows fee and refund; after Confirm the sheet keeps its quote while closing, the tracker shows Refunded USD 0.00 then the refund amount in the same bounds; My Trips shows it cancelled once; one order, one capture, one refund.",
+  "observed": "As expected. Booked The Harbourfront Jan 23-25 2027 for USD 486.00 with one POST /v1/bookings. With the trip reads held 2.5 s the pending receipt sat about 9 s already showing 'Updated 04:15'; at confirmation only the pill, the status rows, the Payment value and the Cancellation body changed: title, reference, Booking details, Accepted total and the Cancellation heading kept their y. Checkout stayed intact until the receipt covered it. The refresh-failure notice docked at the bottom without moving the page and left after Retry. Back from the receipt reached results with the card in view and sent no quote. Cancellation: fee USD 25.00, refund USD 461.00; the closing sheet kept its quote; the tracker showed Refunded USD 0.00 then USD 461.00 in identical bounds; times were struck at cancellation; both decision 130 sentences shown. My Trips listed the trip once confirmed and once cancelled. Ledger 1 order, 1 capture, 1 refund 46100. Observation: at confirmation the Cancellation card's body changes from the generic sentence to 'Cancelling now' with the tier note (the card's heading keeps its y; the card grows downward below the fold). Not captured here: the intermediate Hotel details page after the first Back (covered in the flight and car cases).",
+  "result": "pass",
+  "sanitization": "Every booking reference is covered by a black box before the PNG is written (dump-node boxes plus an OCR pass for UUID-like tokens, plus manual boxes for references under a sheet scrim, and a fixed box over the reference position in every frame of a strip); the unmasked screenshot or recording is deleted at once, and each kept PNG was viewed. UI dumps are redacted on disk. API read-backs keep statuses and amounts only, ids replaced by [id]. Trip ids for the cross-client lane are only in b3c/android-trips.local.json (mode 600, never published). No session material, token, cookie or personal data in any file.",
+  "evidence": [
+    "01-explore-hotels-ticket-toronto-jan23-25-1-guest.png",
+    "02-results-2-stays-harbourfront-refundable-usd-25-fee.png",
+    "03-hotel-detail-harbourfront-usd-486.png",
+    "04-hotel-detail-cancellation-and-price-details.png",
+    "05-checkout-final-total-usd-486-quote-expires-dock-title-whole.png",
+    "06-checkout-approved-test-payment-consent-ticked-pay-usd-486.png",
+    "07-pay-to-receipt-frames-checkout-intact-crossfade-pending-settled-confirmed-nothing-moves-d106-d120.png",
+    "08-receipt-booking-confirmed-paid-usd-486-reference-masked.png",
+    "09-receipt-reference-long-press-selection-toolbar-d101.png",
+    "10-receipt-refresh-failure-notice-docked-at-bottom-title-header-unmoved-d127-1.png",
+    "11-retry-read-succeeds-notice-leaves-header-unmoved.png",
+    "12-two-back-presses-from-receipt-land-on-results-card-in-view-no-checkout.png",
+    "13-my-trips-upcoming-harbourfront-jan23-25-confirmed-listed-once.png",
+    "14-trip-receipt-from-my-trips-cancellation-review-cancellation.png",
+    "15-cancellation-quote-sheet-fee-usd-25-refund-usd-461.png",
+    "16-confirm-cancellation-frames-sheet-keeps-quote-while-closing-then-tracker-refund-pending-usd-0-times-struck.png",
+    "17-refund-settled-refunded-usd-461-tracker-same-bounds-cancelled-sentence-d130.png",
+    "18-my-trips-harbourfront-jan23-25-cancelled-refund-settled-listed-once.png",
+    "19-api-readback-ledger-proxy-log-sanitized.txt"
+  ]
+}

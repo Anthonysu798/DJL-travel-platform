@@ -1,0 +1,26 @@
+{
+  "receipt": {
+    "title": "Find a receipt",
+    "body": "Open My Trips with the account you used to book. Select the trip to see its reference, payment status and total."
+  },
+  "cancellation": {
+    "title": "Cancel a booking",
+    "body": "Open the trip and choose Review cancellation. Check the deadline, fee, currency and refund before you confirm. If the option is missing, check the booking terms."
+  },
+  "pending": {
+    "title": "Check a pending status",
+    "body": "Choose Refresh status on the receipt. If payment or confirmation is pending, wait for an update before trying to book again."
+  },
+  "refund": {
+    "title": "My refund hasn’t arrived",
+    "body": "Refresh the cancelled trip. If the refund is pending, check again later. If it has settled, compare the amount and currency with the original payment method. Test refunds never move real money."
+  },
+  "checkIn": {
+    "title": "Check in for a flight",
+    "body": "Once a ticket is issued, copy the airline booking reference from the receipt. The airline handles check-in on its website or app. Test flights cannot be checked in."
+  },
+  "carReturn": {
+    "title": "Return a rental car",
+    "body": "Check the drop-off location and local return time on the receipt. Follow the rental company’s instructions for fuel, keys and after-hours returns."
+  }
+}

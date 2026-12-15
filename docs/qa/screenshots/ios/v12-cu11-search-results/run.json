@@ -1,0 +1,169 @@
+{
+  "buildIdentifier": "mock-4340659d46079523 (python3 infra/local/build-id.py --json at 2026-12-11T06:58Z and again 07:36:39Z, unchanged; mobile fingerprint 1b504a5f94fac950, api f8c0a4836518e4ae, contracts 2349afcfbb4ca9aa) + frozen snapshot scratchpad/b3c/src, sha256 of apps/mobile lib+test 1d145126f83764f1905866dae635273cd1c3079650c76af0aba15e8c225fa099 (re-verified on src and on the private build copy scratchpad/b3c/ios-build at start and end) + DJL Travel 0.1.0 Debug, binary sha256 (installed bundle, hashed at start and end, equal to the build output): Runner 494e3b586e6072911ff00864d01d1b716ef92554ec554fa759a07aec5f6c2ef3, Runner.debug.dylib e96ccddd5c55a87fa84aff250bb01ee367b71a8029b75096b1faa4689580fb1c, App.framework/App e709d6bf1dcbc746e66969c78c9226bda2e2127fe68988a6b4f9878d34216947, flutter_assets/kernel_blob.bin 3df4bdc3eef6a415118a6b1bbac1024397256c96983517db753a5bb6d5f46b8d, Runner.app bundle digest 1c08dad9786d70ef590241e321648cf684f81fc1c7f737e83d9418e3ee00c4a8 (sha256 of the LC_ALL=C-sorted 'sha256  ./path' lines)",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300 serving build mock-4340659d46079523, PostgreSQL 55439) with the deterministic mock travel and payment providers and the seeded synthetic catalog, reached only through python3 infra/local/qa-delay-proxy.py --port 4397 --upstream http://127.0.0.1:4300 --rules scratchpad/b3c/ios-rules.json (pass-through {\"rules\": []} except while a hold or fault was being captured; the log is proxy-4397.log next to the case folders). Real wall clock, no clock pinning; this lane ran 2026-12-11T06:58Z-07:37Z (Dec 11 01:58-02:37 Toronto). Host and simulator time zone America/Toronto; the simulator status bar is overridden to 9:41. The stack and synthetic traveler_A were shared with other lanes at the same time (the Android lane), so read-backs filter on this lane's own trips (start snapshots taken before each case). The stack was never started, restarted, migrated or reset by this lane.",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator F6430619-030A-4DF2-A738-1A1FFDAAAD62, iOS 26.5, 402x874 pt, screenshots 1206x2622, light appearance",
+    "os": "iOS 26.5 (simulator)",
+    "api": "http://127.0.0.1:4397 (dart-define DJL_API_URL) -> iOS lane proxy -> http://127.0.0.1:4300",
+    "appBinary": "Runner.app Debug arm64-simulator, bundle com.djltravel.djlTravel 0.1.0, built by the iOS screens lane in scratchpad/b3c/ios-screens/dd/Build/Products/Debug-iphonesimulator from the private copy scratchpad/b3c/ios-build of the snapshot; the installed bundle was hashed at 06:58Z and 07:36Z and equals that build output, so it was not rebuilt or reinstalled (only relaunched for the Reduce Motion changes)",
+    "build": [
+      "rsync scratchpad/b3c/src -> scratchpad/b3c/ios-build (private copy; lib+test digest equal to the snapshot)",
+      "flutter pub get",
+      "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4397 (exit 1 at the known Flutter.framework lipo check, see scratchpad/wave2k/native-ios/build.sh)",
+      "xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator -destination id=F6430619-030A-4DF2-A738-1A1FFDAAAD62 ARCHS=arm64 ONLY_ACTIVE_ARCH=YES -derivedDataPath scratchpad/b3c/ios-screens/dd build (BUILD SUCCEEDED 2026-12-11T05:20:06Z)"
+    ],
+    "flutter": "3.38.5 stable",
+    "settings": "Text size 'large' (100%), Reduce Motion off, light appearance, hardware keyboard unless the run says otherwise; every change is in device-settings-changes.log and was restored before the lane ended"
+  },
+  "surface": "Native Flutter iOS app driven through the iOS Simulator tool (tap, swipe, text, button, set_keyboard); evidence PNGs from xcrun simctl io screenshot; short xcrun simctl io recordVideo clips only for frame measurements (deleted after the check; only a frame sheet with no reference on screen was kept where named)",
+  "roleAlias": "traveler_A (synthetic; signed in only with the debug 'Sign in as Traveler A' button; no password, no account creation)",
+  "criterion": "CU11 on iOS (Search and results presentation; fixture mixed_search): state and focus survive navigation, every price identifies currency and basis, valid dates remain local; hotels and one-way flights; adjust dates and guests, filter and sort, Back, empty results, delayed load, long name, missing photo, layover at a DST boundary. Also d121/132 (15) skeleton on push, R8b flights re-search, 129 (1) dates draft discarded on X, d111/d123 status bar, d127 (6) first-search failure notice placement.",
+  "journey": "Hotels Belize City (recent row) -> held first search -> results -> Refundable only (held re-search) + Lowest total -> long name card and detail -> Back -> status-bar tap -> Change search: dates draft closed with X (discarded) -> Jan 17-20, 3 guests -> results updated in place -> empty (Atlantis) -> Flights one way YYZ->BZE Sat Mar 13 2027 (DST night) held first search -> results -> fare details -> edge swipe -> Refundable only (held) + Lowest total -> first search answered 503 -> Retry",
+  "steps": [
+    {
+      "time": "2026-12-11T07:28:43.620Z",
+      "evidence": "01-explore-hotels-belize-city-jan-10-12-2-guests-from-recent-row.png",
+      "step": "Explore Hotels: tapping the 'Belize City · Sun, Jan 10 - Tue, Jan 12 · 2 guests' recent row restores those values into the ticket."
+    },
+    {
+      "time": "2026-12-11T07:28:45.228Z",
+      "evidence": "02-delayed-load-hotels-held-3s-results-pushed-at-once-on-skeletons-d121.png",
+      "step": "GET /v1/hotels held 3000 ms x1. Search hotels pushes 'Stays in Belize City' at once with the real capsule, title and chips over card-shaped skeletons (photo block, text lines, price block) (0.8 s into the hold; d121, 132 (15))."
+    },
+    {
+      "time": "2026-12-11T07:28:48.698Z",
+      "evidence": "03-results-8-stays-missing-photo-placeholder-price-basis.png",
+      "step": "Answer at 07:28:47Z: '8 stays Totals for 2 nights, taxes included'; Grand Resort with the 'Property photo unavailable' placeholder; every price 'Stay total · 2 nights', 'USD x a night' and a 'USD' total."
+    },
+    {
+      "time": "2026-12-11T07:28:58.811Z",
+      "evidence": "04-refundable-only-re-search-held-updating-results-progress-line-reserved-slot.png",
+      "step": "'Refundable only' with the re-search held 3000 ms: chip checked at once, the progress line in the reserved slot under the chips, '8 stays Updating results', list dimmed in place."
+    },
+    {
+      "time": "2026-12-11T07:29:04.097Z",
+      "evidence": "05-refundable-only-and-lowest-total-sorted.png",
+      "step": "Then 'Lowest total' (no new request): 7 stays, Pier Studio USD 248.00 first."
+    },
+    {
+      "time": "2026-12-11T07:29:35.327Z",
+      "evidence": "06-long-name-garden-residences-whole-words-missing-photo.png",
+      "step": "Long name: 'The Garden Residences at the Old Harbour Promenade' wraps on whole words on the card (two lines), missing-photo placeholder."
+    },
+    {
+      "time": "2026-12-11T07:29:37.619Z",
+      "evidence": "07-long-name-detail-title-whole-words.png",
+      "step": "Its detail: title on three lines, whole words; Garden Suite, 2 guests; dock USD 372.00."
+    },
+    {
+      "time": "2026-12-11T07:29:39.798Z",
+      "evidence": "08-back-from-detail-scroll-kept-opened-card-in-view-filters-kept.png",
+      "step": "Back: the results keep their scroll position with the opened card in view and both chips checked. VoiceOver focus cannot be observed here; only the visible position is recorded."
+    },
+    {
+      "time": "2026-12-11T07:29:47.411Z",
+      "evidence": "09-status-bar-first-tap-scrolls-results-to-top-filters-kept-d111.png",
+      "step": "A 0.15 s status-bar tap scrolled the results (pushed over Explore) to the top on the first tap; Refundable only and Lowest total still checked (d111/d123)."
+    },
+    {
+      "time": "2026-12-11T07:30:06.527Z",
+      "evidence": "10-dates-sheet-draft-sun-jan-17-wed-jan-20-3-nights.png",
+      "step": "Change search (pencil) -> Check-in -> dates sheet draft Sun Jan 17 - Wed Jan 20, 'Done · 3 nights'."
+    },
+    {
+      "time": "2026-12-11T07:30:13.130Z",
+      "evidence": "11-dates-sheet-closed-with-x-draft-discarded-ticket-keeps-jan-10-12-d129.png",
+      "step": "Closed with X: the change-search ticket still reads Sun, Jan 10 - Tue, Jan 12, 2 nights (draft discarded, 129 (1)). (A first attempt to set the dates, with taps sent while the sheet was still opening, did not register; the second attempt below did. Not counted as a defect.)"
+    },
+    {
+      "time": "2026-12-11T07:30:45.467Z",
+      "evidence": "12-change-search-sheet-sun-jan-17-wed-jan-20-3-nights-3-guests.png",
+      "step": "Dates Jan 17 - Jan 20 with Done, guests 3 -> 'Sun, Jan 17 · 3 nights · Wed, Jan 20', '3 guests'."
+    },
+    {
+      "time": "2026-12-11T07:30:53.177Z",
+      "evidence": "13-results-updated-in-place-jan-17-20-3-guests-3-nights-filters-kept.png",
+      "step": "Search hotels -> results updated in place: capsule 'Sun, Jan 17 - Wed, Jan 20 · 3 guests', 'Totals for 3 nights', both chips kept, 7 stays, Pier Studio USD 372.00 (USD 124.00 a night)."
+    },
+    {
+      "time": "2026-12-11T07:31:17.362Z",
+      "evidence": "14-empty-results-atlantis-0-stays-change-search-show-all-stays.png",
+      "step": "Destination 'Atlantis' -> 'Stays in Atlantis', '0 stays', 'No stays match. Change the destination or remove the filter.' with 'Change search' and 'Show all stays'."
+    },
+    {
+      "time": "2026-12-11T07:32:13.131Z",
+      "evidence": "15-explore-flights-one-way-yyz-bze-sat-mar-13-2027-1-passenger.png",
+      "step": "Back to Explore (status-bar tap to top), Flights: One way YYZ Toronto Pearson -> BZE Belize City, Depart Sat, Mar 13 2027 (the night Toronto springs forward), 1 passenger. 'Continue your search' updated in place without moving the ticket."
+    },
+    {
+      "time": "2026-12-11T07:32:20.150Z",
+      "evidence": "16-delayed-load-flights-held-3s-results-pushed-at-once-on-skeletons-d121.png",
+      "step": "GET /v1/flights held 3000 ms: the results page is pushed at once onto three flight-card skeletons with the dashed route line (d121, 132 (15))."
+    },
+    {
+      "time": "2026-12-11T07:32:23.667Z",
+      "evidence": "17-flight-results-7-fares-air-meridian-overnight-dst-sat-mar-13-to-sun-mar-14.png",
+      "step": "Answer: '7 fares'; Air Meridian 22:30 Sat Mar 13 YYZ -> 06:15 Sun Mar 14 BZE, 8 h 45 min, 1 stop MIA, Next day, USD 438.50 trip total; Coastal Airways nonstop 09:30 -> 13:15 USD 481.50."
+    },
+    {
+      "time": "2026-12-11T07:32:35.035Z",
+      "evidence": "18-fare-details-dst-night-22-30-toronto-time-to-06-15-belize-time-layover-mia-1h35.png",
+      "step": "Fare details: 22:30 Sat, Mar 13 'Toronto time' -> 06:15 Sun, Mar 14 'Belize time', 'Layover in MIA · 1 h 35 min', 8 h 45 min (consistent in UTC: 03:30Z -> 12:15Z); local dates and zones shown."
+    },
+    {
+      "time": "2026-12-11T07:32:46.155Z",
+      "evidence": "19-flights-refundable-only-re-search-held-progress-line-reserved-slot-updating-results-r8b.png",
+      "step": "Edge swipe back to the results; 'Refundable only' held 3000 ms: the progress line in the reserved slot under the chips and '7 fares Updating results' with the list dimmed (R8b). Result: 6 fares; 'Atlantic Connections Flight Services' wraps on whole words (seen on screen; not kept as a separate file)."
+    },
+    {
+      "time": "2026-12-11T07:32:58.514Z",
+      "evidence": "20-flights-refundable-and-lowest-total-6-fares-sorted-usd-trip-total.png",
+      "step": "Chip row scrolled sideways, 'Lowest total' -> sorted by trip total: Air Meridian USD 438.50, Island Connector USD 447.00, ...; every price 'USD x trip total'."
+    },
+    {
+      "time": "2026-12-11T07:33:13.347Z",
+      "evidence": "21-flights-first-search-503-notice-under-chips-on-results-page-d127-6.png",
+      "step": "Back to Explore, GET /v1/flights answered 503 (injected, not forwarded, 07:33:11Z), Search flights -> results page with the Error notice 'Our travel partner is not answering. Try again in a moment.' and Retry directly under the chips (d127 (6), 100%)."
+    },
+    {
+      "time": "2026-12-11T07:33:20.839Z",
+      "evidence": "22-retry-loads-6-fares-filters-kept.png",
+      "step": "Retry -> GET /v1/flights 200 -> 6 fares with Refundable only and Lowest total kept."
+    },
+    {
+      "time": "2026-12-11T07:36:29.195Z",
+      "evidence": "23-end-of-lane-after-sign-out-explore-has-no-continue-your-search-row-d102.png",
+      "step": "End of lane: after Account > Sign out (DELETE /v1/session 200 at 07:36:05Z), Explore shows no 'Continue your search' row: recents are cleared on sign-out (decision 102). Not part of CU11's criterion; kept as an incidental check."
+    }
+  ],
+  "expected": "State and focus survive navigation, every price identifies currency and basis, valid dates remain local and screenshots cover both product types.",
+  "observed": "As expected for everything observable: delayed loads push the results page at once onto skeletons; re-searches show 'Updating results' with the line in the reserved slot; filters and sort survive Back, a status-bar tap, a changed search and a failed-then-retried search; the dates draft is discarded on X; the empty state offers Change search and Show all stays; the long name and the long airline name wrap on whole words; missing photos show the placeholder; the DST-night overnight flight shows local times with the zone and the next-day marker. Every price carries USD and its basis (a night / Stay total · N nights / trip total). VoiceOver focus is not observable on the simulator; only the visible scroll position and selection were recorded. No booking was made in this case.",
+  "result": "pass",
+  "sanitization": "Every screenshot that showed the booking reference (the trip id) was taken to scratch, masked with a black box over the value (manual box in points, with a tesseract OCR pass as a backup), written here and the unmasked original deleted; each masked file was viewed after masking, and a tesseract scan of every kept PNG found no reference-shaped text. Clips were deleted after measuring. The trip ids live only in scratchpad/b3c/ios-trips.local.json (mode 600, never published). Read-backs print statuses and amounts only, ids replaced by [id]; the read-back session token was never printed or stored. The simulator pasteboard was overwritten after the Copy test. Typed values are synthetic ('QA Driver', 'QA Traveler', 'qa.traveler@example.invalid').",
+  "evidence": [
+    "01-explore-hotels-belize-city-jan-10-12-2-guests-from-recent-row.png",
+    "02-delayed-load-hotels-held-3s-results-pushed-at-once-on-skeletons-d121.png",
+    "03-results-8-stays-missing-photo-placeholder-price-basis.png",
+    "04-refundable-only-re-search-held-updating-results-progress-line-reserved-slot.png",
+    "05-refundable-only-and-lowest-total-sorted.png",
+    "06-long-name-garden-residences-whole-words-missing-photo.png",
+    "07-long-name-detail-title-whole-words.png",
+    "08-back-from-detail-scroll-kept-opened-card-in-view-filters-kept.png",
+    "09-status-bar-first-tap-scrolls-results-to-top-filters-kept-d111.png",
+    "10-dates-sheet-draft-sun-jan-17-wed-jan-20-3-nights.png",
+    "11-dates-sheet-closed-with-x-draft-discarded-ticket-keeps-jan-10-12-d129.png",
+    "12-change-search-sheet-sun-jan-17-wed-jan-20-3-nights-3-guests.png",
+    "13-results-updated-in-place-jan-17-20-3-guests-3-nights-filters-kept.png",
+    "14-empty-results-atlantis-0-stays-change-search-show-all-stays.png",
+    "15-explore-flights-one-way-yyz-bze-sat-mar-13-2027-1-passenger.png",
+    "16-delayed-load-flights-held-3s-results-pushed-at-once-on-skeletons-d121.png",
+    "17-flight-results-7-fares-air-meridian-overnight-dst-sat-mar-13-to-sun-mar-14.png",
+    "18-fare-details-dst-night-22-30-toronto-time-to-06-15-belize-time-layover-mia-1h35.png",
+    "19-flights-refundable-only-re-search-held-progress-line-reserved-slot-updating-results-r8b.png",
+    "20-flights-refundable-and-lowest-total-6-fares-sorted-usd-trip-total.png",
+    "21-flights-first-search-503-notice-under-chips-on-results-page-d127-6.png",
+    "22-retry-loads-6-fares-filters-kept.png",
+    "23-end-of-lane-after-sign-out-explore-has-no-continue-your-search-row-d102.png"
+  ]
+}

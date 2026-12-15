@@ -1,0 +1,29 @@
+{
+  "buildIdentifier": "mock-961ee296a04a26f1 (python3 infra/local/build-id.py at 2026-12-09T13:38:43Z and again 13:57:36Z) + DJL Travel 0.1.0 (build 0.1.0) Debug, contract v1.2.2; binary sha256: Runner 1ec7182b91de97225ef3f92503970997f1a7cb3472034c03e56c28d4a5ed8aee, App.framework/App 7c1f546c1658ef17aa6ef4201921133f0ce2896d2fccc0045554c4475abf5120, flutter_assets/kernel_blob.bin 049968054ef2303df6d7fe9f52db9dd135b8f414f3e511e7e2fa84191f1cf5b7",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300 serving build mock-961ee296a04a26f1 after the QA rebuild; PostgreSQL 55439) with deterministic mock travel and payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning; runs 2026-12-09T13:38Z-13:57Z (Wed Dec 9 2026 08:38-08:57 Toronto). Host and simulator time zone America/Toronto, locale en_CA. Stack shared with other packages (the Android native agent and suites) at the same time, so api.log contains their traffic too.",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator, iOS 26.5 (Xcode 27.0, 27A266a)",
+    "api": "http://127.0.0.1:4300 (--dart-define=DJL_API_URL=http://127.0.0.1:4300)",
+    "appBinary": "Runner.app Debug arm64-simulator, bundle com.djltravel.djlTravel 0.1.0 (hashes in buildIdentifier); kernel contains the decision-40 and decision-29/30 strings ('...as it appears on their licence.', 'Enter at least 2 characters for the traveler name', 'Updating results', 'Back to results')",
+    "build": "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4300 (fails on the documented Flutter.framework fat-binary check, exit 1, as in wave2h), then xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator -destination <iPhone 17 Pro> ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build (BUILD SUCCEEDED 2026-12-09T13:38:20Z); previous app uninstalled with simctl, installed and launched with the iOS Simulator tool 'launch'. apps/mobile source (lib/, ios/Runner, pbxproj, pubspec.lock) unchanged between this build and the end of the runs."
+  },
+  "surface": "Native Flutter iOS app driven through the iOS Simulator tool (tap/swipe/text/screenshot); evidence PNGs from xcrun simctl io screenshot",
+  "roleAlias": "traveler-ios (fresh synthetic account native-ios-<hex>@example.invalid created by in-app Account > Create account at ~13:39Z; iOS 'Use Strong Password' and 'Save Password' prompts declined; credentials only in wave2ij/ios/credentials.local.json, mode 600)",
+  "criterion": "PM decision 40 on iOS: hotel/flight traveler name minimum length wording",
+  "journey": "Hotel checkout: a one-character traveler name shows 'Enter at least 2 characters for the traveler name.' inline",
+  "steps": [
+    "The Harbourfront > Review final quote -> Checkout, Final total USD 486.00 (01)",
+    "Type 'Q' in 'Traveler name (optional)', dismiss the keyboard, tick the acceptance box and tap Pay USD 486.00 (~13:45:15Z) -> inline error under the field (02)",
+    "Type 'A Traveler' (field now 'QA Traveler') -> the message clears (03); the purchase then continues in hotel-purchase-then-second-offer"
+  ],
+  "expected": "Exactly 'Enter at least 2 characters for the traveler name.' inline under the field, with no booking request for the refused tap.",
+  "observed": "The field turned red with exactly 'Enter at least 2 characters for the traveler name.' (02) and focus returned to the field with the keyboard up. The shared api.log has no POST /v1/bookings from 13:43:27Z to 13:45:36.732Z, a window that holds this checkout's quote (POST /v1/quotes 201 at 13:44:55.381Z) and the refused tap (~13:45:17Z), so the refused tap sent nothing; the valid pay at 13:45:36.732Z was answered 202. The message cleared once the name had 2 or more characters (03).",
+  "result": "pass",
+  "sanitization": "Booking references blacked out where shown (verified by viewing each masked PNG); sign-up screens with the email or password were not saved; no session material in any file.",
+  "evidence": [
+    "01-hotel-checkout-before-entry.png",
+    "02-one-character-name-inline-message-d40.png",
+    "03-two-plus-characters-message-cleared.png"
+  ]
+}

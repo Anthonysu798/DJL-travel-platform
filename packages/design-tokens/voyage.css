@@ -1,0 +1,18 @@
+/* Travel journal and post-booking surfaces use the shared traveler brand. */
+:root {
+  --voyage-ink: var(--journey-ink);
+  --voyage-copy: #514e47;
+  --voyage-muted: #67635b;
+  --voyage-hover: var(--journey-primary-hover);
+  --voyage-gold: var(--journey-sun);
+  --voyage-bronze: #805907;
+  --voyage-cream: #faf5e9;
+  --voyage-linen: #f7f6f2;
+  --voyage-sand: #ecdfc2;
+  --voyage-line: #e5e1d9;
+  --voyage-edge: #b9ae98;
+  --voyage-peach: #fff0e6;
+  --voyage-copper: #883812;
+  --voyage-paper: #fff;
+  --voyage-shadow: 0 18px 34px -15px rgb(45 35 15 / .30), 0 2px 6px rgb(45 35 15 / .08);
+}

@@ -1,0 +1,33 @@
+{
+  "buildIdentifier": "mock-994c166416d1ebc0 (infra/local/build-id.py; matches test-runs/20261207T184807Z) + DJL Travel 0.1.0 debug",
+  "contract": "v1.2.2 (packages/contracts, Dart djl_contracts 1.2.2)",
+  "fixtureAndClock": "Live local stack on contract 1.2.2 with the deterministic mock travel/payment providers (seeded synthetic catalog). Real wall clock, no clock pinning: runs between 2026-12-07T18:59Z and 19:40Z (13:59-14:40 Toronto time, EST). Device time zone America/New_York on both targets.",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator, iOS 26.5 (SIMULATOR-UDID-REDACTED)",
+    "api": "http://127.0.0.1:4300 (live shared stack, /readyz ready)",
+    "appBinary": "Runner sha256 bee5104872fb3ca05a979395c479d32d4590db7cd982c0143ea6b231570fe7da"
+  },
+  "surface": "Native Flutter iOS app (Runner.app, Debug, arm64 simulator) driven through the iOS Simulator tool (tap/swipe/text/screenshot)",
+  "roleAlias": "traveler-ios (fresh synthetic account native-ios-<hex>@example.invalid created in-app; credentials only in credentials.local.json)",
+  "journey": "Flight search -> detail -> checkout -> trip",
+  "steps": [
+    "Explore > Flights; one way YYZ to BZE, depart Thu Jan 7 2027, 1 passenger, any cabin",
+    "Search flights; open Coastal Airways Economy Light",
+    "Review final quote; synthetic traveler name; accept total; Pay with Approved test payment",
+    "Refresh receipt until Ticket issued; open My Trips"
+  ],
+  "expected": "USD totals, zone labels for departure/arrival, nonrefundable fare shown without free-cancellation promise, ticket issued and listed in My Trips.",
+  "observed": "YYZ->BZE one way Thu Jan 7 2027, results in USD. Coastal Airways Economy Light detail: departure Toronto time / arrival Belize time, USD 481.50 trip total, 'Cancellation: No refund once booked' (tier none; no generic terms, no free promise). Approved test payment -> 'Ticket issuance pending' -> refresh -> 'Ticket issued', Paid; receipt 'Cancelling now: Not available online'; listed in My Trips.",
+  "result": "pass",
+  "evidence": [
+    "01-search-yyz-bze.png",
+    "02-results-usd.png",
+    "03-detail-none-tier-usd.png",
+    "04-checkout-ready.png",
+    "05-receipt-ticket-pending.png",
+    "06-receipt-ticket-issued.png",
+    "07-my-trips.png"
+  ],
+  "sanitization": "Booking references blacked out on every receipt image; no email, password or session material visible in any image."
+}

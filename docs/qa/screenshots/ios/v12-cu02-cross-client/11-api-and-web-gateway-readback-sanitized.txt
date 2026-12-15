@@ -1,0 +1,122 @@
+CU02 cross-client read-back, 2026-12-11T10:22:09.186Z. Read-only, as traveler_A (synthetic alias session, own short session, closed afterwards). Statuses and amounts only; ids replaced by [id]. The trip is the Android lane's v12-flight-book-cu02 round trip (id taken from the local trip file, never printed).
+
+1. Through the web app's traveler gateway (the GET the web receipt /trips/[id] renders), http://localhost:3000/backend/*:
+POST /backend/v1/session 200 {'alias': 'traveler_A', 'role': 'traveler', 'audience': 'traveler'}
+GET /backend/v1/trips/[id] 200
+{
+ "kind": "flight",
+ "title": "Air Meridian",
+ "status": "ticketed",
+ "supplierStatus": "accepted",
+ "paymentStatus": "captured",
+ "currency": "USD",
+ "totalMinor": 175400,
+ "refundedMinor": 0,
+ "version": 2,
+ "terms": "Cancel before the deadline for a refund less a USD 75.00 fee.",
+ "details.startDate": "2027-01-24",
+ "details.endDate": "2027-01-31",
+ "details.destination": "BZE",
+ "details.passengers": 2,
+ "details.origin": "YYZ",
+ "details.cabin": "Economy",
+ "details.carrier": "Air Meridian",
+ "details.baggage": "Cabin bag and one checked bag",
+ "details.cancellationDeadline": "2027-01-23T22:30:00",
+ "details.cancellationTimeZone": "America/Toronto",
+ "details.cancellation": {
+  "tier": "fee",
+  "feeMinor": 7500,
+  "deadlineAt": "2027-01-24T03:30:00.000Z"
+ },
+ "details.segments": [
+  {
+   "origin": "YYZ",
+   "destination": "BZE",
+   "departureLocal": "2027-01-24T22:30:00",
+   "arrivalLocal": "2027-01-25T06:15:00",
+   "dayOffset": 1,
+   "stops": 1,
+   "layover": "MIA",
+   "layoverMinutes": 95,
+   "durationMinutes": 525
+  },
+  {
+   "origin": "BZE",
+   "destination": "YYZ",
+   "departureLocal": "2027-01-31T10:40:00",
+   "arrivalLocal": "2027-01-31T16:45:00",
+   "dayOffset": 0,
+   "stops": 0,
+   "layover": null,
+   "layoverMinutes": null,
+   "durationMinutes": 305
+  }
+ ]
+}
+DELETE /backend/v1/session 200
+
+2. Direct API read, http://127.0.0.1:4300:
+GET /v1/trips/[id] 200
+{
+ "kind": "flight",
+ "title": "Air Meridian",
+ "status": "ticketed",
+ "supplierStatus": "accepted",
+ "paymentStatus": "captured",
+ "currency": "USD",
+ "totalMinor": 175400,
+ "refundedMinor": 0,
+ "version": 2,
+ "details.startDate": "2027-01-24",
+ "details.endDate": "2027-01-31",
+ "details.passengers": 2,
+ "details.origin": "YYZ",
+ "details.destination": "BZE",
+ "details.cabin": "Economy",
+ "details.carrier": "Air Meridian",
+ "details.cancellation": {
+  "tier": "fee",
+  "feeMinor": 7500,
+  "deadlineAt": "2027-01-24T03:30:00.000Z"
+ }
+}
+
+3. Listing (all pages of GET /v1/trips) for title 'Air Meridian' (position in listing order, status, start, end, currency, total, refunded; 'recorded' marks this trip):
+trips listed in total 162 | recorded trip occurrences 1
+5 ticketed 2027-01-24 2027-01-31 USD 175400 0 recorded
+14 cancelled 2027-01-11 None USD 43850 36350 -
+29 ticketed 2027-01-10 2027-01-17 USD 175400 0 -
+37 cancelled 2027-01-10 None USD 43850 36350 -
+67 ticketed 2027-01-10 2027-01-17 USD 175400 0 -
+73 cancelled 2027-01-10 None USD 43850 36350 -
+110 cancelled 2027-02-07 None USD 43850 36350 -
+115 cancelled 2027-02-07 None USD 43850 36350 -
+120 cancelled 2027-02-07 None USD 43850 36350 -
+142 ticketed 2027-02-07 2027-02-14 USD 175400 0 -
+153 ticketed 2027-02-07 2027-02-14 USD 175400 0 -
+
+4. Identity of the receipt shown on iOS: OCR of the on-screen booking reference (scratch crop, deleted at once) has edit distance 2 to the recorded Android trip id (OCR noise across the two-line wrap) and at least 24 to each of the 10 other Air Meridian trips of traveler_A.
+
+5. Ledger (python3 infra/local/ledger.py [id], read-only):
+{"status" : "ticketed", "supplier" : "accepted", "payment" : "captured", "risk" : "allow", "currency" : "USD", "totalMinor" : 175400, "orders" : 1, "captures" : 1, "refunds" : 0, "refundedMinor" : 0, "auditEvents" : 1}
+
+6. iOS proxy 4397 log for this case (started by this lane; pass-through throughout; ids already replaced by the proxy). No POST /v1/quotes, /v1/bookings or cancellation request was sent:
+2026-12-11T10:18:39.836Z rules loaded: 0 rule(s), use counts reset
+2026-12-11T10:18:39.852Z listening on 127.0.0.1:4397, forwarding to 127.0.0.1:4300
+2026-12-11T10:18:47.451Z GET /v1/hotels pass: 200 (4 ms)
+2026-12-11T10:19:02.447Z POST /v1/session pass: 200 (3 ms)
+2026-12-11T10:19:02.617Z GET /v1/account pass: 200 (2 ms)
+2026-12-11T10:19:09.316Z GET /v1/trips pass: 200 (11 ms)
+2026-12-11T10:19:16.875Z GET /v1/trips/[id] pass: 200 (4 ms)
+2026-12-11T10:20:21.236Z GET /v1/trips/[id] pass: 200 (3 ms)
+2026-12-11T10:20:32.266Z GET /v1/trips pass: 200 (13 ms)
+2026-12-11T10:20:48.731Z GET /v1/flights pass: 200 (3 ms)
+2026-12-11T10:20:48.732Z GET /v1/flights pass: 200 (5 ms)
+2026-12-11T10:20:48.734Z GET /v1/flights pass: 200 (8 ms)
+2026-12-11T10:20:48.736Z GET /v1/flights pass: 200 (9 ms)
+2026-12-11T10:20:48.739Z GET /v1/flights pass: 200 (11 ms)
+2026-12-11T10:20:48.741Z GET /v1/flights pass: 200 (13 ms)
+2026-12-11T10:21:26.105Z GET /v1/flights pass: 200 (5 ms)
+2026-12-11T10:21:45.773Z GET /v1/account pass: 200 (5 ms)
+2026-12-11T10:21:54.692Z DELETE /v1/session pass: 200 (3 ms)

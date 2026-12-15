@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Generated from packages/design-tokens/tokens.json. -->
+    <color name="travel_paper">#FFFFFF</color>
+    <color name="travel_accent">#0E0E10</color>
+    <color name="travel_splash">#0E0E10</color>
+</resources>

@@ -1,0 +1,69 @@
+name: djl_travel
+description: "DJL Hotel and Flight traveler app"
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.10.4
+  flutter: ">=3.38.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.2
+  shared_preferences: ^2.5.3
+  djl_languages:
+    path: ../../packages/i18n
+  djl_contracts:
+    path: ../../packages/contracts/generated/dart
+  flutter_secure_storage: 10.3.4
+  # Icon set shared with the web traveler site (@hugeicons/core-free-icons 4.4.0).
+  hugeicons: 4.4.0
+  # IANA zone data, so a quote expiry reads in the offer's own place
+  # ("Toronto time"), the same as the web client.
+  timezone: 0.11.2
+  flutter_stripe: 13.0.0
+  country_code_picker: ^3.4.1
+  image_picker: ^1.2.3
+  local_auth: ^3.0.2
+  qr_flutter: ^4.1.0
+  flutter_svg: ^2.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/duffel-airports.json
+    - assets/images/harbour-house.webp
+    # Synthetic stay photos, the same licensed files the web serves from
+    # apps/web/public/images/stays (docs/design/licenses/photo-credits.md).
+    - assets/images/stays/
+    # The web home's misty cove (Explore hero) and the destination
+    # thumbnails of the places board, copied unchanged from
+    # apps/web/public/images (credits: docs/design/licenses/photo-credits.md).
+    - assets/images/home/
+    - assets/images/destinations/
+    # The Geist licence travels with the bundled font files.
+    - assets/fonts/OFL.txt
+
+  # Geist, the only face (DESIGN.md). Both files are variable (wght 100 to
+  # 900), converted unchanged from packages/design-tokens/fonts/geist/*.woff2
+  # with `python3 -m fontTools.ttLib.woff2 decompress`. Weight is set on the
+  # wght axis by lib/ui/type.dart; GeistExt is the latin-ext fallback.
+  # Licence: SIL OFL 1.1, assets/fonts/OFL.txt.
+  fonts:
+    - family: Geist
+      fonts:
+        - asset: assets/fonts/Geist-Latin.ttf
+    - family: GeistExt
+      fonts:
+        - asset: assets/fonts/Geist-LatinExt.ttf

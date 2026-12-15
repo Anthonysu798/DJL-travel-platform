@@ -1,0 +1,429 @@
+{
+  "buildIdentifier": "stills ending -r10: R10 build mock-554f833db79a00c8 (scratchpad/b3f/build-id.json; mobile fingerprint 7f97d93da2832980; frozen snapshot b3f/src lib+test digest 28013a9836879a6b579213bd6149545f94c00bc7872684804bcc1067b2f2a5ea, lib 5eccab1a2d700db0390bde64a4b4d381411592e6961befda11f08d4525768b82); Runner.app Debug arm64-simulator bundle digest cdb1c312106878ab76f453b74e29017b6417241ac2fdfa50eab688288adc6fdc (Runner d6ed2bdb5ed7c44eca2602d7eed2f779dae2159ae47c660e762ece56645d3b55, App.framework 26d55939f36ff70ab69fbc624f4ef018edacb953371c8ae6f1aac37d6c641357)",
+  "fixtureAndClock": "Shared live local stack (API 4300, PostgreSQL 55439) with the seeded synthetic catalogue and mock providers; never started, restarted, migrated or reset by the capture lanes. Traveler A through the debug \"Sign in as Traveler A\" button only (no password, no account creation). Synthetic traveler details \"Sam Example\" were saved for the checkout and saved-details steps and removed at the end. Every booking a lane made was cancelled with its refund settled. R10: host clock, no pinning; captures 2026-12-11T15:14Z-16:09Z (10:14-11:09 Toronto); the simulator status bar shows 9:41",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator, iOS 26.5, 402x874 pt, screenshots 1206x2622",
+    "api": "http://127.0.0.1:4397 = python3 infra/local/qa-delay-proxy.py --port 4397 (pass-through except while a listed proxyRule was captured) in front of the shared API on 4300",
+    "appBinary": "Runner.app Debug arm64-simulator built from a private rsync copy of the frozen snapshot of each round, installed fresh",
+    "build": [
+      "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4397 (exits at the known lipo check)",
+      "xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build"
+    ]
+  },
+  "surface": "Native Flutter app on the iOS simulator, stills from xcrun simctl io screenshot",
+  "roleAlias": "traveler_A (debug Sign in as Traveler A) and signed out",
+  "textScales": "100% = content size large; 150% state = AX1 (accessibility-medium, about 165%); 175% items = AX2 (about 194%); 200% state = AX5 (accessibility-extra-extra-extra-large, about 312%); -rm = Reduce Motion on",
+  "sourceLane": "artifacts/local/native-final-r10/ios/screens (index-r10.json)",
+  "criterion": "V12-MOB-ACCOUNT.1 and V12-MOB-ACCOUNT.2, delta items of decision 134: sign-in sheet with the debug test-traveler shortcut answered 429 (Retry-After) and 401, saved traveler details load/remove failures with countdowns, the details editor Save countdown, masked and shown details, sign-out confirmation with a pending purchase. Contributes to V12-MOB-QA.3.",
+  "journey": "Delta stills for this task from the V12 R10 round (build mock-554f833db79a00c8) and R11 round (final build mock-ebdf40e564b9031c), 16 stills; counts by round, reduced motion and text scale: {\"R10 1.0\": 13, \"R10 3.118\": 3}. Each step names the build its still came from, its state, text scale, proxy rule and the paired previous (b3c/r9) file.",
+  "steps": [
+    {
+      "evidence": "06-trips-session-ended-after-401-with-pending-purchase-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "Sign-in sheet (session ended)",
+      "state": "With a stored pending flight purchase, a 401 on the trips read ended the session: \"Your session ended. Sign in again.\" in the sign-in sheet",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": false,
+      "proxyRule": "GET /v1/trips 401 x1",
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:44:28.109Z",
+      "specSection": "6.3",
+      "deltaItem": "traveler_session.dart session ended",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "07-account-details-editor-save-429-countdown-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "Traveler details editor",
+      "state": "Editor with synthetic name and email, consent checked; Save answered 429 Retry-After 15: error card, greyed Save, \"Try again in 14 seconds.\" under it",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": false,
+      "proxyRule": "PUT /v1/account 429 Retry-After 15 x1",
+      "pairedPrevious": "artifacts/local/native-final-r9/ios/screens/07-account-details-editor-sheet-text100.png",
+      "time": "2026-12-11T15:26:15.476Z",
+      "specSection": "6.14",
+      "deltaItem": "editor Save countdown; saved_details_page.dart",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false,
+      "publishMask": true
+    },
+    {
+      "evidence": "07-account-details-editor-save-429-countdown-text200-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "Traveler details editor",
+      "state": "AX5 Save 429 Retry-After 15: error card, greyed Save, two-line countdown under it (pinned footer covers most of the sheet)",
+      "textScale": 3.118,
+      "contentSizeCategory": "accessibility-extra-extra-extra-large (AX5, used as 200%)",
+      "reducedMotion": false,
+      "proxyRule": "PUT /v1/account 429 Retry-After 15 x1",
+      "pairedPrevious": "artifacts/local/native-final-r9/ios/screens/07-account-details-editor-sheet-text200.png",
+      "time": "2026-12-11T16:05:14.095Z",
+      "specSection": "6.14 / 7.2",
+      "deltaItem": "editor Save countdown at 200%",
+      "laneVerdict": "pass: no text overlap",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "07-account-details-editor-save-countdown-ended-room-kept-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "Traveler details editor",
+      "state": "Countdown ended: Save enabled, room under it kept (Save stays at y=786 pt)",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": false,
+      "proxyRule": "spent",
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:26:31.163Z",
+      "specSection": "6.15",
+      "deltaItem": "FAB-2/FAM-4",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false,
+      "publishMask": true
+    },
+    {
+      "evidence": "07-account-details-editor-save-countdown-ended-room-kept-text200-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "Traveler details editor",
+      "state": "AX5 ended: Save enabled, room kept",
+      "textScale": 3.118,
+      "contentSizeCategory": "accessibility-extra-extra-extra-large (AX5, used as 200%)",
+      "reducedMotion": false,
+      "proxyRule": "spent",
+      "pairedPrevious": null,
+      "time": "2026-12-11T16:05:29.152Z",
+      "specSection": "6.15",
+      "deltaItem": "FAB-2/FAM-4",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "07-account-saved-details-after-retry-loaded-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "Saved traveler details",
+      "state": "Retry succeeded: notice gone; no saved details on Traveler A (\"Add traveler details\")",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": false,
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:25:33.119Z",
+      "specSection": "6.14",
+      "deltaItem": "room gone",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "07-account-saved-details-load-failure-429-countdown-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "Saved traveler details",
+      "state": "Load answered 429 Retry-After 15: \"Too many attempts.\" with \"Try again in 14 seconds.\" and a greyed \"Retry loading details\"",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": false,
+      "proxyRule": "GET /v1/account 429 Retry-After 15 x1",
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:25:11.093Z",
+      "specSection": "6.14 / 6.15",
+      "deltaItem": "saved_details_page.dart load notice",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "07-account-saved-details-load-failure-countdown-ended-room-kept-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "Saved traveler details",
+      "state": "Countdown ended: line gone, its room kept, button enabled at the same y",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": false,
+      "proxyRule": "spent",
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:25:26.856Z",
+      "specSection": "6.15",
+      "deltaItem": "FAB-2/FAM-4",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "07-account-saved-details-masked-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "Saved traveler details",
+      "state": "Saved document masked (\"S•••• E••••\", \"s•••••@example.com\") under the \"Traveler details\" heading, toast \"Traveler details saved.\"",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": false,
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/ios/screens/07-account-saved-details-masked-text100.png",
+      "time": "2026-12-11T15:26:38.289Z",
+      "specSection": "6.14",
+      "deltaItem": "saved document, \"Traveler details\" heading",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "07-account-saved-details-masked-text200-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "Saved traveler details",
+      "state": "AX5 saved document masked with the \"Traveler details\" heading (the 429 meant for this page was spent by the Account tab's own account read, which then showed the Traveler details row without its Saved line)",
+      "textScale": 3.118,
+      "contentSizeCategory": "accessibility-extra-extra-extra-large (AX5, used as 200%)",
+      "reducedMotion": false,
+      "proxyRule": "GET /v1/account 429 (spent on the Account tab)",
+      "pairedPrevious": "artifacts/local/native-final-r9/ios/screens/07-account-saved-details-masked-text200.png",
+      "time": "2026-12-11T16:04:38.172Z",
+      "specSection": "6.14 / 7.2",
+      "deltaItem": "saved document at 200%",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "07-account-saved-details-remove-failure-429-countdown-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "Saved traveler details",
+      "state": "Remove answered 429 Retry-After 15: notice with greyed \"Retry removing details\"; the countdown line sits under the notice card",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": false,
+      "proxyRule": "PUT /v1/account 429 Retry-After 15 x1",
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:26:55.611Z",
+      "specSection": "6.14 / 6.15",
+      "deltaItem": "remove notice; saved_details_page.dart",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false,
+      "publishMask": true
+    },
+    {
+      "evidence": "07-account-saved-details-remove-failure-countdown-ended-room-kept-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "Saved traveler details",
+      "state": "Countdown ended: room kept, button enabled",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": false,
+      "proxyRule": "spent",
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:27:11.474Z",
+      "specSection": "6.15",
+      "deltaItem": "FAB-2/FAM-4",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false,
+      "publishMask": true
+    },
+    {
+      "evidence": "07-account-saved-details-removed-after-retry-room-gone-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "Saved traveler details",
+      "state": "Remove 429 then Retry removing details succeeded: \"Add traveler details\", toast \"Saved traveler details cleared.\" (Traveler A restored to no saved details)",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": false,
+      "proxyRule": "PUT /v1/account 429 Retry-After 15 x1, then pass",
+      "pairedPrevious": null,
+      "time": "2026-12-11T16:08:00.356Z",
+      "specSection": "6.14",
+      "deltaItem": "remove notice room gone after success",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "07-account-saved-details-shown-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "Saved traveler details",
+      "state": "Shown (synthetic values) with Hide",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": false,
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:26:46.643Z",
+      "specSection": "6.14",
+      "deltaItem": "saved document shown",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false,
+      "publishMask": true
+    },
+    {
+      "evidence": "07-sign-in-sheet-test-traveler-401-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "Sign-in sheet",
+      "state": "Debug sign-in answered 401: \"This action could not be completed. Try again.\" in the error card above the pinned primary",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": false,
+      "proxyRule": "POST /v1/session 401 x1",
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:24:55.040Z",
+      "specSection": "6.2",
+      "deltaItem": "sign-in then a 401",
+      "laneVerdict": "pass",
+      "bookingReferenceMaskedByLane": false
+    },
+    {
+      "evidence": "07-sign-in-sheet-test-traveler-429-retry-after-no-hold-text100-r10.png",
+      "build": "R10 build mock-554f833db79a00c8",
+      "round": "R10",
+      "screen": "Sign-in sheet",
+      "state": "Debug \"Sign in as Traveler A\" answered 429 Retry-After 15: form error \"Too many attempts.\" above Sign in with email; no countdown line and the primary is not held (the debug shortcut path does not record the wait; the held primary belongs to the email sign-in, which needs a password and was not exercised)",
+      "textScale": 1.0,
+      "contentSizeCategory": "large",
+      "reducedMotion": false,
+      "proxyRule": "POST /v1/session 429 Retry-After 15 x1",
+      "pairedPrevious": null,
+      "time": "2026-12-11T15:24:19.889Z",
+      "specSection": "6.2",
+      "deltaItem": "sign-in held primary (C-5); sign_in_page.dart",
+      "laneVerdict": "not checkable for the held primary (password path); observation recorded",
+      "bookingReferenceMaskedByLane": false
+    }
+  ],
+  "expected": "Every delta state renders whole at the listed text sizes and with reduced motion, matching docs/design/mobile.md section 6, PM decisions 134 and 135 and the approved comps: no clipping or overlap in reserved rooms, ended countdowns keep their room empty until the notice leaves, money and status text exact.",
+  "observed": {
+    "reviewerVerdicts": [
+      "R11 captures (index-r11) are all picker sheets (02-04 sections), not money slice. Money slice = R10 captures 05/06/07 + R11 journeys.",
+      "img8 p08: receipt Review cancellation 429 AX5: greyed Review cancellation (pill capped 1.5x per 124/125), 'Too many attempts.' notice, countdown line BELOW the card (outside), unlike trips/results (inside). Ended: room kept. Placement inconsistency = nit (same as capture lane's saved-details nit).",
+      "img10 p10: session-ended sign-in sheet ('Your session ended. Sign in again.', Traveler A/B shortcuts) -> same traveler back: panel kept. 134(4) different-traveler branch NOT captured on iOS (only Traveler A allowed); explicit sign-out branch captured (06-...-pending-panel-gone).",
+      "img13 p13: sign-in shortcut 429: 'Too many attempts.' only, no countdown, shortcuts enabled (debug-only; capture lane Low). 401: generic 'This action could not be completed. Try again.'; notice pinned above Sign in with email, dashed box scrolls behind with fade. Email-path held primary not captured.",
+      "img14 p14: editor AX5 Save 429: pinned footer = notice + 3-line Save + 2-line countdown (~half of sheet); scroll region above shows only 'Traveler name' and the field, field bottom + 'p' descender cut at viewport edge. Ended: same (room kept). Need R9 compare.",
+      "img15 p15: R9 editor AX5 (footer = Save only; form scroll region ~half) vs R10 saved details remove 429 (countdown outside card, nit). R10 429 footer makes the editor's scroll window ~1 field at AX5 (open question, not material: scrollable, no overlap).",
+      "Coverage gaps (index notCaptured): FAM-3 expired at 200% not captured; FAM-2 only widget test r10_m_test; FAB-3 keyboard ring not driven; 134(4) other traveler not run; 135(4) staff/compensation refund not run; 150/200% for quote refused, docked refresh notice, pending panel, sign-in, trips list 150/194; RM stills for checkout/saved details/trips failure.",
+      "img22 p21: checkout pending after dropped Pay: 'Payment confirmation is pending. Retry to check the same purchase.' + Accepted online total USD 486.00 + Lemon Retry same purchase. After explicit sign-out + sign-in: pending panel gone (134(4) sign-out branch pass).",
+      "No 150% stills for any 05/06/07 money screen in R10 index (134(7) asks 100/150/200|AX5)."
+    ],
+    "reviewerSource": "Independent impeccable finish review of this round, money slice on ios (working notes scratchpad/b3f/rev/finish-ios-money-notes.md, read from the stills and both source trees)",
+    "laneItemsChecked": [
+      "[R10] 134 (1) FAM-2/MA-2 HoldRoom re-measures on a text-scale change: not checkable as saved evidence",
+      "[R10] 134 (1) FAB-2/FAM-4 ended countdown keeps an empty room until the notice leaves, no new sentence: pass on every surface captured",
+      "[R10] 134 (3) amounts in sentences keep code and figure together: pass where seen (consent 'USD 486.00' and 'a USD 25.00 fee.' at AX5)",
+      "[R10] 134 (4) explicit sign-out clears the pending purchase: pass; session-ended re-sign-in by the same traveler keeps it: pass; a different traveler never sees it: not checkable (Traveler A only)",
+      "[R10] 135 (6) reserved rooms at large text show no clipping or overlap: pass (count lines, Updating captions and countdown rooms at AX1, AX2, AX5)",
+      "[R11] R11-REV-2 car: a 31-day rule shown and then cleared at the end of the months keeps the months and the tapped day (0 pt at 100%, 165%, 194%, 312%)."
+    ],
+    "laneFindings": [
+      "Low (debug-only): the debug 'Sign in as Traveler A' shortcut ignores Retry-After; a 429 with Retry-After 15 shows 'Too many attempts.' with no countdown and the shortcuts stay enabled (sign_in_page.dart _demo does not call _rememberWait/holdFor; release builds unaffected). File: 07-sign-in-sheet-test-traveler-429-retry-after-no-hold-text100-r10.png",
+      "Low: when the Account tab's own account read fails (GET /v1/account 429), the 'Traveler details' row silently loses its Saved/Not saved line and no notice is shown. Not an R10 file.",
+      "Nit: on saved details the Remove failure countdown line sits below the notice card, while other notices put it inside the card. File: 07-account-saved-details-remove-failure-429-countdown-text100-r10.png"
+    ],
+    "notCaptured": [
+      "[R10] {\"state\": \"Sign-in held primary (countdown on 'Sign in with email', then a 401)\", \"reason\": \"The held primary belongs to the email/password sign-in, which needs a password; the working rules allow only the debug 'Sign in as Traveler A' button. The debug shortcut path was exercised with 429 Retry-After 15 (form error, no wait recorded, nothing held) and with 401 (form error).\"}",
+      "[R10] {\"state\": \"Confirmed booking with a staff refund and recovery_required booking with a compensation refund (135 (4): no tracker, stub Refunded line)\", \"reason\": \"Needs staff refund or compensation actions on the shared stack (staff sign-in); not available to this lane. Traveler A's 'Booking under review' trips carry no refund (one captured).\"}",
+      "[R10] {\"state\": \"Checkout quote refused + Request fresh quote at 150%/200%, price details sheet held Pay at 150%, receipt docked refresh notice at 150%/200%, pending purchase panel at 150%/200%, sign-in sheet at 150%/200%, trips list at 150%/194%\", \"reason\": \"Time; these surfaces were captured at 100% (and several at AX5) only.\"}",
+      "[R10] {\"state\": \"Reduce Motion stills for Explore tickets, checkout, saved details, trips list failure and the car results countdown\", \"reason\": \"Time; Reduce Motion was covered by the three first-search hand-offs, the flight countdown, a flight purchase, its cancellation quote expiry and the tracker.\"}",
+      "[R10] {\"state\": \"Saved details load failure countdown at AX5\", \"reason\": \"The injected 429 was spent by the Account tab's own account read before the saved-details page opened; the page then loaded normally (captured). Captured at 100%.\"}",
+      "[R10] {\"state\": \"Session ended inside checkout (6.3)\", \"reason\": \"The session end was induced on the trips read only.\"}",
+      "[R11] {\"state\": \"Android rows of the R11 list (360 dp, font scales, animator scales)\", \"reason\": \"Android lane; not this task's platform.\"}"
+    ]
+  },
+  "result": "pass",
+  "resultReason": "No material finding; the debug sign-in shortcut ignoring Retry-After is low (debug only), and the AX5 editor Save countdown footer narrowing the scroll window is an open question.",
+  "sanitization": "Copied from the capture lanes, which masked every visible booking reference with a black box before keeping each PNG (unmasked originals deleted). The publish step OCR-scanned every PNG for reference-shaped hex strings, known trip ids, emails and token words, viewed every receipt, checkout, trips, account and saved-details still individually (downscaled to 1200 px) and every other still in 18-image contact sheets. 5 still(s) showed a synthetic contact email in a field and were masked with a black box in this published copy (publishMasks); the artifacts/local originals are unchanged. Masked display values (s•••••@example.com) are the app's own masking and were kept. Synthetic data only; no session material, credentials, logs with headers or raw videos.",
+  "publishMasks": [
+    {
+      "platform": "ios",
+      "folder": "v12r10-mob-account-screens",
+      "file": "07-account-details-editor-save-429-countdown-text100-r10.png",
+      "boxPx": [
+        [
+          98,
+          1051,
+          1116,
+          1129
+        ]
+      ],
+      "reason": "synthetic contact email (sam.example@example.com or qa.traveler@example.invalid) visible in a field; black box added in the published copy only, the artifacts/local original is unchanged"
+    },
+    {
+      "platform": "ios",
+      "folder": "v12r10-mob-account-screens",
+      "file": "07-account-details-editor-save-countdown-ended-room-kept-text100-r10.png",
+      "boxPx": [
+        [
+          98,
+          1051,
+          1116,
+          1129
+        ]
+      ],
+      "reason": "synthetic contact email (sam.example@example.com or qa.traveler@example.invalid) visible in a field; black box added in the published copy only, the artifacts/local original is unchanged"
+    },
+    {
+      "platform": "ios",
+      "folder": "v12r10-mob-account-screens",
+      "file": "07-account-saved-details-remove-failure-429-countdown-text100-r10.png",
+      "boxPx": [
+        [
+          98,
+          811,
+          1116,
+          889
+        ]
+      ],
+      "reason": "synthetic contact email (sam.example@example.com or qa.traveler@example.invalid) visible in a field; black box added in the published copy only, the artifacts/local original is unchanged"
+    },
+    {
+      "platform": "ios",
+      "folder": "v12r10-mob-account-screens",
+      "file": "07-account-saved-details-remove-failure-countdown-ended-room-kept-text100-r10.png",
+      "boxPx": [
+        [
+          98,
+          811,
+          1116,
+          889
+        ]
+      ],
+      "reason": "synthetic contact email (sam.example@example.com or qa.traveler@example.invalid) visible in a field; black box added in the published copy only, the artifacts/local original is unchanged"
+    },
+    {
+      "platform": "ios",
+      "folder": "v12r10-mob-account-screens",
+      "file": "07-account-saved-details-shown-text100-r10.png",
+      "boxPx": [
+        [
+          98,
+          811,
+          1116,
+          889
+        ]
+      ],
+      "reason": "synthetic contact email (sam.example@example.com or qa.traveler@example.invalid) visible in a field; black box added in the published copy only, the artifacts/local original is unchanged"
+    }
+  ],
+  "evidence": [
+    "06-trips-session-ended-after-401-with-pending-purchase-text100-r10.png",
+    "07-account-details-editor-save-429-countdown-text100-r10.png",
+    "07-account-details-editor-save-429-countdown-text200-r10.png",
+    "07-account-details-editor-save-countdown-ended-room-kept-text100-r10.png",
+    "07-account-details-editor-save-countdown-ended-room-kept-text200-r10.png",
+    "07-account-saved-details-after-retry-loaded-text100-r10.png",
+    "07-account-saved-details-load-failure-429-countdown-text100-r10.png",
+    "07-account-saved-details-load-failure-countdown-ended-room-kept-text100-r10.png",
+    "07-account-saved-details-masked-text100-r10.png",
+    "07-account-saved-details-masked-text200-r10.png",
+    "07-account-saved-details-remove-failure-429-countdown-text100-r10.png",
+    "07-account-saved-details-remove-failure-countdown-ended-room-kept-text100-r10.png",
+    "07-account-saved-details-removed-after-retry-room-gone-text100-r10.png",
+    "07-account-saved-details-shown-text100-r10.png",
+    "07-sign-in-sheet-test-traveler-401-text100-r10.png",
+    "07-sign-in-sheet-test-traveler-429-retry-after-no-hold-text100-r10.png"
+  ]
+}

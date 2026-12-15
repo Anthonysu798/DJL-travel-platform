@@ -1,0 +1,39 @@
+{
+  "buildIdentifier": "mock-af1107123d57249f (python3 infra/local/build-id.py at 2026-12-09T15:41:13Z, when the mirror was cut and both binaries were built; at 15:59:17Z it read mock-fa3fb08459cb0bd2 only because infra/local/qa-delay-proxy.py (15:58Z), db-suites.py and test-all.py (15:51Z) were edited by QA; apps/mobile untouched: mobile fingerprint a63460c8f998e457 from build-id.py --json at 15:59Z, and the apps/mobile source digest (lib, ios/Runner, pbxproj, pubspec.yaml/lock) 7bc33158822f60d6 was identical in the repo and the build mirror at 15:41Z and 15:59Z) + DJL Travel 0.1.0 (build 0.1.0) Debug arm64-simulator, contract v1.2.2; proxy binary (only difference: DJL_API_URL=http://127.0.0.1:4398) sha256: Runner 60442a0fc5a26a9e94de054d6e8cd3237e76394ca5711dceea1615fd7525d5f3, App.framework/App 580deecc69101969b44c7963c06c9a166789d6fba92215bf782f488b5177d5e0, flutter_assets/kernel_blob.bin ac568e0cb6f25bad29cdae85d154e6a5dd6f58a4373c1d0754a512118407e0e7; main binary for comparison: Runner 5c8ab7b652cba85730abeee976c86415d810f70e40fb989e7dfe587e327d8670, App.framework/App ca5a303ea4d8473c1d73f83c8092d56bebe092dbf56a97b1a491b70c6766d5d5, flutter_assets/kernel_blob.bin 3295af68362b01600fa019995fdfb93001e62ed9e265248fd4cbe19f9f7ab61a",
+  "fixtureAndClock": "Live shared local stack after the QA rebuild (API http://127.0.0.1:4300, PostgreSQL 55439) with deterministic mock travel and payment providers and the seeded synthetic catalog; no clock pinning: runs 2026-12-09T15:44Z-15:59Z (10:44-10:59 Toronto). Simulator time zone America/Toronto, en_CA. Hotels Toronto Fri Jan 8 - Sun Jan 10 2027, 1 guest; cars YYZ Fri Jan 8 10:00 - Mon Jan 11 10:00 2027, driver 25-69; flights YYZ-BZE Sat Jan 9 2027 one way, 1 passenger. The stack is shared with the Android native agent and suites at the same time.",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator, iOS 26.5 (Xcode 27.0, 27A266a)",
+    "api": "http://127.0.0.1:4398: python3 infra/local/qa-delay-proxy.py --port 4398 --rules <scratch>/proxy/rules.json (binds 127.0.0.1, forwards to the live API 127.0.0.1:4300; rules edited per step, the proxy re-reads the file; started 15:42:32Z, stopped 15:59:34Z)",
+    "appBinary": "Runner.app Debug arm64-simulator, bundle com.djltravel.djlTravel 0.1.0, proxy variant; sha256 Runner 60442a0fc5a26a9e94de054d6e8cd3237e76394ca5711dceea1615fd7525d5f3, App.framework/App 580deecc69101969b44c7963c06c9a166789d6fba92215bf782f488b5177d5e0, flutter_assets/kernel_blob.bin ac568e0cb6f25bad29cdae85d154e6a5dd6f58a4373c1d0754a512118407e0e7",
+    "build": "Scratch mirror of apps/mobile + packages/contracts + packages/design-tokens (rsync, no build/.dart_tool/Pods symlinks); per variant: flutter build ios --simulator --debug --dart-define=DJL_API_URL=<origin> (stops on the documented Flutter.framework fat-binary check, exit 1, as in wave2h/2ij), then xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator -destination <iPhone 17 Pro> ARCHS=arm64 ONLY_ACTIVE_ARCH=YES -derivedDataPath <scratch>/dd-<variant> build (BUILD SUCCEEDED main 15:42:30Z, proxy 15:43:23Z; tools/build.sh.txt). kernel_blob.bin of each variant contains its own DJL_API_URL and the new strings ('Enter a destination of up to 100 characters.', 'Retry paused', 'Updating results', 'Back to results'). Proxy build installed over the main build with the iOS Simulator tool 'launch' at 15:45:30Z (App.framework hash of the installed app checked); the main build was reinstalled at 15:59:40Z."
+  },
+  "surface": "Native Flutter iOS app on the iOS Simulator, driven with the iOS Simulator tool (tap/swipe/text/screenshot); evidence PNGs from xcrun simctl io screenshot (3x, 1206x2622)",
+  "roleAlias": "traveler-ios: fresh synthetic account native-ios-<hex>@example.invalid created by in-app Account > Create account at 15:44:35Z on the main build (iOS 'Use Strong Password' and 'Save Password' prompts declined); signed in again on the proxy build at 15:52:30Z because the app keys its stored session by API origin (traveler_session.dart:66). Credentials only in wave2k/ios/credentials.local.json, mode 600.",
+  "criterion": "PM decision 46 (cars): the 'Free cancellation only' chip keeps its place while updating, after a failed re-search (hold past the 12 s client timeout) and after Retry",
+  "journey": "Cars results -> 'Free cancellation only' with a 6 s hold -> settled -> chip off -> 'Free cancellation only' held 15 s (client gives up at 12 s) -> Retry with the proxy cleared",
+  "steps": [
+    "Cars: YYZ Fri Jan 8 10:00 - Mon Jan 11 10:00 2027, driver 25-69, Search cars -> '13 cars', scrolled so count, filters and chip show (01)",
+    "Proxy rule GET /v1/cars refundable=true holdRequestMs 6000; tap the chip (15:47:56.7Z) -> held (02); answered 15:48:02.724Z (6013 ms) -> '11 cars', chip selected (03)",
+    "Proxy rules []; chip off -> '13 cars' (04)",
+    "Proxy rule holdRequestMs 15000; tap the chip (15:48:16.058Z) -> 5 s in, still updating (05); at 12 s the app gives up: proxy logs 'client gave up during the hold; not forwarded (12016 ms)' (06)",
+    "Proxy rules []; tap 'Retry' (15:48:37.914Z, 200) -> (07)",
+    "chip-rects.txt, proxy-log.txt, ios-announcements.txt"
+  ],
+  "expected": "Chip rectangle identical in every state; failure notice and Retry under the filter row; the timed-out re-search never reaches the API; Retry works.",
+  "observed": "Chip left 25.7, top 455.7, bottom 491.0 pt in 01-06; 454.7-492.0 pt after Retry (1 pt focus ring, 07). Right edge 192.3 pt unselected vs 209.3 pt selected (checkmark). During both holds '13 cars' and the list stay dimmed with the chip shown selected (02, 05). After the timeout: '13 cars' kept, chip reverted, notice 'Connection interrupted. Check your connection and try again.' and 'Retry' under the chip row (06); the proxy confirms the held request was dropped, not forwarded. Retry -> '11 cars', chip selected with focus ring, notice gone (07). Observer: 'Updating results' + '11 cars'; '13 cars'; 'Updating results' + the timeout message; '11 cars' after Retry.",
+  "result": "pass",
+  "sanitization": "No email, password, session material or booking reference in any file: sign-up and sign-in screens were not saved; booking references on receipts are blacked out with tools/mask.py.txt and each masked image was viewed; proxy logs carry time, method, path with ids as [id], action and status only; the observer log carries time and the announced text only.",
+  "evidence": [
+    "01-results-13-cars-chip-off-before-tap.png",
+    "02-updating-6s-hold-chip-selected-previous-list-dimmed.png",
+    "03-settled-chip-selected.png",
+    "04-chip-off-again-13-cars-before-failing-tap.png",
+    "05-updating-during-15s-hold.png",
+    "06-timeout-12s-failure-notice-under-chip-row-chip-reverted.png",
+    "07-after-retry-11-cars-chip-selected-notice-gone.png",
+    "chip-rects.txt",
+    "ios-announcements.txt",
+    "proxy-log.txt"
+  ]
+}

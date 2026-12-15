@@ -1,0 +1,11 @@
+name: djl_languages
+description: Shared interface translations for the traveler and staff apps.
+publish_to: none
+environment:
+  sdk: ^3.10.0
+dependencies:
+  flutter:
+    sdk: flutter
+flutter:
+  assets:
+    - messages/

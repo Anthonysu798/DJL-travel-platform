@@ -1,0 +1,130 @@
+{
+  "buildIdentifier": {
+    "repoBuildId": "mock-ebdf40e564b9031c (b3f/final/build-id.json, frozen by b3f/freeze_final.sh: build mock-ebdf40e564b9031c, api f8c0a4836518e4ae, web d20d7afbd7284506, staff 916ac7490e39dc7a, mobile b368570c12d6c448, contracts 2349afcfbb4ca9aa)",
+    "snapshotDigest": "039c8172b3f63458dd362f8648bd5925f53eb5ead5f7407446ed051842383953 (b3f/final/digest.txt, sha256 of apps/mobile lib and test in the frozen snapshot; re-computed equal in the private copy b3f/build-b/android before and after the build)",
+    "mobileFingerprint": "b368570c12d6c448",
+    "binarySha256": "ae07e66d4eda7c20d3f8744eb13d8feadb7c658515e50c66bdc55fa55c922ca6 (app-debug.apk in b3f/build-b/android; the installed base.apk hashed equal with sha256sum at 18:32Z and again after the integration-test run reinstall at 20:27Z)"
+  },
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439; not started, restarted, migrated or reset by this lane) with the deterministic mock travel and payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning (journeys 2026-12-11T20:28Z-21:07Z; host and emulator time zone America/Toronto). Traveler A is shared with other lanes, so My Trips and the API also hold earlier rounds' trips.",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro (emulator-5554), 1280x2856 at 480 dpi, gesture navigation, time zone America/Toronto, light mode",
+    "os": "Android 16 (API 36)",
+    "api": "http://10.0.2.2:4398 (DJL_API_URL baked into the APK) -> python3 infra/local/qa-delay-proxy.py --port 4398 --upstream http://127.0.0.1:4300 --rules b3f/android-rules.json --log b3f/ar/proxy.log (this platform's proxy, left running from the R10 Android lane, pid 70632; pass-through {\"rules\": []} except where a step says otherwise) -> shared API 127.0.0.1:4300",
+    "appBinary": "com.djltravel.djl_travel 0.1.0 debug, build/app/outputs/flutter-apk/app-debug.apk from the R11 snapshot copy, sha256 ae07e66d4eda7c20d3f8744eb13d8feadb7c658515e50c66bdc55fa55c922ca6",
+    "build": "rsync -a b3f/final/src/ b3f/build-b/android/; in apps/mobile: flutter pub get; flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4398 (exit 0, log b3f/build-b/android-build.log)"
+  },
+  "surface": "Native Flutter Android app on the emulator, driven through the UI with adb input (tap, swipe, keyevent, text) and read with uiautomator dumps (every UUID redacted on disk); evidence PNGs from adb exec-out screencap -p, masked before keeping",
+  "roleAlias": "traveler_A through the debug 'Sign in as Traveler A' button (no password, no account creation); shared seeded synthetic traveler",
+  "criterion": "CU10 on Android, final (R11) build (decline_then_authorize): checkout at font_scale 2.0 with the three animator scales at 0, fields traversed with the keyboard, decline then approve, background and resume, complete; exactly one capture. TalkBack speech is not observable on the emulator: the visible error and focus only",
+  "journey": "Explore (200%, animations removed) > Hotels Toronto Jan 31 - Feb 2 2027 (dates sheet) > results > The Harbourfront > Review final quote > Checkout > name/email > Declined > Pay (402) > fields cleared > Approved > HOME/resume > Pay > receipt confirmed > (settings restored) clean-up cancellation",
+  "steps": [
+    {
+      "step": "font_scale 2.0 and animator scales 0 at 20:48:53Z; Explore at 200%",
+      "evidence": "01-text200-explore-animations-off.png",
+      "time": "2026-12-11T20:49:02Z"
+    },
+    {
+      "step": "Dates sheet at 200%: taps Sun Jan 31 and Tue Feb 2 2027 (moved 0)",
+      "evidence": "02-text200-hotel-dates-sheet-jan31-feb2.png",
+      "time": "2026-12-11T20:49:33Z"
+    },
+    {
+      "step": "Search hotels -> Stays in Toronto, 2 stays",
+      "evidence": "03-text200-hotel-results-toronto.png",
+      "time": "2026-12-11T20:50:02Z"
+    },
+    {
+      "step": "The Harbourfront detail at 200%: price stub unpinned at the end with Review final quote",
+      "evidence": "04-text200-hotel-detail-review-final-quote.png",
+      "time": "2026-12-11T20:50:23Z"
+    },
+    {
+      "step": "Review final quote (POST /v1/quotes 201 20:50:26Z) -> Checkout at 200%, Final total USD 486.00 whole",
+      "evidence": "05-text200-checkout-final-total.png",
+      "time": "2026-12-11T20:50:35Z"
+    },
+    {
+      "step": "Traveler name 'QA Traveler', Tab to the contact email 'qa.traveler@example.invalid' (synthetic); the focused email field stays visible above the keyboard (mInputShown=true)",
+      "evidence": "06-text200-keyboard-up-email-field-focused-above-keyboard.png",
+      "time": "2026-12-11T20:51:03Z"
+    },
+    {
+      "step": "Keyboard closed with Back; Declined test payment selected; consent ticked",
+      "evidence": "07-text200-declined-test-payment-consent-ticked.png",
+      "time": "2026-12-11T20:51:21Z"
+    },
+    {
+      "step": "Pay -> POST /v1/bookings 402 (20:51:33.903Z): 'The test payment was declined. Choose another test payment and try again.' at the top of the payment group; no payment selected; consent unticked",
+      "evidence": "08-text200-decline-error-visible-payment-cleared-consent-cleared.png",
+      "time": "2026-12-11T20:51:43Z"
+    },
+    {
+      "step": "Traveler name and contact email cleared (both EditText values length 0) (decision 125 (1))",
+      "evidence": "09-text200-after-decline-name-and-email-cleared.png",
+      "time": "2026-12-11T20:51:57Z"
+    },
+    {
+      "step": "Approved test payment selected, consent ticked again",
+      "evidence": "10-text200-retry-approved-consent-ticked.png",
+      "time": "2026-12-11T20:52:26Z"
+    },
+    {
+      "step": "HOME -> launcher",
+      "evidence": "11-app-backgrounded-home-screen.png",
+      "time": "2026-12-11T20:52:32Z"
+    },
+    {
+      "step": "About 10 s later relaunched from the launcher intent: checkout state kept (decline notice, Approved, consent ticked)",
+      "evidence": "12-text200-resumed-checkout-state-kept.png",
+      "time": "2026-12-11T20:52:51Z"
+    },
+    {
+      "step": "Proxy POST /v1/bookings and GET /v1/trips/* hold-answer 3000 ms x1 each; Pay -> 'Checking payment' with the progress line",
+      "evidence": "13-text200-checking-payment.png",
+      "time": "2026-12-11T20:53:10Z"
+    },
+    {
+      "step": "POST /v1/bookings 202 (answered 20:53:08.7Z) -> receipt at 200%, animations removed",
+      "evidence": "14-text200-receipt-after-pay.png",
+      "time": "2026-12-11T20:53:18Z"
+    },
+    {
+      "step": "'Booking confirmed', Payment · Paid at 200% with animations removed",
+      "evidence": "15-text200-receipt-booking-confirmed-paid-animations-off.png",
+      "time": "2026-12-11T20:53:26Z"
+    },
+    {
+      "step": "Ledger before clean-up: 1 order, 1 capture, 0 refunds. Settings restored (font_scale 1.0, animator scales 1 at 20:53:38Z); clean-up Review cancellation > Confirm -> Refund settled USD 461.00",
+      "evidence": "16-cleanup-cancelled-refund-settled-settings-restored.png",
+      "time": "2026-12-11T20:54:09Z"
+    },
+    {
+      "step": "API read-back and ledger: exactly one new trip since the pre-checkout snapshot (the declined attempt created none); final cancelled, 1 order, 1 capture, 1 refund 46100; proxy log with the single 402 and single 202",
+      "evidence": "17-api-readback-ledger-proxy-log-sanitized.txt"
+    }
+  ],
+  "expected": "Errors announced and actionable, controls visible above the keyboard, sensitive fields cleared after the decline, exactly one capture.",
+  "observed": "Visible outcomes as expected at 200% with animations removed: the decline notice appeared in the payment group with no payment selected and consent cleared, name and email cleared, the resumed checkout kept its state, the approved retry produced exactly one capture (ledger 1 order, 1 capture before clean-up). Announcements could not be observed: TalkBack speech is not observable on this emulator run (no screen reader output captured); only the visible error and field focus are evidenced.",
+  "result": "pass",
+  "sanitization": "Every booking reference is covered by a black box before the PNG is written (dump-node boxes plus an OCR pass for UUID-like tokens); where a reference showed dimmed behind a sheet scrim a manual box was added (the hotel cancellation quote sheet: a partial reference showed behind the scrim in the first masked write and was blacked out at once; the CU12 quote sheet had the box applied at capture); the unmasked screenshot is deleted at once, and each kept PNG was viewed; final OCR scan of every journey PNG found no reference-like string. UI dumps are redacted on disk. API read-backs keep statuses and amounts only, ids replaced by [id]. Trip ids only in b3f/android-trips-r11.local.json (mode 600, never published). No session material, token, cookie or personal data in any file; names and email typed are synthetic (QA Driver, QA Traveler, qa.traveler@example.invalid).",
+  "evidence": [
+    "01-text200-explore-animations-off.png",
+    "02-text200-hotel-dates-sheet-jan31-feb2.png",
+    "03-text200-hotel-results-toronto.png",
+    "04-text200-hotel-detail-review-final-quote.png",
+    "05-text200-checkout-final-total.png",
+    "06-text200-keyboard-up-email-field-focused-above-keyboard.png",
+    "07-text200-declined-test-payment-consent-ticked.png",
+    "08-text200-decline-error-visible-payment-cleared-consent-cleared.png",
+    "09-text200-after-decline-name-and-email-cleared.png",
+    "10-text200-retry-approved-consent-ticked.png",
+    "11-app-backgrounded-home-screen.png",
+    "12-text200-resumed-checkout-state-kept.png",
+    "13-text200-checking-payment.png",
+    "14-text200-receipt-after-pay.png",
+    "15-text200-receipt-booking-confirmed-paid-animations-off.png",
+    "16-cleanup-cancelled-refund-settled-settings-restored.png",
+    "17-api-readback-ledger-proxy-log-sanitized.txt"
+  ]
+}

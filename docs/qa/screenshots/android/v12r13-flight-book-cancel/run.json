@@ -1,0 +1,139 @@
+{
+  "buildIdentifier": {
+    "repoBuildId": "mock-ce1f85fe6ab72ec7 (r13/final/build-id.json: build mock-ce1f85fe6ab72ec7, api f8c0a4836518e4ae, web d20d7afbd7284506, staff 916ac7490e39dc7a, mobile 5b2ee653bdb73a8f, contracts 2349afcfbb4ca9aa)",
+    "snapshotDigest": "b05b2db0f70b5a71fb975d7fc6cbed0f9eade2331981f721fd4b40b7827975b7 (r13/final/digest.txt, sha256 over apps/mobile lib and test in the frozen snapshot; re-computed equal in the private copy r13/build/android before the run and at the end)",
+    "mobileFingerprint": "5b2ee653bdb73a8f",
+    "binarySha256": "e12f27ef9af64b79bf7c5d60569b2a5a5a4427351b2d45689765d74dbdc51bdb (app-debug.apk in r13/build/android; the installed base.apk hashed equal with sha256sum on the emulator at 15:10Z, 16:35Z, 17:12Z and 18:50Z)"
+  },
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439; not started, restarted, migrated or reset by this lane) with the deterministic mock travel and payment providers and the seeded synthetic catalog (Air Meridian round trip, scenario overnight_roundtrip). Real wall clock, no clock pinning (journey 2026-12-12T19:57Z-20:04Z; host and emulator time zone America/Toronto). Traveler A is shared with other lanes.",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro (emulator-5554), 1280x2856 at 480 dpi, gesture navigation, time zone America/Toronto, light mode; restarted headless (-no-window) by this lane at 17:48Z so macOS App Nap could not throttle it",
+    "os": "Android 16 (API 36)",
+    "api": "http://10.0.2.2:4398 (DJL_API_URL baked into the APK) -> python3 infra/local/qa-delay-proxy.py --port 4398 --upstream http://127.0.0.1:4300 --rules r13/android-rules.json --log r13/qa/android/proxy.log (this platform's proxy, pid 3118; pass-through {\"rules\": []} except where a step says otherwise) -> shared API 127.0.0.1:4300",
+    "appBinary": "com.djltravel.djl_travel 0.1.0 debug, build/app/outputs/flutter-apk/app-debug.apk from the R13 snapshot copy, sha256 e12f27ef9af64b79bf7c5d60569b2a5a5a4427351b2d45689765d74dbdc51bdb",
+    "build": "rsync -a r13/final/src/ r13/build/android/; in apps/mobile: flutter pub get --offline; flutter build apk --debug --no-pub --dart-define=DJL_API_URL=http://10.0.2.2:4398 (exit 0, log r13/qa/android/build.log)"
+  },
+  "surface": "Native Flutter Android app on the emulator, driven through the UI with adb input (tap, swipe, keyevent, text) and read with uiautomator dumps (UUIDs and emails redacted in every printed or stored dump); evidence PNGs from the emulator console screenshot or adb exec-out screencap -p, masked before keeping",
+  "roleAlias": "traveler_A through the debug 'Sign in as Traveler A' button (no password, no account creation); shared seeded synthetic traveler",
+  "criterion": "Native Android flight journey on the R13 build (V12 gate, decisions 137 (1) and 138 (3)), starting from the new Explore C form: a round-trip flight (the fixture allows it), book, receipt pending then issued, Back behaviour, My Trips once, then cancel (fee tier allows it) and watch the refund",
+  "journey": "Explore (Flights tab, text tab row) > Round trip YYZ > BZE, Depart row: Dates sheet Mon Jan 18 - Mon Jan 25 2027, 1 passenger > Search flights > Air Meridian (round trip USD 877.00) > Fare details (cancellation timeline) > Review final quote > Checkout > Pay > receipt pending > issued > Back > Back > My Trips > trip > Review cancellation > Confirm > Cancellation requested > cancelled, refund settled > My Trips",
+  "steps": [
+    {
+      "step": "Signed in as Traveler A (debug button, from the hotel journey's session); Explore > Flights tab (text tab row, Ink underline) > Round trip",
+      "time": "2026-12-12T19:59:37Z"
+    },
+    {
+      "step": "Explore C Flights round trip: From YYZ, To BZE; Depart row > Dates sheet taps Mon Jan 18 and Mon Jan 25 2027 > Done; 1 passenger, Any cabin. The full-width Search flights button sits under the floating capsule on this first screen (F-R13-01)",
+      "evidence": "02-explore-flights-round-trip-yyz-bze-jan18-25-1-passenger.png",
+      "time": "2026-12-12T19:59:37Z"
+    },
+    {
+      "step": "Search flights -> 'Flights from YYZ to BZE', '7 fares' (round trip: outbound and return legs on each card); Air Meridian first, trip total USD 877.00",
+      "evidence": "03-results-7-fares-round-trip-air-meridian-first.png",
+      "time": "2026-12-12T20:00:04Z"
+    },
+    {
+      "step": "Open Air Meridian -> Fare details, stub 'USD 877.00, Round trip · 1 passenger' with Review final quote",
+      "evidence": "04-fare-detail-air-meridian-round-trip-usd-877.png",
+      "time": "2026-12-12T20:00:17Z"
+    },
+    {
+      "step": "Cancellation timeline: 'Cancelling now USD 75.00 fee until Sun, Jan 17, 2027 · 22:30 (Toronto time)' (fee tier, so cancellation is allowed); trip total USD 877.00 round trip",
+      "evidence": "05-fare-detail-cancellation-timeline-fee-usd-75.png",
+      "time": "2026-12-12T20:00:30Z"
+    },
+    {
+      "step": "Review final quote -> Checkout, Final total USD 877.00",
+      "evidence": "06-checkout-final-total-usd-877.png",
+      "time": "2026-12-12T20:00:43Z"
+    },
+    {
+      "step": "Approved test payment, consent 'I accept the total of USD 877.00 and the booking terms.' ticked, Pay USD 877.00 enabled",
+      "evidence": "07-checkout-approved-consent-ticked-pay-usd-877.png",
+      "time": "2026-12-12T20:01:07Z"
+    },
+    {
+      "step": "Proxy GET /v1/trips/* hold-answer 4000 ms x1; Pay (POST /v1/bookings) -> receipt while the trip read is held (reference masked)",
+      "evidence": "08-receipt-ticket-issuance-pending-authorized.png",
+      "time": "2026-12-12T20:01:17Z"
+    },
+    {
+      "step": "Held read answered -> ticket issued, Payment · Paid (reference masked)",
+      "evidence": "09-receipt-ticket-issued-paid.png",
+      "time": "2026-12-12T20:01:27Z"
+    },
+    {
+      "step": "System Back from the receipt -> Fare details with Review final quote (not checkout)",
+      "evidence": "10-back-from-receipt-lands-on-fare-details-not-checkout.png",
+      "time": "2026-12-12T20:01:42Z"
+    },
+    {
+      "step": "System Back -> 'Flights from YYZ to BZE' results with the Air Meridian card in view",
+      "evidence": "11-back-again-lands-on-results-air-meridian-in-view.png",
+      "time": "2026-12-12T20:01:54Z"
+    },
+    {
+      "step": "My Trips: Upcoming 'Air Meridian, Ticket issued, YYZ to BZE' (listed once among this lane's trips)",
+      "evidence": "12-my-trips-upcoming-air-meridian-ticket-issued.png",
+      "time": "2026-12-12T20:02:16Z"
+    },
+    {
+      "step": "Open the trip (whose.py: this lane's flight), Review cancellation -> sheet: Fee USD 75.00, Refund to original payment shown, Confirm cancellation and Keep booking",
+      "evidence": "13-cancellation-quote-sheet-fee-usd-75-refund-usd-802.png",
+      "time": "2026-12-12T20:02:45Z"
+    },
+    {
+      "step": "Proxy GET /v1/trips/* hold-answer 7000 ms x1; Confirm cancellation (POST cancel) -> 'Cancellation requested' current step, Refunded USD 0.00 while the read is held",
+      "evidence": "14-tracker-cancellation-requested.png",
+      "time": "2026-12-12T20:03:05Z"
+    },
+    {
+      "step": "Held read answered -> booking cancelled, Refund settled, Refunded USD 802.00",
+      "evidence": "15-after-held-read-cancelled-refund-settled-usd-802.png",
+      "time": "2026-12-12T20:03:20Z"
+    },
+    {
+      "step": "Back -> My Trips: Air Meridian no longer under Upcoming (only the other lanes' held North Atlantic Air remains there)",
+      "evidence": "16-my-trips-air-meridian-no-longer-upcoming.png",
+      "time": "2026-12-12T20:03:44Z"
+    },
+    {
+      "step": "API read-back and read-only ledger: one flight booking of this journey (round trip, cancelled, captured USD 877.00, refunded 80200); 1 order, 1 capture, 1 refund; proxy log of the window (17-api-readback-ledger-proxy-log-sanitized.txt)",
+      "time": "2026-12-12T20:03:47Z"
+    }
+  ],
+  "expected": "One round-trip booking from the Explore C form; receipt pending then issued; Back lands on fare detail then results; My Trips once; cancellation quote with the fee tier; cancelled with the refund settled; exactly one capture and one refund.",
+  "observed": "As expected. Round trip results '7 fares' with outbound and return legs; Air Meridian USD 877.00 (Cancelling now USD 75.00 fee until Sun, Jan 17, 2027 · 22:30). One POST /v1/bookings 202: 'Ticket issuance pending', Payment · Authorized while the trip read was held 4 s, then 'Ticket issued', Payment · Paid. Back: Fare details with Review final quote, then results with the Air Meridian card in view. My Trips: 'Air Meridian, Ticket issued, YYZ to BZE' under Upcoming. Cancellation quote: Fee USD 75.00, Refund USD 802.00; Confirm: 'Cancellation requested, Refunded USD 0.00' while the read was held, then 'Booking cancelled, Refund pending, Refund settled, Refunded USD 802.00'. Ledger: scenario overnight_roundtrip, 1 order, 1 capture, 1 refund 80200. On the first Explore screen at 100% the full-width Search flights button sits under the floating capsule (F-R13-01); it was reached by scrolling.",
+  "result": "pass",
+  "sanitization": "Every booking reference and email is covered by a black box before the PNG is written (dump-node boxes for UUID and email text plus an OCR pass for UUID-like tokens); the unmasked grab is deleted at once and each kept PNG was viewed. UI dumps print [id] and [email] only. API read-backs keep kinds, statuses, counts and amounts only. Trip ids only in r13/qa/android/trips.local.json (mode 600, never published, deleted at the end). No session material, token, cookie or personal data in any file; names and email typed are synthetic (QA Traveler, QA Driver, [synthetic email, withheld at publish]).",
+  "evidence": [
+    "02-explore-flights-round-trip-yyz-bze-jan18-25-1-passenger.png",
+    "03-results-7-fares-round-trip-air-meridian-first.png",
+    "04-fare-detail-air-meridian-round-trip-usd-877.png",
+    "05-fare-detail-cancellation-timeline-fee-usd-75.png",
+    "06-checkout-final-total-usd-877.png",
+    "07-checkout-approved-consent-ticked-pay-usd-877.png",
+    "08-receipt-ticket-issuance-pending-authorized.png",
+    "09-receipt-ticket-issued-paid.png",
+    "10-back-from-receipt-lands-on-fare-details-not-checkout.png",
+    "11-back-again-lands-on-results-air-meridian-in-view.png",
+    "12-my-trips-upcoming-air-meridian-ticket-issued.png",
+    "13-cancellation-quote-sheet-fee-usd-75-refund-usd-802.png",
+    "14-tracker-cancellation-requested.png",
+    "15-after-held-read-cancelled-refund-settled-usd-802.png",
+    "16-my-trips-air-meridian-no-longer-upcoming.png",
+    "17-api-readback-ledger-proxy-log-sanitized.txt"
+  ],
+  "publish": {
+    "source": "artifacts/local/native-final-r13/android/journeys/v12r13-flight-book-cancel/ (run.json and every file beside it)",
+    "publishedOn": "2026-12-12",
+    "copiedFiles": "every PNG and the read-back text copied byte for byte (sha256 equal to the lane files)",
+    "runJsonChanges": [
+      "1 text value(s) naming the synthetic contact email typed in the journey were changed to \"[synthetic email, withheld at publish]\" (no email address is published, even a synthetic one)",
+      "evidence lists the sanitized read-back file 17-api-readback-ledger-proxy-log-sanitized.txt (present in the lane folder and named in the last step, but missing from the lane's evidence list)"
+    ],
+    "sanitizationCheck": "tesseract OCR over all 15 PNGs found no email address, no UUID-like or long hex string, no \"Booking reference\" label and no token word; every checkout, receipt, cancellation, tracker and My Trips still was viewed individually (downscaled with sips -Z 1200 into scratchpad/r13/pubcheck/ind) and the rest in contact sheets; the masked reference blocks were checked at full resolution on sample receipts. Nothing needed masking at publish.",
+    "publishMasks": []
+  }
+}

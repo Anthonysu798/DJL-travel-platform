@@ -1,0 +1,52 @@
+{
+  "buildIdentifier": "mock-961ee296a04a26f1 (python3 infra/local/build-id.py at 2026-12-09T13:38:43Z and again 13:57:36Z) + DJL Travel 0.1.0 (build 0.1.0) Debug, contract v1.2.2; binary sha256: Runner 1ec7182b91de97225ef3f92503970997f1a7cb3472034c03e56c28d4a5ed8aee, App.framework/App 7c1f546c1658ef17aa6ef4201921133f0ce2896d2fccc0045554c4475abf5120, flutter_assets/kernel_blob.bin 049968054ef2303df6d7fe9f52db9dd135b8f414f3e511e7e2fa84191f1cf5b7",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300 serving build mock-961ee296a04a26f1 after the QA rebuild; PostgreSQL 55439) with deterministic mock travel and payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning; runs 2026-12-09T13:38Z-13:57Z (Wed Dec 9 2026 08:38-08:57 Toronto). Host and simulator time zone America/Toronto, locale en_CA. Stack shared with other packages (the Android native agent and suites) at the same time, so api.log contains their traffic too.",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator, iOS 26.5 (Xcode 27.0, 27A266a)",
+    "api": "http://127.0.0.1:4300 (--dart-define=DJL_API_URL=http://127.0.0.1:4300)",
+    "appBinary": "Runner.app Debug arm64-simulator, bundle com.djltravel.djlTravel 0.1.0 (hashes in buildIdentifier); kernel contains the decision-40 and decision-29/30 strings ('...as it appears on their licence.', 'Enter at least 2 characters for the traveler name', 'Updating results', 'Back to results')",
+    "build": "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4300 (fails on the documented Flutter.framework fat-binary check, exit 1, as in wave2h), then xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator -destination <iPhone 17 Pro> ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build (BUILD SUCCEEDED 2026-12-09T13:38:20Z); previous app uninstalled with simctl, installed and launched with the iOS Simulator tool 'launch'. apps/mobile source (lib/, ios/Runner, pbxproj, pubspec.lock) unchanged between this build and the end of the runs."
+  },
+  "surface": "Native Flutter iOS app driven through the iOS Simulator tool (tap/swipe/text/screenshot); evidence PNGs from xcrun simctl io screenshot",
+  "roleAlias": "traveler-ios (fresh synthetic account native-ios-<hex>@example.invalid created by in-app Account > Create account at ~13:39Z; iOS 'Use Strong Password' and 'Save Password' prompts declined; credentials only in wave2ij/ios/credentials.local.json, mode 600)",
+  "criterion": "V11-CAR-MOB.1 (native iOS car journey on the current build) + PM decision 40 (lead driver missing wording) + decision 42 parity (refund settled)",
+  "journey": "Cars: search YYZ more than 2 days out -> results -> detail -> Review final quote -> checkout; empty lead driver shows the decision-40 message; fill -> pay -> receipt confirmed -> My Trips lists it once -> Review cancellation -> confirm -> cancelled -> refresh until the refund is settled",
+  "steps": [
+    "Explore > Cars: pick-up Toronto Pearson Airport (YYZ) Fri Jan 8 2027 10:00, drop-off Mon Jan 11 2027 10:00 (about 30 days out), driver age 25-69 (01)",
+    "Search cars -> '13 cars'; Kia Rio or similar, Maple Drive, Free cancellation, USD 132.21 total for 3 days (02)",
+    "Open Kia Rio -> 'Rental details' (03); cancellation timeline Free until Thu Jan 7 2027 10:00 Toronto time, USD 15.00 fee until pick-up, no refund after; Rental total USD 132.21 (04)",
+    "Review final quote -> 'Checkout' Final total USD 132.21, Quote expires Wed Dec 9 2026 08:55 Toronto time (05)",
+    "Leave Lead driver name empty, tick 'I accept the total of USD 132.21 and the booking terms.', tap Pay USD 132.21 (~13:40:47Z) -> inline error under the field, focus moved to the field (06)",
+    "Type 'QA Driver' -> the message clears (07); Pay USD 132.21 with 'Approved test payment' (13:41:17Z)",
+    "Trip receipt: 'Rental confirmation pending' with Refresh status, refreshed -> 'Booking confirmed', lead driver QA Driver (08, reference masked); Accepted total USD 132.21, Payment Paid, 'Review cancellation' (09)",
+    "Back -> 'Rental details' for Kia Rio, not a checkout (10); Back; My Trips tab -> 'Kia Rio or similar · Booking confirmed · USD 132.21' listed once (11)",
+    "Open the trip from My Trips -> Review cancellation -> Cancellation quote: Fee tier Free cancellation, Fee USD 0.00, Refund to original payment USD 132.21, quote expires 08:47 Toronto (12)",
+    "Confirm cancellation (~13:42:30Z) -> receipt shows 'Refund pending' (13) and status 'Booking cancelled' (14, reference masked)",
+    "Refresh status once (~13:42:52Z) -> Payment 'Refunded', Refunded USD 132.21, 'Refund settled' (15); My Trips -> 'Kia Rio or similar · Booking cancelled · USD 132.21' listed once (16)",
+    "Read-back through the API as the same traveler (17): car trip status cancelled, paymentStatus refunded, totalMinor 13221, refundedMinor 13221, details.refundStatus settled"
+  ],
+  "expected": "Results and detail load for a counter more than 2 days out; an empty lead driver name is refused inline with exactly \"Enter the lead driver's name as it appears on their licence.\" and no booking request; a valid name pays and confirms; Back from the receipt shows Rental details; My Trips lists the car once; free cancellation refunds USD 132.21 and the receipt reaches a settled refund within a bounded wait.",
+  "observed": "All as expected. The inline message read exactly \"Enter the lead driver's name as it appears on their licence.\" (06). The shared api.log has no POST /v1/bookings from 13:40:30Z to 13:41:01Z, the window holding the refused tap (~13:40:47Z); the POST /v1/bookings at 13:41:01-04Z are another client's scripted quote+booking pairs (quote created 7 ms before each booking), and this app's pay is the single POST /v1/bookings 202 at 13:41:17.238Z. Receipt went pending -> confirmed after one Refresh status. After confirming the cancellation the receipt showed 'Refund pending', and one Refresh status about 20 s later showed Payment Refunded, Refunded USD 132.21 and 'Refund settled' (15), equal to the cancellation quote's refund (12). API read-back agrees (17). My Trips listed the car exactly once before and after cancellation.",
+  "result": "pass",
+  "sanitization": "Booking references blacked out where shown (verified by viewing each masked PNG); sign-up screens with the email or password were not saved; no session material in any file.",
+  "evidence": [
+    "01-cars-search-form-yyz.png",
+    "02-results-13-cars-kia-rio-free-cancellation.png",
+    "03-rental-details-kia-rio.png",
+    "04-rental-cancellation-terms-review-final-quote.png",
+    "05-checkout-final-total-usd-132.21.png",
+    "06-empty-lead-driver-inline-message-d40.png",
+    "07-lead-driver-filled-message-cleared-accepted.png",
+    "08-receipt-booking-confirmed.png",
+    "09-receipt-paid-usd-132.21-review-cancellation.png",
+    "10-back-from-receipt-lands-on-rental-details.png",
+    "11-my-trips-car-listed-once.png",
+    "12-cancellation-quote-free-refund-usd-132.21.png",
+    "13-after-confirm-refund-pending.png",
+    "14-booking-cancelled.png",
+    "15-refresh-payment-refunded-usd-132.21-refund-settled.png",
+    "16-my-trips-car-cancelled-listed-once.png",
+    "17-api-trip-state-sanitized.txt"
+  ]
+}

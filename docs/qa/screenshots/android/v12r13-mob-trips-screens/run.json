@@ -1,0 +1,1645 @@
+{
+  "buildIdentifier": "R13 build mock-ce1f85fe6ab72ec7 (r13/final/build-id.json; mobile fingerprint 5b2ee653bdb73a8f, api f8c0a4836518e4ae, web d20d7afbd7284506, staff 916ac7490e39dc7a, contracts 2349afcfbb4ca9aa; frozen snapshot r13/final/src, apps/mobile lib+test digest b05b2db0f70b5a71fb975d7fc6cbed0f9eade2331981f721fd4b40b7827975b7, re-computed equal at the end in r13/final/src, r13/build/android and r13/build/itest-android); app-debug.apk (com.djltravel.djl_travel 0.1.0) sha256 e12f27ef9af64b79bf7c5d60569b2a5a5a4427351b2d45689765d74dbdc51bdb (the installed base.apk hashed equal at 15:10Z, 16:35Z, 17:12Z, 17:49Z, 20:32Z and 22:05Z)",
+  "fixtureAndClock": "Shared live local stack (API 4300, PostgreSQL 55439) with the seeded synthetic catalogue and the mock providers; never started, restarted, migrated or reset by the capture lane. The screens part made reads only, plus the debug sign-in and sign-out of Traveler A for the signed-in captures; proxy-injected answers (sample search 503, POST /v1/session 429, holds on searches) were never forwarded as writes. Host and device clock, no pinning; these stills were taken 2026-12-12T05:41:24Z to 2026-12-12T21:53:12Z (America/Toronto is UTC-5). Two sessions: the first lane (05:35Z-08:39Z) and a resume lane (15:09Z-22:05Z) that kept every complete still; the emulator was restarted from this lane at 17:10Z when it was found throttled.",
+  "environment": {
+    "platform": "android",
+    "device": "Pixel_9_Pro AVD emulator-5554, Android 16 (API 36), 1280x2856 @480 dpi (about 427 dp); files named -360dp use wm size 1080x2400 (360 dp); gesture navigation unless the file name says -3button; time zone America/Toronto; light mode",
+    "api": "http://10.0.2.2:4398 (DJL_API_URL baked into the APK) = python3 infra/local/qa-delay-proxy.py --port 4398 --upstream http://127.0.0.1:4300 (this platform's proxy, pass-through {\"rules\": []} except while a listed proxyRule was armed) in front of the shared API on 4300",
+    "appBinary": "app-debug.apk built from a private rsync copy (r13/build/android) of the frozen R13 snapshot",
+    "build": [
+      "rsync -a r13/final/src/ r13/build/android/",
+      "flutter pub get --offline",
+      "flutter build apk --debug --no-pub --dart-define=DJL_API_URL=http://10.0.2.2:4398 (exit 0)"
+    ],
+    "flutter": "3.38.5 stable",
+    "driver": "adb input (tap, swipe, keyevent, text) and uiautomator dumps; measurements from dump bounds in physical px (3 px per dp)"
+  },
+  "surface": "Native Flutter app on the Android emulator, driven with adb input and read with uiautomator dumps (UUID-like and email text redacted in every dump); stills from the emulator console screenshot at the physical size, or adb exec-out screencap under the 360 dp override",
+  "roleAlias": "signed out for every still except the signed-in My Trips and Account captures (traveler_A through the debug \"Sign in as Traveler A\" button only; no password, no account creation)",
+  "textScales": "100% = font_scale 1.0; 150% = 1.5; 175% = 1.75; 200% = 2.0; -360dp = wm size 1080x2400 (360 dp); -rm = the three animator scales at 0 (Remove animations); -3button = 3-button navigation",
+  "sourceLane": "artifacts/local/native-final-r13/android/screens (index-r13.json)",
+  "criterion": "V12-MOB-TRIPS.1 as changed by PM decision 138 (1) (signed-out My Trips keeps its sign-in card and shows Explore's \"Coast to coast, and beyond\" places below it), R13 item 3: card, places board loading, loaded and failed, a place opening Explore results and Back, signed-in My Trips unchanged, at every text size. Contributes to V12-MOB-QA.3.",
+  "journey": "All R13 item 3 (and 1,3) stills from the V12 R13 capture lane on build mock-ce1f85fe6ab72ec7 (52 stills; counts by text scale, width and reduced motion: {\"1.0\": 10, \"1.0 rm\": 2, \"1.5\": 10, \"1.75\": 10, \"2.0\": 10, \"2.0 360dp\": 10}). Each step names the build, the state, text scale, width, proxy rule, the paired previous (b3c/r9) file where one exists, the lane measurement and the lane verdict.",
+  "steps": [
+    {
+      "evidence": "04-explore-hotels-board-failure-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore-hotels",
+      "state": "the same failure on Explore: the Warning notice under the form, the boards hidden",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "limit": "50",
+          "startDate": "2027-02-06",
+          "endDate": "2027-02-08",
+          "guests": "2"
+        },
+        "status": 503,
+        "times": 1
+      },
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/04-explore-hotels-board-failure-text100.png",
+      "time": "2026-12-12T17:19:58Z",
+      "r13Item": "3",
+      "measured": {
+        "notice": true
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "048e5fcbcc6d108a5084afb9410f94a743b42ef115a61b23c8ccf7dc294b9229"
+    },
+    {
+      "evidence": "04-explore-hotels-board-failure-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore-hotels",
+      "state": "the same failure on Explore: the Warning notice under the form, the boards hidden",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "limit": "50",
+          "startDate": "2027-02-06",
+          "endDate": "2027-02-08",
+          "guests": "2"
+        },
+        "status": 503,
+        "times": 1
+      },
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/04-explore-hotels-board-failure-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T21:48:18Z",
+      "r13Item": "3",
+      "measured": {
+        "notice": false
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "819fb08cacdfbb565e9e57552d25ff3c39a54a5b2f177333f885bb791b13b66c"
+    },
+    {
+      "evidence": "04-explore-hotels-board-failure-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore-hotels",
+      "state": "the same failure on Explore: the Warning notice under the form, the boards hidden",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "limit": "50",
+          "startDate": "2027-02-06",
+          "endDate": "2027-02-08",
+          "guests": "2"
+        },
+        "status": 503,
+        "times": 1
+      },
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/04-explore-hotels-board-failure-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T21:52:31Z",
+      "r13Item": "3",
+      "measured": {
+        "notice": false
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "950070c6228bfa3198a59790fb9a19ab1723bb9c665ff84de761763a76a4792f"
+    },
+    {
+      "evidence": "04-explore-hotels-board-failure-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore-hotels",
+      "state": "the same failure on Explore: the Warning notice under the form, the boards hidden",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "limit": "50",
+          "startDate": "2027-02-06",
+          "endDate": "2027-02-08",
+          "guests": "2"
+        },
+        "status": 503,
+        "times": 1
+      },
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/04-explore-hotels-board-failure-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T20:54:35Z",
+      "r13Item": "3",
+      "measured": {
+        "notice": false
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "bbfdc3188f73b65ad8ec9f0c04574af2844d45c63921f7d327273683554eea69"
+    },
+    {
+      "evidence": "04-explore-hotels-board-failure-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore-hotels",
+      "state": "the same failure on Explore: the Warning notice under the form, the boards hidden",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "limit": "50",
+          "startDate": "2027-02-06",
+          "endDate": "2027-02-08",
+          "guests": "2"
+        },
+        "status": 503,
+        "times": 1
+      },
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/04-explore-hotels-board-failure-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T18:03:02Z",
+      "r13Item": "3",
+      "measured": {
+        "notice": false
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "28e1dd82e40e274f50c8109bdfa581caa075195d5e8e68425c477928a063bc21"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-end-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "scrolled to the very end of the places board",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T05:41:49Z",
+      "r13Item": "1,3",
+      "measured": {
+        "capsule": [
+          220,
+          2595,
+          1060,
+          2784
+        ],
+        "lastContent": "Sign in to book, see your trips and manage cancellations.\nCoast to coast, and beyond\n11 ci",
+        "lastBottomPx": 2499,
+        "capsuleTopPx": 2595,
+        "gapPx": 96,
+        "gapDp": 32.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "e2c8f127952c9be21d08199b4bf0a10de62b81092b0b323dacc15400b944d651"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-end-text100-rm-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "scrolled to the very end of the places board",
+      "textScale": 1.0,
+      "reducedMotion": true,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T06:49:21Z",
+      "r13Item": "1,3",
+      "measured": {
+        "capsule": [
+          220,
+          2595,
+          1060,
+          2784
+        ],
+        "lastContent": "Sign in to book, see your trips and manage cancellations.\nCoast to coast, and beyond\n11 ci",
+        "lastBottomPx": 2499,
+        "capsuleTopPx": 2595,
+        "gapPx": 96,
+        "gapDp": 32.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "eaa71f25eeadec67cffbad1e19b5686653aae0112b78d2790e66c2e459ce487b"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-end-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "scrolled to the very end of the places board",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T05:59:54Z",
+      "r13Item": "1,3",
+      "measured": {
+        "capsule": [
+          108,
+          2571,
+          1173,
+          2784
+        ],
+        "lastContent": "Sign in to book, see your trips and manage cancellations.\nCoast to coast, and beyond\n11 ci",
+        "lastBottomPx": 2475,
+        "capsuleTopPx": 2571,
+        "gapPx": 96,
+        "gapDp": 32.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "1029f0c282444b05857c5acb9ea3616700f3c35a582d80222d99f9332fcea5c0"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-end-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "scrolled to the very end of the places board",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T06:06:19Z",
+      "r13Item": "1,3",
+      "measured": {
+        "capsule": [
+          108,
+          2571,
+          1173,
+          2784
+        ],
+        "lastContent": "Sign in to book, see your trips and manage cancellations.\nCoast to coast, and beyond\n11 ci",
+        "lastBottomPx": 2475,
+        "capsuleTopPx": 2571,
+        "gapPx": 96,
+        "gapDp": 32.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "eb582f1898909a4c0f04da1ad2d562bfdeac6300e48c097df37ca78b1ae54702"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-end-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "scrolled to the very end of the places board",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T06:40:51Z",
+      "r13Item": "1,3",
+      "measured": {
+        "capsule": [
+          66,
+          2115,
+          1014,
+          2328
+        ],
+        "lastContent": "Sign in to book, see your trips and manage cancellations.\nCoast to coast, and beyond\n11 ci",
+        "lastBottomPx": 2019,
+        "capsuleTopPx": 2115,
+        "gapPx": 96,
+        "gapDp": 32.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "6d68c6c6530c4c5d0ddad82da05d495a34db52f441ba061a12c0f0e79b8281da"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-end-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "scrolled to the very end of the places board",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T06:18:47Z",
+      "r13Item": "1,3",
+      "measured": {
+        "capsule": [
+          108,
+          2571,
+          1173,
+          2784
+        ],
+        "lastContent": "Sign in to book, see your trips and manage cancellations.\nCoast to coast, and beyond\n11 ci",
+        "lastBottomPx": 2475,
+        "capsuleTopPx": 2571,
+        "gapPx": 96,
+        "gapDp": 32.0
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "46f151425243b26f862d1a74afe508566f3cf0430d7c9fa249def1af5f2be1ae"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-place-back-to-explore-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore-hotels",
+      "state": "Back from those results: Explore with the place in the form",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T17:20:37Z",
+      "r13Item": "3",
+      "measured": {
+        "rows": [
+          "Destination · Vancouver",
+          "Check-in · Sat, Feb 6, 2027",
+          "Check-out · Mon, Feb 8, 2027",
+          "Guests · 2 guests",
+          "Vancouver, Sat, Feb 6 – Mon, Feb 8 · 2 guests, recent search",
+          "Toronto, Mon, Jan 11 – Wed, Jan 13 · 1 guest, recent search"
+        ],
+        "selectedTab": [
+          "Explore, Tab 1 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "e5b8bcb2d55eae87a0a0e529b2d3eb6da391c0693744e874d751c1d36e40005d"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-place-back-to-explore-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore-hotels",
+      "state": "Back from those results: Explore with the place in the form",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:48:56Z",
+      "r13Item": "3",
+      "measured": {
+        "rows": [
+          "Destination · Vancouver",
+          "Check-in · Sat, Feb 6, 2027",
+          "Check-out · Mon, Feb 8, 2027",
+          "Guests · 2 guests",
+          "Vancouver, Sat, Feb 6 – Mon, Feb 8 · 2 guests, recent search"
+        ],
+        "selectedTab": [
+          "Explore, Tab 1 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "502b0f3e4aaf247ef6e7f2ad30fab5fcfd1f2d26ada548c08fe3c43b7911df68"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-place-back-to-explore-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore-hotels",
+      "state": "Back from those results: Explore with the place in the form",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:53:12Z",
+      "r13Item": "3",
+      "measured": {
+        "rows": [
+          "Destination · Vancouver",
+          "Check-in · Sat, Feb 6, 2027",
+          "Check-out · Mon, Feb 8, 2027",
+          "Guests · 2 guests"
+        ],
+        "selectedTab": [
+          "Explore, Tab 1 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "495438fe6161e09f9ec30d7c092fe936b412d244d638c4f143075c47643b8968"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-place-back-to-explore-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore-hotels",
+      "state": "Back from those results: Explore with the place in the form",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T20:55:26Z",
+      "r13Item": "3",
+      "measured": {
+        "rows": [
+          "Destination · Vancouver",
+          "Check-in · Sat, Feb 6, 2027",
+          "Check-out · Mon, Feb 8, 2027"
+        ],
+        "selectedTab": [
+          "Explore, Tab 1 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "461d1fe5ec0b3f3b9d7668f694b54042fa341ee703152015b091f90ad0a79165"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-place-back-to-explore-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "explore-hotels",
+      "state": "Back from those results: Explore with the place in the form",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T18:06:06Z",
+      "r13Item": "3",
+      "measured": {
+        "rows": [
+          "Destination · Vancouver",
+          "Check-in · Sat, Feb 6, 2027",
+          "Check-out · Mon, Feb 8, 2027",
+          "Guests · 2 guests"
+        ],
+        "selectedTab": [
+          "Explore, Tab 1 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "803eddb2460bdafc3ed05f1af8f22f81fa830e6d3f128683c7dd2f05a95118f9"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-place-before-tap-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "the Vancouver row on the places board, about to be tapped",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T17:20:22Z",
+      "r13Item": "3",
+      "measured": "",
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "48aa8e3bad500f493cb433fcb62d397cedd60744cfaf693dc091f87d3328f4ab"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-place-before-tap-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "the Vancouver row on the places board, about to be tapped",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:48:42Z",
+      "r13Item": "3",
+      "measured": "",
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "b75915c6abefa71cdaf829b2dd6fcd0c87191a05f237b2a65960c7e673d0a0bd"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-place-before-tap-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "the Vancouver row on the places board, about to be tapped",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:52:58Z",
+      "r13Item": "3",
+      "measured": "",
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "7f1af1ccd0d68b60c3805746ba63f9b77c0c9a900414f7c213e83439bb58d1c6"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-place-before-tap-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "the Vancouver row on the places board, about to be tapped",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T20:55:11Z",
+      "r13Item": "3",
+      "measured": "",
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "3fb41308c8f235e68b5b0b45096c6b72df8ce2ec0e3c85eab54d4d6b1c790559"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-place-before-tap-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "the Vancouver row on the places board, about to be tapped",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T18:05:39Z",
+      "r13Item": "3",
+      "measured": "",
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "0a07b8e62f388114fd6367f57900bd8026d50d98cf2faa11cba31bca59aef256"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-place-opens-explore-results-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "hotel-results",
+      "state": "tapping Vancouver on My Trips switches to Explore and opens Vancouver's results",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T17:20:29Z",
+      "r13Item": "3",
+      "measured": {
+        "selectedTab": [
+          "Explore, Tab 1 of 3"
+        ],
+        "firstNodes": [
+          "Back",
+          "Edit search: Vancouver, Sat, Feb 6 to Mon, Feb 8, 2 guests",
+          "Stays in Vancouver",
+          "Refundable only",
+          "Lowest total",
+          "1 stay\nTotals for 2 nights, taxes included",
+          "View room: Coal Harbour House, Vancouver, British Columbia, Canada, Harbour View Queen, Sa",
+          "Change search"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "d34550831136efbd1ff6825ddc074e31e797d76969bdcae91d17cdafd9b53423"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-place-opens-explore-results-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "hotel-results",
+      "state": "tapping Vancouver on My Trips switches to Explore and opens Vancouver's results",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:48:49Z",
+      "r13Item": "3",
+      "measured": {
+        "selectedTab": [
+          "Explore, Tab 1 of 3"
+        ],
+        "firstNodes": [
+          "Back",
+          "Edit search: Vancouver, Sat, Feb 6 to Mon, Feb 8, 2 guests",
+          "Stays in Vancouver",
+          "Refundable only",
+          "Lowest total",
+          "1 stay\nTotals for 2 nights, taxes included",
+          "View room: Coal Harbour House, Vancouver, British Columbia, Canada, Harbour View Queen, Sa",
+          "Explore, Tab 1 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "70080743ddfcfc09eb07bfe0a14a5eb9e4bb125a0031646b0d0956308bafb126"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-place-opens-explore-results-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "hotel-results",
+      "state": "tapping Vancouver on My Trips switches to Explore and opens Vancouver's results",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:53:05Z",
+      "r13Item": "3",
+      "measured": {
+        "selectedTab": [
+          "Explore, Tab 1 of 3"
+        ],
+        "firstNodes": [
+          "Back",
+          "Edit search: Vancouver, Sat, Feb 6 to Mon, Feb 8, 2 guests",
+          "Stays in Vancouver",
+          "Refundable only",
+          "Lowest total",
+          "1 stay\nTotals for 2 nights, taxes included",
+          "View room: Coal Harbour House, Vancouver, British Columbia, Canada, Harbour View Queen, Sa",
+          "Explore, Tab 1 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "2111f7808a3663b40399e4442d949be9c5ba601df7b267570446c78a87895971"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-place-opens-explore-results-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "hotel-results",
+      "state": "tapping Vancouver on My Trips switches to Explore and opens Vancouver's results",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T20:55:18Z",
+      "r13Item": "3",
+      "measured": {
+        "selectedTab": [
+          "Explore, Tab 1 of 3"
+        ],
+        "firstNodes": [
+          "Back",
+          "Edit search: Vancouver, Sat, Feb 6 to Mon, Feb 8, 2 guests",
+          "Stays in Vancouver",
+          "Refundable only",
+          "Lowest total",
+          "1 stay\nTotals for 2 nights, taxes included",
+          "View room: Coal Harbour House, Vancouver, British Columbia, Canada, Harbour View Queen, Sa",
+          "Explore, Tab 1 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "77b8dbf4d76a87e199e135fc386f32e17bfb7c1c92caf29f572385ee45f134ba"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-place-opens-explore-results-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "hotel-results",
+      "state": "tapping Vancouver on My Trips switches to Explore and opens Vancouver's results",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": null,
+      "time": "2026-12-12T18:05:52Z",
+      "r13Item": "3",
+      "measured": {
+        "selectedTab": [
+          "Explore, Tab 1 of 3"
+        ],
+        "firstNodes": [
+          "Back",
+          "Edit search: Vancouver, Sat, Feb 6 to Mon, Feb 8, 2 guests",
+          "Stays in Vancouver",
+          "Refundable only",
+          "Lowest total",
+          "1 stay\nTotals for 2 nights, taxes included",
+          "View room: Coal Harbour House, Vancouver, British Columbia, Canada, Harbour View Queen, Sa",
+          "Explore, Tab 1 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "2b055c7330077c90c14560e47b5251c231c3cac245fb66dee804bd5d114de448"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-places-failed-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "the sample stay search answered 503 by the proxy: the places board is absent, the sign-in card alone",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "limit": "50",
+          "startDate": "2027-02-06",
+          "endDate": "2027-02-08",
+          "guests": "2"
+        },
+        "status": 503,
+        "times": 1
+      },
+      "pairedPrevious": null,
+      "time": "2026-12-12T17:19:50Z",
+      "r13Item": "3",
+      "measured": {
+        "placesBoardPresent": false,
+        "nodes": [
+          "My Trips",
+          "Sign in to book, see your trips and manage cancellations.",
+          "Sign in",
+          "Create account",
+          "Explore, Tab 1 of 3",
+          "My Trips, Tab 2 of 3",
+          "Account, Tab 3 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "a3e2894fffc75619c30b7fb068c2388ae4589cdb7b2655adaaa2d18aa9b425cf"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-places-failed-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "the sample stay search answered 503 by the proxy: the places board is absent, the sign-in card alone",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "limit": "50",
+          "startDate": "2027-02-06",
+          "endDate": "2027-02-08",
+          "guests": "2"
+        },
+        "status": 503,
+        "times": 1
+      },
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:48:10Z",
+      "r13Item": "3",
+      "measured": {
+        "placesBoardPresent": false,
+        "nodes": [
+          "My Trips",
+          "Sign in to book, see your trips and manage cancellations.",
+          "Sign in",
+          "Create account",
+          "Explore, Tab 1 of 3",
+          "My Trips, Tab 2 of 3",
+          "Account, Tab 3 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "47af17249ab9d0ffb5a7bf8b500b7800fb4c0c91770038040143e3d25d9ba0c5"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-places-failed-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "the sample stay search answered 503 by the proxy: the places board is absent, the sign-in card alone",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "limit": "50",
+          "startDate": "2027-02-06",
+          "endDate": "2027-02-08",
+          "guests": "2"
+        },
+        "status": 503,
+        "times": 1
+      },
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:52:22Z",
+      "r13Item": "3",
+      "measured": {
+        "placesBoardPresent": false,
+        "nodes": [
+          "My Trips",
+          "Sign in to book, see your trips and manage cancellations.",
+          "Sign in",
+          "Create account",
+          "Explore, Tab 1 of 3",
+          "My Trips, Tab 2 of 3",
+          "Account, Tab 3 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "fcadfd1a3869eafa2b1ef0b0d8d7d85c4a9d3d712bbd18acd96d04ad8748662e"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-places-failed-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "the sample stay search answered 503 by the proxy: the places board is absent, the sign-in card alone",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "limit": "50",
+          "startDate": "2027-02-06",
+          "endDate": "2027-02-08",
+          "guests": "2"
+        },
+        "status": 503,
+        "times": 1
+      },
+      "pairedPrevious": null,
+      "time": "2026-12-12T20:54:27Z",
+      "r13Item": "3",
+      "measured": {
+        "placesBoardPresent": false,
+        "nodes": [
+          "My Trips",
+          "Sign in to book, see your trips and manage cancellations.",
+          "Sign in",
+          "Create account",
+          "Explore, Tab 1 of 3",
+          "My Trips, Tab 2 of 3",
+          "Account, Tab 3 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "9410aefbcf80935c2c3eac3b035cf69e355c08471b6a39481950c9182d750b09"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-places-failed-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "the sample stay search answered 503 by the proxy: the places board is absent, the sign-in card alone",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "limit": "50",
+          "startDate": "2027-02-06",
+          "endDate": "2027-02-08",
+          "guests": "2"
+        },
+        "status": 503,
+        "times": 1
+      },
+      "pairedPrevious": null,
+      "time": "2026-12-12T18:02:11Z",
+      "r13Item": "3",
+      "measured": {
+        "placesBoardPresent": false,
+        "nodes": [
+          "My Trips",
+          "Sign in to book, see your trips and manage cancellations.",
+          "Sign in",
+          "Create account",
+          "Explore, Tab 1 of 3",
+          "My Trips, Tab 2 of 3",
+          "Account, Tab 3 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "d2132acd0d35a4b6d3d1898d5d8014cf96f30a594ea4f8779d31dcb15f1c360c"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-places-loaded-after-hold-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "after the hold: the sign-in card alone; the held answer outlived the app's 12 s client timeout, so the board is absent as for a failure",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "limit": "50",
+          "startDate": "2027-02-06",
+          "endDate": "2027-02-08",
+          "guests": "2"
+        },
+        "holdResponseMs": 45000,
+        "times": 1
+      },
+      "pairedPrevious": null,
+      "time": "2026-12-12T17:19:25Z",
+      "r13Item": "3",
+      "measured": {
+        "secondsAfterLaunch": 162.4
+      },
+      "laneVerdict": "pass: the proxy held the sample stay search 45 s; the app's client timeout is 12 s (core/travel_api.dart), the proxy logged 'client gave up during the hold', and the board then stays absent exactly as for a failed search",
+      "maskedBoxes": 0,
+      "sha256": "6a58ee2dc4e59acbdabab8b910db67260555a1f3b298b20f6a26f433a28cec2b"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-places-loaded-after-hold-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "after the hold: the sign-in card alone; the held answer outlived the app's 12 s client timeout, so the board is absent as for a failure",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "limit": "50",
+          "startDate": "2027-02-06",
+          "endDate": "2027-02-08",
+          "guests": "2"
+        },
+        "holdResponseMs": 45000,
+        "times": 1
+      },
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:47:45Z",
+      "r13Item": "3",
+      "measured": {
+        "secondsAfterLaunch": 162.6
+      },
+      "laneVerdict": "pass: the proxy held the sample stay search 45 s; the app's client timeout is 12 s (core/travel_api.dart), the proxy logged 'client gave up during the hold', and the board then stays absent exactly as for a failed search",
+      "maskedBoxes": 0,
+      "sha256": "116f1b21afb06902d1fecee90db91df17ab9a7c9a13c711822873034f6900c33"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-places-loaded-after-hold-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "after the hold: the sign-in card alone; the held answer outlived the app's 12 s client timeout, so the board is absent as for a failure",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "limit": "50",
+          "startDate": "2027-02-06",
+          "endDate": "2027-02-08",
+          "guests": "2"
+        },
+        "holdResponseMs": 45000,
+        "times": 1
+      },
+      "pairedPrevious": null,
+      "time": "2026-12-12T21:51:57Z",
+      "r13Item": "3",
+      "measured": {
+        "secondsAfterLaunch": 162.6
+      },
+      "laneVerdict": "pass: the proxy held the sample stay search 45 s; the app's client timeout is 12 s (core/travel_api.dart), the proxy logged 'client gave up during the hold', and the board then stays absent exactly as for a failed search",
+      "maskedBoxes": 0,
+      "sha256": "63003d929cd9bf308836b1d5719121e36eb39015af81984d48c2d8f8f7537b1d"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-places-loaded-after-hold-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "after the hold: the sign-in card alone; the held answer outlived the app's 12 s client timeout, so the board is absent as for a failure",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "limit": "50",
+          "startDate": "2027-02-06",
+          "endDate": "2027-02-08",
+          "guests": "2"
+        },
+        "holdResponseMs": 45000,
+        "times": 1
+      },
+      "pairedPrevious": null,
+      "time": "2026-12-12T20:53:55Z",
+      "r13Item": "3",
+      "measured": {
+        "secondsAfterLaunch": 172.3
+      },
+      "laneVerdict": "pass: the proxy held the sample stay search 45 s; the app's client timeout is 12 s (core/travel_api.dart), the proxy logged 'client gave up during the hold', and the board then stays absent exactly as for a failed search",
+      "maskedBoxes": 0,
+      "sha256": "29de4b33dadc75e113723c6bff7b1c933f27421f7091c5933dfb8b21e4dd8dfb"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-places-loaded-after-hold-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "after the hold: the sign-in card alone; the held answer outlived the app's 12 s client timeout, so the board is absent as for a failure",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "limit": "50",
+          "startDate": "2027-02-06",
+          "endDate": "2027-02-08",
+          "guests": "2"
+        },
+        "holdResponseMs": 45000,
+        "times": 1
+      },
+      "pairedPrevious": null,
+      "time": "2026-12-12T18:00:33Z",
+      "r13Item": "3",
+      "measured": {
+        "secondsAfterLaunch": 206.6
+      },
+      "laneVerdict": "pass: the proxy held the sample stay search 45 s; the app's client timeout is 12 s (core/travel_api.dart), the proxy logged 'client gave up during the hold', and the board then stays absent exactly as for a failed search",
+      "maskedBoxes": 0,
+      "sha256": "12de839f049eecafe65abe493163d337bf671e47bccc419d11fdef4635919dd9"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-places-loading-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "places board loading: the sample stay search held 45 s by the proxy; under the sign-in card the board shows its loading state (or nothing) until the answer",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "limit": "50",
+          "startDate": "2027-02-06",
+          "endDate": "2027-02-08",
+          "guests": "2"
+        },
+        "holdResponseMs": 45000,
+        "times": 1
+      },
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/37-my-trips-signed-out-text100.png",
+      "time": "2026-12-12T17:16:54Z",
+      "r13Item": "3",
+      "measured": {
+        "secondsAfterLaunch": 11.4,
+        "placesBoardLoaded": false,
+        "nodes": [
+          "My Trips",
+          "Sign in to book, see your trips and manage cancellations.",
+          "Sign in",
+          "Create account",
+          "Loading places",
+          "Explore, Tab 1 of 3",
+          "My Trips, Tab 2 of 3",
+          "Account, Tab 3 of 3"
+        ]
+      },
+      "laneVerdict": "fail (finding: the 'Loading places' skeleton is not visible on signed-out My Trips: BoardsLoading's SkeletonBlocks are DjlColor.desk (#F4F4F2) on My Trips' desk canvas (#F4F4F2); the dump has the 'Loading places' status node, the PNG shows only the sign-in card (pixels under the card are #F4F4F2 apart from the card shadow))",
+      "maskedBoxes": 0,
+      "sha256": "5b47f3c0689a8c63c2432dab21290de8c4588109a6a359cfaa7e8cf43f568338"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-places-loading-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "places board loading: the sample stay search held 45 s by the proxy; under the sign-in card the board shows its loading state (or nothing) until the answer",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "limit": "50",
+          "startDate": "2027-02-06",
+          "endDate": "2027-02-08",
+          "guests": "2"
+        },
+        "holdResponseMs": 45000,
+        "times": 1
+      },
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/37-my-trips-signed-out-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T21:45:14Z",
+      "r13Item": "3",
+      "measured": {
+        "secondsAfterLaunch": 11.4,
+        "placesBoardLoaded": false,
+        "nodes": [
+          "My Trips",
+          "Sign in to book, see your trips and manage cancellations.",
+          "Sign in",
+          "Create account",
+          "Loading places",
+          "Explore, Tab 1 of 3",
+          "My Trips, Tab 2 of 3",
+          "Account, Tab 3 of 3"
+        ]
+      },
+      "laneVerdict": "fail (finding: the 'Loading places' skeleton is not visible on signed-out My Trips: BoardsLoading's SkeletonBlocks are DjlColor.desk (#F4F4F2) on My Trips' desk canvas (#F4F4F2); the dump has the 'Loading places' status node, the PNG shows only the sign-in card (pixels under the card are #F4F4F2 apart from the card shadow))",
+      "maskedBoxes": 0,
+      "sha256": "8099f53a5f7be3b1047239e946320e48698c550d7286c1dd6438400a2e267231"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-places-loading-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "places board loading: the sample stay search held 45 s by the proxy; under the sign-in card the board shows its loading state (or nothing) until the answer",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "limit": "50",
+          "startDate": "2027-02-06",
+          "endDate": "2027-02-08",
+          "guests": "2"
+        },
+        "holdResponseMs": 45000,
+        "times": 1
+      },
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/37-my-trips-signed-out-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T21:49:26Z",
+      "r13Item": "3",
+      "measured": {
+        "secondsAfterLaunch": 11.4,
+        "placesBoardLoaded": false,
+        "nodes": [
+          "My Trips",
+          "Sign in to book, see your trips and manage cancellations.",
+          "Sign in",
+          "Create account",
+          "Loading places",
+          "Explore, Tab 1 of 3",
+          "My Trips, Tab 2 of 3",
+          "Account, Tab 3 of 3"
+        ]
+      },
+      "laneVerdict": "fail (finding: the 'Loading places' skeleton is not visible on signed-out My Trips: BoardsLoading's SkeletonBlocks are DjlColor.desk (#F4F4F2) on My Trips' desk canvas (#F4F4F2); the dump has the 'Loading places' status node, the PNG shows only the sign-in card (pixels under the card are #F4F4F2 apart from the card shadow))",
+      "maskedBoxes": 0,
+      "sha256": "790c9971867d08ae81a6a27164627c43810c1f618e09acd57176760324deee61"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-places-loading-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "places board loading: the sample stay search held 45 s by the proxy; under the sign-in card the board shows its loading state (or nothing) until the answer",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "limit": "50",
+          "startDate": "2027-02-06",
+          "endDate": "2027-02-08",
+          "guests": "2"
+        },
+        "holdResponseMs": 45000,
+        "times": 1
+      },
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/37-my-trips-signed-out-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T20:51:14Z",
+      "r13Item": "3",
+      "measured": {
+        "secondsAfterLaunch": 11.6,
+        "placesBoardLoaded": false,
+        "nodes": [
+          "My Trips",
+          "Sign in to book, see your trips and manage cancellations.",
+          "Sign in",
+          "Create account",
+          "Loading places",
+          "Explore, Tab 1 of 3",
+          "My Trips, Tab 2 of 3",
+          "Account, Tab 3 of 3"
+        ]
+      },
+      "laneVerdict": "fail (finding: the 'Loading places' skeleton is not visible on signed-out My Trips: BoardsLoading's SkeletonBlocks are DjlColor.desk (#F4F4F2) on My Trips' desk canvas (#F4F4F2); the dump has the 'Loading places' status node, the PNG shows only the sign-in card (pixels under the card are #F4F4F2 apart from the card shadow))",
+      "maskedBoxes": 0,
+      "sha256": "de1d5266ff3d2bed435197575cbd4f53d5547e5d5205d4831e367e2ffc76c408"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-places-loading-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "places board loading: the sample stay search held 45 s by the proxy; under the sign-in card the board shows its loading state (or nothing) until the answer",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": {
+        "method": "GET",
+        "path": "/v1/hotels",
+        "query": {
+          "limit": "50",
+          "startDate": "2027-02-06",
+          "endDate": "2027-02-08",
+          "guests": "2"
+        },
+        "holdResponseMs": 45000,
+        "times": 1
+      },
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/37-my-trips-signed-out-text200.png",
+      "time": "2026-12-12T17:57:18Z",
+      "r13Item": "3",
+      "measured": {
+        "secondsAfterLaunch": 11.4,
+        "placesBoardLoaded": false,
+        "nodes": [
+          "My Trips",
+          "Sign in to book, see your trips and manage cancellations.",
+          "Sign in",
+          "Create account",
+          "Loading places",
+          "Explore, Tab 1 of 3",
+          "My Trips, Tab 2 of 3",
+          "Account, Tab 3 of 3"
+        ]
+      },
+      "laneVerdict": "fail (finding: the 'Loading places' skeleton is not visible on signed-out My Trips: BoardsLoading's SkeletonBlocks are DjlColor.desk (#F4F4F2) on My Trips' desk canvas (#F4F4F2); the dump has the 'Loading places' status node, the PNG shows only the sign-in card (pixels under the card are #F4F4F2 apart from the card shadow))",
+      "maskedBoxes": 0,
+      "sha256": "c44b0e0e1d4eb419b6dd53a0eceb71ad30a8ee40e03a5805968a88e7f218e258"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "top: sign-in card, then the places board (loaded); My Trips selected in the capsule",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/37-my-trips-signed-out-text100.png",
+      "time": "2026-12-12T05:41:24Z",
+      "r13Item": "1,3",
+      "measured": {
+        "placesBoardInDump": true,
+        "selectedTab": [
+          "My Trips, Tab 2 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "c0e7525d061fab0ab74fd87409db5a82946c284741b521607bce244dc0b04fa5"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-text100-rm-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "top: sign-in card, then the places board (loaded); My Trips selected in the capsule",
+      "textScale": 1.0,
+      "reducedMotion": true,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/37-my-trips-signed-out-text100-rm.png",
+      "time": "2026-12-12T06:49:01Z",
+      "r13Item": "1,3",
+      "measured": {
+        "placesBoardInDump": true,
+        "selectedTab": [
+          "My Trips, Tab 2 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "b933cd649b6954bfe18a8cc75ba65740094fc25d10b48a2886339a6e69bd7d87"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "top: sign-in card, then the places board (loaded); My Trips selected in the capsule",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/37-my-trips-signed-out-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T05:59:36Z",
+      "r13Item": "1,3",
+      "measured": {
+        "placesBoardInDump": true,
+        "selectedTab": [
+          "My Trips, Tab 2 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "b9d969101db6aca35aa2f7c00376dc11d18ba8f84fa1d2f2cc633413d13246a4"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "top: sign-in card, then the places board (loaded); My Trips selected in the capsule",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/37-my-trips-signed-out-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T06:06:00Z",
+      "r13Item": "1,3",
+      "measured": {
+        "placesBoardInDump": true,
+        "selectedTab": [
+          "My Trips, Tab 2 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "f49f46f4ac0764388ed13a8ba66dcf654ca84142754c861b60e9b99095ceb7f2"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "top: sign-in card, then the places board (loaded); My Trips selected in the capsule",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/37-my-trips-signed-out-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T06:40:29Z",
+      "r13Item": "1,3",
+      "measured": {
+        "placesBoardInDump": true,
+        "selectedTab": [
+          "My Trips, Tab 2 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "c97096a67824f0adbcb5da5382df17d2c6dcb59b489852c6fce5f43ae1ed59dc"
+    },
+    {
+      "evidence": "37-my-trips-signed-out-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-out",
+      "state": "top: sign-in card, then the places board (loaded); My Trips selected in the capsule",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/37-my-trips-signed-out-text200.png",
+      "time": "2026-12-12T06:18:28Z",
+      "r13Item": "1,3",
+      "measured": {
+        "placesBoardInDump": true,
+        "selectedTab": [
+          "My Trips, Tab 2 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "5d739dc3f1a91c45dc528838f084f6ac701dbfe72f56705195e49c9bfec1122b"
+    },
+    {
+      "evidence": "72-my-trips-upcoming-text100-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-in",
+      "state": "signed in as Traveler A (debug button): My Trips unchanged by R13 (no places board); My Trips selected in the capsule",
+      "textScale": 1.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/72-my-trips-upcoming-text100.png",
+      "time": "2026-12-12T17:24:16Z",
+      "r13Item": "1,3",
+      "measured": {
+        "placesBoardPresent": false,
+        "selectedTab": [
+          "My Trips, Tab 2 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "0c79a0189b2f91dec40848dd80e84ec7b9c2a67f1f525eb07f11062079e48eb2"
+    },
+    {
+      "evidence": "72-my-trips-upcoming-text150-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-in",
+      "state": "signed in as Traveler A (debug button): My Trips unchanged by R13 (no places board); My Trips selected in the capsule",
+      "textScale": 1.5,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/72-my-trips-upcoming-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T20:57:20Z",
+      "r13Item": "1,3",
+      "measured": {
+        "placesBoardPresent": false,
+        "selectedTab": [
+          "My Trips, Tab 2 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "f6e2ae1b9d76f522a680ed5754823e7ea609db02649ec673e4a524ed03a0aba0"
+    },
+    {
+      "evidence": "72-my-trips-upcoming-text175-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-in",
+      "state": "signed in as Traveler A (debug button): My Trips unchanged by R13 (no places board); My Trips selected in the capsule",
+      "textScale": 1.75,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/72-my-trips-upcoming-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T20:58:15Z",
+      "r13Item": "1,3",
+      "measured": {
+        "placesBoardPresent": false,
+        "selectedTab": [
+          "My Trips, Tab 2 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "fffccd7a6252334f8a6828b7602d08014cfe95f7da11d14ad0d972a1023b0212"
+    },
+    {
+      "evidence": "72-my-trips-upcoming-text200-360dp-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-in",
+      "state": "signed in as Traveler A (debug button): My Trips unchanged by R13 (no places board); My Trips selected in the capsule",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "360dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/72-my-trips-upcoming-text100.png (nearest: same screen at 100%)",
+      "time": "2026-12-12T20:56:23Z",
+      "r13Item": "1,3",
+      "measured": {
+        "placesBoardPresent": false,
+        "selectedTab": [
+          "My Trips, Tab 2 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "28e45f22dddc6399fee3cd3fbed59e416b99067ca58258c54b3199386b58d32b"
+    },
+    {
+      "evidence": "72-my-trips-upcoming-text200-r13.png",
+      "build": "R13 build mock-ce1f85fe6ab72ec7",
+      "round": "R13",
+      "screen": "my-trips-signed-in",
+      "state": "signed in as Traveler A (debug button): My Trips unchanged by R13 (no places board); My Trips selected in the capsule",
+      "textScale": 2.0,
+      "reducedMotion": false,
+      "width": "427dp",
+      "proxyRule": "none",
+      "pairedPrevious": "artifacts/local/native-final-r9/android/screens/72-my-trips-upcoming-text200.png",
+      "time": "2026-12-12T17:25:01Z",
+      "r13Item": "1,3",
+      "measured": {
+        "placesBoardPresent": false,
+        "selectedTab": [
+          "My Trips, Tab 2 of 3"
+        ]
+      },
+      "laneVerdict": "pass",
+      "maskedBoxes": 0,
+      "sha256": "4d18809def4013df9d060be05171780a567159313cd3eb555f81ea946ab422de"
+    }
+  ],
+  "expected": "Signed out: the sign-in card, then the places board (loading skeleton visible while the sample search runs, loaded rows, nothing when it fails); a place opens Explore results and Back returns to Explore with the place in the form; signed in: the list is unchanged.",
+  "observed": {
+    "reviewerVerdicts": [
+      "finish-android-money: - 01 direction vs capture: trips B + signin B built faithfully (card, places board w/ prices, primary under fields, hairline, outline pill, dashed test travelers). ",
+      "finish-android-money: - 02 trips signed out 150/175/200/360: rows stack price under city; no clipping; Create account wraps under Sign in at 200%.",
+      "finish-android-money: - 03 place tap: Vancouver USD 271.00/night -> results 2 nights USD 542.00 (consistent), Explore tab selected; Back -> Explore form with Vancouver Feb 6-8 2 guests. end-360 gap 32dp OK.",
+      "finish-android-money: - loading vs failed text100 differ only by status bar (AE 35772 px); confirmed SkeletonBlock color DjlColor.desk on desk canvas (ui/notices.dart:838, trips_page.dart:688).",
+      "finish-android-money: - 04 signed-in trips 100/200/360/end360: fine; pills wrap in-pill at 360/200; Load more trips 32dp above capsule.",
+      "finish-android-money: - 18 3button end 360/200 trips+account fine; place results 360/200 fine. 19/20: after Back from place results, Explore rests with brand row (100%) / 'Explore Canada' title (360/200) drawn over the status-bar clock with NO scrim; normal scrolled Explore (05-...-end) has a status-bar scrim that washes content (R9 too).",
+      "finish-android-money: - 21 back-to-Explore bands: overlap of brand row/title with status-bar clock at 100, 150, 200, 360/200; 175 fine (rests at top). Medium.",
+      "finish-android-money: - cause: explore_page.dart _openPlace sets _keepBelow=true (KeepBelowInPlace, decision 132(20)) also when the request comes from My Trips (_placeRequested, line 522) -> new recent row's height added to offset while Explore was not on screen -> brand/title pushed under status bar, no top scrim.",
+      "finish-android-money: - KeepBelowInPlace (ui/layout.dart ~1731) adjusts Explore's ScrollPosition; _placeRequested (explore_page.dart:522) -> _openPlace (497-506) sets _keepBelow=true even though Explore was hidden behind My Trips.",
+      "finish-android-money (Verdict draft): Material: (1) medium: Back from My Trips place-tap results -> Explore rests with brand/title over status-bar clock (100/150/200/360). (2) low: invisible 'Loading places' skeleton on signed-out My Trips.",
+      "finish-android-money (Verdict draft): Open Qs: email-primary 429 (release path) not captured; t4/t5 normal clips host-starved (5.5 s tap lag) so 'no transition' unproven; keyboard-up-text200 no IME in PNG; partial refund Payment 'Paid'; mode-switch title off-screen at 360/200; silent board failure.",
+      "finish-android-money (Verdict draft): Images read: 22 of 28."
+    ]
+  },
+  "result": "fail",
+  "resultReason": "Two material items from the Android finish (money) review, neither release-blocking under decision 133: the \"Loading places\" skeleton is invisible (Desk #F4F4F2 on Desk, lane fail at all five sizes), and after Back from a My Trips place tap Explore rests with the brand row or title over the status-bar clock with no scrim at 100, 150, 200% and 360 dp (medium; cause traced to _openPlace setting _keepBelow while Explore was hidden). Follow-ups.",
+  "sanitization": "Copied byte for byte from the capture lane (each file's sha256 equals the lane index). The lane wrote each PNG only after its masking pass (dump-node boxes over UUID-like and email text plus an OCR pass for UUID-like tokens) and deleted the unmasked grab. The publish step OCR-scanned every published PNG with tesseract for email addresses, UUID-like and long hex strings, the \"Booking reference\" label and token words (none found), viewed every My Trips, Account and Sign in still individually (downscaled with sips -Z 1200 into scratchpad/r13/pubcheck/ind) and every other still in 18-image contact sheets (scratchpad/r13/pubcheck/sheets). Nothing needed masking at publish. Synthetic data only; no session material, credentials, *.local.json, logs with headers or raw videos.",
+  "publishMasks": [],
+  "evidence": [
+    "04-explore-hotels-board-failure-text100-r13.png",
+    "04-explore-hotels-board-failure-text150-r13.png",
+    "04-explore-hotels-board-failure-text175-r13.png",
+    "04-explore-hotels-board-failure-text200-360dp-r13.png",
+    "04-explore-hotels-board-failure-text200-r13.png",
+    "37-my-trips-signed-out-end-text100-r13.png",
+    "37-my-trips-signed-out-end-text100-rm-r13.png",
+    "37-my-trips-signed-out-end-text150-r13.png",
+    "37-my-trips-signed-out-end-text175-r13.png",
+    "37-my-trips-signed-out-end-text200-360dp-r13.png",
+    "37-my-trips-signed-out-end-text200-r13.png",
+    "37-my-trips-signed-out-place-back-to-explore-text100-r13.png",
+    "37-my-trips-signed-out-place-back-to-explore-text150-r13.png",
+    "37-my-trips-signed-out-place-back-to-explore-text175-r13.png",
+    "37-my-trips-signed-out-place-back-to-explore-text200-360dp-r13.png",
+    "37-my-trips-signed-out-place-back-to-explore-text200-r13.png",
+    "37-my-trips-signed-out-place-before-tap-text100-r13.png",
+    "37-my-trips-signed-out-place-before-tap-text150-r13.png",
+    "37-my-trips-signed-out-place-before-tap-text175-r13.png",
+    "37-my-trips-signed-out-place-before-tap-text200-360dp-r13.png",
+    "37-my-trips-signed-out-place-before-tap-text200-r13.png",
+    "37-my-trips-signed-out-place-opens-explore-results-text100-r13.png",
+    "37-my-trips-signed-out-place-opens-explore-results-text150-r13.png",
+    "37-my-trips-signed-out-place-opens-explore-results-text175-r13.png",
+    "37-my-trips-signed-out-place-opens-explore-results-text200-360dp-r13.png",
+    "37-my-trips-signed-out-place-opens-explore-results-text200-r13.png",
+    "37-my-trips-signed-out-places-failed-text100-r13.png",
+    "37-my-trips-signed-out-places-failed-text150-r13.png",
+    "37-my-trips-signed-out-places-failed-text175-r13.png",
+    "37-my-trips-signed-out-places-failed-text200-360dp-r13.png",
+    "37-my-trips-signed-out-places-failed-text200-r13.png",
+    "37-my-trips-signed-out-places-loaded-after-hold-text100-r13.png",
+    "37-my-trips-signed-out-places-loaded-after-hold-text150-r13.png",
+    "37-my-trips-signed-out-places-loaded-after-hold-text175-r13.png",
+    "37-my-trips-signed-out-places-loaded-after-hold-text200-360dp-r13.png",
+    "37-my-trips-signed-out-places-loaded-after-hold-text200-r13.png",
+    "37-my-trips-signed-out-places-loading-text100-r13.png",
+    "37-my-trips-signed-out-places-loading-text150-r13.png",
+    "37-my-trips-signed-out-places-loading-text175-r13.png",
+    "37-my-trips-signed-out-places-loading-text200-360dp-r13.png",
+    "37-my-trips-signed-out-places-loading-text200-r13.png",
+    "37-my-trips-signed-out-text100-r13.png",
+    "37-my-trips-signed-out-text100-rm-r13.png",
+    "37-my-trips-signed-out-text150-r13.png",
+    "37-my-trips-signed-out-text175-r13.png",
+    "37-my-trips-signed-out-text200-360dp-r13.png",
+    "37-my-trips-signed-out-text200-r13.png",
+    "72-my-trips-upcoming-text100-r13.png",
+    "72-my-trips-upcoming-text150-r13.png",
+    "72-my-trips-upcoming-text175-r13.png",
+    "72-my-trips-upcoming-text200-360dp-r13.png",
+    "72-my-trips-upcoming-text200-r13.png"
+  ]
+}

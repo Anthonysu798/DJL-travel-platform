@@ -1,0 +1,127 @@
+{
+  "buildIdentifier": "mock-ce1f85fe6ab72ec7 (scratchpad/r13/final/build-id.json; mobile fingerprint 5b2ee653bdb73a8f, api f8c0a4836518e4ae, web d20d7afbd7284506, staff 916ac7490e39dc7a, contracts 2349afcfbb4ca9aa) + frozen snapshot scratchpad/r13/final/src, sha256 of apps/mobile lib+test b05b2db0f70b5a71fb975d7fc6cbed0f9eade2331981f721fd4b40b7827975b7 (scratchpad/r13/final/digest.txt; equal on src and on the private build copy scratchpad/r13/build/ios before the build and at the end) + DJL Travel 0.1.0 Debug, binary sha256 (installed bundle hashed at 05:24Z and 07:44Z, equal to the build output): Runner.app bundle digest c8115284293bbe13c73f964a2ea50d8632ae2f51ffcfb6e2982f31ef7711d114, Runner 0946cea443662332a7b03fd4d227cb3b82aab9309f4dcdedc1a17ac8e9158b3e, Runner.debug.dylib 366558ab601bb5fffe67828c747dfd2e0824e7f6945b1ce4b0b8e64673dd464c, App.framework/App 25d43529961b22fb2f739e1d67836351c8f4eade04b912129b58a5a476baf1d0, flutter_assets/kernel_blob.bin 49b41c3569f3eb54b85c26e20a5aba606517be72f5b4f65480ef469d08882336",
+  "binarySha256": "c8115284293bbe13c73f964a2ea50d8632ae2f51ffcfb6e2982f31ef7711d114",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439) with the deterministic mock travel and payment providers and the seeded synthetic catalog, reached only through python3 infra/local/qa-delay-proxy.py --port 4397 --upstream http://127.0.0.1:4300 --rules scratchpad/r13/ios-rules.json ({\"rules\": []} except while a listed hold was armed; proxy-4397-r13.log next to the case folders). Real wall clock, no clock pinning; journeys ran 2026-12-12T07:14Z-07:43Z (Dec 12 02:14-02:43 Toronto). Host and simulator time zone America/Toronto; status bar overridden to 9:41 (cleared at the end). The stack and traveler_A were shared with other lanes, so read-backs select only the bookings created within 3 s of this lane's own POST /v1/bookings times in its proxy log. The stack was never started, restarted, migrated, reset or swept.",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator F6430619-030A-4DF2-A738-1A1FFDAAAD62, iOS 26.5, 402x874 pt, screenshots 1206x2622, light appearance",
+    "os": "iOS 26.5 (simulator)",
+    "api": "http://127.0.0.1:4397 (dart-define DJL_API_URL) -> iOS lane proxy -> http://127.0.0.1:4300",
+    "appBinary": "Runner.app Debug arm64-simulator, bundle com.djltravel.djlTravel 0.1.0, built by this lane into scratchpad/r13/ios-r13/dd/Build/Products/Debug-iphonesimulator from the private copy scratchpad/r13/build/ios of the R13 snapshot; installed 05:18Z, reinstalled 05:24Z after the device integration tests",
+    "build": [
+      "rsync -a scratchpad/r13/final/src/ scratchpad/r13/build/ios/ (lib+test digest equal to the snapshot)",
+      "flutter pub get",
+      "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4397 (exit 1 at the known Flutter.framework lipo check, as in R11; Generated.xcconfig DART_DEFINES decodes to DJL_API_URL=http://127.0.0.1:4397)",
+      "xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator -destination id=F6430619-030A-4DF2-A738-1A1FFDAAAD62 ARCHS=arm64 ONLY_ACTIVE_ARCH=YES -derivedDataPath scratchpad/r13/ios-r13/dd build (BUILD SUCCEEDED 2026-12-12T05:17:39Z)"
+    ],
+    "flutter": "3.38.5 stable",
+    "settings": "Text size 'large' (100%), Reduce Motion off, Increase Contrast off, light appearance; software keyboard shown (com.apple.keyboard.preferences AutomaticMinimizationEnabled false from 05:45Z, restored to true at 07:43Z); every change is in device-settings-changes-r13.log and was restored before the lane ended",
+    "driver": "Maestro 2.1.0 through its MCP server (run_flow, inspect_view_hierarchy) kept open by scratchpad/r13/ios-r13/bin/mcpbridge.py; every flow is in scratchpad/r13/maestro/ios-flows.log"
+  },
+  "surface": "Native Flutter iOS app on the running iPhone 17 Pro simulator, driven through Maestro (tap by accessibility label or point, swipe, inputText, hideKeyboard, Home key) with the view hierarchy read before each step; evidence PNGs from xcrun simctl io screenshot; on every frame the rows whose text names the booking reference were black-boxed across the full width before the file was written (the unmasked frame only existed as a scratch file deleted at once), and each receipt frame was viewed after masking",
+  "roleAlias": "traveler_A (synthetic; signed in only with the debug 'Sign in as Traveler A' button at 07:14:46Z, signed out at 07:43:31Z (DELETE /v1/session 200); no password, no account creation; traveler name and email left empty (optional) except the synthetic lead driver 'QA Driver' on the car checkout)",
+  "criterion": "V12 flight journey on the R13 build (PM decisions 137 (1) and 138 (3)): from the new Explore form, round trip (the fixture allows it), book, receipt, cancel in the fee tier and watch the refund",
+  "journey": "Explore > Flights (new form): Round trip YYZ -> BZE, Depart Tue Jan 12 2027, Return Tue Jan 19 2027, 1 passenger -> Search flights (7 fares) -> Air Meridian round trip fare details -> Review final quote -> checkout (approved, consent) -> Pay -> receipt Ticket issuance pending -> Ticket issued -> Review cancellation (USD 75 fee tier) -> Confirm -> Cancellation requested -> cancelled, refund settled -> Back lands on Fare details",
+  "expected": "A round-trip fare books once from the new form; the receipt goes pending -> issued; the cancellation tier allows cancelling (fee tier) so the quote shows fee and refund; after Confirm the tracker reads Cancellation requested then cancelled and the refund settles; one order, one capture, one refund.",
+  "observed": "As expected, round trip. Air Meridian YYZ 22:30 Jan 12 -> BZE 06:15 Jan 13 via MIA, return BZE 10:40 -> YYZ 16:45 Jan 19 nonstop, USD 877.00 (scenario overnight_roundtrip); POST /v1/bookings 202 (07:20:19Z); receipt Ticket issuance pending (Authorized) then Ticket issued (Paid); cancellation tier USD 75.00 fee until Mon Jan 11 2027 22:30 Toronto time; quote fee USD 75.00, refund USD 802.00; after Confirm (POST cancel 202 07:21:06Z) Cancellation requested (Refunded USD 0.00, times struck), then Booking cancelled with Refund settled (USD 802.00); Back from the cancelled receipt landed on Fare details. The cancelled trip was not looked up in the paged Cancelled and declined list (many earlier lanes' trips); the read-back shows one new booking. Read-back: cancelled, captured, 87700 total, 80200 refunded, orders 1, captures 1, refunds 1.",
+  "result": "pass",
+  "previousRun": "artifacts/local/native-final-r10/ios/journeys/v12r11-flight-book-cancel",
+  "steps": [
+    {
+      "time": "2026-12-12T07:18:51.288Z",
+      "evidence": "01-explore-flights-round-trip-yyz-bze-jan12-19-1-passenger.png",
+      "step": "Explore > Flights (new form): Round trip, From YYZ Toronto Pearson, To BZE Belize City, Depart Tue Jan 12 2027, Return Tue Jan 19 2027, 1 passenger, Any cabin (Passengers row partly under the capsule at rest; Search flights below the screen)",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:19:12.758Z",
+      "evidence": "02-results-round-trip-fares-yyz-bze-7-fares.png",
+      "step": "Search flights -> Flights from YYZ to BZE, 7 fares; first card Air Meridian round trip (outbound 22:30 Jan 12 via MIA, return 10:40 Jan 19 nonstop) trip total USD 877.00",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:19:24.926Z",
+      "evidence": "03-fare-details-air-meridian-round-trip-usd-877.png",
+      "step": "Card -> Fare details: Air Meridian round trip YYZ-BZE Jan 12 / BZE-YYZ Jan 19, USD 877.00 trip total with Review final quote",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:19:53.690Z",
+      "evidence": "04-checkout-final-total-usd-877.png",
+      "step": "Review final quote (POST /v1/quotes) -> Checkout: Final total USD 877.00, quote expiry, cancellation USD 75.00 fee tier",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:20:13.266Z",
+      "evidence": "05-checkout-approved-consent-ticked-pay-enabled.png",
+      "step": "Approved test payment selected, consent I accept the total of USD 877.00 and the booking terms. ticked, Pay USD 877.00 enabled",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:20:24.762Z",
+      "evidence": "06-receipt-ticket-issuance-pending-authorized.png",
+      "step": "Pay (POST /v1/bookings) -> Trip receipt pending, Payment Authorized; booking reference row masked",
+      "maskedRows": 1
+    },
+    {
+      "time": "2026-12-12T07:20:35.416Z",
+      "evidence": "07-receipt-ticket-issued-paid.png",
+      "step": "Refresh status -> Ticket issued, Payment Paid; booking reference row masked",
+      "maskedRows": 1
+    },
+    {
+      "time": "2026-12-12T07:21:01.674Z",
+      "evidence": "08-cancellation-quote-fee-75-refund-802.png",
+      "step": "Review cancellation (POST cancellation-quote) -> Cancellation quote: Fee USD 75.00, Refund to original payment USD 802.00, Confirm cancellation / Keep booking",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:21:11.074Z",
+      "evidence": "09-after-confirm-tracker-cancellation-requested.png",
+      "step": "Confirm cancellation (POST cancel) -> tracker Cancellation requested current, Refunded USD 0.00, departure times struck (trip read held 3 s)",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:21:16.261Z",
+      "evidence": "10-booking-cancelled-refund-settled-usd-802.png",
+      "step": "Held read answered -> Refund settled pill, tracker Booking cancelled, Refund pending passed, Refund settled current, Refunded USD 802.00; This booking is cancelled. No further changes can be made.",
+      "maskedRows": 0
+    },
+    {
+      "time": "2026-12-12T07:21:31.298Z",
+      "evidence": "11-back-from-cancelled-receipt-lands-on-fare-details.png",
+      "step": "Back from the cancelled receipt lands on Fare details for Air Meridian (no new quote)",
+      "maskedRows": 0
+    }
+  ],
+  "sanitization": {
+    "references": "Booking references and trip ids appear in no file name, log or unmasked image; receipt rows naming the reference were masked (black box) when captured and viewed after masking; a tesseract pass over every journey PNG found no Booking reference label and no reference-shaped token",
+    "proxyLog": "ids replaced by [id]; no query, header, cookie, token or body",
+    "readback": "read-only PostgreSQL transaction (BEGIN READ ONLY; scratchpad/r13/ios-r13/bin/readback.py) printing kind, title, states, amounts and counts only; no ids, owner ids or traveler fields"
+  },
+  "evidence": [
+    "01-explore-flights-round-trip-yyz-bze-jan12-19-1-passenger.png",
+    "02-results-round-trip-fares-yyz-bze-7-fares.png",
+    "03-fare-details-air-meridian-round-trip-usd-877.png",
+    "04-checkout-final-total-usd-877.png",
+    "05-checkout-approved-consent-ticked-pay-enabled.png",
+    "06-receipt-ticket-issuance-pending-authorized.png",
+    "07-receipt-ticket-issued-paid.png",
+    "08-cancellation-quote-fee-75-refund-802.png",
+    "09-after-confirm-tracker-cancellation-requested.png",
+    "10-booking-cancelled-refund-settled-usd-802.png",
+    "11-back-from-cancelled-receipt-lands-on-fare-details.png",
+    "zz-api-readback-sanitized.txt"
+  ],
+  "case": "v12r13-flight-book-cancel",
+  "publish": {
+    "source": "artifacts/local/native-final-r13/ios/journeys/v12r13-flight-book-cancel/ (run.json and every file beside it)",
+    "publishedOn": "2026-12-12",
+    "copiedFiles": "every PNG and the read-back text copied byte for byte (sha256 equal to the lane files)",
+    "runJsonChanges": [
+      "none; copied as written by the lane"
+    ],
+    "sanitizationCheck": "tesseract OCR over all 11 PNGs found no email address, no UUID-like or long hex string, no \"Booking reference\" label and no token word; every checkout, receipt, cancellation, tracker and My Trips still was viewed individually (downscaled with sips -Z 1200 into scratchpad/r13/pubcheck/ind) and the rest in contact sheets; the masked reference blocks were checked at full resolution on sample receipts. Nothing needed masking at publish.",
+    "publishMasks": []
+  }
+}

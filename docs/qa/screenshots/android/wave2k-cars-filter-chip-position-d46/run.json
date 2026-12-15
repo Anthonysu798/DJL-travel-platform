@@ -1,0 +1,42 @@
+{
+  "buildIdentifier": "python3 infra/local/build-id.py: mock-af1107123d57249f at 2026-12-09T15:40:59Z (before the APK builds; the id of QA's rebuild) and mock-fa3fb08459cb0bd2 at 16:16Z (moved only by QA edits to infra/local/db-suites.py, test-all.py (15:51:14Z), infra/local/qa-delay-proxy.py and tests/browser/lib/qa-delay-proxy.test.mjs (15:58:05Z); no apps/mobile or packages/contracts file changed after 15:40Z; build-id --json mobile fingerprint a63460c8f998e457; sha256 digest of apps/mobile lib+pubspec+android and contracts/generated/dart/lib d0945dc37c2455848ec4c4b1466251d3970c15a42bb47582725206fe6130b0dc at build time and again at 16:16Z) + DJL Travel 0.1.0 (versionName 0.1.0, versionCode 1) debug, contract v1.2.2, Flutter 3.38.5; main app-debug.apk (DJL_API_URL=http://10.0.2.2:4300) sha256 df233c16ff921ed2e5753abc026bfdd8cc0f40da76eada7905423851cb021a7a; proxy app-debug.apk (same source copy, only DJL_API_URL=http://10.0.2.2:4399 differs; unzip listing differs only in assets/flutter_assets/kernel_blob.bin, +24 bytes) sha256 efef6c1e4833d869a672dac96623a3e7fa6198c1c41524771a1d4cc15cba8ce0",
+  "fixtureAndClock": "Live shared local stack rebuilt by QA (API http://127.0.0.1:4300, process started 2026-12-09T14:59:58Z, PostgreSQL 55439); deterministic mock travel/payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning; Android runs 2026-12-09T15:42Z-16:15Z (Wed Dec 9 2026 10:42-11:15 Toronto). Device time zone America/Toronto. The API served other clients (iOS native agent on its own proxy 4398, QA suites) at the same time; the 4399 proxy carried only this emulator's proxy-APK traffic.",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro, Android 16 (API 36, google_apis_playstore arm64-v8a), 1280x2856, tz America/Toronto; booted with -no-snapshot-save -no-boot-anim -no-audio and shut down with adb emu kill at the end",
+    "api": "http://10.0.2.2:4399 -> python3 infra/local/qa-delay-proxy.py --port 4399 --upstream http://127.0.0.1:4300 --rules <scratch rules.json> (binds 127.0.0.1, which the emulator reaches as 10.0.2.2; process started 15:50:10Z from the file as it was then; QA edited the file at 15:58:05Z, current sha256 7417e3c44cc81cc688f40ea4c912dea8c60e66ab27c401aa47e6bf0c925686d2; this process was not restarted; stopped 16:15Z)",
+    "build": "Scratch copy of apps/mobile + packages/contracts/generated/dart (rsync without build/.dart_tool/coverage, like infra/local/native-build.py); flutter pub get --offline; flutter build apk --debug --no-pub --dart-define=DJL_API_URL=http://10.0.2.2:4300 (15:41:13Z-15:41:42Z), then the same with http://10.0.2.2:4399 (15:41:48Z-15:42:06Z). Main APK: adb uninstall of the old package, adb install -r -t at 15:42:24Z. Proxy APK: adb install -r -t over it at 15:50:24Z (session is stored per API origin, so the traveler signed in again). Main APK reinstalled at 16:14:58Z before shutdown.",
+    "appBinary": "proxy app-debug.apk sha256 efef6c1e4833d869a672dac96623a3e7fa6198c1c41524771a1d4cc15cba8ce0"
+  },
+  "surface": "Native Flutter Android app driven with adb shell input tap/text/swipe/keyevent, uiautomator dump and adb exec-out screencap, each under a perl alarm time limit. Text typed in 4-character chunks: a single long adb input text caused an input-dispatch ANR on the debug build under host load (load average ~15).",
+  "roleAlias": "traveler-android-w2k: fresh synthetic account native-android-<10 hex> at example.invalid created by in-app Account > Create account at 2026-12-09T15:47:17Z on the main APK; credentials generated into wave2k/android/credentials.local.json (mode 600), typed with adb input text, never shown in images, dumps or logs; signed in again on the proxy APK at 15:52:00Z.",
+  "journey": "PM decision 46 on Android cars: the 'Free cancellation only' chip keeps its rect while updating, after a 12 s timeout (request held 15 s) and after Retry",
+  "steps": [
+    "Explore > Cars, YYZ Fri Jan 8 2027 10:00 -> Mon Jan 11 2027 10:00, 25-69; Search cars; scroll so the chip sits mid-screen: '13 cars', chip at [60,1687][568,1831] (01, 02)",
+    "Rule: GET /v1/cars refundable=true -> hold the request 15000 ms, once. Tap the chip at 15:59:18.826Z; screenshot at +1.2 s (03, updating); a dump started at +6.4 s completed after the timeout (04)",
+    "After the timeout: screenshot (05) and dump (06); proxy: client gave up at 12.1 s, never forwarded",
+    "Rules cleared; Retry at 15:59:51.549Z (07, 08)",
+    "In-flight node proof: 10 s request hold; tap the chip off at 16:00:07.873Z; dump +1.0 s to +6.0 s (09); screenshot +7.6 s (10); after the answer (11, 12); rects (13); proxy log (14)"
+  ],
+  "expected": "As for hotels: chip position unchanged in every state, notice below the row, Retry applies the filter.",
+  "observed": "Rects (13): before [60,1687][568,1831]; after the timeout [60,1687][568,1831] not selected (reverted), 'Connection interrupted. Check your connection and try again.' at [60,1831][1220,2221] directly below the chip row, Retry [60,2077][232,2221], '13 cars' kept; after Retry [60,1687][622,1831] selected+focused, '11 cars'; in flight [60,1687][574,1831] focused, 'Updating results' [60,1831][1220,2544], '11 cars' kept, Search cars disabled; after the answer [60,1687][574,1831], '13 cars'. Dump 04 (taken while the chip animated back) shows [60,1687][616,1831]: same left/top/bottom. Screenshots 03 and 05 show the chip at the same place with the notice below it.",
+  "result": "pass",
+  "sanitization": "Every XML/TXT in this folder scanned for '@' and UUIDs: 0 matches. Booking references in receipt dumps replaced by [masked-reference]; receipt screenshots have the reference row painted over and were viewed after masking. No session material, query strings or bodies are logged by the proxy.",
+  "evidence": [
+    "01-before-13-cars-free-cancellation-off.png",
+    "02-uiautomator-before.xml",
+    "03-updating-held-chip-selected.png",
+    "04-uiautomator-dump-started-6.4s-after-tap-completed-after-12s-timeout.xml",
+    "05-after-12s-timeout-chip-reverted-notice-below-row-retry.png",
+    "06-uiautomator-after-timeout.xml",
+    "07-after-retry-proxy-cleared-filter-applied.png",
+    "08-uiautomator-after-retry.xml",
+    "09-uiautomator-in-flight-10s-hold-chip-off-tap.xml",
+    "10-in-flight-10s-hold-updating.png",
+    "11-uiautomator-after-answer.xml",
+    "12-after-answer-13-cars-chip-off.png",
+    "13-chip-rects-from-dumps.txt",
+    "14-delay-proxy-log.txt"
+  ],
+  "evidenceDir": "artifacts/local/native-evidence/wave2k/android/cars-filter-chip-position-d46"
+}

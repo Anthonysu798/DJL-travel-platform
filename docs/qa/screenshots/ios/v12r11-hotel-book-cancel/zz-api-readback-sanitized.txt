@@ -1,0 +1,24 @@
+Read-only read-back (BEGIN READ ONLY on PostgreSQL 55439; scratchpad/b3f/ios-r11/readback.py), 2026-12-11T20:03Z. Bookings created since this lane's journeys started (19:38:23Z) that belong to this case; ids and owner omitted.
+
+{"created": "2026-12-11T19:39:29Z", "kind": "hotel", "title": "Coal Harbour House", "status": "cancelled", "supplier": "cancelled", "payment": "captured", "fixture": "success", "scenario": "standard", "currency": "USD", "totalMinor": 54200, "version": 5, "orders": 1, "captures": 1, "intents": 1, "refunds": 1, "refundedMinor": 51700}
+
+count 1
+
+Proxy log lines for this case (iOS lane proxy 4397; ids replaced by [id]):
+2026-12-11T19:38:40.075Z GET /v1/hotels pass: 200 (1 ms)
+2026-12-11T19:38:57.832Z POST /v1/quotes pass: 201 (5 ms)
+2026-12-11T19:38:57.843Z GET /v1/account pass: 200 (3 ms)
+2026-12-11T19:39:29.909Z rules loaded: 1 rule(s), use counts reset; 1: GET /v1/trips/* -> hold-answer 2500ms x2
+2026-12-11T19:39:29.926Z POST /v1/bookings pass: 202 (17 ms)
+2026-12-11T19:39:32.548Z GET /v1/trips/[id] hold-answer 2500ms: 200 (2509 ms)
+2026-12-11T19:39:39.071Z GET /v1/trips/[id] hold-answer 2500ms: 200 (2515 ms)
+2026-12-11T19:40:20.400Z GET /v1/trips/[id] pass: 200 (13 ms)
+2026-12-11T19:40:44.333Z rules loaded: 0 rule(s), use counts reset
+2026-12-11T19:40:44.355Z GET /v1/trips pass: 200 (23 ms)
+2026-12-11T19:41:00.038Z GET /v1/trips/[id] pass: 200 (7 ms)
+2026-12-11T19:41:34.071Z POST /v1/trips/[id]/cancellation-quote pass: 201 (4 ms)
+2026-12-11T19:41:48.450Z rules loaded: 1 rule(s), use counts reset; 1: GET /v1/trips/* -> hold-answer 3000ms x2
+2026-12-11T19:41:48.459Z POST /v1/trips/[id]/cancel pass: 202 (9 ms)
+2026-12-11T19:41:55.474Z GET /v1/trips/[id] hold-answer 3000ms: 200 (3007 ms)
+2026-12-11T19:42:25.880Z rules loaded: 0 rule(s), use counts reset
+2026-12-11T19:42:25.905Z GET /v1/trips pass: 200 (25 ms)

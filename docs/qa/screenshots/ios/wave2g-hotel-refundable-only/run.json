@@ -1,0 +1,28 @@
+{
+  "buildIdentifier": "mock-8f2e034885d168eb (python3 infra/local/build-id.py at 2026-12-08T00:21Z) + DJL Travel 0.1.0 (build 0.1.0) debug, contract v1.2.2",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439) with deterministic mock travel/payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning; runs 2026-12-08T00:20Z onward (Mon Dec 7 2026 19:20 Toronto, EST onward). Device time zone America/New_York (iOS, same offset as Toronto) / America/Toronto (Android).",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator, iOS 26.5 (SIMULATOR-UDID-REDACTED)",
+    "api": "http://127.0.0.1:4300 (--dart-define=DJL_API_URL=http://127.0.0.1:4300)",
+    "appBinary": "Runner.app Debug arm64-simulator; Runner sha256 e5d8c333d7a081d4f413137de37ac5baf0bf0c01e06d9d277fc99703e457206f; App.framework/App sha256 146eb85513e696f64fb8d166f9b8af33efd8b4595b6fa59e7953b36dd4beca04; flutter_assets/kernel_blob.bin sha256 4910ccd2d6f92c4ae8a4bc817d62e3fce2a778a2fa5b4bb822319cc437d432d7",
+    "build": "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4300 (fails on the documented Flutter.framework fat-binary check), then xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator -destination id=SIMULATOR-UDID-REDACTED ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build (BUILD SUCCEEDED 2026-12-08T00:22Z); installed and launched with the iOS Simulator tool 'launch'"
+  },
+  "surface": "Native Flutter iOS app (Runner.app) driven through the iOS Simulator tool (tap/swipe/text/screenshot); evidence PNGs from xcrun simctl io screenshot",
+  "roleAlias": "traveler-ios (fresh synthetic account native-ios-<hex>@example.invalid created by in-app Create account; credentials only in wave2g/credentials.local.json, mode 600)",
+  "journey": "PM decision 21: hotels 'Refundable only' uses the server filter (refundable=true); the chip keeps its selection and the list shrinks",
+  "steps": [
+    "Explore > Hotels, destination 'Toronto', default dates Wed Jan 6 - Fri Jan 8 2027, 1 guest; Search hotels (01: '2 stays', chips 'Refundable only' and 'Lowest total' unselected)",
+    "Tap 'Refundable only' (02)",
+    "Read the live API access log for /v1/hotels around the tap (03, sanitized: correlation ids removed)"
+  ],
+  "expected": "Count drops 2 -> 1 (The Harbourfront, fee tier; Yorkville Court is tier none) through a new server request; the chip shows selected and stays in place; no scroll jump.",
+  "observed": "Before: '2 stays' (The Harbourfront USD 486.00, Yorkville Court USD 427.00). After tap: '1 stay', chip shows a check mark and selected fill in the same position, only The Harbourfront listed (02). API log shows a new GET /v1/hotels at 01:07:06.680Z (the tap) after the 01:06:50Z search (03), so the narrowing came from a server request, not a client-side filter. Cross-check by HTTP: GET /v1/hotels?destination=Toronto&checkIn=2027-01-06&checkOut=2027-01-08&guests=1 returns 2 offers, with &refundable=true returns 1 (The Harbourfront). Keyboard/screen-reader focus could not be inspected on the iOS simulator with the available tools; visible selection and position were kept.",
+  "result": "pass",
+  "sanitization": "No personal data; API log excerpt has correlation ids removed.",
+  "evidence": [
+    "01-results-2-stays-unfiltered.png",
+    "02-refundable-only-1-stay-chip-selected.png",
+    "03-api-log-hotel-requests.txt"
+  ]
+}

@@ -1,0 +1,30 @@
+# Superseded by the contract-and-tokens job in ci.yml, which runs the same checks. Kept (hardened:
+# SHA-pinned actions, read-only token) until the integration lead removes it, so drift checks never
+# disappear in between.
+name: Contract and tracker
+on: [push, pull_request]
+permissions:
+  contents: read
+concurrency:
+  group: contract-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  bindings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+        with:
+          sdk: 3.10.4
+      - run: python3 infra/local/stack.py generate
+      - run: git diff --exit-code -- packages/contracts packages/design-tokens/theme.css apps/mobile/lib/core/travel_palette.g.dart apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset apps/mobile/android/app/src/main/res apps/mobile/ios/Runner/Base.lproj apps/web/src/app/icon.svg apps/staff/src/app/icon.png
+      - run: python3 infra/local/stack.py check
+      - run: npm ci --prefix apps/web --no-audit
+      - run: apps/web/node_modules/.bin/tsc --strict --target es2022 --moduleResolution bundler --module esnext --skipLibCheck --noEmit packages/contracts/generated/client.ts
+      - run: dart analyze packages/contracts/generated/dart

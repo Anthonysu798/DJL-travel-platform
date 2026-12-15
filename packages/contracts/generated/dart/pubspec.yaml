@@ -1,0 +1,6 @@
+name: djl_contracts
+description: Generated v1.3.1 synthetic travel API bindings.
+version: 1.3.1
+publish_to: none
+environment:
+  sdk: '>=3.3.0 <4.0.0'

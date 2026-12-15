@@ -1,0 +1,47 @@
+# v12-cu10-decline-a11y read-back (read-only, traveler_A; ids replaced by [id]) at 2026-12-11T09:49:32Z
+## new trips since the pre-checkout snapshot (the declined attempt created none)
+v12-cu10-decline-a11y {"kind": "hotel", "title": "Grand Resort & Residences", "status": "cancelled", "supplierStatus": "cancelled", "paymentStatus": "captured", "currency": "USD", "totalMinor": 31600, "refundedMinor": 29100, "version": 5, "details.refundStatus": "settled", "details.startDate": "2027-01-23", "details.endDate": "2027-01-25", "details.guests": 1, "details.nights": 2, "details.room": "Bay View King", "details.destination": "Belize City", "details.stayTotalMinor": 31600, "details.propertyFeeMinor": 0}
+count 1
+## ledger before clean-up
+{"status" : "confirmed", "supplier" : "accepted", "payment" : "captured", "risk" : "allow", "currency" : "USD", "totalMinor" : 31600, "orders" : 1, "captures" : 1, "refunds" : 0, "refundedMinor" : 0, "auditEvents" : 1}
+## GET /v1/trips/[id] after clean-up
+GET /v1/trips/[id] 200
+{
+ "kind": "hotel",
+ "title": "Grand Resort & Residences",
+ "status": "cancelled",
+ "supplierStatus": "cancelled",
+ "paymentStatus": "captured",
+ "currency": "USD",
+ "totalMinor": 31600,
+ "refundedMinor": 29100,
+ "version": 5,
+ "details.refundStatus": "settled",
+ "details.startDate": "2027-01-23",
+ "details.endDate": "2027-01-25",
+ "details.guests": 1,
+ "details.nights": 2,
+ "details.room": "Bay View King",
+ "details.destination": "Belize City",
+ "details.stayTotalMinor": 31600,
+ "details.propertyFeeMinor": 0,
+ "details.cancellation": {
+  "tier": "none"
+ }
+}
+## ledger after clean-up
+{"status" : "cancelled", "supplier" : "cancelled", "payment" : "captured", "risk" : "allow", "currency" : "USD", "totalMinor" : 31600, "orders" : 1, "captures" : 1, "refunds" : 1, "refundedMinor" : 29100, "auditEvents" : 2}
+## device settings after restore
+font_scale=1.0 animator=1 transition=1 window=1
+## proxy log 09:44:00Z-09:50:00Z (one 402, one 202; no POST /v1/quotes after the receipt)
+2026-12-11T09:44:22.364Z POST /v1/quotes pass: 201 (4 ms)
+2026-12-11T09:44:22.374Z GET /v1/account pass: 200 (2 ms)
+2026-12-11T09:45:42.912Z POST /v1/bookings pass: 402 (4 ms)
+2026-12-11T09:46:47.526Z GET /v1/account pass: 200 (5 ms)
+2026-12-11T09:47:11.863Z rules loaded: 2 rule(s), use counts reset; 1: POST /v1/bookings -> hold-answer 4000ms x1; 2: GET /v1/trips/* -> hold-answer 5000ms x1
+2026-12-11T09:47:15.876Z POST /v1/bookings hold-answer 4000ms: 202 (4014 ms)
+2026-12-11T09:47:20.948Z GET /v1/trips/[id] hold-answer 5000ms: 200 (5009 ms)
+2026-12-11T09:48:17.541Z rules loaded: 0 rule(s), use counts reset
+2026-12-11T09:48:17.544Z POST /v1/trips/[id]/cancellation-quote pass: 201 (4 ms)
+2026-12-11T09:48:31.624Z POST /v1/trips/[id]/cancel pass: 202 (6 ms)
+2026-12-11T09:48:35.695Z GET /v1/trips/[id] pass: 200 (7 ms)

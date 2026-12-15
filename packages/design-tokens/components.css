@@ -1,0 +1,47 @@
+/* shadcn/ui semantic aliases for the shared DJL palette. */
+@theme inline {
+  --color-primary: var(--color-accent);
+  --color-primary-foreground: var(--color-accent-foreground);
+  --color-secondary-foreground: var(--color-surface);
+  --color-card: var(--color-surface);
+  --color-card-foreground: var(--color-foreground);
+  --color-popover: var(--color-surface);
+  --color-popover-foreground: var(--color-foreground);
+  --color-muted-foreground: var(--color-secondary);
+  --color-destructive: var(--color-danger);
+  --color-border: var(--color-line);
+  --color-input: var(--color-control-line);
+  --color-ring: var(--color-focus);
+}
+
+[data-slot="button"]:focus-visible,
+[data-slot="input"]:focus-visible,
+[data-slot="textarea"]:focus-visible,
+[data-slot="checkbox"]:focus-visible,
+[data-slot="native-select"]:focus-visible,
+[data-slot="navigation-menu-link"]:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+[data-slot="input"][type="date"] { min-width: 0; }
+[data-slot="field"][data-orientation="horizontal"] { gap: .5rem; }
+[data-slot="badge"][data-status] { white-space: normal; }
+[data-slot="alert"][role="alert"] { color: var(--color-danger); background: var(--color-danger-surface); border-color: var(--color-danger-line); }
+[data-slot="empty"] { overflow-wrap: anywhere; }
+
+/* Aceternity's sliding highlight is decorative. The anchor owns focus and input. */
+[data-slot="hover-cards"] { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .5rem; }
+[data-slot="hover-card-link"] { position: relative; isolation: isolate; display: block; min-width: 0; padding: 4px; border-radius: 1rem; text-decoration: none; }
+[data-slot="hover-card-link"]:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+[data-slot="hover-card-glow"] { position: absolute; inset: 0; pointer-events: none; background: var(--color-seafoam); border-radius: inherit; }
+[data-slot="hover-card-link"] > [data-slot="card"] { position: relative; height: 100%; justify-content: center; transition: border-color 160ms ease; }
+[data-slot="hover-card-link"]:is(:hover, :focus-visible) > [data-slot="card"] { border-color: var(--color-accent); }
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="hover-card-glow"], [data-slot="hero-highlight-mask"] { display: none; }
+}
+
+[data-slot="navigation-menu-link"]:is(:hover, :focus-visible, [aria-current="page"]) {
+  background-color: var(--color-tint);
+  color: var(--color-on-tint);
+}

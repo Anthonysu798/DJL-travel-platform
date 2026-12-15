@@ -1,0 +1,26 @@
+{
+  "name": "@djl/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "worker": "node src/worker.mjs",
+    "migrate": "node src/migrate.mjs",
+    "test": "node --test ../../tests/contract/platform-examples.test.mjs ../../tests/contract/mock-adapters.test.mjs ../../tests/contract/openapi-conformance.test.mjs ../../tests/contract/limits-parity.test.mjs ../../tests/contract/booking-help.test.mjs ../../tests/contract/booking-copy.test.mjs ../../tests/contract/mobile-guide.test.mjs ../../tests/contract/ports \"../../tests/unit/**/*.test.mjs\"",
+    "test:platform": "node --test ../../tests/integration/traveler-platform.test.mjs",
+    "test:integration": "node --test ../../tests/integration/mock-bookings.test.mjs",
+    "redrive": "node src/redrive.mjs",
+    "test:restore": "node ../../tests/integration/backend-restore.mjs",
+    "test:seed": "node --test ../../tests/integration/seed-repair.test.mjs",
+    "test:unit": "node --test \"../../tests/unit/**/*.test.mjs\"",
+    "test:unit:no-db": "node scripts/test-unit-no-db.mjs",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='src/**' \"../../tests/unit/**/*.test.mjs\""
+  },
+  "dependencies": {
+    "@simplewebauthn/server": "14.1.0",
+    "pg": "8.20.0"
+  },
+  "engines": {
+    "node": ">=24.22"
+  }
+}

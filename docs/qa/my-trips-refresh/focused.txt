@@ -1,0 +1,157 @@
+00:00 +0: loading test/trips_visual_review.dart
+00:00 +0: test/trips_visual_review.dart: (setUpAll)
+00:00 +0: test/trips_visual_review.dart: My Trips guest 375 en 1.0
+00:01 +1: test/trips_visual_review.dart: My Trips guest 375 en 1.0
+00:01 +2: test/trips_visual_review.dart: My Trips guest 375 en 1.0
+00:01 +3: test/trips_visual_review.dart: My Trips guest 375 en 1.0
+00:01 +4: test/trips_visual_review.dart: My Trips guest 375 en 1.0
+00:01 +5: test/trips_visual_review.dart: My Trips guest 375 en 1.0
+00:01 +6: test/trips_visual_review.dart: My Trips guest 375 en 1.0
+00:01 +7: test/trips_visual_review.dart: My Trips guest 375 en 1.0
+00:02 +8: test/trips_visual_review.dart: My Trips guest 375 en 1.0
+00:02 +9: test/trips_visual_review.dart: My Trips guest 375 en 1.0
+00:02 +10: test/trips_visual_review.dart: My Trips guest 375 en 1.0
+00:02 +11: test/trips_visual_review.dart: My Trips guest 375 en 1.0
+00:02 +12: test/trips_visual_review.dart: My Trips guest 375 en 1.0
+00:02 +13: test/trips_visual_review.dart: My Trips guest 375 en 1.0
+00:02 +14: test/trips_visual_review.dart: My Trips guest 375 en 1.0
+00:02 +15: test/trips_visual_review.dart: My Trips guest 375 en 1.0
+00:02 +16: test/trips_visual_review.dart: My Trips guest 375 en 1.0
+00:02 +17: test/trips_visual_review.dart: My Trips guest 375 en 1.0
+00:13 +18: test/trips_visual_review.dart: My Trips guest 375 en 1.0
+00:13 +19: test/features/trips/trips_page_test.dart: the ledger groups trips by travel period and status; the next trip alone carries the Lemon disc
+00:14 +20: test/features/trips/trips_page_test.dart: the ledger groups trips by travel period and status; the next trip alone carries the Lemon disc
+00:14 +21: test/features/trips/trips_page_test.dart: the ledger groups trips by travel period and status; the next trip alone carries the Lemon disc
+00:14 +22: test/features/trips/trips_page_test.dart: the ledger groups trips by travel period and status; the next trip alone carries the Lemon disc
+00:15 +23: test/features/trips/trips_page_test.dart: the ledger groups trips by travel period and status; the next trip alone carries the Lemon disc
+00:15 +24: test/trips_visual_review.dart: My Trips booked 375 en 1.0
+00:16 +25: test/trips_visual_review.dart: My Trips booked 375 en 1.0
+00:16 +26: test/trips_visual_review.dart: My Trips booked 375 en 1.0
+00:18 +27: test/trips_visual_review.dart: My Trips booked 375 en 1.0
+00:18 +28: test/trips_visual_review.dart: My Trips booked 375 en 1.0
+00:19 +29: test/trips_visual_review.dart: My Trips booked 375 en 1.0
+00:20 +30: test/trips_visual_review.dart: My Trips booked 375 en 1.0
+00:20 +31: test/trips_visual_review.dart: My Trips booked 375 en 1.0
+00:21 +32: test/trips_visual_review.dart: My Trips booked 375 en 1.0
+00:22 +33: test/features/trips/trips_page_test.dart: single flight across accounts and receipts a read sent before the account changed never lists that account's trips; the next account reads its own at once
+00:22 +34: test/trips_visual_review.dart: My Trips guest 320 en 1.0
+00:23 +35: test/features/trips/trips_page_test.dart: single flight across accounts and receipts two accessibility taps on a trip (TalkBack, or an automation double click) open one receipt, and the list reloads once on return
+00:23 +36: test/trips_visual_review.dart: My Trips empty 320 en 1.0
+00:24 +37: test/features/trips/receipt_reference_test.dart: the booking reference at 100% text in 420 pt, Copy stays beside the reference, which never breaks
+00:26 +38: test/features/trips/receipt_reference_test.dart: the booking reference at 100% text in 420 pt, Copy stays beside the reference, which never breaks
+00:27 +39: test/features/trips/receipt_reference_test.dart: the booking reference at 100% text in 420 pt, Copy stays beside the reference, which never breaks
+00:28 +40: test/features/trips/receipt_reference_test.dart: the booking reference at 100% text in 420 pt, Copy stays beside the reference, which never breaks
+00:30 +41: test/trips_visual_review.dart: My Trips guest 440 en 1.0
+00:30 +42: test/features/trips/trips_page_test.dart: refresh TargetPlatform.iOS: Refresh trips keeps keyboard focus while the list is read again; a second press sends nothing
+00:30 +43: test/features/trips/receipt_reference_test.dart: the booking reference at 130% text in 600 pt, Copy stays beside the reference, which never breaks
+00:30 +44: test/trips_visual_review.dart: My Trips empty 440 en 1.0
+00:30 +45: test/features/trips/trips_page_test.dart: refresh TargetPlatform.android: Refresh trips keeps keyboard focus while the list is read again; a second press sends nothing
+00:30 +46: test/features/trips/trips_page_test.dart: refresh TargetPlatform.android: Refresh trips keeps keyboard focus while the list is read again; a second press sends nothing
+00:30 +47: test/trips_visual_review.dart: My Trips booked 440 en 1.0
+00:31 +48: test/trips_visual_review.dart: My Trips booked 440 en 1.0
+00:31 +49: test/trips_visual_review.dart: My Trips booked 440 en 1.0
+00:31 +50: test/trips_visual_review.dart: My Trips booked 440 en 1.0
+00:31 +51: test/features/trips/trips_page_test.dart: refresh pull to refresh reads the list again
+00:31 +52: test/features/trips/trips_page_test.dart: refresh pull to refresh reads the list again
+00:31 +53: test/trips_visual_review.dart: My Trips guest 320 fr 2.0
+00:32 +54: test/features/trips/receipt_reference_test.dart: the booking reference it is set smaller only when it cannot fit on one line at the reader's size, and never below the body size
+00:32 +55: test/features/trips/trips_page_test.dart: refresh a failed refresh keeps the list, holds Retry for Retry-After, then retries
+00:32 +56: test/trips_visual_review.dart: My Trips empty 320 fr 2.0
+00:32 +57: test/trips_visual_review.dart: My Trips empty 320 fr 2.0
+00:32 +58: test/trips_visual_review.dart: My Trips empty 320 fr 2.0
+00:32 +59: test/trips_visual_review.dart: My Trips empty 320 fr 2.0
+00:32 +60: test/features/trips/receipt_reference_test.dart: the booking reference reading Copied moves neither the action nor the reference at any size
+00:32 +61: test/features/trips/receipt_reference_test.dart: the booking reference reading Copied moves neither the action nor the reference at any size
+00:33 +62: test/features/trips/receipt_reference_test.dart: the booking reference reading Copied moves neither the action nor the reference at any size
+00:33 +63: test/features/trips/receipt_reference_test.dart: the booking reference reading Copied moves neither the action nor the reference at any size
+00:33 +64: test/features/trips/receipt_reference_test.dart: the booking reference reading Copied moves neither the action nor the reference at any size
+00:33 +65: test/trips_visual_review.dart: My Trips empty 360 es 1.3
+00:33 +66: test/trips_visual_review.dart: My Trips empty 360 es 1.3
+00:33 +67: test/trips_visual_review.dart: My Trips empty 360 es 1.3
+00:33 +68: test/features/trips/trips_page_test.dart: pending purchase a retry that books opens that trip's receipt
+00:33 +69: test/trips_visual_review.dart: My Trips booked 360 es 1.3
+00:34 +70: test/trips_visual_review.dart: My Trips booked 360 es 1.3
+00:34 +71: test/features/trips/trips_page_test.dart: trips without dates a trip without dates has no date gutter; its stub lines up with the dated ones
+00:34 +72: test/trips_visual_review.dart: My Trips guest 390 zh-Hans 1.0
+00:36 +73: test/trips_visual_review.dart: My Trips guest 390 zh-Hans 1.0
+00:37 +74: test/trips_visual_review.dart: My Trips guest 390 zh-Hans 1.0
+00:37 +75: test/trips_visual_review.dart: My Trips guest 390 zh-Hans 1.0
+00:37 +76: test/trips_visual_review.dart: My Trips guest 390 zh-Hans 1.0
+00:37 +77: test/trips_visual_review.dart: My Trips empty 390 zh-Hans 1.0
+00:38 +78: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a stay (variant: TargetPlatform.iOS)
+00:39 +79: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a stay (variant: TargetPlatform.iOS)
+00:39 +80: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a stay (variant: TargetPlatform.iOS)
+00:39 +81: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a stay (variant: TargetPlatform.iOS)
+00:40 +82: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a stay (variant: TargetPlatform.iOS)
+00:40 +83: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a stay (variant: TargetPlatform.iOS)
+00:41 +84: test/features/trips/receipt_page_test.dart: the issued ticket a confirmed booking: status with a check, the last update, the reference and the money stub
+00:41 +85: test/features/trips/receipt_page_test.dart: the issued ticket a confirmed booking: status with a check, the last update, the reference and the money stub
+00:41 +86: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a flight (variant: TargetPlatform.iOS)
+00:41 +87: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a flight (variant: TargetPlatform.iOS)
+00:41 +88: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a flight (variant: TargetPlatform.iOS)
+00:41 +89: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a flight (variant: TargetPlatform.iOS)
+00:41 +90: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Find a flight (variant: TargetPlatform.iOS)
+00:41 +91: test/features/trips/receipt_page_test.dart: the issued ticket recovery_required reads in the Error tone
+00:42 +92: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Rent a car (variant: TargetPlatform.iOS)
+00:42 +93: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Rent a car (variant: TargetPlatform.iOS)
+00:42 +94: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Rent a car (variant: TargetPlatform.iOS)
+00:42 +95: test/features/trips/receipt_page_test.dart: the issued ticket a rental confirmed is headed Cancellation once; cancelled, the receipt heads its record
+00:42 +96: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Explore destinations (variant: TargetPlatform.iOS)
+00:42 +97: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Explore destinations (variant: TargetPlatform.iOS)
+00:43 +98: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Explore destinations (variant: TargetPlatform.iOS)
+00:43 +99: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Explore destinations (variant: TargetPlatform.iOS)
+00:43 +100: test/features/trips/trips_places_test.dart: iOS: guest shortcut opens Explore destinations (variant: TargetPlatform.iOS)
+00:43 +101: test/features/trips/receipt_supplier_references_test.dart: without supplier references the receipt shows only the booking reference
+00:43 +102: test/features/trips/receipt_supplier_references_test.dart: without supplier references the receipt shows only the booking reference
+00:43 +103: test/features/trips/receipt_supplier_references_test.dart: without supplier references the receipt shows only the booking reference
+00:44 +104: test/features/trips/receipt_supplier_references_test.dart: without supplier references the receipt shows only the booking reference
+00:44 +105: test/features/trips/receipt_page_test.dart: the issued ticket a refresh held by Retry-After waits before Retry
+00:44 +106: test/features/trips/trips_places_test.dart: iOS: a catalog with no places, or sample dates that have passed, show no board (variant: TargetPlatform.iOS)
+00:44 +107: test/features/trips/trips_places_test.dart: iOS: a catalog with no places, or sample dates that have passed, show no board (variant: TargetPlatform.iOS)
+00:44 +108: test/features/trips/trips_places_test.dart: iOS: a catalog with no places, or sample dates that have passed, show no board (variant: TargetPlatform.iOS)
+00:44 +109: test/features/trips/trips_places_test.dart: iOS: a catalog with no places, or sample dates that have passed, show no board (variant: TargetPlatform.iOS)
+00:44 +110: test/features/trips/receipt_page_test.dart: the cancellation quote sheet the quote in its sheet: trip, fee, refund under the double rule, tier sentence and expiry
+00:44 +111: test/features/trips/receipt_page_test.dart: the cancellation quote sheet the quote in its sheet: trip, fee, refund under the double rule, tier sentence and expiry
+00:44 +112: test/features/trips/receipt_page_test.dart: the cancellation quote sheet the quote in its sheet: trip, fee, refund under the double rule, tier sentence and expiry
+00:44 +113: test/features/trips/receipt_page_test.dart: the cancellation quote sheet the quote in its sheet: trip, fee, refund under the double rule, tier sentence and expiry
+00:45 +114: test/features/trips/trips_places_test.dart: iOS: signed in, My Trips lists the trips and shows no board (variant: TargetPlatform.iOS)
+00:45 +115: test/features/trips/receipt_page_test.dart: the cancellation quote sheet two accessibility taps on Review cancellation, then on Confirm cancellation (TalkBack, or an automation double click), send one request each
+00:45 +116: test/features/trips/trips_places_test.dart: android: guest shortcut opens Find a stay (variant: TargetPlatform.android)
+00:46 +117: test/features/trips/trips_places_test.dart: android: guest shortcut opens Find a stay (variant: TargetPlatform.android)
+00:46 +118: test/features/trips/receipt_page_test.dart: the cancellation quote sheet the scrim and Back mean keep too
+00:46 +119: test/features/trips/trips_places_test.dart: android: guest shortcut opens Find a flight (variant: TargetPlatform.android)
+00:46 +120: test/loading_geometry_test.dart: resting search skeleton never exposes a submit action
+00:47 +121: test/loading_geometry_test.dart: resting search skeleton never exposes a submit action
+00:47 +122: test/features/trips/trips_places_test.dart: android: guest shortcut opens Rent a car (variant: TargetPlatform.android)
+00:47 +123: test/features/trips/receipt_page_test.dart: the cancellation quote sheet TargetPlatform.iOS: while confirming the sheet stays and Back is held; confirmed, the receipt updates in place
+00:47 +124: test/loading_geometry_test.dart: first Home frame does not mount offstage photo collections; opening the tab preserves it
+00:48 +125: test/loading_geometry_test.dart: first Home frame does not mount offstage photo collections; opening the tab preserves it
+00:48 +126: test/loading_geometry_test.dart: first Home frame does not mount offstage photo collections; opening the tab preserves it
+00:48 +127: test/loading_geometry_test.dart: first Home frame does not mount offstage photo collections; opening the tab preserves it
+00:48 +128: test/loading_geometry_test.dart: first Home frame does not mount offstage photo collections; opening the tab preserves it
+00:48 +129: test/loading_geometry_test.dart: first Home frame does not mount offstage photo collections; opening the tab preserves it
+00:49 +130: test/loading_geometry_test.dart: first Home frame does not mount offstage photo collections; opening the tab preserves it
+00:49 +131: test/loading_geometry_test.dart: first Home frame does not mount offstage photo collections; opening the tab preserves it
+00:49 +132: test/loading_geometry_test.dart: first Home frame does not mount offstage photo collections; opening the tab preserves it
+00:49 +133: test/loading_geometry_test.dart: first Home frame does not mount offstage photo collections; opening the tab preserves it
+00:49 +134: test/loading_geometry_test.dart: first Home frame does not mount offstage photo collections; opening the tab preserves it
+00:50 +135: test/loading_geometry_test.dart: first Home frame does not mount offstage photo collections; opening the tab preserves it
+00:50 +136: test/loading_geometry_test.dart: first Home frame does not mount offstage photo collections; opening the tab preserves it
+00:51 +137: test/features/trips/receipt_page_test.dart: the cancellation quote sheet TargetPlatform.iOS: the receipt and its sheet lay out at 200%
+00:51 +138: test/features/trips/receipt_page_test.dart: the cancellation quote sheet TargetPlatform.iOS: the receipt and its sheet lay out at 200%
+00:51 +139: test/features/trips/receipt_page_test.dart: the cancellation quote sheet TargetPlatform.iOS: the receipt and its sheet lay out at 200%
+00:51 +140: test/features/trips/receipt_page_test.dart: the cancellation quote sheet TargetPlatform.iOS: the receipt and its sheet lay out at 200%
+00:51 +141: test/loading_geometry_test.dart: public catalog unlocks search while guest favorites are pending
+00:51 +142: test/features/trips/receipt_page_test.dart: the cancellation quote sheet TargetPlatform.android: the receipt and its sheet lay out at 200%
+00:51 +143: test/features/trips/receipt_page_test.dart: the cancellation quote sheet TargetPlatform.android: the receipt and its sheet lay out at 200%
+00:51 +144: test/loading_geometry_test.dart: search sheet distinguishes a failed guide from no matches and recovers
+00:52 +145: test/loading_geometry_test.dart: search sheet distinguishes a failed guide from no matches and recovers
+00:52 +146: test/loading_geometry_test.dart: search sheet distinguishes a failed guide from no matches and recovers
+00:52 +147: test/loading_geometry_test.dart: search sheet distinguishes a failed guide from no matches and recovers
+00:52 +148: test/loading_geometry_test.dart: Home holds its form and planning positions at 320.0 x 1.0
+00:53 +149: test/loading_geometry_test.dart: Home holds its form and planning positions at 390.0 x 1.0
+00:53 +150: test/loading_geometry_test.dart: Home holds its form and planning positions at 360.0 x 1.3
+00:53 +151: test/loading_geometry_test.dart: Home holds its form and planning positions at 375.0 x 2.0
+00:53 +152: test/loading_geometry_test.dart: Trip hero photo has the same origin and width after load
+00:55 +153: test/loading_geometry_test.dart: (tearDownAll)
+00:55 +153: All tests passed!

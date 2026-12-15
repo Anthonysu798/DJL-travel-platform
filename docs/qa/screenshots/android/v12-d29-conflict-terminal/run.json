@@ -1,0 +1,118 @@
+{
+  "buildIdentifier": {
+    "repoBuildId": "mock-4340659d46079523 (python3 infra/local/build-id.py --json at 2026-12-11T09:11Z: build mock-4340659d46079523, api f8c0a4836518e4ae, web 93a45bc79d00af40, staff 916ac7490e39dc7a, mobile 1b504a5f94fac950, contracts 2349afcfbb4ca9aa)",
+    "snapshotDigest": "1d145126f83764f1905866dae635273cd1c3079650c76af0aba15e8c225fa099 (sha256 of apps/mobile lib and test in the frozen snapshot b3c/src; re-computed equal in the private copy b3c/android-build at 09:11Z)",
+    "mobileFingerprint": "1b504a5f94fac950",
+    "binarySha256": "e0e96c5afc5efadf511a4399cc4e8a266f2f799ded0c9a891dbab6f8bee94e64 (app-debug.apk in b3c/android-build; the installed base.apk on the emulator hashed equal with sha256sum at 09:11Z)"
+  },
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439; not started, restarted, migrated or reset by this lane) with the deterministic mock travel and payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning (run window 2026-12-11T09:11Z onward; host and emulator time zone America/Toronto, so the app shows Dec 11 early morning). Traveler A is shared with the other lanes, so My Trips and the API also hold earlier rounds' trips.",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro (emulator-5554), 1280x2856 at 480 dpi, gesture navigation, time zone America/Toronto, light mode",
+    "os": "Android 16 (API 36)",
+    "api": "http://10.0.2.2:4398 (DJL_API_URL baked into the APK) -> python3 infra/local/qa-delay-proxy.py --port 4398 --upstream http://127.0.0.1:4300 --rules b3c/android-rules.json --log b3c/aj/proxy.log (restarted by this lane at 09:12:30Z; pass-through {\"rules\": []} except where a step says otherwise) -> shared API 127.0.0.1:4300",
+    "appBinary": "com.djltravel.djl_travel 0.1.0 debug, build/app/outputs/flutter-apk/app-debug.apk, sha256 e0e96c5afc5efadf511a4399cc4e8a266f2f799ded0c9a891dbab6f8bee94e64 (built and installed from the private snapshot copy by an earlier B3c Android lane at 05:19Z (log b3c/aw/build.log, hash b3c/aw/apk.sha256); not rebuilt or reinstalled by this lane after its hash matched)",
+    "build": "rsync of the frozen snapshot b3c/src to the private copy b3c/android-build; in apps/mobile: flutter pub get; flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4398 (exit 0, log b3c/aw/build.log)"
+  },
+  "surface": "Native Flutter Android app on the emulator, driven through the UI with adb input (tap, swipe, keyevent) and read with uiautomator dumps (every UUID redacted on disk); evidence PNGs from adb exec-out screencap -p, masked before keeping; frame strips from adb shell screenrecord, masked, with the recording deleted",
+  "roleAlias": "traveler_A through the debug 'Sign in as Traveler A' button (no password, no account creation); shared seeded synthetic traveler",
+  "criterion": "Decision 29 on Android, final build: with a proxy rewrite (QUOTE_USED, then IDEMPOTENCY_CONFLICT, each forward false so nothing is booked) checkout ends in the terminal state with the API sentence, 'Check My Trips' and 'Back to results'; 'Check My Trips' selects My Trips; a second offer can then be bought normally; that booking is cancelled afterwards (and Back from that cancelled receipt does not open checkout, decision 125 (4))",
+  "journey": "Car results (YYZ Jan 23-26) > Toyota Corolla > checkout > Pay (QUOTE_USED) > Check My Trips > Explore results > Nissan Sentra > checkout > Pay (IDEMPOTENCY_CONFLICT) > Back to results > Toyota RAV4 > checkout > Pay (pass-through) > receipt > cancel > Back > My Trips",
+  "steps": [
+    {
+      "step": "Car results > Toyota Corolla or similar (Northbound Rentals, non-refundable fixture) > Review final quote (POST /v1/quotes 201) > lead driver 'QA Driver' (synthetic), consent ticked; 'Pay USD 142.38'",
+      "evidence": "01-checkout-toyota-corolla-lead-driver-consent-pay-usd-142.38.png",
+      "time": "2026-12-11T09:31:13Z"
+    },
+    {
+      "step": "Rule POST /v1/bookings rewrite QUOTE_USED forward false x1; Pay -> proxy 'answered 409 QUOTE_USED (not forwarded)' 09:31:16.747Z -> terminal checkout: summary and CAD 250.00 deposit kept, notice 'This quote already belongs to a booking. Check My Trips.', buttons 'Check My Trips' and 'Back to results'; no Pay, no form",
+      "evidence": "02-terminal-quote-used-api-sentence-check-my-trips-back-to-results.png",
+      "time": "2026-12-11T09:31:28Z"
+    },
+    {
+      "step": "Rules back to pass-through; 'Check My Trips' -> the My Trips tab is selected (GET /v1/trips 200); Upcoming holds only the CU02 flight",
+      "evidence": "03-check-my-trips-selects-my-trips-tab.png",
+      "time": "2026-12-11T09:31:37Z"
+    },
+    {
+      "step": "Explore tab: the branch holds the car results (checkout and detail closed)",
+      "evidence": "04-explore-branch-holds-car-results-after-check-my-trips.png",
+      "time": "2026-12-11T09:31:45Z"
+    },
+    {
+      "step": "Second offer: Nissan Sentra or similar > Review final quote (POST /v1/quotes 201) -> Final total USD 145.77. (This is the seeded accept_then_timeout car; it was only used with the not-forwarded rewrite below, so the scenario never ran.)",
+      "evidence": "05-checkout-second-offer-nissan-sentra-final-total-usd-145.77.png",
+      "time": "2026-12-11T09:32:34Z"
+    },
+    {
+      "step": "Lead driver and consent; 'Pay USD 145.77'",
+      "evidence": "06-checkout-nissan-lead-driver-consent-pay-usd-145.77.png",
+      "time": "2026-12-11T09:32:52Z"
+    },
+    {
+      "step": "Rule rewrite IDEMPOTENCY_CONFLICT forward false x1; Pay -> proxy 'answered 409 IDEMPOTENCY_CONFLICT (not forwarded)' 09:32:52.971Z -> terminal: 'This purchase key already belongs to a different request.' with 'Check My Trips' and 'Back to results'",
+      "evidence": "07-terminal-idempotency-conflict-api-sentence-check-my-trips-back-to-results.png",
+      "time": "2026-12-11T09:33:01Z"
+    },
+    {
+      "step": "Rules restored; 'Back to results' -> the same car list at the same place",
+      "evidence": "08-back-to-results-car-list.png",
+      "time": "2026-12-11T09:33:13Z"
+    },
+    {
+      "step": "Normal purchase of another offer: Toyota RAV4 or similar (plain fixture) > Review final quote (POST /v1/quotes 201, USD 233.91) > lead driver 'QA Driver', consent > 'Pay USD 233.91' with the proxy in pass-through",
+      "evidence": "09-second-purchase-toyota-rav4-checkout-pass-through-consent-pay.png",
+      "time": "2026-12-11T09:33:52Z"
+    },
+    {
+      "step": "POST /v1/bookings 202 (09:33:58.497Z); the first trip read 65 ms later -> receipt 'Booking confirmed', Payment · Paid, no conflict or 'previous purchase' text",
+      "evidence": "10-second-purchase-receipt-booking-confirmed-no-conflict-text.png",
+      "time": "2026-12-11T09:34:09Z"
+    },
+    {
+      "step": "Clean-up: Review cancellation -> Fee tier Free cancellation, Fee USD 0.00, Refund to original payment USD 233.91",
+      "evidence": "11-cleanup-cancellation-quote-rav4-free-refund-usd-233.91.png",
+      "time": "2026-12-11T09:34:27Z"
+    },
+    {
+      "step": "Confirm cancellation (POST cancel 202 09:34:30.726Z) -> Refund settled, Refunded USD 233.91, Payment Refunded, 'This booking is cancelled. No further changes can be made.'",
+      "evidence": "12-cleanup-cancelled-refund-settled-usd-233.91.png",
+      "time": "2026-12-11T09:34:45Z"
+    },
+    {
+      "step": "API read-back: since the pre-conflict snapshot traveler_A gained exactly one trip, the RAV4 (cancelled, refunded 23391); no Toyota Corolla and no Nissan Sentra trip; ledger 1 order, 1 capture, 1 refund; proxy log: both 409 rewrites not forwarded, one forwarded POST /v1/bookings",
+      "evidence": "13-api-readback-ledger-proxy-log-sanitized.txt"
+    },
+    {
+      "step": "System Back from the cancelled receipt (cancelled on that receipt) -> Rental details with 'Review final quote' (not checkout; no POST /v1/quotes) (decision 125 (4))",
+      "evidence": "14-back-from-cancelled-receipt-lands-on-rental-details-not-checkout.png",
+      "time": "2026-12-11T09:34:54Z"
+    },
+    {
+      "step": "My Trips top: Upcoming lists only the CU02 flight; no Toyota Corolla, Nissan or RAV4",
+      "evidence": "15-my-trips-upcoming-no-toyota-no-nissan-no-rav4-after-cleanup.png",
+      "time": "2026-12-11T09:35:30Z"
+    }
+  ],
+  "expected": "Each conflict ends checkout in a terminal state with the API's sentence, 'Check My Trips' and 'Back to results', nothing is booked; 'Check My Trips' selects My Trips; a further offer can be bought normally; it is cancelled afterwards.",
+  "observed": "As expected. QUOTE_USED showed 'This quote already belongs to a booking. Check My Trips.'; IDEMPOTENCY_CONFLICT showed 'This purchase key already belongs to a different request.'; each had only 'Check My Trips' and 'Back to results'. Neither request reached the API. 'Check My Trips' selected the My Trips tab and Explore kept the car results. The Toyota RAV4 was then bought with one POST /v1/bookings, confirmed, and cancelled with a full refund of USD 233.91. Ledger 1 order, 1 capture, 1 refund. Back from the cancelled receipt went to Rental details. Note: b3b used the Hyundai Elantra as the second offer; on this run the second card opened was the Nissan Sentra (accept_then_timeout fixture), so it was used only for the not-forwarded conflict and a plain fixture (RAV4) was bought.",
+  "result": "pass",
+  "sanitization": "Every booking reference is covered by a black box before the PNG is written (dump-node boxes plus an OCR pass for UUID-like tokens, plus manual boxes for references under a sheet scrim, and a fixed box over the reference position in every frame of a strip); the unmasked screenshot or recording is deleted at once, and each kept PNG was viewed. UI dumps are redacted on disk. API read-backs keep statuses and amounts only, ids replaced by [id]. Trip ids for the cross-client lane are only in b3c/android-trips.local.json (mode 600, never published). No session material, token, cookie or personal data in any file.",
+  "evidence": [
+    "01-checkout-toyota-corolla-lead-driver-consent-pay-usd-142.38.png",
+    "02-terminal-quote-used-api-sentence-check-my-trips-back-to-results.png",
+    "03-check-my-trips-selects-my-trips-tab.png",
+    "04-explore-branch-holds-car-results-after-check-my-trips.png",
+    "05-checkout-second-offer-nissan-sentra-final-total-usd-145.77.png",
+    "06-checkout-nissan-lead-driver-consent-pay-usd-145.77.png",
+    "07-terminal-idempotency-conflict-api-sentence-check-my-trips-back-to-results.png",
+    "08-back-to-results-car-list.png",
+    "09-second-purchase-toyota-rav4-checkout-pass-through-consent-pay.png",
+    "10-second-purchase-receipt-booking-confirmed-no-conflict-text.png",
+    "11-cleanup-cancellation-quote-rav4-free-refund-usd-233.91.png",
+    "12-cleanup-cancelled-refund-settled-usd-233.91.png",
+    "13-api-readback-ledger-proxy-log-sanitized.txt",
+    "14-back-from-cancelled-receipt-lands-on-rental-details-not-checkout.png",
+    "15-my-trips-upcoming-no-toyota-no-nissan-no-rav4-after-cleanup.png"
+  ]
+}

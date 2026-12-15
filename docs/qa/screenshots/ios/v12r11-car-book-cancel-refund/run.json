@@ -1,0 +1,140 @@
+{
+  "buildIdentifier": "mock-ebdf40e564b9031c (scratchpad/b3f/final/build-id.json; mobile fingerprint b368570c12d6c448, api f8c0a4836518e4ae, web d20d7afbd7284506, staff 916ac7490e39dc7a, contracts 2349afcfbb4ca9aa) + frozen snapshot scratchpad/b3f/final/src, sha256 of apps/mobile lib+test 039c8172b3f63458dd362f8648bd5925f53eb5ead5f7407446ed051842383953 (scratchpad/b3f/final/digest.txt; re-verified on src and on the private build copy scratchpad/b3f/build-b/ios at start and end) + DJL Travel 0.1.0 Debug, binary sha256 (installed bundle hashed at 18:33Z and 20:03Z, equal to the build output): Runner.app bundle digest b7976af76833760e1b8801c8975d6e6c3a506190d72c9c25b1d9c220798ba40a, Runner 635a52a91fd8d4d1fe23f453841958c1add193174e8d60a7ab43ca2ab7278a25, Runner.debug.dylib 158fb2fae1eeaabdca1a7127445dec97c451114d6c4a8576f6afa8a1a9185c33, App.framework/App bd306c3f0885b5cc867b80de19600a99a0e7201abef5d1a32446a739724c7d75, flutter_assets/kernel_blob.bin f759b93f44d50023365af718abf16bf392531a02c0e8d61af0eb83faa5c68983",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300 serving build mock-ebdf40e564b9031c, PostgreSQL 55439) with the deterministic mock travel and payment providers and the seeded synthetic catalog, reached only through python3 infra/local/qa-delay-proxy.py --port 4397 --upstream http://127.0.0.1:4300 --rules scratchpad/b3f/ios-rules.json (pass-through {\"rules\": []} except while a listed hold was armed; proxy-4397-r11.log next to the case folders). Real wall clock, no clock pinning; journeys ran 2026-12-11T19:38Z-20:02Z (Dec 11 14:38-15:02 Toronto). Host and simulator time zone America/Toronto; status bar overridden to 9:41. The stack and traveler_A were shared with other lanes (the Android lane), so read-backs list only bookings created since this lane's journeys started (19:38:23Z); every row listed is this lane's. The stack was never started, restarted, migrated, reset or swept.",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator F6430619-030A-4DF2-A738-1A1FFDAAAD62, iOS 26.5, 402x874 pt, screenshots 1206x2622, light appearance",
+    "os": "iOS 26.5 (simulator)",
+    "api": "http://127.0.0.1:4397 (dart-define DJL_API_URL) -> iOS lane proxy -> http://127.0.0.1:4300",
+    "appBinary": "Runner.app Debug arm64-simulator, bundle com.djltravel.djlTravel 0.1.0, built by this lane in scratchpad/b3f/ios-r11/dd/Build/Products/Debug-iphonesimulator from the private copy scratchpad/b3f/build-b/ios of the R11 snapshot; reinstalled after the device integration tests",
+    "build": [
+      "rsync -a scratchpad/b3f/final/src/ scratchpad/b3f/build-b/ios/ (lib+test digest equal to the snapshot)",
+      "flutter pub get",
+      "flutter build ios --simulator --debug --dart-define=DJL_API_URL=http://127.0.0.1:4397 (exit 1 at the known Flutter.framework lipo check)",
+      "xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -sdk iphonesimulator -destination id=F6430619-030A-4DF2-A738-1A1FFDAAAD62 ARCHS=arm64 ONLY_ACTIVE_ARCH=YES -derivedDataPath scratchpad/b3f/ios-r11/dd build (BUILD SUCCEEDED 2026-12-11T18:32:22Z)"
+    ],
+    "flutter": "3.38.5 stable",
+    "settings": "Text size 'large' (100%), Reduce Motion off, light appearance, hardware keyboard unless the run says otherwise; every change is in device-settings-changes-r11.log and was restored before the lane ended"
+  },
+  "surface": "Native Flutter iOS app driven through the iOS Simulator tool (tap, swipe, text, HOME button) - Computer Use on the running simulator; evidence PNGs from xcrun simctl io screenshot; receipts showing the booking reference were captured to scratch, masked with a black box over the value, the unmasked original deleted, and each masked file viewed",
+  "roleAlias": "traveler_A (synthetic; signed in only with the debug 'Sign in as Traveler A' button at 19:38:06Z, signed out at 20:02:15Z; no password, no account creation; traveler name and email left empty (optional) except the synthetic lead driver 'QA Driver' on the car checkout)",
+  "criterion": "V11-CAR-MOB.1 on the R11 build + PM decision 40 (lead driver missing wording) + decision 42 (refund settled) + R11 car dates sheet day taps",
+  "journey": "Cars: dates and times sheet opened from the pick-up date, day taps Jan 10 then Jan 13 (months do not move), Done -> ticket YYZ Jan 10-13 10:00, 3 days -> Search cars (13 cars; Sort and Filters sheets opened) -> Kia Rio -> Rental details -> Review final quote -> checkout: empty lead driver refused in place -> 'QA Driver' -> Pay -> receipt pending -> confirmed -> Back lands on Rental details -> Back on results -> My Trips once -> receipt -> Review cancellation (free) -> Confirm -> 'Cancellation requested' -> cancelled, refund pending -> settled",
+  "steps": [
+    {
+      "time": "2026-12-11T19:46:56.838Z",
+      "evidence": "01-dates-sheet-opened-from-pick-up-jan-10-13.png",
+      "step": "Car dates and times sheet opened from the pick-up date: Sun Jan 10 10:00 -> Wed Jan 13 10:00, 3 days"
+    },
+    {
+      "time": "2026-12-11T19:47:07.721Z",
+      "evidence": "02-dates-sheet-day-taps-jan-10-then-jan-13-3-days.png",
+      "step": "Day taps in the sheet: Sun Jan 10 (pick-up) then Wed Jan 13 (drop-off): Jan 10-13, 3 days; the months did not move (0 pt against 01)"
+    },
+    {
+      "time": "2026-12-11T19:47:19.886Z",
+      "evidence": "03-explore-cars-yyz-jan10-13-10-00-3-days-counter-sentence-once.png",
+      "step": "Done -> Explore > Cars ticket: Pick-up YYZ Toronto Pearson Airport, Sun Jan 10 10:00 -> Wed Jan 13 10:00, 3 days, the counter-hours sentence once, Driver age 25-69"
+    },
+    {
+      "time": "2026-12-11T19:47:33.419Z",
+      "evidence": "04-results-cars-yyz-kia-rio.png",
+      "step": "Search cars -> 'Rental cars at Toronto Pearson Airport' with the count, class rail, chips (Free cancellation only, Automatic, Manual, Sort, Filters) and the first car"
+    },
+    {
+      "time": "2026-12-11T19:48:24.149Z",
+      "evidence": "05-rental-details-kia-rio.png",
+      "step": "Card -> Rental details: Kia Rio or similar, Maple Drive, pick-up and drop-off at Toronto Pearson Airport Jan 10 / Jan 13 10:00, price stub USD 132.21 with Review final quote"
+    },
+    {
+      "time": "2026-12-11T19:48:36.655Z",
+      "evidence": "06-checkout-final-total-usd-132-21.png",
+      "step": "Review final quote (POST /v1/quotes) -> Checkout: Final total USD 132.21, deposit held at the counter, quote expiry, free cancellation"
+    },
+    {
+      "time": "2026-12-11T19:48:49.844Z",
+      "evidence": "07-empty-lead-driver-pay-refused-inline-message.png",
+      "step": "Lead driver name left empty, consent ticked, Approved test payment, Pay USD 132.21 -> refused in the form with the decision-40 sentence under Lead driver name; no POST /v1/bookings"
+    },
+    {
+      "time": "2026-12-11T19:48:58.110Z",
+      "evidence": "08-lead-driver-qa-driver-message-cleared.png",
+      "step": "Synthetic lead driver 'QA Driver' typed: the field error clears"
+    },
+    {
+      "time": "2026-12-11T19:49:12.813Z",
+      "evidence": "09-receipt-rental-confirmation-pending-authorized.png",
+      "step": "Pay (POST /v1/bookings 202) -> Trip receipt 'Rental confirmation pending', Payment \u00b7 Authorized, Kia Rio or similar, Booking details with Driver aged 25 to 69; booking reference masked"
+    },
+    {
+      "time": "2026-12-11T19:49:30.235Z",
+      "evidence": "10-receipt-booking-confirmed-lead-driver.png",
+      "step": "Refresh status -> 'Booking confirmed', Payment \u00b7 Paid; title and details keep their places; booking reference masked"
+    },
+    {
+      "time": "2026-12-11T19:49:44.138Z",
+      "evidence": "11-back-from-receipt-lands-on-rental-details.png",
+      "step": "Back from the receipt lands on Rental details for Kia Rio (no new quote)"
+    },
+    {
+      "time": "2026-12-11T19:49:47.762Z",
+      "evidence": "12-back-again-lands-on-results-card-in-view.png",
+      "step": "Back from Rental details lands on the car results with the Kia Rio card in view and the chips kept"
+    },
+    {
+      "time": "2026-12-11T19:50:13.029Z",
+      "evidence": "13-my-trips-kia-rio-jan-10-confirmed-listed-once.png",
+      "step": "My Trips after a status-bar tap (scrolled to the top): Upcoming Kia Rio or similar, Jan 10 - Jan 13, Booking confirmed, USD 132.21, listed once"
+    },
+    {
+      "time": "2026-12-11T19:50:43.230Z",
+      "evidence": "14-cancellation-quote-free-fee-0-refund-usd-132-21.png",
+      "step": "Opened the trip from My Trips, Review cancellation (POST cancellation-quote) -> Cancellation quote: free cancellation, Refund to original payment USD 132.21, Confirm cancellation / Keep booking"
+    },
+    {
+      "time": "2026-12-11T19:50:52.809Z",
+      "evidence": "15-after-confirm-tracker-cancellation-requested-refunded-usd-0.png",
+      "step": "Confirm cancellation (POST cancel 202 19:50:51Z) -> tracker 'Cancellation requested' current, Refunded USD 0.00, Payment Paid, Cancellation 'Cancellation requested. This receipt updates when the supplier confirms.' (no reference on screen)"
+    },
+    {
+      "time": "2026-12-11T19:50:58.382Z",
+      "evidence": "16-booking-cancelled-refund-pending-refunded-usd-132-21.png",
+      "step": "Held read answered 19:50:58Z -> 'Booking cancelled', 'Refund pending' current, Refunded USD 132.21, Payment Refunded; nothing moved (no reference on screen)"
+    },
+    {
+      "time": "2026-12-11T19:51:03.244Z",
+      "evidence": "17-refund-settled-payment-refunded-usd-132-21.png",
+      "step": "Next refresh -> 'Refund settled' pill and step, Refunded USD 132.21, Payment Refunded (no reference on screen)"
+    }
+  ],
+  "expected": "The car books once after the empty lead driver is refused in the form with the decision-40 sentence and no booking request; the receipt goes pending -> confirmed; Back lands on Rental details; My Trips lists it once; the free cancellation quote refunds the full total; after Confirm 'Cancellation requested' then cancelled with the refund pending -> settled; one order, one capture, one refund.",
+  "observed": "As expected. Dates sheet day taps measured 0 pt (02 vs 01). Kia Rio or similar, Maple Drive, USD 132.21 (3 days, USD 39.00 a day). Pay with the lead driver empty showed 'Enter the lead driver's name as it appears on their licence.' under the field with focus in it and no POST /v1/bookings; 'QA Driver' typed, the error cleared; POST /v1/bookings 202 (19:49:10Z); receipt 'Rental confirmation pending' then 'Booking confirmed'; Back landed on Rental details, a second Back on the results with the card in view; My Trips listed it once (Upcoming Jan 10); quote free, fee USD 0.00, refund USD 132.21; after Confirm (POST cancel 202 19:50:51Z) 'Cancellation requested', then 'Booking cancelled'/'Refund pending' with Payment Refunded and USD 132.21, then 'Refund settled'. Read-back: cancelled, payment refunded, 13221 total, 13221 refunded, orders 1, captures 1, refunds 1.",
+  "result": "pass",
+  "sanitization": {
+    "references": "Booking references and trip ids appear in no file name, log or unmasked image; receipts with the reference block on screen were masked (black box) and viewed after masking; a tesseract pass over every journey PNG found no reference-shaped text",
+    "proxyLog": "ids replaced by [id]; no query, header, cookie, token or body",
+    "readback": "read-only PostgreSQL transaction (BEGIN READ ONLY) printing kind, title, states, amounts and counts only; no ids, owner ids or traveler fields"
+  },
+  "evidence": [
+    "01-dates-sheet-opened-from-pick-up-jan-10-13.png",
+    "02-dates-sheet-day-taps-jan-10-then-jan-13-3-days.png",
+    "03-explore-cars-yyz-jan10-13-10-00-3-days-counter-sentence-once.png",
+    "04-results-cars-yyz-kia-rio.png",
+    "05-rental-details-kia-rio.png",
+    "06-checkout-final-total-usd-132-21.png",
+    "07-empty-lead-driver-pay-refused-inline-message.png",
+    "08-lead-driver-qa-driver-message-cleared.png",
+    "09-receipt-rental-confirmation-pending-authorized.png",
+    "10-receipt-booking-confirmed-lead-driver.png",
+    "11-back-from-receipt-lands-on-rental-details.png",
+    "12-back-again-lands-on-results-card-in-view.png",
+    "13-my-trips-kia-rio-jan-10-confirmed-listed-once.png",
+    "14-cancellation-quote-free-fee-0-refund-usd-132-21.png",
+    "15-after-confirm-tracker-cancellation-requested-refunded-usd-0.png",
+    "16-booking-cancelled-refund-pending-refunded-usd-132-21.png",
+    "17-refund-settled-payment-refunded-usd-132-21.png",
+    "zz-api-readback-sanitized.txt"
+  ],
+  "case": "v12r11-car-book-cancel-refund",
+  "previousRun": "artifacts/local/native-final-r9/ios/journeys/v12-car-book-cancel-refund"
+}

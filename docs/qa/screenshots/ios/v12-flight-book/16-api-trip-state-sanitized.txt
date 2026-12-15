@@ -1,0 +1,36 @@
+Read-only API read-back as traveler_A (own short synthetic session, closed afterwards), 2026-12-11T07:07:36Z. Ids replaced by [id].
+GET /v1/trips/[id] 200
+{
+ "kind": "flight",
+ "title": "Air Meridian",
+ "status": "cancelled",
+ "supplierStatus": "cancelled",
+ "paymentStatus": "captured",
+ "currency": "USD",
+ "totalMinor": 43850,
+ "refundedMinor": 36350,
+ "version": 5,
+ "details.refundStatus": "settled",
+ "details.startDate": "2027-01-11",
+ "details.passengers": 1,
+ "details.origin": "YYZ",
+ "details.destination": "BZE",
+ "details.cabin": "Economy",
+ "details.carrier": "Air Meridian",
+ "details.cancellation": {
+  "tier": "none"
+ }
+}
+
+Ledger (python3 infra/local/ledger.py [id], read-only):
+{"status" : "cancelled", "supplier" : "cancelled", "payment" : "captured", "risk" : "allow", "currency" : "USD", "totalMinor" : 43850, "orders" : 1, "captures" : 1, "refunds" : 1, "refundedMinor" : 36350, "auditEvents" : 2}
+
+Proxy log lines for this purchase (iOS lane proxy 4397):
+2026-12-11T07:05:18.276Z POST /v1/quotes pass: 201 (3 ms)
+2026-12-11T07:05:36.810Z rules loaded: 1 rule(s), use counts reset; 1: GET /v1/trips/* -> hold-answer 2500ms x2
+2026-12-11T07:05:36.818Z POST /v1/bookings pass: 202 (8 ms)
+2026-12-11T07:05:39.370Z GET /v1/trips/[id] hold-answer 2500ms: 200 (2510 ms)
+2026-12-11T07:05:45.911Z GET /v1/trips/[id] hold-answer 2500ms: 200 (2527 ms)
+2026-12-11T07:06:26.872Z rules loaded: 0 rule(s), use counts reset
+2026-12-11T07:06:59.435Z POST /v1/trips/[id]/cancellation-quote pass: 201 (7 ms)
+2026-12-11T07:07:05.965Z POST /v1/trips/[id]/cancel pass: 202 (7 ms)

@@ -1,0 +1,55 @@
+{
+  "buildIdentifier": "final (R11) build mock-ebdf40e564b9031c (scratchpad/b3f/final/build-id.json; mobile fingerprint b368570c12d6c448, api f8c0a4836518e4ae, contracts 2349afcfbb4ca9aa; frozen snapshot b3f/final/src lib+test digest 039c8172b3f63458dd362f8648bd5925f53eb5ead5f7407446ed051842383953, lib 284a18f9891a480b739e8d2ed9aa66e9ae55a9f4cf43110d2943269c7c9e5cd4); Runner.app Debug arm64-simulator bundle digest b7976af76833760e1b8801c8975d6e6c3a506190d72c9c25b1d9c220798ba40a (Runner 635a52a91fd8d4d1fe23f453841958c1add193174e8d60a7ab43ca2ab7278a25); the test runner binary was built by flutter test from a private rsync copy of the same frozen snapshot (digest re-checked) and removed after the run",
+  "fixtureAndClock": "in-memory synthetic backend inside the tests (no network); host clock 2026-12-11T18:32:56Z to 2026-12-11T18:35:39Z",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator, iOS 26.5, 402x874 pt, screenshots 1206x2622",
+    "command": "flutter test integration_test/booking_journey_test.dart integration_test/picker_close_test.dart integration_test/install_check_test.dart -d <iPhone 17 Pro simulator> --reporter expanded"
+  },
+  "surface": "Flutter integration_test on the iOS simulator",
+  "roleAlias": "synthetic in-memory traveler",
+  "criterion": "V12-MOB-QA.1 / decision 135 (8): the device integration tests pass on the final (R11) build",
+  "steps": [
+    {
+      "file": "booking_journey_test.dart",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "tests": [
+        "sign in, book a hotel and a flight, see both in My Trips",
+        "sign in, book a car, cancel it and see it in My Trips"
+      ]
+    },
+    {
+      "file": "picker_close_test.dart",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "tests": [
+        "the airport pickers close once and the app keeps answering, with the text size changed mid-session",
+        "the counter picker closes once and the app keeps answering, with the text size changed mid-session"
+      ]
+    },
+    {
+      "file": "install_check_test.dart",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "tests": [
+        "the install marker has a place on this device, and the check clears on a fresh install and keeps on a relaunch"
+      ]
+    }
+  ],
+  "expected": "every test in the listed files passes",
+  "observed": "+5 -0: All tests passed!",
+  "result": "pass",
+  "sourceLogs": [
+    "artifacts/local/native-final-r10/ios/itest/integration_test.log",
+    "summary.json",
+    "run.json"
+  ],
+  "sanitization": "Summary only: test names and counts. The raw log (absolute build paths, tool output) stays in artifacts/local.",
+  "evidence": [
+    "integration-test-summary.txt"
+  ]
+}

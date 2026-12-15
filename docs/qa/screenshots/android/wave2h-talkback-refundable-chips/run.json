@@ -1,0 +1,33 @@
+{
+  "buildIdentifier": "mock-e4ad8b3029ffc7f1 (python3 infra/local/build-id.py at 2026-12-08T02:16Z and again 02:43Z) + DJL Travel 0.1.0 (build 0.1.0) debug, contract v1.2.2",
+  "fixtureAndClock": "Live shared local stack (API http://127.0.0.1:4300, PostgreSQL 55439) just rebuilt by the QA package; deterministic mock travel/payment providers and the seeded synthetic catalog. Real wall clock, no clock pinning; runs 2026-12-08T02:18Z-02:44Z (Mon Dec 7 2026 21:18-21:44 Toronto). Device time zone America/New_York on iOS (same offset as Toronto) / America/Toronto on Android. Stack shared with other packages running at the same time (other /v1/flights, /v1/quotes and /v1/bookings traffic appears in api.log).",
+  "environment": {
+    "platform": "android",
+    "device": "Android emulator AVD Pixel_9_Pro (emulator-5554), Android 16, 1280x2856, tz America/Toronto",
+    "api": "http://10.0.2.2:4300 (--dart-define=DJL_API_URL=http://10.0.2.2:4300)",
+    "appBinary": "app-debug.apk sha256 21df33ce45f3ad9b5d1ee1fc316cf64957d2129502663483578466f7af1e0038 (package com.djltravel.djl_travel, versionName 0.1.0, versionCode 1)",
+    "build": "flutter build apk --debug --dart-define=DJL_API_URL=http://10.0.2.2:4300 (~02:17Z); old package uninstalled, adb install -r -t (installed 02:27:50Z)"
+  },
+  "surface": "Native Flutter Android app with TalkBack 16.0 enabled via adb (settings put secure enabled_accessibility_services com.google.android.marvin.talkback/com.google.android.marvin.talkback.TalkBackService; accessibility_enabled 1)",
+  "roleAlias": "traveler-android (fresh synthetic account native-android-<hex>@example.invalid created by in-app Account > Create account at ~02:29Z; credentials typed from wave2h/credentials.local.json (mode 600) with adb input text, never shown in images or logs)",
+  "journey": "TalkBack on the flights (and hotels) 'Refundable only' chip: what is announced and whether accessibility focus stays on the chip across the re-search",
+  "steps": [
+    "Enable TalkBack with adb settings (02:37Z); TalkBack started (dumpsys accessibility: Bound services TalkBack, touchExplorationEnabled=true)",
+    "TalkBack's notification-permission prompt declined ('Don't allow'; POST_NOTIFICATIONS granted=false)",
+    "adb input tap on the flights chip (01), then a double tap (02, 03)",
+    "Tried TalkBack keyboard navigation with adb input keycombination ALT+DPAD_RIGHT and keyboard TAB",
+    "Tried to open TalkBack settings (TalkBackPreferencesActivity) to turn on 'Display speech output' / log level: it stayed on the splash screen for >15 s",
+    "TalkBack disabled again (settings delete enabled_accessibility_services; accessibility_enabled 0) and TalkBack force-stopped"
+  ],
+  "expected": "TalkBack focus on the chip; double tap toggles it; focus stays on the chip during and after the search; the new count is announced politely.",
+  "observed": "adb 'input tap' events bypass TalkBack touch exploration: the single tap toggled the chip directly (7 -> 6 fares) and the TalkBack accessibility focus rectangle stayed on 'Local demo' in the app bar (01-03), so focus on the chip could not be placed or observed. Injected ALT+arrow/TAB keys did not move TalkBack focus. GoogleTTS logged two 'Synthesis request' lines after the double tap, but neither TalkBack nor the TTS engine logs the spoken text on this user build (adb root refused: production build), and the TalkBack settings screen needed to enable 'Display speech output' did not load.",
+  "result": "blocked",
+  "blockedReason": "TalkBack can be switched on with adb, but adb-injected input does not drive TalkBack (taps bypass touch exploration, injected key shortcuts are ignored) and the spoken text is not observable without TalkBack developer logging, whose settings screen did not load on this emulator; the emulator is a user build without root.",
+  "nextStep": "Drive the Pixel_9_Pro emulator window with real pointer input (computer-use on the Android Emulator app: single click to focus the chip, double click to activate) with TalkBack > Settings > Advanced > Developer settings > 'Display speech output' turned on, and screenshot the speech toasts; or run the same check on a physical device with TalkBack.",
+  "sanitization": "No personal data in images.",
+  "evidence": [
+    "01-talkback-on-adb-tap-toggled-chip-focus-stayed-on-local-demo.png",
+    "02-talkback-on-adb-double-tap-0.6s-later.png",
+    "03-talkback-on-4s-later-focus-still-on-local-demo.png"
+  ]
+}

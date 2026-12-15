@@ -1,0 +1,32 @@
+{
+  "buildIdentifier": "mock-994c166416d1ebc0 (infra/local/build-id.py; matches test-runs/20261207T184807Z) + DJL Travel 0.1.0 debug",
+  "contract": "v1.2.2 (packages/contracts, Dart djl_contracts 1.2.2)",
+  "fixtureAndClock": "Live local stack on contract 1.2.2 with the deterministic mock travel/payment providers (seeded synthetic catalog). Real wall clock, no clock pinning: runs between 2026-12-07T18:59Z and 19:40Z (13:59-14:40 Toronto time, EST). Device time zone America/New_York on both targets.",
+  "environment": {
+    "platform": "ios",
+    "device": "iPhone 17 Pro simulator, iOS 26.5 (SIMULATOR-UDID-REDACTED)",
+    "api": "http://127.0.0.1:4300 (live shared stack, /readyz ready)",
+    "appBinary": "Runner sha256 bee5104872fb3ca05a979395c479d32d4590db7cd982c0143ea6b231570fe7da"
+  },
+  "surface": "Native Flutter iOS app (Runner.app, Debug, arm64 simulator) driven through the iOS Simulator tool (tap/swipe/text/screenshot)",
+  "roleAlias": "traveler-ios (fresh synthetic account native-ios-<hex>@example.invalid created in-app; credentials only in credentials.local.json)",
+  "journey": "PM decision 1 live check: a page left open across the free-cancellation deadline (extra journey)",
+  "steps": [
+    "Explore > Cars; pick-up YYZ Tue Dec 8 2026 14:30 so the free deadline is Mon Dec 7 2026 14:30 Toronto (19:30Z), about 10 minutes after opening",
+    "Open the Kia Rio detail (iOS) / detail then Review final quote (Android) before 14:30 Toronto",
+    "Leave the page open without reloading until after 19:30:00Z and screenshot again"
+  ],
+  "expected": "At the deadline the dated free step is replaced with 'Free cancellation ended at Mon, Dec 7, 2026 · 14:30 (Toronto time). Get a fresh quote to see the current terms.'; on checkout the quote shows the expired-quote state and requires a fresh quote before payment.",
+  "observed": "Pick-up Tue Dec 8 2026 14:30 -> detail at 19:20Z showed 'Free cancellation / Until Mon, Dec 7, 2026 · 14:30 (Toronto time)'. Page left open without reload; at 19:30:13Z the step read 'Free cancellation ended at Mon, Dec 7, 2026 · 14:30 (Toronto time).' + 'Get a fresh quote to see the current terms.' (decision 1 pass). Review final quote: the session had idled out ('Your session ended. Sign in again.'); after signing in the fresh quote rendered the late tier ('USD 15.00 fee until pick-up at Tue, Dec 8, 2026 · 14:30 (Toronto time)', 'Free cancellation has ended.', expiry 14:47). Open issues found: after the deadline the detail still shows the generic 'Free cancellation until 24 hours before pick-up...' sentence under Price and terms, and the results card (stale list) switched to 'Free cancellation until 24 hours before pick-up'. A first 'Review final quote' tap after the deadline returned to the results list with no visible message (could not reproduce; the second tap showed the session-ended sign-in).",
+  "result": "pass",
+  "evidence": [
+    "01-search-pickup-dec8-1430.png",
+    "02-detail-free-until-1430-before-deadline.png",
+    "03-detail-after-deadline-no-reload.png",
+    "04-detail-after-deadline-generic-terms-still-shown.png",
+    "05-review-quote-session-ended-sign-in.png",
+    "06-fresh-quote-late-tier-after-sign-in.png",
+    "07-results-card-after-deadline-generic-terms.png"
+  ],
+  "sanitization": "Booking references blacked out on every receipt image; no email, password or session material visible in any image."
+}
