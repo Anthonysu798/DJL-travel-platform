@@ -25,7 +25,7 @@ Use this map when creating the codebase. Create directories with their first imp
 | infra/local | Local service orchestration, health checks, mock identity and key-service setup. |
 | docs/{design,integrations,operations} | Mobbin references and asset rights, supplier mapping, startup and operational recovery guides. |
 | docs/qa | Evidence index by build, task, case, platform and outcome. Store sanitized images under screenshots/<platform>/<case-id>/. |
-| artifacts/local | Ignored disposable local output. Keep sensitive traces, raw recordings and secrets out of shared evidence. |
+| artifacts/local | Ignored disposable run output only: screenshots, logs, reports, manifests and hashes. Never source copies or caches (see "Local artifacts and build identity"). Keep sensitive traces, raw recordings and secrets out of shared evidence. |
 
 Use descriptive names such as cancellation-quote and refund-approval. Keep generated clients identifiable and regenerate them from the contract. One backend owns business rules across all clients. Each client formats supplier-independent response models for its own platform.
 
@@ -46,3 +46,14 @@ Publish the versioned API and fixture examples before client integration. Use Po
 Provide documented clean-start, seed, reset-local, client-generation, test and build commands with the first runnable slice. Reset only the isolated synthetic environment. Test both allowed and denied outcomes at API and UI boundaries. Exercise the visible booking journeys through Computer Use in a browser and on running iOS and Android targets. A unit test, HTTP request, generated mockup or browser viewport simulating a phone cannot demonstrate a native journey.
 
 For each run record build identifier, fixture and clock, environment, surface, role alias, steps, expected and observed outcomes, sanitized evidence path and result. Keep security-sensitive values, session material, customer identifiers and unredacted provider payloads out of logs, screenshots and reports. Surface missing dependencies and unverified gates explicitly. Close the loop by retesting fixes and attaching evidence from the integrated build.
+
+## Local artifacts and build identity
+
+The repository is under git. Identify a build by its commit, `git rev-parse --short HEAD`, with `-dirty` added when `git status --porcelain` is not empty, or by `python3 infra/local/build-id.py`. Commit the change before recording evidence that must point at an exact build.
+
+- Never copy the source tree into artifacts/local or anywhere else in the repository to freeze or identify a build. Test the real checkout, a `git worktree`, or the temporary folders the infra/local scripts create and delete themselves. If a one-off frozen copy is unavoidable, make it in a system temporary folder and delete it when the run ends.
+- artifacts/local holds run output only: screenshots, logs, reports, manifests and sha256 files. Never put node_modules, .next, .turbo, .dart_tool, build, .gradle, .kotlin, .cxx, Pods, DerivedData, ephemeral or .symlinks there, and never copy test goldens or app assets into it.
+- Keep built packages (APK, IPA, simulator zips) for the current candidate only. Older packages are identified by the sha256 in their manifest and are deleted.
+- Delete a run folder once its results are recorded in docs/qa or PRD.json. Keep at most the two most recent run folders of a series.
+- Before ending a session that wrote to artifacts/local, run `python3 infra/local/prune-artifacts.py --apply --dedupe` and report the result.
+- Never commit artifacts/ or outputs/.
