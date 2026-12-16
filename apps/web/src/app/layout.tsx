@@ -7,6 +7,7 @@ import tokens from "../../../../packages/design-tokens/traveler-colors.json";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SignOutCover } from "@/components/sign-out-cover";
+import { TimeZoneCookie } from "@/components/time-zone-cookie";
 import { ArrowRight, ArrowUpRight } from "@/components/icons";
 import { BrandMark } from "@/components/brand-mark";
 import { FooterCta } from "@/components/footer-cta";
@@ -55,18 +56,13 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       <body id="page-top">
         <CopyProvider locale={locale} messages={messages}>
           <SignOutCover />
+          <TimeZoneCookie />
           <a
             href="#main"
             className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-background focus:p-3"
           >
             {tx("Skip to content")}
           </a>
-          {process.env.DJL_REQUIRE_PROFILE === "mock" && (
-            <div role="note" className="internal-run">{tx("Internal test · Mock bookings · No charges")}</div>
-          )}
-          {process.env.DJL_REQUIRE_PROFILE === "sandbox" && (
-            <div role="note" className="internal-run">{tx("Supplier sandbox · Test payments only")}</div>
-          )}
           <SiteHeader />
           <main id="main">{children}</main>
           <footer className="foot">

@@ -332,7 +332,7 @@ test('contract enums, fields and required values mirror the API', () => {
   assert.deepEqual(schemas.QuoteRequest.required, ['offerId', 'startDate']);
   assert.deepEqual(openapi.paths['/v1/cars'].get.parameters.filter(parameter => parameter.required).map(parameter => parameter.name),
     ['pickup', 'pickupDate', 'pickupTime', 'dropoffDate', 'dropoffTime']);
-  assert.equal(openapi.info.version, '1.3.1');
+  assert.equal(openapi.info.version, '1.5.0');
   assert.deepEqual(enumOf('CancellationTier'), [...cancellationTiers]);
   assert.deepEqual(schemas.CancellationQuote.required, ['id', 'tripId', 'currency', 'feeMinor', 'refundMinor', 'expiresAt', 'tier', 'deadlineAt']);
   assert.equal(schemas.CancellationQuote.additionalProperties, false);
@@ -960,7 +960,7 @@ test('decision 31: POST /v1/bookings 409 lists IDEMPOTENCY_CONFLICT, QUOTE_USED,
   // The code table says the same thing: the key already bought, and this request differs or does not validate.
   assert.match(codes.IDEMPOTENCY_CONFLICT.description, /already has a booking/);
   assert.match(codes.IDEMPOTENCY_CONFLICT.description, /differs from it or fails validation/);
-  assert.equal(openapi.info.version, '1.3.1');
+  assert.equal(openapi.info.version, '1.5.0');
 });
 
 test('decision 31: the purchase description puts unknown fields, then the quote id and key, then the key lookup first, as the route and purchase() do', () => {
@@ -1114,7 +1114,7 @@ test('decision 64: GET /v1/offers/{id} publishes the hotel destination rules and
   const flight = await catalogCall('/v1/offers/flight-overnight', { ...offerRequests.flight[1], q: 'B'.repeat(150) }, now);
   assert.equal(flight.status, 200);
   // The version and the document's summary of the change.
-  assert.equal(openapi.info.version, '1.3.1');
+  assert.equal(openapi.info.version, '1.5.0');
   // v1.2.6 and v1.2.5 prepend their own entries; the v1.2.4 entry follows them unchanged.
   assert.match(openapi.info.description, /(?:^|\. )v1\.2\.4 documents \(wording only; no new fields, API behaviour unchanged\): the hotel destination limit and the hidden-character refusal apply to the value as sent/);
 });

@@ -716,6 +716,46 @@ void main() {
       expect(find.text(checkoutSignInLead), findsOneWidget);
     });
 
+    testWidgets('a fresh quote after the session ended says the earlier '
+        'quote no longer holds and asks for agreement again', (tester) async {
+      var quotes = 0;
+      final checkout = FakeCheckoutRepository(
+        onQuote: (_) async => Quote(
+          id: 'q${++quotes}',
+          offerId: 'mock-hotel',
+          currency: 'USD',
+          totalMinor: 31600,
+          expiresAt: '2027-01-07T09:10:00.000Z',
+          terms: 'Synthetic refundable terms.',
+        ),
+      );
+      await pumpCheckout(
+        tester,
+        platform: TargetPlatform.iOS,
+        checkout: checkout,
+      );
+      expect(find.text(quoteRenewedMessage), findsNothing);
+      session.api.onUnauthorized!();
+      await tester.pumpAndSettle();
+      transport.on('POST', '/v1/session', (_) => sessionJson('traveler_A'));
+      expect(await session.signIn('traveler_A'), isTrue);
+      await tester.pumpAndSettle();
+      expect(quotes, 2);
+      expect(find.text(quoteRenewedMessage), findsOneWidget);
+      expect(announcements, contains(quoteRenewedMessage));
+      expect(stub(tester).action, 'Pay USD 316.00');
+    });
+
+    testWidgets('a first sign-in on checkout shows no renewed-quote notice', (
+      tester,
+    ) async {
+      await pumpCheckout(tester, signedIn: false);
+      transport.on('POST', '/v1/session', (_) => sessionJson('traveler_B'));
+      expect(await session.signIn('traveler_B'), isTrue);
+      await tester.pumpAndSettle();
+      expect(find.text(quoteRenewedMessage), findsNothing);
+    });
+
     testWidgets('"Create account" opens the sheet in that mode', (
       tester,
     ) async {

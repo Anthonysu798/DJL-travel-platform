@@ -18,6 +18,7 @@
 // it is unset. DJL_STRIPE_PUBLISHABLE_KEY (pk_test_) is optional too: the server adapter never uses it, so a placeholder
 // that passes the sandbox guard stands in when it is unset.
 import { randomBytes, randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { LIVE_ADAPTERS } from '../../../services/api/src/integrations/registry.mjs';
@@ -86,7 +87,9 @@ async function describeStripeSandbox() {
     DJL_STRIPE_PUBLISHABLE_KEY: process.env.DJL_STRIPE_PUBLISHABLE_KEY || 'pk_test_contract' });
   if (!adapter) return;
   // The key passed the sandbox guard above (sk_test_ or rk_test_) before it is used for the fixture request.
-  const secretKey = process.env.DJL_STRIPE_SECRET_KEY;
+  // Read it as the adapter does: NAME, or the file NAME_FILE names (the local sandbox.env uses files).
+  const keyFile = process.env.DJL_STRIPE_SECRET_KEY_FILE;
+  const secretKey = process.env.DJL_STRIPE_SECRET_KEY || (keyFile ? readFileSync(keyFile, 'utf8').trim() : undefined);
   const response = await fetch(STRIPE_API_BASE + '/v1/payment_methods', {
     method: 'POST',
     headers: { authorization: 'Bearer ' + secretKey, 'stripe-version': STRIPE_API_VERSION, 'content-type': 'application/x-www-form-urlencoded' },

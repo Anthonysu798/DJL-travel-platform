@@ -10,7 +10,7 @@ import { CheckoutForm } from "@/features/checkout/checkout-form";
 import { loadPaymentSetup } from "@/features/checkout/payment-setup";
 import { checkoutTitle } from "@/features/checkout/checkout-title";
 import { selectedOffer } from "@/features/hotels/offer-detail";
-import { CheckoutQuoteProvider, CheckoutSummaryTerms } from "@/features/checkout/checkout-quote";
+import { CheckoutQuoteProvider, CheckoutSummaryTerms, CheckoutSummaryTotal } from "@/features/checkout/checkout-quote";
 import { viewForKind } from "@/features/products/registry";
 import { count, text } from "@/lib/format";
 import { message } from "@/lib/http";
@@ -86,6 +86,7 @@ export default async function CheckoutPage({searchParams: params}: {searchParams
               </div>
             </div>
             <SummaryFacts details={details} />
+            <CheckoutSummaryTotal offer={offer} />
             {/* Live, and following the current quote (PM decision 9): the chip, the tier line and the terms come from
                 the quote's details.cancellation once a quote exists; a passed free deadline reads as ended. */}
             <CheckoutSummaryTerms offer={offer} />

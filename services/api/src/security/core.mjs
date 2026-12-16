@@ -92,7 +92,7 @@ const auditReasons = new Set(['identity_rejected', 'passkey_verified', 'syntheti
   'itinerary_verified','payment_verified','identity_mismatch','unable_to_verify','operator_assessment','supplier_disruption','incorrect_charge','synthetic_drill','eligible', 'fixture_decline', 'manual_review',
   // QA cleanup (infra/local/qa-cleanup-holds.mjs and the cleanup at the end of each QA run) declines held QA bookings.
   'fixture_qa_cleanup', 'high_velocity', 'decision_unavailable', 'RISK_UNAVAILABLE',
-  'scoped_query', 'case_note', 'contact_followup', 'reassign', 'service_adjustment',
+  'scoped_query', 'case_note', 'contact_followup', 'support_reply', 'support_resolved', 'reassign', 'service_adjustment',
   'release', 'decline', 'approve', 'reject', 'request', 'invite', 'suspend', 'revoke',
   'MOCK_PROVIDER_OUTAGE', 'PROVIDER_UNAVAILABLE', 'UNAVAILABLE', 'SESSION_UNAVAILABLE', 'SIGN_IN_REQUIRED',
   'ACTION_DENIED', 'STEP_UP_REQUIRED', 'STALE_VERSION', 'INVALID_COMMAND', 'METHOD_UNAVAILABLE',

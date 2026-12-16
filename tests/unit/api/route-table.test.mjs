@@ -29,7 +29,7 @@ const people = Object.fromEntries(['traveler', 'support', 'risk_analyst', 'finan
   role, org: 'north', team: 'coast', version: 1, active: true, step_at: null, token: randomBytes(32).toString('hex'),
 }]));
 const byDigest = new Map(Object.values(people).map(person => [createHash('sha256').update(person.token).digest('hex'), person]));
-const staffFor = { workspace: 'support', cases: 'support', risk: 'risk_analyst', refunds: 'finance', access: 'admin', audit: 'auditor' };
+const staffFor = { workspace: 'support', cases: 'support', risk: 'risk_analyst', refunds: 'finance', access: 'admin', audit: 'auditor', support: 'support' };
 
 function database() {
   const query = async (sql, params = []) => {
@@ -108,6 +108,7 @@ const bodies = {
   'POST /v1/staff/risk/{id}': staffCommand,
   'POST /v1/staff/refunds/{id}': staffCommand,
   'POST /v1/staff/access/{id}': staffCommand,
+  'POST /v1/staff/support/{id}': staffCommand,
   'POST /v1/staff/access': { body: { action: 'invite_suspend_revoke', decision: 'invite', target: 'new_member', version: 0 }, code: 'INVALID_COMMAND' },
   'POST /internal/mock-webhooks/{source}': { body: { id: 'evt_route_table', bookingId: uuid, kind: 'order.accepted', occurredAt: now.toISOString() }, code: 'INVALID_REQUEST' },
   'POST /internal/provider-webhooks/{source}': { body: { id: 'evt_route_table', bookingId: uuid, kind: 'order.accepted', occurredAt: now.toISOString() }, code: 'INVALID_REQUEST' },
@@ -118,6 +119,10 @@ const bodies = {
   'POST /v1/bookings': { body: { quoteId, acceptedTotalMinor: 15800, paymentToken: 'tok_mock_visa', passengerName: 'Synthetic Guest', contactEmail: 'guest@example.invalid' }, code: 'INVALID_REQUEST' },
   'POST /v1/trips/{id}/cancellation-quote': { body: {}, code: 'INVALID_REQUEST' },
   'POST /v1/trips/{id}/cancel': { body: { quoteId }, code: 'INVALID_REQUEST' },
+  'POST /v1/support/cases': { body: { topic: 'refund', subject: 'Refund question', message: 'Where is my refund?' }, code: 'INVALID_REQUEST' },
+  'POST /v1/support/cases/{id}/messages': { body: { message: 'More details' }, code: 'INVALID_REQUEST' },
+  'POST /v1/support/cases/{id}/close': { body: {}, code: 'INVALID_REQUEST' },
+  'POST /v1/support/assistant': { body: { messages: [{ role: 'user', text: 'Where is my refund?' }] }, code: 'INVALID_REQUEST' },
 };
 
 const query = pairs => '?' + pairs.map(([name, value]) => `${name}=${value}`).join('&');

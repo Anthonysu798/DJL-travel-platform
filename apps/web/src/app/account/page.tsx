@@ -10,6 +10,8 @@ import { duffel } from "@/lib/products";
 import { accountTitles, accountView, authMode } from "@/features/account/account-title";
 import { message } from "@/lib/http";
 import { getSession, serverClient } from "@/lib/server-http";
+import { loadAllTrips } from "@/lib/all-trips";
+import { travelerToday } from "@/lib/traveler-today";
 import { responsiveImage } from "@/lib/images";
 
 import { queryValue, type SearchQuery } from "@/lib/search";
@@ -38,7 +40,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   const {tx}=await requestCopy();
   const query = await searchParams;
   const url = queryValue(query, "next");
-  const next = /^\/(saved$|checkout\?|cars(?:\?|$)|trips(?:\/|$))/.test(url) ? url : null;
+  const next = /^\/(saved$|support$|checkout\?|cars(?:\?|$)|trips(?:\/|$))/.test(url) ? url : null;
   const session = await getSession();
 
   if (!session)
@@ -77,31 +79,19 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
 
   const welcome = queryValue(query, "welcome") === "1";
   const api = await serverClient();
-  const saved = await api.account();
-  let trips: Trip[] = [];
+  // The account, trips (in the API's largest pages), car reservations and "today" load together.
+  const [saved, loaded, rentalItems, today] = await Promise.all([
+    api.account(),
+    loadAllTrips(api).catch((error: unknown) => ({ trips: [] as Trip[], partial: false, error: message(error) })),
+    duffel ? api.rentals().then((page) => page.items, () => null) : Promise.resolve([] as RentalReservation[]),
+    travelerToday(),
+  ]);
+  const trips = loaded.trips;
   let tripsError = "";
-  try {
-    let cursor = "";
-    for (let pageCount = 0; pageCount < 20; pageCount++) {
-      const page = await api.trips(cursor ? { cursor } : {});
-      trips = trips.concat(page.items);
-      if (!page.nextCursor) break;
-      if (pageCount === 19) tripsError = "Only part of your history is shown. Open My trips for older bookings.";
-      cursor = page.nextCursor;
-    }
-  } catch (error) {
-    tripsError = message(error);
-  }
-
-  const today = new Date().toISOString().slice(0, 10);
-  let rentals: RentalReservation[] = [];
-  if (duffel) {
-    try {
-      rentals = (await api.rentals()).items;
-    } catch {
-      tripsError += " Car reservations could not be loaded.";
-    }
-  }
+  if ("error" in loaded) tripsError = loaded.error;
+  else if (loaded.partial) tripsError = "Only part of your history is shown. Open My trips for older bookings.";
+  const rentals: RentalReservation[] = rentalItems ?? [];
+  if (!rentalItems) tripsError += " Car reservations could not be loaded.";
   return (
     <AccountDashboard
       {...itinerary(trips, rentals, today)}

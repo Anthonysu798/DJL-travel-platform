@@ -189,7 +189,7 @@ export const paintHidden = freeze({
 });
 
 /** The staff modules the journeys open (workspace links and queue routes). */
-export const modules = freeze(['cases', 'risk', 'refunds', 'access', 'audit']);
+export const modules = freeze(['cases', 'support', 'risk', 'refunds', 'access', 'audit']);
 
 /**
  * Where each entry must resolve, by screen. apps/staff/src/staff-selectors.test.tsx renders each screen and

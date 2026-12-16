@@ -1,7 +1,8 @@
 "use client";
 import { useCopy } from "#copy";
 import {LanguagePicker} from "@/i18n/language-picker";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
+import { LayoutGroup, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { BrandMark } from "@/components/brand-mark";
 import {
@@ -14,19 +15,20 @@ import {
   Compass,
   IdCard,
   LayoutDashboard,
-  LifeBuoy,
   LogOut,
   Luggage,
-  Plane,
-  ReceiptText,
-  Search,
+  MoneyBack,
+  PlaneDeparture,
   ShieldCheck,
+  SidebarToggle,
+  SupportAgent,
   Ticket,
+  TicketStub,
   UserRoundCog,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { Close } from "@/components/icons";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -39,54 +41,125 @@ import { SignOutButton, endTravelerSession } from "./account-panel";
 import { useReady } from "@/lib/use-ready";
 import { TravelCalendar, Explore, StatusChart } from "./travel-widgets";
 import type { Booking } from "./itinerary";
+import { BookingSearch } from "./booking-search";
+import { StatusBadge, bookingState } from "./status-badge";
 
 const sections = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
   { id: "bookings", label: "Bookings", icon: Ticket },
   { id: "details", label: "Traveler details", icon: IdCard },
 ];
-function Rail({ view, count, close }: { view: string; count: number; close: () => void }) {
-  const tx=useCopy();
-  return (
-    <div className="ac-rail">
-      <Link className="wordmark" href="/" aria-label={tx("DJL Travel home")}>
-        <BrandMark size={36} />
-        <span>
-          <b>DJL</b> Travel
-        </span>
-      </Link>
-      <nav aria-label={tx("Account sections")} onClick={close}>
-        <p>{tx("My account")}</p>
-        {sections.map(({ id, label, icon: Icon }) => (
-          <a key={id} href={"#" + id} aria-current={view === id ? "page" : undefined}>
-            <Icon size={19} />
-            {tx(label)}
-            {id === "bookings" && count > 0 && <span aria-hidden>{count}</span>}
-          </a>
-        ))}
-        <Link href="/trips">
-          <Luggage size={19} />{tx("My trips")}</Link>
-        <p>{tx("Plan a trip")}</p>
-        <Link href="/">
-          <Compass size={19} />{tx("Explore")}</Link>
-        {enabledProducts().map(({ route, label, icon: Icon }) => (
-          <Link key={route} href={"/" + route}>
-            <Icon size={19} />
-            {tx(label)}
-          </Link>
-        ))}
-        {duffel && (
-          <Link href="/cars">
-            <Car size={19} />{tx("Car rentals")}</Link>
-        )}
-      </nav>
-      <div className="ac-bottom">
-        <Link href="/support">
-          <LifeBuoy size={19} />{tx("Support")}</Link>
-        <SignOutButton />
-      </div>
-    </div>
+function RailLink({
+  id,
+  label,
+  icon,
+  href,
+  current,
+  hover,
+  onHover,
+  extra,
+  link,
+}: {
+  id: string;
+  label: string;
+  icon: ReactNode;
+  href: string;
+  current?: boolean;
+  hover: string | null;
+  onHover: (id: string | null) => void;
+  extra?: ReactNode;
+  link?: boolean;
+}) {
+  const reduce = useReducedMotion();
+  const body = (
+    <>
+      {hover === id && !current && (
+        <motion.span
+          layoutId={reduce ? undefined : "ac-hover"}
+          className="ac-pill ac-pill-hover"
+          transition={{ type: "spring", stiffness: 520, damping: 40, mass: 0.7 }}
+        />
+      )}
+      {current && (
+        <motion.span
+          layoutId={reduce ? undefined : "ac-current"}
+          className="ac-pill ac-pill-current"
+          transition={{ type: "spring", stiffness: 380, damping: 32 }}
+        />
+      )}
+      <span className="ac-glyph">{icon}</span>
+      <span className="ac-label">{label}</span>
+      {extra}
+    </>
   );
+  const props = {
+    "aria-current": current ? ("page" as const) : undefined,
+    "data-tip": label,
+    onPointerEnter: () => onHover(id),
+    onFocus: () => onHover(id),
+  };
+  return link ? (
+    <Link href={href} {...props}>
+      {body}
+    </Link>
+  ) : (
+    <a href={href} {...props}>
+      {body}
+    </a>
+  );
+}
+
+function Rail({ view, count, close, group }: { view: string; count: number; close: () => void; group: string }) {
+  const tx=useCopy();
+  const [hover, setHover] = useState<string | null>(null);
+  const item = (props: Omit<Parameters<typeof RailLink>[0], "hover" | "onHover">) => (
+    <RailLink key={props.id} {...props} hover={hover} onHover={setHover} />
+  );
+  return (
+    <LayoutGroup id={group}>
+      <div className="ac-rail" onPointerLeave={() => setHover(null)} onBlur={() => setHover(null)}>
+        <Link className="wordmark" href="/" aria-label={tx("DJL Travel home")}>
+          <BrandMark size={36} />
+          <span className="ac-label">
+            <b>DJL</b> Travel
+          </span>
+        </Link>
+        <nav aria-label={tx("Account sections")} onClick={close}>
+          <p>
+            <span className="ac-label">{tx("My account")}</span>
+          </p>
+          {sections.map(({ id, label, icon: Icon }) =>
+            item({
+              id,
+              href: "#" + id,
+              label: tx(label),
+              icon: <Icon size={19} />,
+              current: view === id,
+              extra: id === "bookings" && count > 0 && <span className="ac-count" aria-hidden>{count}</span>,
+            }),
+          )}
+          {item({ id: "trips", href: "/trips", link: true, label: tx("My trips"), icon: <Luggage size={19} /> })}
+          <p>
+            <span className="ac-label">{tx("Plan a trip")}</span>
+          </p>
+          {item({ id: "explore", href: "/", link: true, label: tx("Explore"), icon: <Compass size={19} /> })}
+          {enabledProducts().map(({ route, label, icon: Icon }) =>
+            item({ id: route, href: "/" + route, link: true, label: tx(label), icon: <Icon size={19} /> }),
+          )}
+          {duffel && item({ id: "cars", href: "/cars", link: true, label: tx("Car rentals"), icon: <Car size={19} /> })}
+        </nav>
+        <div className="ac-bottom">
+          {item({ id: "support", href: "/support", link: true, label: tx("Support"), icon: <SupportAgent size={19} /> })}
+          <SignOutButton />
+        </div>
+      </div>
+    </LayoutGroup>
+  );
+}
+
+// Days from today to a trip date, both YYYY-MM-DD, for the next-trip countdown.
+function daysUntil(today: string, date: string) {
+  return Math.round((Date.parse(date + "T12:00:00Z") - Date.parse(today + "T12:00:00Z")) / 86_400_000);
 }
 
 export function AccountDashboard({
@@ -118,6 +191,7 @@ export function AccountDashboard({
   const [term, setTerm] = useState("");
   const [filter, setFilter] = useState("All");
   const [compact, setCompact] = useState(false);
+  const reduce = useReducedMotion();
   const [shortcut, setShortcut] = useState("Ctrl K");
   const drawer = useRef<HTMLDialogElement>(null);
   const search = useRef<HTMLInputElement>(null);
@@ -158,6 +232,16 @@ export function AccountDashboard({
       window.removeEventListener("keydown", key);
     };
   }, []);
+  function tilt(e: PointerEvent<HTMLDivElement>) {
+    if (reduce || e.pointerType !== "mouse") return;
+    const box = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", ((e.clientX - box.left) / box.width - 0.5).toFixed(3));
+    e.currentTarget.style.setProperty("--my", ((e.clientY - box.top) / box.height - 0.5).toFixed(3));
+  }
+  function untilt(e: PointerEvent<HTMLDivElement>) {
+    e.currentTarget.style.setProperty("--mx", "0");
+    e.currentTarget.style.setProperty("--my", "0");
+  }
   const searching = !!term.trim();
   const visible = rows.filter(
     (r) =>
@@ -174,8 +258,9 @@ export function AccountDashboard({
             ? r.status === "cancelled"
             : !r.closed && !r.confirmed)),
   );
-  const rail = (
+  const rail = (group: string) => (
     <Rail
+      group={group}
       view={view.id}
       count={rows.length}
       close={() => {
@@ -188,7 +273,7 @@ export function AccountDashboard({
   return (
     <div className="ac-shell" data-compact={compact}>
       <aside aria-label={tx("Account")} className="ac-side">
-        {rail}
+        {rail("side")}
       </aside>
       <dialog
         className="ac-drawer"
@@ -200,9 +285,9 @@ export function AccountDashboard({
         }}
       >
         <button aria-label={tx("Close navigation")} onClick={() => drawer.current?.close()}>
-          ×
+          <Close size={20} />
         </button>
-        {rail}
+        {rail("drawer")}
       </dialog>
       <div className="ac-body">
         <header className="ac-top">
@@ -210,38 +295,28 @@ export function AccountDashboard({
             className="ac-toggle"
             disabled={!ready}
             aria-label={tx("Toggle navigation")}
+            aria-expanded={!compact}
             onClick={() =>
               matchMedia("(max-width: 900px)").matches ? drawer.current?.showModal() : setCompact(!compact)
             }
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.7" fill="none">
-              <rect x="2" y="4" width="20" height="16" rx="3" />
-              <path d="M9 4v16" />
-            </svg>
+            <SidebarToggle size={20} />
           </button>
           <div className="ac-crumb">
             <a onClick={() => setTerm("")} href="#overview">{tx("Account")}</a>
             <ChevronRight size={14} />
             <strong>{tx(view.label)}</strong>
           </div>
-          <div className="ac-search">
-            <Search size={18} />
-            <Input
-              aria-label={tx("Search bookings")}
-              type="search"
-              placeholder={tx(tx.locale==="en"?"Search bookings":"Search")}
-              ref={search}
-              value={term}
-              onKeyDown={(e) => {
-                if (e.key === "Escape") setTerm("");
-              }}
-              onChange={(e) => {
-                setTerm(e.target.value);
-                setFilter("All");
-              }}
-            />
-            {!term && <kbd>{tx(shortcut)}</kbd>}
-          </div>
+          <BookingSearch
+            rows={rows}
+            term={term}
+            shortcut={shortcut}
+            inputRef={search}
+            onTerm={(value) => {
+              setTerm(value);
+              setFilter("All");
+            }}
+          />
           <LanguagePicker/>
 {test && (
             <details className="ac-mode">
@@ -267,7 +342,7 @@ export function AccountDashboard({
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link href="/support">
-                  <LifeBuoy size={18} />{tx("Support")}</Link>
+                  <SupportAgent size={18} />{tx("Support")}</Link>
               </DropdownMenuItem>
               <DropdownMenuItem variant="danger" onSelect={() => void endTravelerSession()}>
                 <LogOut size={18} aria-hidden /> {tx("Sign out")}</DropdownMenuItem>
@@ -287,7 +362,7 @@ export function AccountDashboard({
             <div className="ac-left">
               {overview && !searching && (
                 <>
-                  <div className="ac-banner">
+                  <div className="ac-banner ac-enter" style={{ "--i": 0 } as CSSProperties} onPointerMove={tilt} onPointerLeave={untilt}>
                     <div>
                       <h2>{welcome ? tx("Your account is ready") : tx.msg("Welcome back, {0}",name)}</h2>
                       <p>
@@ -300,24 +375,26 @@ export function AccountDashboard({
                     </div>
                     <img src="/images/journey/bag.webp" alt="" />
                   </div>
-                  <Card className="ac-card ac-metrics">
+                  <Card className="ac-card ac-metrics ac-enter" style={{ "--i": 1 } as CSSProperties}>
                     <a href="#upcoming">
                       <i>
-                        <Plane size={21} />
+                        <PlaneDeparture size={21} />
                       </i>
                       <span>{tx("Upcoming trips")}<b>{upcoming.length}</b>
                       </span>
+                      <ArrowUpRight size={16} className="ac-metric-go" aria-hidden />
                     </a>
                     <a href="#bookings">
                       <i>
-                        <Ticket size={21} />
+                        <TicketStub size={21} />
                       </i>
                       <span>{tx("Bookings")}<b>{rows.length}</b>
                       </span>
+                      <ArrowUpRight size={16} className="ac-metric-go" aria-hidden />
                     </a>
                     <div>
                       <i>
-                        <ReceiptText size={21} />
+                        <MoneyBack size={21} />
                       </i>
                       <span>{tx("Refunded")}<b className={refunds.length ? "ac-money" : ""}>
                           {tx(refunds.length ? refunds.join(" · ") : "0")}
@@ -326,13 +403,19 @@ export function AccountDashboard({
                     </div>
                   </Card>
                   {next && (
-                    <article className="next-trip ac-next">
+                    <article className="next-trip ac-next ac-enter" style={{ "--i": 2 } as CSSProperties}>
                       <div>
                         <h2>{tx("Next trip:")} {tx(next.title)}</h2>
                         <span>
                           {tx(humanDate(next.date))} · {tx(next.label)}
                         </span>
                       </div>
+                      {daysUntil(today, next.date) >= 0 && (
+                        <div className="ac-countdown" aria-hidden>
+                          <b>{daysUntil(today, next.date)}</b>
+                          {tx(daysUntil(today, next.date) === 1 ? "day to go" : "days to go")}
+                        </div>
+                      )}
                       <Button variant="outline" asChild>
                         <Link prefetch={false} href={next.href} aria-label={tx(next.linkName)}>{tx("View trip")} <ArrowRight />
                         </Link>
@@ -357,7 +440,7 @@ export function AccountDashboard({
                 </Card>
               </div>
               {(!details || searching) && (
-                <Card className="ac-card ac-list">
+                <Card className="ac-card ac-list ac-enter" style={{ "--i": 3 } as CSSProperties}>
                   <div className="ac-between">
                     <h2>
                       {searching ? tx.msg(visible.length===1?"{0} matching booking":"{0} matching bookings",visible.length) : tx(overview?"Recent bookings":"Booking history")}
@@ -376,7 +459,14 @@ export function AccountDashboard({
                     <div className="ac-tabs" role="group" aria-label={tx("Filter bookings")}>
                       {["All", "Upcoming", "Unconfirmed", "Cancelled"].map((f) => (
                         <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>
-                          {tx(f)}
+                          {filter === f && (
+                            <motion.span
+                              layoutId={reduce ? undefined : "ac-tab"}
+                              className="ac-tab-pill"
+                              transition={{ type: "spring", stiffness: 480, damping: 36 }}
+                            />
+                          )}
+                          <span>{tx(f)}</span>
                         </button>
                       ))}
                     </div>
@@ -388,10 +478,10 @@ export function AccountDashboard({
                         <span role="columnheader">{tx("Status")}</span>
                         <span role="columnheader">{tx("Total")}</span>
                       </div>
-                      {visible.slice(0, overview && !searching ? 4 : undefined).map((r) => {
+                      {visible.slice(0, overview && !searching ? 4 : undefined).map((r, index) => {
                         const Icon = productForKind(r.kind).icon;
                         return (
-                          <div key={r.id} className="booking-row ac-row" role="row">
+                          <div key={r.id} className="booking-row ac-row" role="row" style={{ "--r": index } as CSSProperties}>
                             {r.photo ? (
                               <img src={r.photo} alt="" />
                             ) : (
@@ -407,14 +497,11 @@ export function AccountDashboard({
                                 {tx(r.product)} · {tx(dateOnly(r.date))}
                               </small>
                             </div>
-                            <span
-                              role="cell"
-                              data-state={r.confirmed ? "active" : r.closed ? "closed" : "pending"}
-                            >
-                              {tx(r.label)}
-                            </span>
+                            <StatusBadge role="cell" state={bookingState(r)} label={tx(r.label)} />
                             <b role="cell">{tx(r.amount)}</b>
-                            <ChevronRight size={16} aria-hidden />
+                            <span className="ac-row-go" aria-hidden>
+                              <ArrowRight size={16} />
+                            </span>
                           </div>
                         );
                       })}

@@ -1,6 +1,6 @@
 // Generated from openapi.json by generate.py. Do not edit.
 
-const contractVersion = '1.3.1';
+const contractVersion = '1.5.0';
 
 /// Product kind. Clients must tolerate kinds added in later minor versions and show a generic row for them.
 enum ProductKind {
@@ -433,6 +433,29 @@ enum TravelProfile {
 
   /// The member for [value], or null for a value this client does not know.
   static TravelProfile? tryParse(Object? value) {
+    for (final member in values) {
+      if (member.value == value) return member;
+    }
+    return null;
+  }
+}
+
+enum SupportTopic {
+  receipt('receipt'),
+  cancellation('cancellation'),
+  pending('pending'),
+  refund('refund'),
+  checkIn('checkIn'),
+  carReturn('carReturn'),
+  other('other');
+
+  const SupportTopic(this.value);
+
+  /// The wire value.
+  final String value;
+
+  /// The member for [value], or null for a value this client does not know.
+  static SupportTopic? tryParse(Object? value) {
     for (final member in values) {
       if (member.value == value) return member;
     }
@@ -1538,7 +1561,7 @@ class StaffItem {
   final String title;
   final String status;
   final int version;
-  /// Minimal record facts for the staff role. Case, risk and refund rows carry kind (a ProductKind value: label the row by product and show a generic label for an unknown kind). Car rows on cases, risk and refunds add pickup and dropoff (counter code, local date and 24-hour time and the counter's place-style zone, for example "YYZ · Mon, Jan 11, 2027 · 10:00 (Toronto time)"; v1.2.2, previously "YYZ 2027-01-11 10:00 local"), vehicleClass and supplier; never the driver's name, age band or contact.
+  /// Minimal record facts for the staff role. Case, risk and refund rows carry kind (a ProductKind value: label the row by product and show a generic label for an unknown kind). Car rows on cases, risk and refunds add pickup and dropoff (counter code, local date and 24-hour time and the counter's place-style zone, for example "YYZ · Mon, Jan 11, 2027 · 10:00 (Toronto time)"; v1.2.2, previously "YYZ 2027-01-11 10:00 local"), vehicleClass and supplier; never the driver's name, age band or contact. Support desk rows (v1.5) carry reference, topic, priority (normal or urgent), kind and booking (empty when the case names no booking), messageCount, lastAuthor, openedAt and updatedAt; the detail adds messages (author traveler, agent or system; body; time). Never the traveler's alias or contact.
   final Map<String, dynamic> fields;
   final List<String> actions;
   const StaffItem({required this.id, required this.title, required this.status, required this.version, required this.fields, required this.actions});
@@ -1583,7 +1606,8 @@ class StaffCommand {
   final String? target;
   final String? role;
   final String? decision;
-  const StaffCommand({required this.action, required this.version, this.reason, this.amountMinor, this.currency, this.target, this.role, this.decision});
+  final String? message;
+  const StaffCommand({required this.action, required this.version, this.reason, this.amountMinor, this.currency, this.target, this.role, this.decision, this.message});
   factory StaffCommand.fromJson(Map<String, dynamic> json) => StaffCommand(
     action: json['action'] as String,
     version: json['version'] as int,
@@ -1593,6 +1617,7 @@ class StaffCommand {
     target: json['target'] == null ? null : json['target'] as String,
     role: json['role'] == null ? null : json['role'] as String,
     decision: json['decision'] == null ? null : json['decision'] as String,
+    message: json['message'] == null ? null : json['message'] as String,
   );
   Map<String, dynamic> toJson() => {
     'action': action,
@@ -1603,6 +1628,7 @@ class StaffCommand {
     if (target != null) 'target': target,
     if (role != null) 'role': role,
     if (decision != null) 'decision': decision,
+    if (message != null) 'message': message,
   };
 }
 
@@ -2219,6 +2245,187 @@ class FareWatchList {
   };
 }
 
+class SupportMessage {
+  final String id;
+  final String author;
+  final String body;
+  final String createdAt;
+  const SupportMessage({required this.id, required this.author, required this.body, required this.createdAt});
+  factory SupportMessage.fromJson(Map<String, dynamic> json) => SupportMessage(
+    id: json['id'] as String,
+    author: json['author'] as String,
+    body: json['body'] as String,
+    createdAt: json['createdAt'] as String,
+  );
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'author': author,
+    'body': body,
+    'createdAt': createdAt,
+  };
+}
+
+class SupportPreview {
+  final String author;
+  final String body;
+  const SupportPreview({required this.author, required this.body});
+  factory SupportPreview.fromJson(Map<String, dynamic> json) => SupportPreview(
+    author: json['author'] as String,
+    body: json['body'] as String,
+  );
+  Map<String, dynamic> toJson() => {
+    'author': author,
+    'body': body,
+  };
+}
+
+class SupportCase {
+  final String id;
+  final String reference;
+  final String topic;
+  final String subject;
+  final String priority;
+  final String status;
+  final int version;
+  final String? bookingId;
+  final String? bookingTitle;
+  final String createdAt;
+  final String updatedAt;
+  final int messageCount;
+  final SupportPreview? lastMessage;
+  final List<SupportMessage>? messages;
+  const SupportCase({required this.id, required this.reference, required this.topic, required this.subject, required this.priority, required this.status, required this.version, required this.bookingId, required this.bookingTitle, required this.createdAt, required this.updatedAt, required this.messageCount, this.lastMessage, this.messages});
+  factory SupportCase.fromJson(Map<String, dynamic> json) => SupportCase(
+    id: json['id'] as String,
+    reference: json['reference'] as String,
+    topic: json['topic'] as String,
+    subject: json['subject'] as String,
+    priority: json['priority'] as String,
+    status: json['status'] as String,
+    version: json['version'] as int,
+    bookingId: json['bookingId'] as String?,
+    bookingTitle: json['bookingTitle'] as String?,
+    createdAt: json['createdAt'] as String,
+    updatedAt: json['updatedAt'] as String,
+    messageCount: json['messageCount'] as int,
+    lastMessage: json['lastMessage'] == null ? null : SupportPreview.fromJson(json['lastMessage'] as Map<String, dynamic>),
+    messages: json['messages'] == null ? null : (json['messages'] as List).map((entry) => SupportMessage.fromJson(entry as Map<String, dynamic>)).toList(),
+  );
+  /// [topic] as a [SupportTopic], or null when this client does not know the value.
+  SupportTopic? get topicValue => SupportTopic.tryParse(topic);
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'reference': reference,
+    'topic': topic,
+    'subject': subject,
+    'priority': priority,
+    'status': status,
+    'version': version,
+    'bookingId': bookingId,
+    'bookingTitle': bookingTitle,
+    'createdAt': createdAt,
+    'updatedAt': updatedAt,
+    'messageCount': messageCount,
+    if (lastMessage != null) 'lastMessage': lastMessage?.toJson(),
+    if (messages != null) 'messages': messages?.map((e) => e.toJson()).toList(),
+  };
+}
+
+class SupportCaseList {
+  final List<SupportCase> items;
+  const SupportCaseList({required this.items});
+  factory SupportCaseList.fromJson(Map<String, dynamic> json) => SupportCaseList(
+    items: (json['items'] as List).map((entry) => SupportCase.fromJson(entry as Map<String, dynamic>)).toList(),
+  );
+  Map<String, dynamic> toJson() => {
+    'items': items.map((e) => e.toJson()).toList(),
+  };
+}
+
+class OpenSupportCase {
+  final String? topic;
+  final String subject;
+  final String message;
+  final String? bookingId;
+  final String? priority;
+  const OpenSupportCase({this.topic, required this.subject, required this.message, this.bookingId, this.priority});
+  factory OpenSupportCase.fromJson(Map<String, dynamic> json) => OpenSupportCase(
+    topic: json['topic'] == null ? null : json['topic'] as String,
+    subject: json['subject'] as String,
+    message: json['message'] as String,
+    bookingId: json['bookingId'] as String?,
+    priority: json['priority'] == null ? null : json['priority'] as String,
+  );
+  /// [topic] as a [SupportTopic], or null when this client does not know the value.
+  SupportTopic? get topicValue => SupportTopic.tryParse(topic);
+  Map<String, dynamic> toJson() => {
+    if (topic != null) 'topic': topic,
+    'subject': subject,
+    'message': message,
+    if (bookingId != null) 'bookingId': bookingId,
+    if (priority != null) 'priority': priority,
+  };
+}
+
+class SupportReply {
+  final String message;
+  const SupportReply({required this.message});
+  factory SupportReply.fromJson(Map<String, dynamic> json) => SupportReply(
+    message: json['message'] as String,
+  );
+  Map<String, dynamic> toJson() => {
+    'message': message,
+  };
+}
+
+class AssistantTurn {
+  final String role;
+  final String text;
+  const AssistantTurn({required this.role, required this.text});
+  factory AssistantTurn.fromJson(Map<String, dynamic> json) => AssistantTurn(
+    role: json['role'] as String,
+    text: json['text'] as String,
+  );
+  Map<String, dynamic> toJson() => {
+    'role': role,
+    'text': text,
+  };
+}
+
+class AssistantRequest {
+  /// 1 to 20 turns, starting and ending with the traveler.
+  final List<AssistantTurn> messages;
+  const AssistantRequest({required this.messages});
+  factory AssistantRequest.fromJson(Map<String, dynamic> json) => AssistantRequest(
+    messages: (json['messages'] as List).map((entry) => AssistantTurn.fromJson(entry as Map<String, dynamic>)).toList(),
+  );
+  Map<String, dynamic> toJson() => {
+    'messages': messages.map((e) => e.toJson()).toList(),
+  };
+}
+
+class AssistantReply {
+  final String text;
+  final String topic;
+  final bool suggestCase;
+  final String provider;
+  const AssistantReply({required this.text, required this.topic, required this.suggestCase, required this.provider});
+  factory AssistantReply.fromJson(Map<String, dynamic> json) => AssistantReply(
+    text: json['text'] as String,
+    topic: json['topic'] as String,
+    suggestCase: json['suggestCase'] as bool,
+    provider: json['provider'] as String,
+  );
+  /// [topic] as a [SupportTopic], or null when this client does not know the value.
+  SupportTopic? get topicValue => SupportTopic.tryParse(topic);
+  Map<String, dynamic> toJson() => {
+    'text': text,
+    'topic': topic,
+    'suggestCase': suggestCase,
+    'provider': provider,
+  };
+}
+
 typedef Transport = Future<Map<String, dynamic>> Function(String method, String path, Map<String, dynamic>? body, Map<String, String> headers);
 class DjlClient {
   final Transport transport;
@@ -2271,6 +2478,9 @@ class DjlClient {
   Future<StaffItem> actAccess(String id, StaffCommand body) async => StaffItem.fromJson(await transport('POST', '/v1/staff/access/${Uri.encodeComponent(id)}', body.toJson(), const {}));
   Future<StaffPage> listAudit([Map<String,String> query = const {}]) async => StaffPage.fromJson(await transport('GET', Uri.parse('/v1/staff/audit').replace(queryParameters: query.isEmpty ? null : query).toString(), null, const {}));
   Future<StaffItem> getAudit(String id) async => StaffItem.fromJson(await transport('GET', '/v1/staff/audit/${Uri.encodeComponent(id)}', null, const {}));
+  Future<StaffPage> listSupport([Map<String,String> query = const {}]) async => StaffPage.fromJson(await transport('GET', Uri.parse('/v1/staff/support').replace(queryParameters: query.isEmpty ? null : query).toString(), null, const {}));
+  Future<StaffItem> getSupport(String id) async => StaffItem.fromJson(await transport('GET', '/v1/staff/support/${Uri.encodeComponent(id)}', null, const {}));
+  Future<StaffItem> actSupport(String id, StaffCommand body) async => StaffItem.fromJson(await transport('POST', '/v1/staff/support/${Uri.encodeComponent(id)}', body.toJson(), const {}));
   Future<Health> health() async => Health.fromJson(await transport('GET', '/health', null, const {}));
   Future<Liveness> liveness() async => Liveness.fromJson(await transport('GET', '/livez', null, const {}));
   Future<Readiness> readiness() async => Readiness.fromJson(await transport('GET', '/readyz', null, const {}));
@@ -2301,4 +2511,10 @@ class DjlClient {
   Future<FareWatchList> fareWatches() async => FareWatchList.fromJson(await transport('GET', '/v1/fare-watches', null, const {}));
   Future<FareWatchList> watchFare(FareWatchRequest body) async => FareWatchList.fromJson(await transport('POST', '/v1/fare-watches', body.toJson(), const {}));
   Future<FareWatchList> unwatchFare(String id) async => FareWatchList.fromJson(await transport('DELETE', '/v1/fare-watches/${Uri.encodeComponent(id)}', null, const {}));
+  Future<SupportCaseList> supportCases() async => SupportCaseList.fromJson(await transport('GET', '/v1/support/cases', null, const {}));
+  Future<SupportCase> openSupportCase(OpenSupportCase body) async => SupportCase.fromJson(await transport('POST', '/v1/support/cases', body.toJson(), const {}));
+  Future<SupportCase> supportCase(String id) async => SupportCase.fromJson(await transport('GET', '/v1/support/cases/${Uri.encodeComponent(id)}', null, const {}));
+  Future<SupportCase> replySupportCase(String id, SupportReply body) async => SupportCase.fromJson(await transport('POST', '/v1/support/cases/${Uri.encodeComponent(id)}/messages', body.toJson(), const {}));
+  Future<SupportCase> closeSupportCase(String id, Empty body) async => SupportCase.fromJson(await transport('POST', '/v1/support/cases/${Uri.encodeComponent(id)}/close', body.toJson(), const {}));
+  Future<AssistantReply> supportAssistant(AssistantRequest body) async => AssistantReply.fromJson(await transport('POST', '/v1/support/assistant', body.toJson(), const {}));
 }

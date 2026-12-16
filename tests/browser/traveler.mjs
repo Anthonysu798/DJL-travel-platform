@@ -37,6 +37,15 @@ try {
     await capture('room',page.getByRole('heading',{name:'Price details'}));
     await page.getByRole('link',{name:'Back to results'}).click();
     assert.equal(await page.getByLabel('Check-out',{exact:true}).inputValue(),stay.endDate);
+    // A phone shows a complete search as its summary; opening it shows the form in place.
+    if(width<=760){
+      // A tap before hydration does nothing, so tap again until the form opens.
+      const summary=page.locator('main .desk-itinerary'), field=page.getByLabel('Destination',{exact:true});
+      for(let tries=0;tries<20 && !(await field.isVisible());tries++){
+        if(await summary.isVisible()) await summary.click();
+        await page.waitForTimeout(500);
+      }
+    }
     await page.getByLabel('Destination',{exact:true}).fill('No matching destination');
     await page.getByRole('button',{name:'Search hotels'}).click();
     await capture('empty',page.getByRole('heading',{name:'No stays available'}));
@@ -57,7 +66,7 @@ try {
     await capture('round-trip',leg);
     await leg.getByRole('link',{name:'View flight'}).click();
     await capture('flight-fare',page.getByRole('heading',{name:'Your itinerary'}));
-    await page.getByRole('link',{name:'Check final price'}).click();
+    await page.getByRole('link',{name:'Continue to checkout'}).click();
     await page.getByRole('link',{name:'Sign in',exact:true}).click();
     await page.getByRole('button',{name:'Sign in',exact:true}).click();
     await page.getByRole('button',{name:'Check final price'}).click();

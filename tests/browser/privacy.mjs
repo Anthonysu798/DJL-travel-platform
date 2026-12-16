@@ -163,7 +163,7 @@ try {
     await page.goto(origin + '/hotels');
     const article = page.getByRole('article').filter({has: heading(title)});
     await article.getByRole('link', {name: 'View room'}).click();
-    await page.getByRole('link', {name: 'Check final price'}).click();
+    await page.getByRole('link', {name: 'Continue to checkout'}).click();
     await visible(heading('Checkout'));
   }
   async function quote() {
@@ -204,7 +204,10 @@ try {
   await label('Check-out').fill(stay.endDate);
   stage = 'hotel search control Guests';
   // Exact label: the field label now starts with a decorative icon, so a /^Guests/ pattern no longer matches it.
-  await label('Guests').selectOption('3');
+  // Guests is a stepper of adults and children; two adults by default, one more makes three.
+  await label('Guests').click();
+  await button('More adults').click();
+  await button('Done').click();
   stage = 'hotel search submission';
   await button('Search hotels').click();
   stage = 'hotel search results';

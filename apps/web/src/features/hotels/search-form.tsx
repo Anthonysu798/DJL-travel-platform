@@ -17,6 +17,7 @@ import { enabledProducts, searchProduct } from "@/lib/products";
 import { queryValue, type SearchKind, type SearchQuery } from "@/lib/search";
 import { CarSearchForm } from "@/features/cars/car-search-form";
 import { DateRangePopover } from "./date-range-popover";
+import { GuestsField } from "./guests-field";
 import { endDateTyping, noteDateTyping } from "./date-typing";
 import { localToday, missingFields, missingProblem, needsEndDate, normalizeSearch, searchPlace, validateSearch, type PlaceKind, type SearchProblem } from "./search-validation";
 
@@ -210,10 +211,12 @@ function PlaceSearchForm({ mode, query }: { mode: PlaceKind; query: SearchQuery 
         </Field>}
         <Field className={cn("search-segment", !fields.cabin && "search-full")}>
           <FieldLabel htmlFor={`${id}-guests`}><Users size={13} aria-hidden /> {tx(fields.party)}</FieldLabel>
-          <NativeSelect id={`${id}-guests`} name="guests" defaultValue={queryValue(query, "guests") || fields.defaultParty}
-            stepper={{ label: fields.party, hint: fields.partyHint }}>
-            {[1, 2, 3, 4, 5, 6].map((count) => <NativeSelectOption key={count} value={count}>{count}</NativeSelectOption>)}
-          </NativeSelect>
+          {mode === "hotels"
+            ? <GuestsField id={`${id}-guests`} defaultGuests={queryValue(query, "guests") || fields.defaultParty} defaultChildren={queryValue(query, "children")} />
+            : <NativeSelect id={`${id}-guests`} name="guests" defaultValue={queryValue(query, "guests") || fields.defaultParty}
+              stepper={{ label: fields.party, hint: fields.partyHint }}>
+              {[1, 2, 3, 4, 5, 6].map((count) => <NativeSelectOption key={count} value={count}>{count}</NativeSelectOption>)}
+            </NativeSelect>}
         </Field>
         {fields.cabin ? <Field className="search-segment">
           <FieldLabel htmlFor={`${id}-cabin`}><Armchair size={13} aria-hidden /> {tx("Cabin")}</FieldLabel>

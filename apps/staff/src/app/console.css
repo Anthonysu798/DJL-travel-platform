@@ -641,3 +641,16 @@
   .ops-console .staff-user { gap: 4px; }
   .ops-console .staff-signout { padding-inline: 8px; }
 }
+
+/* Support inbox (contract v1.5): the case conversation and urgent rows. */
+.ops-console .staff-row[data-urgent] .record-link span { font-weight: 650; }
+.staff-row-title .support-urgent { margin-inline-start: 10px; vertical-align: middle; }
+.support-thread { display: grid; gap: 14px; margin: 12px 0 0; padding: 16px 0 0; list-style: none; border-top: 1px solid var(--desk-line); }
+.support-thread li { display: grid; gap: 4px; max-width: 88%; justify-items: start; }
+.support-thread li[data-author="agent"] { justify-self: end; justify-items: end; }
+.support-thread li[data-author="system"] { justify-self: center; justify-items: center; max-width: 100%; }
+.support-thread .support-meta { color: var(--sub); font-size: 12px; font-weight: 600; }
+.support-thread p { margin: 0; padding: 10px 14px; border-radius: 14px 14px 14px 4px; background: var(--desk-field); color: var(--ink); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.support-thread li[data-author="agent"] p { border-radius: 14px 14px 4px 14px; background: var(--desk-pine); color: var(--color-accent-foreground); }
+.support-thread li[data-author="system"] p { border-radius: 12px; background: transparent; border: 1px dashed var(--desk-line); color: var(--sub); font-size: 13px; text-align: center; }
+.action-note { margin: 0; color: var(--sub); font-size: 14px; }

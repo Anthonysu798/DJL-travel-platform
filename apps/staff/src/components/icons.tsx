@@ -27,6 +27,7 @@ export const ShieldCheck = wrap(H.SecurityCheckIcon);
 export const Wallet = wrap(H.Wallet01Icon);
 export const StaffAccess = wrap(H.UserShield01Icon);
 export const Audit = wrap(H.Audit01Icon);
+export const MessageInbox = wrap(H.CustomerSupportIcon);
 
 // Actions and states
 export const ArrowLeft = wrap(H.ArrowLeft02Icon);

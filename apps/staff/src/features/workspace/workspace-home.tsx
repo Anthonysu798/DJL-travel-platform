@@ -15,6 +15,7 @@ const scope: Record<Module, string> = {
   refunds: "Pending refunds",
   access: "Staff accounts",
   audit: "Team events",
+  support: "Open support cases",
 };
 
 export function WorkspaceHome({

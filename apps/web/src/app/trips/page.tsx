@@ -4,7 +4,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Headset, Plane, CalendarDays, Plus } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { Pagination, PaginationContent, PaginationItem } from "@/components/ui/pagination";
 import { TravelerNotice } from "@/components/traveler-notice";
 import { TripStatus, tripLinkName } from "@/features/trips/trip-status";
 import { TripLibrary } from "@/features/trips/trip-library";
@@ -22,6 +21,8 @@ import { message } from "@/lib/http";
 import { duffel, productForKind } from "@/lib/products";
 import { queryValue, type SearchQuery } from "@/lib/search";
 import { getSession, serverClient } from "@/lib/server-http";
+import { loadAllTrips } from "@/lib/all-trips";
+import { travelerToday } from "@/lib/traveler-today";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "My trips", robots: { index: false, follow: false } };
@@ -75,14 +76,16 @@ export default async function TripsPage({ searchParams }: { searchParams: Promis
   const session = await getSession();
   if (!session) return <GuestTrips />;
   const params = await searchParams;
-  const cursor = queryValue(params, "cursor");
   const selected = queryValue(params, "rental");
   try {
     const api = await serverClient();
-    const page = await api.trips(cursor ? { cursor } : {});
-    const rentals = duffel && !cursor ? await api.rentals().catch(() => null) : { items: [] };
-    const today = new Date().toISOString().slice(0, 10);
-    const entries = page.items.map((trip) => {
+    // Every booking, as on the account dashboard, so the counts on both pages agree.
+    const [loaded, rentals, today] = await Promise.all([
+      loadAllTrips(api),
+      duffel ? api.rentals().catch(() => null) : Promise.resolve({ items: [] }),
+      travelerToday(),
+    ]);
+    const entries = loaded.trips.map((trip) => {
       const product = productForKind(trip.kind),
         Icon = product.icon;
       const from = text(trip.details, "origin"),
@@ -116,7 +119,7 @@ export default async function TripsPage({ searchParams }: { searchParams: Promis
         search,
         closed: closedState(trip.status, text(trip.details, "endDate") || date, today),
         content: (
-          <article className="trip-card journal-record" data-status={trip.status}>
+          <article key={trip.id} className="trip-card journal-record" data-status={trip.status}>
             {image?.startsWith("/images/") ? (
               <img className="trip-photo" src={image} alt="" />
             ) : (
@@ -196,7 +199,7 @@ export default async function TripsPage({ searchParams }: { searchParams: Promis
         Number(a.closed) - Number(b.closed) ||
         (a.closed ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)),
     );
-    const { rows } = itinerary(page.items, rentals?.items ?? [], today);
+    const { rows } = itinerary(loaded.trips, rentals?.items ?? [], today);
     const firstMonth = rows.find((r) => r.upcoming)?.date.slice(0, 7);
     return (
       <div className="logbook">
@@ -216,7 +219,7 @@ export default async function TripsPage({ searchParams }: { searchParams: Promis
           )}
           {all.length ? (
             <div className="journal-grid">
-              <TripLibrary key={selected + ":" + cursor} entries={all} />
+              <TripLibrary key={selected} entries={all} />
               <aside className="journal-aside">
                 <TravelCalendar rows={rows} today={today} initialMonth={firstMonth} />
                 <Link className="journal-support" href="/support">
@@ -236,18 +239,8 @@ export default async function TripsPage({ searchParams }: { searchParams: Promis
               </Link>
             </Postcards>
           )}
-          {page.nextCursor && (
-            <Pagination className="traveler-pagination" aria-label={tx("Trip pages")}>
-              <PaginationContent>
-                <PaginationItem>
-                  <Button variant="outline" asChild>
-                    <Link href={`/trips?cursor=${encodeURIComponent(page.nextCursor)}`}>
-                      {tx("Next trips")}
-                    </Link>
-                  </Button>
-                </PaginationItem>
-              </PaginationContent>
-            </Pagination>
+          {loaded.partial && (
+            <TravelerNotice role="status">{tx("Only your 1,000 most recent bookings are shown.")}</TravelerNotice>
           )}
           <TripHelp />
         </div>

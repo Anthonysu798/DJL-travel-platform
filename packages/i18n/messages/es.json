@@ -1042,6 +1042,9 @@
   "One-way rentals are not offered from this location.": "No se ofrecen alquileres de ida desde esta ubicación.",
   "Online payment": "Pago en línea",
   "Only part of your history is shown. Open My trips for older bookings.": "Sólo parte de su historia se muestra. Abrir Mis viajes para reservas más antiguas.",
+  "Only your 1,000 most recent bookings are shown.": "Solo se muestran tus 1000 reservas más recientes.",
+  "Hide filters": "Ocultar filtros",
+  "Show filters": "Mostrar filtros",
   "Only saved destinations will be added. Your search history stays on this device.": "Solo se añadirán los destinos guardados. Tu historial se queda en este dispositivo.",
   "Ontario": "Ontario",
   "Open": "Abierto",
@@ -2270,5 +2273,15 @@
   "{0} late fee until pick-up at {1}": "Cargo por cancelación tardía de {0} hasta la recogida del {1}",
   "Free cancellation ended at {0}.": "La cancelación gratuita terminó el {0}.",
   "The cancellation deadline passed at {0}.": "El plazo de cancelación terminó el {0}.",
-  "The free cancellation window has ended.": "El plazo de cancelación gratuita ha terminado."
+  "The free cancellation window has ended.": "El plazo de cancelación gratuita ha terminado.",
+  "Your session ended, so your earlier quote no longer holds. This is a fresh quote: check the total and agree again before you pay.": "Tu sesión terminó, así que tu cotización anterior ya no es válida. Esta es una cotización nueva: revisa el total y vuelve a aceptar antes de pagar.",
+  "Adults": "Adultos",
+  "Children": "Niños",
+  "Ages 18 or older": "18 años o más",
+  "Ages 0 to 17": "De 0 a 17 años",
+  "1 adult": "1 adulto",
+  "{0} adults": "{0} adultos",
+  "1 child": "1 niño",
+  "{0} children": "{0} niños",
+  "One room, up to 6 guests": "Una habitación, hasta 6 huéspedes"
 }

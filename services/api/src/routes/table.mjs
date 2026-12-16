@@ -40,7 +40,7 @@ export const routeTable = Object.freeze([
 
   // Staff workspace (security/staff.mjs).
   route('GET', '/v1/staff', { auth: 'staff' }),
-  ...['cases', 'risk', 'refunds', 'access', 'audit'].flatMap(group => [
+  ...['cases', 'risk', 'refunds', 'access', 'audit', 'support'].flatMap(group => [
     route('GET', `/v1/staff/${group}`, { auth: 'staff' }),
     route('GET', `/v1/staff/${group}/{id}`, { auth: 'staff' }),
     ...(group === 'audit' ? [] : [route('POST', `/v1/staff/${group}/{id}`, { body: true, auth: 'staff' })]),
@@ -75,6 +75,14 @@ export const routeTable = Object.freeze([
   route('GET', '/v1/fare-watches', { auth: 'traveler' }),
   route('POST', '/v1/fare-watches', { body: true, auth: 'traveler' }),
   route('DELETE', '/v1/fare-watches/{id}', { auth: 'traveler' }),
+
+  // Traveler support desk (routes/support.mjs), published in OpenAPI 1.4.
+  route('GET', '/v1/support/cases', { auth: 'traveler' }),
+  route('POST', '/v1/support/cases', { body: true, auth: 'traveler' }),
+  route('GET', '/v1/support/cases/{id}', { auth: 'traveler' }),
+  route('POST', '/v1/support/cases/{id}/messages', { body: true, auth: 'traveler' }),
+  route('POST', '/v1/support/cases/{id}/close', { body: true, auth: 'traveler' }),
+  route('POST', '/v1/support/assistant', { body: true, auth: 'traveler' }),
 
   // Catalog (routes/catalog.mjs): one collection per registered kind, and offer detail.
   route('GET', '/v1/hotels'),

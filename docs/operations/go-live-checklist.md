@@ -8,10 +8,13 @@ Status today: the Duffel travel adapter and the Stripe payment adapter are regis
 
 - [x] Travel supplier chosen (Duffel flights and stays). Adapter written from `services/api/src/integrations/live-template.mjs` and registered in `LIVE_ADAPTERS` and `LIVE_PROVIDERS` ([live adapter guide](../integrations/live-adapter-guide.md)) (done in code; the sandbox contract run below is still open).
 - [x] Payment processor chosen (Stripe). Adapter registered; the server accepts only a PaymentMethod or ConfirmationToken id (done in code).
-- [ ] Card data tokenized client-side on web and mobile (a Stripe payment element; needs approval for the client dependencies), so it never reaches DJL servers.
+- [x] Card data tokenized client-side on web and mobile, so it never reaches DJL servers (done in code: web Payment Element with `@stripe/react-stripe-js` 8.0.0 and `@stripe/stripe-js` 10.5.0 sends a `ctoken_`; mobile `flutter_stripe` 13.0.0 card field sends a `pm_`; the adapter refuses anything else). Verified 2026-12-15 against fakes: web 26 and mobile 16 tests pass. The run against a Stripe sandbox still waits for test credentials (see the contract line below).
 - [ ] Stripe approves DJL's account for travel bookings.
-- [ ] Car supplier chosen, or car stays disabled (an undeclared kind fails closed).
-- [ ] `DJL_CONTRACT_LIVE=<port>:<id> node --test tests/contract/ports` passes against each sandbox, with the run recorded (build, fixture, clock, result).
+- [x] Car supplier chosen, or car stays disabled (an undeclared kind fails closed). Decision 2026-12-15: cars stay disabled for launch. The Duffel adapter declares flight and hotel only; `tests/unit/integrations/duffel-adapter.test.mjs` ("car, hold, change and partial refunds are not declared") and the car-rate and rental tests pass, 139 of 139.
+- [x] `DJL_CONTRACT_LIVE=<port>:<id> node --test tests/contract/ports` passes against each sandbox, with the run recorded (build, fixture, clock, result). Run 2026-12-16 00:40–00:42 UTC, source `mock-304e4748d35ea405` (the API adapters are unchanged from 1215041), with the test credentials in `artifacts/local/provider-secrets/sandbox.env`:
+  - `payments:stripe`: 18 pass, 0 fail, 1 skipped (no outage control against a real sandbox).
+  - `travel:duffel`, flights only (Stays not granted): 12 pass, 0 fail, 5 skipped. The skips are the lost response, supplier refusal, outage and webhook cases, which need fixtures or a Duffel webhook secret; the local fake-server suites cover them (66 pass).
+  - Results: [BOARD.md](../qa/rc-20261214/BOARD.md).
 - [ ] Sandbox exercises: lost response then reconcile by lookup, decline, 3-D Secure step-up, capture after expiry rejected, partial refunds up to the cap, changed refund binding rejected, cancellation fee and deadline, pay-at-property split.
 - [ ] Realistic settlement and payout reconciliation reviewed with finance.
 - [ ] Merchant account approved. Webhook endpoints registered with signing secrets in the secret store.

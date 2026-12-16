@@ -6,6 +6,7 @@ import { healthRoutes } from './health.mjs';
 import { paymentConfigRoutes } from './payment-config.mjs';
 import { quoteBookingRoutes } from './quotes-bookings.mjs';
 import { securityRoutes } from './security.mjs';
+import { supportRoutes } from './support.mjs';
 import { tripRoutes } from './trips.mjs';
 import { webhookRoutes } from './webhooks.mjs';
 
@@ -28,5 +29,6 @@ export function apiRoutes(deps) {
     webhookRoutes({ ...deps, providers: deps.bookings?.providers }),
     quoteBookingRoutes(deps),
     tripRoutes(deps),
+    supportRoutes(deps),
   ];
 }

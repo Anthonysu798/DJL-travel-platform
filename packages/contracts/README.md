@@ -1,4 +1,8 @@
-# Travel API v1.3 (1.3.1)
+# Travel API v1.5 (1.5.0)
+
+v1.5.0 adds the staff support inbox at `/v1/staff/support`: support and manager roles in the traveler's org and team list cases, read the thread, reply (`reply_support_case` with `message`, which sets the case to awaiting_traveler) and resolve (`resolve_support_case`). Staff replies reach the traveler as "Support team"; the staff alias is never shown.
+
+v1.4.0 adds the traveler support desk: owner-scoped cases (`/v1/support/cases`, replies and close) and `POST /v1/support/assistant`, which answers from the help topics and a summary of the traveler's own bookings. Provider keys stay on the API; with no provider configured it answers from the grounded mock. A closed case refuses replies with 409 CASE_CLOSED.
 
 Internal clients check [GET /v1/capabilities](examples/capabilities.json) before using the service and send `X-DJL-Require-Profile` on each request. The header accepts `mock` for the local synthetic pair or `sandbox` for local Duffel with test Stripe. Invalid or mismatched pins return 409 NOT_SUPPORTED before dispatch. Absence of the route is never evidence of mock mode. This pin grants no access. Session, ownership and provider checks remain mandatory. The two rental paths are distinct. The regular car catalog is synthetic in this release. The counter rental flow is available only through the local supplier adapter when configured.
 

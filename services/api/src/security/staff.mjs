@@ -4,8 +4,8 @@ import { authenticate, decryptField, encryptField, fail, requireFresh, transacti
 import { allRoles, allowed, conflictingRoles } from './policy.mjs';
 export { policy } from './policy.mjs';
 
-export const listActions=Object.freeze({cases:'list_lookup',risk:'list_assigned',refunds:'list_pending',access:'invite_suspend_revoke',audit:'read_filtered_history'});
-const detailActions = { cases:'read_masked', refunds:'read_reconciliation' };
+export const listActions=Object.freeze({cases:'list_lookup',risk:'list_assigned',refunds:'list_pending',access:'invite_suspend_revoke',audit:'read_filtered_history',support:'list_support_cases'});
+const detailActions = { cases:'read_masked', refunds:'read_reconciliation', support:'read_support_case' };
 const unavailable=()=>fail(404,'UNAVAILABLE','This record is unavailable.');
 const stale=()=>fail(409,'STALE_VERSION','Refresh this record and review the current version.');
 const item=(id,title,status,version,fields,actions=[])=>({id:String(id),title,status,version,fields,actions});
@@ -51,12 +51,33 @@ const caseSql=`SELECT c.*,b.status,b.version booking_version,b.total_minor,b.cur
     AND (c.analyst=$4 OR EXISTS (SELECT 1 FROM sec_risk_assignments WHERE case_id=c.id AND analyst=$4)))`;
 const refundSql=`SELECT r.*,s.status settlement,o.status job_status,o.attempts,o.run_after,b.total_minor-coalesce((SELECT sum(amount_minor) FROM travel_refunds WHERE booking_id=b.id AND status<>'rejected'),0)::int remaining_minor,b.kind,${carColumns}
   FROM sec_refund_requests r JOIN sec_cases c ON r.case_id=c.id JOIN travel_bookings b ON b.id=r.booking_id LEFT JOIN travel_car_rentals cr ON cr.booking_id=b.id LEFT JOIN travel_refunds s ON s.external_request_id=r.id::text LEFT JOIN travel_outbox o ON o.refund_id=s.id AND o.kind='refund' WHERE c.org=$1 AND c.team=$2`;
+// Traveler support desk cases (contract v1.5). Scoped to the traveler's org and team; the queue never carries the
+// traveler's alias, contact or payment details, only what the case and its thread say.
+const supportSql=`SELECT sc.*,b.kind,b.offer->>'title' booking_title,
+  (SELECT count(*)::int FROM support_messages m WHERE m.case_id=sc.id) message_count,
+  (SELECT m.author FROM support_messages m WHERE m.case_id=sc.id ORDER BY m.id DESC LIMIT 1) last_author
+  FROM support_cases sc JOIN sec_people o ON o.alias=sc.owner_id LEFT JOIN travel_bookings b ON b.id=sc.booking_id
+  WHERE o.org=$1 AND o.team=$2`;
+function supportRow(r,messages){
+  const actions=r.status==='closed'?[]:['reply_support_case',...(r.status==='resolved'?[]:['resolve_support_case'])];
+  return item(r.id,r.subject,r.status,r.version,{reference:r.reference,topic:r.topic,priority:r.priority,kind:r.kind??'',
+    booking:r.booking_title??'',messageCount:r.message_count,lastAuthor:r.last_author??'',openedAt:date(r.created_at),updatedAt:date(r.updated_at),
+    ...(messages?{messages:messages.map(m=>({author:m.author,body:m.body,time:date(m.created_at)}))}:{})},actions);
+}
 // Read-only projection pieces, exported so tests can check car facts against real rows (no behaviour change).
 export const staffProjection=Object.freeze({caseSql,refundSql,caseRow:(r,role,group)=>caseRow(r,role,group),refundRow:r=>refundRow(r)});
 async function records(c,p,group,id,limit=51,after='',lock=false){
   if(group==='cases'||group==='risk'){
     const rows=await c.query(caseSql+" AND ($5='' OR c.id=$5) AND c.id>$6 ORDER BY c.id LIMIT $7"+(lock?' FOR UPDATE OF c,b':''),[p.org,p.team,p.role,p.alias,id,after,limit]);
     return rows.rows.map(r=>({raw:r,item:caseRow(r,p.role,group)}));
+  }
+  if(group==='support'){
+    const rows=await c.query(supportSql+" AND ($3='' OR sc.id::text=$3 OR sc.reference=upper($3)) AND sc.id::text>$4 ORDER BY sc.id::text LIMIT $5"+(lock?' FOR UPDATE OF sc':''),[p.org,p.team,id,after,limit]);
+    const single=id!=='';
+    return Promise.all(rows.rows.map(async r=>{
+      const messages=single?(await c.query('SELECT author,body,created_at FROM support_messages WHERE case_id=$1 ORDER BY id',[r.id])).rows:null;
+      return {raw:r,item:supportRow(r,messages)};
+    }));
   }
   if(group==='refunds'){
     const rows=await c.query(refundSql+" AND ($3='' OR r.id::text=$3) AND r.id::text>$4 ORDER BY r.id::text LIMIT $5"+(lock?' FOR UPDATE OF r,b':''),[p.org,p.team,id,after,limit]);
@@ -134,6 +155,14 @@ async function perform(c,p,group,current,b,services,now){
     if(['amountMinor','beneficiary','currency','target'].some(f=>Object.hasOwn(b,f))) fail(409,'BINDING_CHANGED');
     const updated=await c.query("UPDATE sec_refund_requests SET status=$1,checker=$2,checker_version=$3,version=version+1 WHERE id=$4 RETURNING version",[b.decision==='approve'?'approved':'rejected',p.alias,p.version,r.id]);
     if(b.decision==='approve') await services.enqueueApprovedRefund(c,{bookingId:r.booking_id,version:r.booking_version,amountMinor:r.amount_minor,currency:r.currency,beneficiary:r.beneficiary,requestId:r.id,requestVersion:updated.rows[0].version,now});
+  }else if(a==='reply_support_case'){
+    const text=typeof b.message==='string'?b.message.replace(/\r\n?/g,'\n').trim():'';
+    if(!text||text.length>2000||/[\p{Cc}\p{Cf}]/u.test(text.replace(/[\n\t]/g,''))) fail(400,'INVALID_NOTE','Write a reply of up to 2000 characters.');
+    await c.query("INSERT INTO support_messages(case_id,author,body,created_at) VALUES ($1,'agent',$2,$3)",[r.id,text,now]);
+    await c.query("UPDATE support_cases SET status='awaiting_traveler',version=version+1,updated_at=$2 WHERE id=$1",[r.id,now]);
+  }else if(a==='resolve_support_case'){
+    await c.query("INSERT INTO support_messages(case_id,author,body,created_at) VALUES ($1,'system',$2,$3)",[r.id,'The support team marked this case resolved. Reply here if you still need help.',now]);
+    await c.query("UPDATE support_cases SET status='resolved',version=version+1,updated_at=$2 WHERE id=$1",[r.id,now]);
   }else if(a==='invite_suspend_revoke'){
     if(!['suspend','revoke'].includes(b.decision)||p.person_id===r.person_id) fail(403,'ACCESS_DENIED');
     if(r.role==='admin'){
@@ -197,6 +226,9 @@ async function workspaceCounts(connection, actor) {
   } else if (allowed('read_filtered_history',actor.role)) {
     counts.audit = await count('SELECT count(*)::int AS total FROM sec_audit WHERE org=$1 AND team=$2', scope);
   }
+  if (allowed('list_support_cases',actor.role)) {
+    counts.support = await count('SELECT count(*)::int AS total FROM (' + supportSql + " AND sc.status='open') scoped", scope);
+  }
   return { counts };
 }
 
@@ -229,6 +261,8 @@ function mutationAudit(action, command, row, response, p) {
     reasonCode=reviewReasons.has(command.reason)?command.reason:'operator_assessment';
     details.decision=command.decision;
   } else if (action==='add_note') reasonCode='case_note';
+  else if (action==='reply_support_case') reasonCode='support_reply';
+  else if (action==='resolve_support_case') reasonCode='support_resolved';
   else if (action==='reveal_contact') reasonCode='contact_followup';
   else if (action==='request_or_approve_grant') {
     details.maker=row.maker??p.alias;
@@ -238,10 +272,10 @@ function mutationAudit(action, command, row, response, p) {
 }
 
 function validateCommand(body) {
-  const allowedFields=['action','reason','version','target','role','decision','amountMinor','currency'];
+  const allowedFields=['action','reason','version','target','role','decision','amountMinor','currency','message'];
   for (const field of Object.keys(body)) {
     if (!allowedFields.includes(field)) fail(400,'INVALID_COMMAND');
-    if (!['version','amountMinor'].includes(field) && (typeof body[field]!=='string' || body[field].length>500)) {
+    if (!['version','amountMinor'].includes(field) && (typeof body[field]!=='string' || body[field].length>(field==='message'?2000:500))) {
       fail(400,'INVALID_COMMAND');
     }
   }
@@ -249,7 +283,7 @@ function validateCommand(body) {
 
 export async function staffRoute(ctx) {
   const {request,method,path,body={},database,services,now=new Date()}=ctx;
-  const match=/^\/v1\/staff(?:\/(cases|risk|refunds|access|audit)(?:\/([^/]+))?)?$/.exec(path);
+  const match=/^\/v1\/staff(?:\/(cases|risk|refunds|access|audit|support)(?:\/([^/]+))?)?$/.exec(path);
   if (!match) return null;
   const [,group='workspace',id='']=match;
   const q=ctx.query instanceof URLSearchParams?ctx.query:new URLSearchParams(ctx.query);

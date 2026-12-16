@@ -306,7 +306,7 @@ export function SignOutButton() {
     setWorking(true);
     void endTravelerSession();
   }
-  return <Button variant="outline" className="dash-signout" onClick={signOut} disabled={!ready || working}><LogOut data-icon="inline-start" aria-hidden /> {tx("Sign out")}</Button>;
+  return <Button variant="outline" className="dash-signout" data-tip={tx("Sign out")} onClick={signOut} disabled={!ready || working}><span className="ac-glyph"><LogOut data-icon="inline-start" aria-hidden /></span><span className="ac-label">{tx("Sign out")}</span></Button>;
 }
 
 // Saved details mirror the server: with consent ticked both name and email are required (the API

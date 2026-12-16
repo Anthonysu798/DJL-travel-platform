@@ -5,6 +5,7 @@ import type { DjlClient, StaffItem } from "@contract";
 
 export const moduleRules = {
   cases: { label: "Cases", roles: ["support", "manager"], list: "listCases", get: "getCases", act: "actCases" },
+  support: { label: "Support inbox", roles: ["support", "manager"], list: "listSupport", get: "getSupport", act: "actSupport" },
   risk: { label: "Risk reviews", roles: ["risk_analyst"], list: "listRisk", get: "getRisk", act: "actRisk" },
   refunds: { label: "Refunds", roles: ["finance"], list: "listRefunds", get: "getRefunds", act: "actRefunds" },
   access: { label: "Staff access", roles: ["admin"], list: "listAccess", get: "getAccess", act: "actAccess" },
@@ -35,6 +36,7 @@ export function itemHref(module: Module, item: Pick<StaffItem, "id" | "fields">)
 // an unknown code still renders as readable text instead of disappearing.
 const knownLabels: Readonly<Record<string, string>> = {
   hotel: "Hotel", flight: "Flight", car: "Car rental",
+  awaiting_traveler: "Waiting for traveler", checkIn: "Flight check-in", carReturn: "Car return",
   economy: "Economy", compact: "Compact", midsize: "Midsize", fullsize: "Full-size",
   suv: "SUV", premium: "Premium", minivan: "Minivan",
 };

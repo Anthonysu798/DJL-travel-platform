@@ -198,3 +198,17 @@ On the Android emulator upgraded from the previous rehearsal, standalone cold st
 
 The same 1215040 standalone Android test restarted the mock challenge without completing it. [Before the cutoff](../screenshots/android/RC-20261214/recovery/qa40-and-verifying.png) the user still needed to complete verification. The only overnight quote for the paired synthetic A ended at 08:21:25.673 Toronto time. The query at 08:11 found no associated booking.
 
+
+## Quote expiry during payment verification on build 1215041
+
+Standalone iOS app, iPhone SE 3, synthetic B, Air Meridian USD 454.50, run by the replacement operator.
+
+The final quote was issued at 17:23:41 EST and expired at 17:38. **Test payment with verification** was chosen and consent ticked. Pay at 17:23:56 returned 402 and the app showed [Complete mock payment verification to continue](../screenshots/ios/RC-20261214/e2e-41/07-se-standalone-B-verification-pending.png). The challenge was then left untouched, with no device requests until 17:39:41.
+
+After expiry, the privacy cover hid the checkout, and **Continue** required signing in again. After sign-in, the app requested a new quote (expiring 17:54). The old challenge was gone, the payment method had reset to the default, consent was unticked, and **Pay** was disabled until a fresh approval ([screenshot](../screenshots/ios/RC-20261214/e2e-41/09-se-standalone-B-fresh-approval.png)).
+
+A read-only query found no booking created after 17:20. Payment intents exist only per booking, so there was no authorization, capture or supplier order.
+
+Gap: the app shows the new expiry time but no explicit message that the earlier quote expired. The total was unchanged, so the changed-total approval path was not exercised here; it is covered by the browser checkout re-entry and reprice suites.
+
+The first attempt (17:07) is excluded: the user completed the challenge at 17:17:56, inside the quote window. That produced exactly one ticketed booking `446e9006…` with one USD 454.50 capture, which is the expected result for a completed challenge.

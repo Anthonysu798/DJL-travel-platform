@@ -23,6 +23,8 @@ export const gatewayRoutes: Readonly<Record<GatewayMethod, readonly string[]>> =
     "v1/notifications",
     "v1/notifications/unread-count",
     "v1/fare-watches",
+    "v1/support/cases",
+    "v1/support/cases/{id}",
 
     "v1/session",
     "v1/account",
@@ -40,6 +42,10 @@ export const gatewayRoutes: Readonly<Record<GatewayMethod, readonly string[]>> =
     "v1/search-history",
     "v1/notifications/read-all",
     "v1/fare-watches",
+    "v1/support/cases",
+    "v1/support/cases/{id}/messages",
+    "v1/support/cases/{id}/close",
+    "v1/support/assistant",
 
     "v1/session",
     "v1/session/password",

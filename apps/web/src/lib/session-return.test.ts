@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { watchSessionReturn } from "../../../../packages/browser-session/return";
 
 const owner = { alias: "synthetic", audience: "traveler", role: "traveler" };
@@ -134,4 +134,55 @@ it("closes the native navigation drawer before focusing a retry, without dismiss
   expect(drawer.close).toHaveBeenCalledOnce();
   expect(form.close).not.toHaveBeenCalled();
   expect(document.body.dataset.travelReturn).toBe("offline");
+});
+
+describe("quiet return (traveler web)", () => {
+  const hide = (state: "hidden" | "visible") => {
+    vi.spyOn(document, "visibilityState", "get").mockReturnValue(state);
+    document.dispatchEvent(new Event("visibilitychange"));
+  };
+  beforeEach(() => {
+    stop();
+    stop = watchSessionReturn(owner, denied, { quietReturnMs: 5 * 60_000 });
+  });
+
+  it("leaves the page in place after a short switch and checks in the background", async () => {
+    request.mockResolvedValueOnce(Response.json(owner));
+    hide("hidden");
+    expect(document.body.dataset.travelReturn).toBeUndefined();
+    await vi.advanceTimersByTimeAsync(30_000);
+    hide("visible");
+    expect(document.body.dataset.travelReturn).toBeUndefined();
+    expect(document.getElementById("session-return")!.hidden).toBe(true);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(request).toHaveBeenCalledOnce();
+    expect(denied).not.toHaveBeenCalled();
+  });
+
+  it("does not cover the page when only the network check fails", async () => {
+    request.mockRejectedValueOnce(new TypeError("offline"));
+    refocus();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(document.body.dataset.travelReturn).toBeUndefined();
+    expect(document.getElementById("session-return")!.hidden).toBe(true);
+  });
+
+  it("still covers a different or expired session found by the background check", async () => {
+    request.mockResolvedValueOnce(new Response(null, { status: 401 }));
+    refocus();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(denied).toHaveBeenCalledWith("expired");
+    expect(document.getElementById("session-return")!.hidden).toBe(false);
+  });
+
+  it("covers a page left hidden longer than the quiet window, and checks before showing it", async () => {
+    request.mockResolvedValueOnce(Response.json(owner));
+    hide("hidden");
+    await vi.advanceTimersByTimeAsync(5 * 60_000);
+    expect(document.body.dataset.travelReturn).toBe("checking");
+    hide("visible");
+    expect(document.body.dataset.travelReturn).toBe("checking");
+    await vi.advanceTimersByTimeAsync(0);
+    expect(document.body.dataset.travelReturn).toBeUndefined();
+  });
 });

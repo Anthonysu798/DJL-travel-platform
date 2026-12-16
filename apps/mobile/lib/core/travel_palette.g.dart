@@ -18,9 +18,9 @@ abstract final class TravelPalette {
   static const onHarbor = Color(0xffffffff);
   static const seafoam = Color(0xfff3ef6b);
   static const focus = Color(0xff0e0e10);
-  static const error = Color(0xffbe1e3a);
-  static const errorSurface = Color(0xfffdedef);
-  static const errorBorder = Color(0xffefa6b2);
+  static const error = Color(0xffd42620);
+  static const errorSurface = Color(0xfffef3f2);
+  static const errorBorder = Color(0xfff4a19b);
 
   // Native traveler app roles (tokens.json native).
   static const stub = Color(0xfff7f7f5);

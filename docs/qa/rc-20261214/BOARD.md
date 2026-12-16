@@ -8,13 +8,13 @@ The checkout has no Git metadata. Baseline `mock-be5c4c9180f2d3e4` includes the 
 
 ## Current position
 
-**Dec 15, 15:50 EST Toronto.** Operator handover from Codex to Claude at 15:36 (Codex usage limit at about 08:15). Internal fallback in progress. The release decision is pending.
+**Dec 15, 17:55 EST Toronto. Decision signed: Fallback demonstration on build 1215041** (`mock-011b6e0b98ab6952`). Lead: Claude (replacement operator from 15:36). QA reviewer: none independent. See the [H24 handoff](#h24-handoff-1755-est) and the [release plan decision line](../../operations/24-hour-release-plan.md#h24-decision-and-handoff).
 
 | Area | Latest status |
 | --- | --- |
-| Most recent evidence | Build 1215041 (`mock-011b6e0b98ab6952`) built 08:14. The checkout still matches it. Its clean check passed at 08:30 with 5,953 Flutter passes and 2 skips. See the 08:09–15:50 handover entry. |
-| In progress | H6 and H14 reopened on 1215041: RC-S12 unattended receipt and the quote expiry during verification. H20 is late and starts now. |
-| Release limits | Internal fallback only. Missing host, independent reviewer and provider approvals remain [open](#issue-board). No deployment. |
+| Most recent evidence | Build 1215041: H6, H14 and H20 passed. The release journey passed on iOS Shop, iOS standalone, Android Shop and Chromium at 320 and 1440 px. All 12 CU cases have 1215041 evidence in PRD.json. |
+| Not run | Android standalone, Android Back and deep links (owner decision: shared Flutter code). A 320×568 phone (the iPhone SE 3 is 375 points wide). The 8-hour absolute session limit (earlier passes only). |
+| Release limits | Fallback only. No real host, no supplier or merchant approval, no independent reviewer. LIVE and PLAT-08 remain blocked. No deployment. |
 
 ## Responsibilities and constraints
 
@@ -35,13 +35,13 @@ From 15:36 EST on Dec 15, Claude replaced Codex as the sole operator and PRD wri
 | --- | --- | --- | --- |
 | H1 | Dec 14 20:19 | Source, issue board, target reservations and owner gaps | Recorded, sponsor assignments outstanding |
 | H3 | Dec 14 22:19 | Host or fallback, contract, provider and support inventory, clean launch | Fallback launched before H3. [Matrix and missing owners](BOUNDARIES.md). |
-| H6 | Dec 15 01:19 | Public module entry, registration, identity, switching, deep links and Back | [Local sample and session checks passed](SECURITY.md). Repeat on the final cut. |
+| H6 | Dec 15 01:19 | Public module entry, registration, identity, switching, deep links and Back | **Pass on 1215041.** [RC-S12 unattended receipt](SECURITY.md#unattended-receipt-on-build-1215041-rc-s12), sign-out and A/B switch on iOS. Android Back and deep links not run (owner decision). |
 | H10 | Dec 15 05:19 | Search, fare rules, price and expiry, supplier capability guards | [Mock inventory and expiry passed](OFFERS.md). [French and Spanish fee checks passed](RECOVERY.md#localized-cancellation-disclosure) |
-| H14 | Dec 15 09:19 | Payment, interruption, retries, servicing and reconciliation | [Fee corrected and settlement balanced](RECOVERY.md#localized-cancellation-disclosure). Recheck spoken status and stale quotes |
+| H14 | Dec 15 09:19 | Payment, interruption, retries, servicing and reconciliation | **Pass on 1215041.** [Quote expiry during verification](RECOVERY.md#quote-expiry-during-payment-verification-on-build-1215041), decline, API-unreachable retry and cross-client cancellation (USD 291.00 refund). Gap: no explicit "quote expired" message. |
 | H17 | Dec 15 12:19 | Help from Profile and booking, refunds and check-in | [Five-language offline checks passed](WEB.md#offline-help-with-large-text). External support unconnected |
-| H20 | Dec 15 15:19 | Integrated security and regression run, freeze and triage | Late. Started 15:50 on 1215041 after the operator handover |
-| H22 | Dec 15 17:19 | Named cut, checksums, installation, rollback and exclusions | Pending |
-| H24 | Dec 15 19:19:21 | Clean repeat per platform and single release decision | Pending |
+| H20 | Dec 15 15:19 | Integrated security and regression run, freeze and triage | **Pass (late, 15:50).** test-all 38 of 39 rows; the one failure was the operator's own screenshot capture. db-suites, the browser set and staff-live 52/52 all passed. Features frozen. Daybreak: local review only, external unverified. |
+| H22 | Dec 15 17:19 | Named cut, checksums, installation, rollback and exclusions | **Done 17:30.** Candidate 1215041, no source change; checksums, install and rollback in the 17:30 log entry. |
+| H24 | Dec 15 19:19:21 | Clean repeat per platform and single release decision | **Signed 17:55: Fallback demonstration.** Not independent. |
 
 ## Issue board
 
@@ -350,3 +350,171 @@ From 15:36 EST on Dec 15, Claude replaced Codex as the sole operator and PRD wri
   - Rollback: the 1215040 package is kept in `package-dry-40`; it was stopped with `demo.py stop`, data retained.
   - Excluded from this candidate: PLAT-08 and the real Shop host, LIVE providers, hidden support channels (no verified queue), prepaid cars, and hotel supplier booking beyond the mock.
   - Android coverage: per the user's steer, Android gets one native release journey (Android Shop, passed). The remaining cases run on iOS and web, relying on the shared Flutter code. The Android standalone build, Back button and deep links were not exercised natively in this run.
+- 17:23–17:40 EST · **H14 quote expiry during verification passed (iOS standalone, synthetic B, run 2).**
+  - Pay returned 402 and verification was left pending. No device requests until after the 17:38 expiry. The privacy cover appeared, then sign-in again.
+  - After sign-in: a fresh quote, consent cleared and Pay disabled.
+  - No booking, intent or order was created. Details: [RECOVERY.md](RECOVERY.md#quote-expiry-during-payment-verification-on-build-1215041).
+  - Gap: no explicit "quote expired" message.
+  - **H6 RC-S12 passed:** see [SECURITY.md](SECURITY.md#unattended-receipt-on-build-1215041-rc-s12).
+  - Both are reruns by the same operator.
+- 17:40–17:42 EST · **iOS standalone release journey passed (synthetic B, iPhone SE 3).**
+  - Fresh quote (expires 17:54), approved test payment, consent, Pay. The receipt showed "Ticket issuance pending", then after Refresh status "Ticket issued" with payment Paid ([screenshot](../screenshots/ios/RC-20261214/e2e-41/10-se-standalone-B-ticket-issued.png)).
+  - Ledger for `5dcb87de…`: ticketed, supplier accepted, payment captured, USD 454.50, 1 order, 1 capture, 0 refunds.
+  - Booking help on the trip shows the reference and check-in guidance ([screenshot](../screenshots/ios/RC-20261214/e2e-41/11-se-standalone-B-trip-help.png)).
+  - Profile → Help with a booking opens Travel support ([screenshot](../screenshots/ios/RC-20261214/e2e-41/13-se-standalone-B-profile-help.png)).
+  - My Trips for B lists only B's three trips, none of A's ([screenshot](../screenshots/ios/RC-20261214/e2e-41/12-se-standalone-B-trips-isolated.png)). Partial A→B evidence: the two travelers used different apps on one device, not a sign-out and switch in one app.
+- 17:42 EST · **Android scope set by the user.** Android and iOS share the Flutter code, so Android stops after the Android Shop release journey that already passed.
+  - Recorded as not run (owner decision): Android standalone journey; Android-only Back button, deep links and the standalone APK.
+  - The emulator I started was shut down.
+- 17:39–17:44 EST · **Environment incident: build-cache sweep.** Something outside this session removed `node_modules` and `.next` across `artifacts/local`, including the running 1215041 package. Folder times show 17:39–17:44.
+  - Effect: web 3091 and staff 3092 returned 500 for every CSS asset; `traveler.mjs` failed with "Horizontal overflow on home at 390" because images rendered unstyled at natural size. Not a product defect.
+  - The API kept serving from memory, so the iOS results above stand.
+  - Response: stopped the 1215041 demo, moved its marker to `prepared.json.before-sweep-1744`, and re-ran `demo.py --offline prepare`, `start` and `check` from the same package (same source `mock-011b6e0b98ab6952`). Data retained.
+
+### H24 handoff (17:55 EST)
+
+**Decision: Fallback demonstration.** Build 1215041 (`mock-011b6e0b98ab6952`, api `e02a32f9a605226c`, web `7fcc2633b5086705`, staff `f340e549c11713a2`, mobile `97dc350913fc290e`, contracts `b683d6e9a2a5a75e`). Lead: Claude. QA reviewer: none independent.
+
+- **Deliverables**
+  - Packages in `artifacts/local/rc-20261214/qa-build-41/`, SHA-256:
+    - shop-android `6653b4d8…c86a`
+    - standalone-android `4c4a4408…99d8`
+    - shop-ios `d3897166…463e`
+    - standalone-ios `f1f3477e…a68b`
+  - Source handoff `handoff-source-41.tar.gz` `21345a3d…67cb`.
+  - Install and rollback: see the 17:30 H22 entry and [internal-demo.md](../../operations/internal-demo.md).
+  - Flags: profile `mock`, mode `debug`, synthetic travelers A and B.
+- **End-to-end matrix on 1215041**
+  - Release journey (search, fare, quote, booking, receipt, help): **pass** on iOS Shop, iOS standalone, Android Shop and Chromium at 320 and 1440 px. **Not run** on Android standalone (owner decision).
+  - CU01–CU12: pass, with evidence in PRD.json (`RC-20261214-e2e-41`). Staff cases CU05, CU08, CU09 and CU12 rely on the same-source clean check (`logs/clean-check-guard41`) plus staff-live 52/52 on the live stack.
+  - iOS extras: large text (accessibility-large) through checkout and decline; API-unreachable state and Retry recovery; B→A switch (B's drafts and trips gone for A).
+  - Money checks, every one by read-only ledger: each ticketed booking has 1 order and 1 capture; the cancellation has 1 refund of USD 291.00; the decline and the expired quote produced no booking or charge.
+- **Known limitations**
+  - Same-operator reruns only.
+  - Android ANR under host load (environment).
+  - No explicit "quote expired" message.
+  - The iPhone SE 3 is 375 points wide, not 320×568.
+  - The 8-hour session limit was not repeated.
+  - 17:39–17:44 external build-cache sweep: the stack was rebuilt from the same package.
+- **Blockers for an internal candidate or public release**
+  - Real Shop host access (PLAT-08).
+  - Supplier and merchant approvals (LIVE).
+  - An independent QA reviewer.
+  - A staffed support queue.
+  - Owners: product owner and integration lead.
+- **Next review:** when an independent reviewer and host access are available. Repeat the release journey and CU01, CU02 and CU10 on a new cut.
+
+
+- 18:00 EST · **Housekeeping (owner approved).** Stopped the 1215041 demo with `demo.py stop`; data retained and ports 4391, 3091, 3092 and 55491 are free. Ran `prune-artifacts.py --apply --dedupe`: removed 6 cache folders (2.47 GB) and cloned identical copies (30.18 GB, including earlier clones). To run the demo again, extract a fresh copy of the 1215041 package per [internal-demo.md](../../operations/internal-demo.md). The emulator was already shut down; the iPhone SE simulator stays booted with text size reset to default.
+
+### Post-decision launch-readiness work (18:20–19:00 EST)
+
+Owner request: close what can be closed in code before launch. Nothing deployed. The signed candidate stays 1215041. The checkout is now source `mock-d602bf5d3d192d7d`; the change is **not** in the 1215041 packages and needs a new cut before any further release run.
+
+- **Stripe card entry, already built** (checkbox ticked in the [go-live checklist](../../operations/go-live-checklist.md)). Owner approved the Stripe client libraries. Both clients were already integrated:
+  - Web: Payment Element (`@stripe/react-stripe-js` 8.0.0, `@stripe/stripe-js` 10.5.0) sends a `ctoken_`. Web tests: 26 of 26 pass.
+  - Mobile: `flutter_stripe` 13.0.0 card field sends a `pm_`. Mobile tests: 16 of 16 pass.
+  - Server: the adapter refuses anything else.
+  - Still needed: a sandbox run with Stripe test credentials, then Stripe's approval of the account.
+- **Mobile "quote no longer holds" notice (fixes the H14 gap).** When the server ends the session over a priced quote, the fresh quote after sign-in now says *"Your session ended, so your earlier quote no longer holds. This is a fresh quote: check the total and agree again before you pay."* VoiceOver announces it on iOS.
+  - Change in `checkout_page.dart`, with two new widget tests in `checkout_states_test.dart`, written to fail first.
+  - Checkout tests: 149 of 149 pass. Full mobile suite: 5,955 pass, 2 skipped (19:12). Analyze is clean for the whole app.
+  - Web already shows "This quote expired. Request a new total."
+  - Not yet seen on a device.
+- **Cars disabled for launch** (recommended default, recorded in the checklist). Duffel declares flight and hotel only, and an undeclared kind fails closed. Car-rate, rental and Duffel tests: 139 of 139 pass.
+- **Production config check.** `check.mjs` with `DJL_ENVIRONMENT=production` and no settings refuses to start. It lists 13 variable names, no values, and exits 1.
+- **Already in code:** CSP report-only mode (`DJL_CSP_MODE`) and the [production runbook](../../operations/production-runbook.md) template. Both wait for a target environment.
+
+### Cut 1215042 and device check of the renewed-quote notice (18:58–19:10 EST)
+
+- **Environment incident, again.** `~/.pub-cache`, `~/.npm/_cacache` and `~/.gradle/caches` had been mostly emptied; CleanMyMac is running and is the suspected cause. The offline build stopped on missing `flutter_lints`.
+  - Owner approved restoring the locked Flutter packages. `flutter pub get --enforce-lockfile` ran in `apps/mobile` and `apps/travel_host`; no lockfile changed and no package is missing now.
+  - npm and Gradle caches were **not** restored (no approval). So Android 1215042 was not built, and the 1215041 package can no longer reinstall offline.
+- **Translations.** The new notice was untranslated, so zh-Hans, zh-Hant, fr and es were added to `packages/i18n/messages`. booking-copy and mobile-guide contract tests: 54 of 54 pass.
+- **Cut 1215042, iOS only.** Source `mock-b4dce0f02dcaf517`: api `e02a32f9a605226c` (unchanged); web `a3269c83ff9c37c5` and staff `46977f1d0641ed64` (shared catalogs only); mobile `ab99a375a1ae197a`. SHA-256:
+  - shop-ios `cfa133cb…214a`
+  - standalone-ios `52c6903e…7470`
+  - Packages are in `artifacts/local/rc-20261214/qa-build-42/`.
+- **Stack.** Instance `internal-1215042`, run from the checkout's own dependencies with the demo flags (`DJL_PLATFORM_ENABLED`, `DJL_DISCOVERY_ENABLED`, mock modes), API on 4391. Fresh synthetic database.
+- **Device check on iPhone SE 3, iOS 18, standalone 1215042, app language Chinese: PASS.**
+  - Traveler A opened Coal Harbour House (USD 542.00) and got a quote at 19:09:00.
+  - A's traveler session was then deleted in the local synthetic DB, to stand in for a server-side end.
+  - On resume: `GET /v1/session` 401. The sign-in sheet showed "登录已过期，请重新登录。"
+  - Signed in again as A: `POST /v1/session` 200, `POST /v1/quotes` 201. Checkout showed the new notice in Chinese, consent was cleared, and Pay was disabled. No booking request was sent.
+  - Evidence: [01-se-standalone-A-quote-renewed-zh](../screenshots/ios/RC-20261214/e2e-42/01-se-standalone-A-quote-renewed-zh.png).
+- **Found, not fixed (existing gap).** In Chinese the consent line still reads "I accept the total of USD 542.00 and the booking terms." It is untranslated.
+- **Not run on 1215042:** iOS Shop package, Android, web and staff journeys. The 1215041 results still stand for those.
+
+### Cache restore and a second writer in the checkout (19:14–19:25 EST)
+
+- **npm restored (owner approved).** `demo.py prepare` ran online (`npm ci` with the lockfile). The 1215041 demo is running again on 4391/3091/3092: `demo.py check` passed, and `traveler.mjs` passed at 390, 768 and 1440 px.
+- **Gradle partly restored (owner approved).** An online debug build of `apps/mobile` succeeded and filled the Gradle cache. `apps/travel_host` has no Android project of its own; the candidate script generates one. The offline Android cut of 1215042 still failed: `:app:checkDebugAarMetadata` could not resolve the runtime classpath, most likely dependencies used only by the shop target. **No Android 1215042 package exists.**
+- **Stopped: someone else is changing the checkout.** From 19:21, files changed that this operator did not touch:
+  - `services/api/db/migrations/042-support-desk.sql`
+  - `apps/web/src/app/layout.tsx` and `apps/web/src/app/navigation.css`
+  - `apps/web/src/features/account/*`
+  - The build ID moved from `mock-b4dce0f02dcaf517` to `mock-aaa93663ef3ff72a` to `mock-7b403e2c243b4fa5` within minutes.
+  - Running at the time: a Codex session (ChatGPT app, started about 18:38) and another Claude Code session. The writer is not identified.
+  - No further candidate is cut until the source is stable. The iOS 1215042 packages (built 19:06) predate the API change: their API revision `e02a32f9` matches 1215041, and the mobile revision `ab99a375` is unchanged since.
+
+### Sandbox contract runs against real Stripe and Duffel test environments (19:40–19:42 EST)
+
+Owner approved. The test credentials saved on Dec 12 were used as they are. Their prefixes were checked without printing values: `duffel_test_`, `rk_test_`, `whsec_` and `pk_test_`. `stack.py config-check --sandbox --probe` returned `CONFIG_VALID`, with travel and payments in sandbox mode and Duffel health ok; Stripe has no health probe. No values entered logs or chat. Source `mock-304e4748d35ea405`: the checkout is still being edited by the web agent, but the provider adapters are unchanged.
+
+- **Stripe sandbox (`payments:stripe`): 18 pass, 0 fail, 1 skipped.** Passed:
+  - authorize, idempotent by booking, and a changed amount refused
+  - decline, and the 3-D Secure step-up
+  - capture, and capture after expiry rejected
+  - void
+  - idempotent and capped partial refunds, with currency, beneficiary and state enforced
+  - lookups
+  - verifying a stored payment method
+
+  Skipped: the outage check, which can't be triggered against Stripe.
+  - First run: 1 failure, a **harness bug**. The fixture request read only `DJL_STRIPE_SECRET_KEY`, not `_FILE`, and got 401. Fixed in `tests/contract/ports/live-adapters.test.mjs` (it now reads the file the way the adapter does), then rerun clean.
+- **Duffel test mode (`travel:duffel`, flights; Stays access not granted): 12 pass, 0 fail, 5 skipped.**
+  - The skips: lost response, supplier refusal, outage, and two webhook signature cases. They have no fixture against the real sandbox, and the webhook cases need a Duffel webhook secret.
+  - The local fake-server suites cover those cases: duffel-failure-modes, duffel-fake and stripe-adapter, 66 pass.
+- Logs: `artifacts/local/rc-20261214/logs/contract-live-{stripe,duffel}.log`. Test-mode orders and intents were created and cancelled in the sandboxes only.
+- **Still open on the go-live list:**
+  - the full sandbox exercise list, including the lost response then reconcile end to end and webhooks through a public tunnel (a separate approval);
+  - Duffel Stays access;
+  - Stripe account approval;
+  - live keys.
+
+## 20:45 EST · V12 mobile: shell sweep, SHELL checks, stale DS goldens
+
+Operator: Claude (replacement, not independent). Native: iOS 1215042 standalone on iPhone SE 3 (iOS 18) against the 1215041 demo API on 4391. Tests: mock-54e62a32ddca3046 (mobile dda4586a643199ac). Android: widget tests only, per the owner's decision.
+
+- **Native iOS sweep, 15 captures** (`screenshots/ios/RC-20261214/v12/`, gallery section `v12-mobile`). Sign-in as traveler_A; My Trips; flight receipt; hotel results pushed with the tab bar hidden; Refundable only re-search kept results and chip; detail and checkout at accessibility-large with the price stub in the page flow; consent gates Pay. traveler_A paid USD 542.00 for Coal Harbour House at 200% text. The receipt replaced checkout, and Back landed on detail. Ledger: one confirmed, captured hotel booking `5f14d480` (20:16:17). It shows first in My Trips.
+- **Seen in passing.** My Trips once showed "Connection interrupted" with load averages near 93. The bookings request never reached the API, and Retry loaded the list. The sign-in sheet shows "Sign in to restore your account." after a refused restore. That is a spec'd sentence (docs/design/mobile.md §account states). Here it appears because the stored session came from another local database.
+- **V12-MOB-SHELL.1 pass, .2 pass, .3 FAIL.** Checked against reference-home.md's four tabs.
+  - Focused tests: 162/162.
+  - Full suite: 5,955 pass, 2 skipped.
+  - lib/ coverage: **90.33%** (23,421/25,929) against the 96% bar. About 1,470 lines short.
+  - Largest gaps: supplier_rentals.dart (373 lines), discovery.dart (167), home_inbox.dart (143), layout.dart (125), travel_home.dart (119), account_controls.dart (95), ticket.dart (83), and profile_security.dart (81, none covered).
+- **V12-MOB-DS reopened (DS.3 fail).** At 20:19 the parallel web UI writer changed the shared error tokens:
+  - error #BE1E3A → #D42620
+  - surface #FDEDEF → #FEF3F2
+  - border #EFA6B2 → #F4A19B
+
+  The change was regenerated into the mobile palette. components_goldens: 114 pass, 51 fail, and every diff is an error state. Contrast still holds: 5.13:1 on white and 4.71:1 on the surface. Next step: the owner confirms the new red applies to mobile, then regenerate the goldens.
+- Tracker valid (70 tasks, 12 journeys). The evidence index rebuilt. Gallery PASS: 236 images, 480 links.
+
+## 21:20 EST · Mobile goldens updated for the shared error red
+
+The owner approved the website agent's red for mobile. Cause proven first: with only the old three error values put back, all 692 golden tests passed. I then restored the new palette; generate.py --check exits 0. --update-goldens changed 137 PNGs, exactly the failing set. Rerun results:
+- goldens and components: 738/738
+- theme and shell: 63/63
+- analyze: clean
+
+**V12-MOB-DS verified again** on mock-e01567cad7d33a1a (mobile 9799a3135ed6a7ca). The four tracked `test/goldens/failures/cancellation_quote_end_*` files predate this work and are untouched.
+
+## 23:40 EST · V12-MOB-SHELL.3 passes: mobile coverage 96.20 percent
+
+- Build `mock-4ee84523b59cb6a8` (mobile `0021605ee2733974`), uncommitted working tree. Operator: Claude (not independent).
+- Full mobile suite: 6,075 pass, 2 skipped, exit 0 (previous run 5,955). `flutter analyze` clean; release configuration check and self-test pass.
+- lib/ line coverage, computed as `apps/mobile/tool/check.sh` does with a 96 percent minimum: **96.20 percent** (24,862 of 25,845 lines). Previous: 90.33 percent.
+- 18 new test files; no existing assertion changed. Five unused Account widgets were removed from `account_controls.dart`; nothing in lib, tests or docs referenced them.
+- Remaining limitations: about 71 lines of `supplier_rentals.dart` run only in provider sandbox builds; 46 type-bound `widgetWithText` finders remain in component tests.
+- V12-MOB-SHELL set to **verified**. SHELL.1 and SHELL.2 keep their iOS evidence from build 1215042; their widget tests passed again on this build.
