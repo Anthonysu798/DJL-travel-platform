@@ -29,15 +29,16 @@ export function HomeMotion({ children }: { children: ReactNode }) {
       const hero = { trigger: "[data-hero]", start: "top top", end: "bottom top", scrub: true };
       gsap.to("[data-hero-image]", { yPercent: 14, ease: "none", scrollTrigger: hero });
       gsap.to("[data-hero-copy]", { yPercent: -18, opacity: .35, ease: "none", scrollTrigger: hero });
-      gsap.set("[data-reveal]", { opacity: .75, y: 16 });
+      // Reveals slide only: fading text in would leave it below contrast minimums while it waits.
+      gsap.set("[data-reveal]", { y: 16 });
       ScrollTrigger.batch("[data-reveal]", {
         start: "top 90%", once: true,
-        onEnter: (items) => gsap.to(items, { opacity: 1, y: 0, duration: 1, ease, stagger: .08, overwrite: true }),
+        onEnter: (items) => gsap.to(items, { y: 0, duration: 1, ease, stagger: .08, overwrite: true }),
       });
       // A keyboard user can Tab into a tile before it scrolls into view: show it immediately.
       const reveal = (event: FocusEvent) => {
         const item = (event.target as Element | null)?.closest?.("[data-reveal]");
-        if (item) gsap.to(item, { opacity: 1, y: 0, duration: .2, ease: "power1.out", overwrite: true });
+        if (item) gsap.to(item, { y: 0, duration: .2, ease: "power1.out", overwrite: true });
       };
       root.current?.addEventListener("focusin", reveal);
 

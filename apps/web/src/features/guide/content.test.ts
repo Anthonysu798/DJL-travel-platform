@@ -37,6 +37,6 @@ describe("booking guide", () => {
       expect(text).toContain(`### ${section.question}`);
       for (const answer of section.answer) expect(text).toContain(answer);
     }
-    expect(text).toContain("- Français: https://travel.example.test/?lang=fr");
+    expect(text).toContain("- Français: https://travel.example.test/fr");
   });
 });

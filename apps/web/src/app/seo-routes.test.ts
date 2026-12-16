@@ -1,3 +1,4 @@
+import { splitLocalePath } from "@/lib/locale-path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import robots, { dynamic as robotsDynamic } from "./robots";
 import sitemap, { dynamic as sitemapDynamic } from "./sitemap";
@@ -42,21 +43,21 @@ describe("robots.txt, sitemap.xml and llms.txt", () => {
 
   it("list every page in all five languages with hreflang alternates and x-default", () => {
     const entries = sitemap();
-    const guide = entries.filter((entry) => new URL(entry.url).pathname === "/how-to-book");
+    const guide = entries.filter((entry) => splitLocalePath(new URL(entry.url).pathname).path === "/how-to-book");
     expect(guide.map((entry) => entry.url)).toEqual([
       "http://localhost:3000/how-to-book",
-      "http://localhost:3000/how-to-book?lang=zh-Hans",
-      "http://localhost:3000/how-to-book?lang=zh-Hant",
-      "http://localhost:3000/how-to-book?lang=fr",
-      "http://localhost:3000/how-to-book?lang=es",
+      "http://localhost:3000/zh-hans/how-to-book",
+      "http://localhost:3000/zh-hant/how-to-book",
+      "http://localhost:3000/fr/how-to-book",
+      "http://localhost:3000/es/how-to-book",
     ]);
     for (const entry of guide) {
       expect(entry.alternates?.languages).toEqual({
         en: "http://localhost:3000/how-to-book",
-        "zh-Hans": "http://localhost:3000/how-to-book?lang=zh-Hans",
-        "zh-Hant": "http://localhost:3000/how-to-book?lang=zh-Hant",
-        fr: "http://localhost:3000/how-to-book?lang=fr",
-        es: "http://localhost:3000/how-to-book?lang=es",
+        "zh-Hans": "http://localhost:3000/zh-hans/how-to-book",
+        "zh-Hant": "http://localhost:3000/zh-hant/how-to-book",
+        fr: "http://localhost:3000/fr/how-to-book",
+        es: "http://localhost:3000/es/how-to-book",
         "x-default": "http://localhost:3000/how-to-book",
       });
     }

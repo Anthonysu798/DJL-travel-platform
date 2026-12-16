@@ -10,7 +10,8 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { languages, localeCookie } from "../../../../packages/i18n/translate";
+import { languages, localeCookie, type Locale } from "../../../../packages/i18n/translate";
+import { localizePath, splitLocalePath } from "@/lib/locale-path";
 import { useCopy } from "./client";
 import { useReady } from "@/lib/use-ready";
 
@@ -29,12 +30,11 @@ export function LanguagePicker() {
       code +
       "; Path=/; Max-Age=31536000; SameSite=Lax" +
       (location.protocol === "https:" ? "; Secure" : "");
-    // A language URL (?lang=) would override the new choice: drop it, otherwise reload in place.
+    // Open the same page in the new language's folder (/fr/hotels; English is the bare path), so the
+    // address matches what is shown and a language folder in the old URL can't override the choice.
     const url = new URL(window.location.href);
-    if (url.searchParams.has("lang")) {
-      url.searchParams.delete("lang");
-      window.location.replace(url);
-    } else window.location.reload();
+    url.pathname = localizePath(splitLocalePath(url.pathname).path, code as Locale);
+    window.location.replace(url);
   }
 
   return (

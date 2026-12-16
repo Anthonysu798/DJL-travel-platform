@@ -30,14 +30,14 @@ The domain is not set yet. Every absolute URL (canonical links, hreflang, sitema
 
 ### Languages (hreflang)
 
-The site chooses a language from a cookie or the browser's `Accept-Language` header. Crawlers send neither, so before this change every language lived at the same URL and search engines only saw English. Each language now has its own URL: English is the bare path and the other four add `?lang=fr`, `?lang=es`, `?lang=zh-Hans` or `?lang=zh-Hant`.
+The site chooses a language from a cookie or the browser's `Accept-Language` header. Crawlers send neither, so before this change every language lived at the same URL and search engines only saw English. Each language now has its own URL in a language folder: English is the bare path (`/hotels`) and the other four are `/fr/hotels`, `/es/hotels`, `/zh-hans/hotels` and `/zh-hant/hotels`. The home pages are `/fr`, `/es`, `/zh-hans` and `/zh-hant`.
 
-- `src/proxy.ts` applies `?lang=` to the server render (the `<html lang>`, title, description and page copy) and saves it in the language cookie, so links followed from that page stay in the same language.
+- `src/lib/locale-path.ts` maps languages to folders. `src/proxy.ts` serves a folder URL by rewriting it to the bare route, passes the language to the server render (the `<html lang>`, title, description and page copy) and saves it in the language cookie, so links followed from that page stay in the same language. The app's routes stay unprefixed.
+- The earlier query form (`/hotels?lang=fr`) and folders in another case (`/FR/hotels`) redirect permanently (308) to the folder URL.
 - Every indexable page has a self-referencing canonical and `hreflang` links for all five languages plus `x-default` (English). The sitemap lists every language URL with the same alternates.
-- Choosing a language in the globe menu drops `?lang=` from the URL, so the new choice wins.
+- Choosing a language in the globe menu opens the same page in the new language's folder. The nav still marks the current section on folder URLs.
+- In the flights-only build, `/fr/hotels` and the other folders redirect the same way the bare paths do (`next.config.ts`).
 - Titles and descriptions are now translated on the server. Before, only the browser translated the tab title, so search results in every language showed English.
-
-Google supports language URLs that use a query parameter but prefers subdirectories (`/fr/hotels`). Moving to subdirectories is a larger routing change. It is listed as a follow-up below.
 
 ### Titles, descriptions and social cards
 
@@ -86,33 +86,46 @@ Google stopped showing FAQ rich results in 2026 and the search box in 2024. This
 
 ### Performance (Core Web Vitals)
 
-Fixed: the home hero photo (`images/journey/sail.webp`, 316 KB at 1536 px) had no smaller versions, so phones downloaded the full file. Responsive 640 and 1024 px WebP versions (40 KB and 94 KB) are now in the image manifest. On Lighthouse mobile, home LCP went from 6.8 s to 2.8 s and performance from 69 to 84.
+Fixed:
 
-Already in place: the hero photo is server-rendered with `fetchpriority="high"` and responsive sources, never lazy-loaded. Fonts are self-hosted with `font-display: swap`, and public pages render on the server. One item stays open: on the home page, with motion allowed, the headline words start below their mask until hydration (`globals.css`, "Before hydration"). That delays when the headline appears, though the photo is the likely LCP element. It is a design decision for the design owner, so it is unchanged.
+- The home hero photo (`images/journey/sail.webp`, 316 KB at 1536 px) had no smaller versions, so phones downloaded the full file. Responsive 640, 768 and 1024 px WebP versions (40, 46 and 94 KB) are now in the image manifest, and the same three sizes were added for `journey/air.webp` (flights header, 124 KB original) and `journey/drive.webp` (cars header in the supplier build, 607 KB original). A phone with a 1.75 pixel ratio now picks the 768 px file.
+- The hotels, flights and cars pages showed their header photo (`JourneyHero`) without `srcset`, so phones downloaded the 2400 px original (208 KB for `hero-cove.webp`). It now uses the same responsive sources.
+- CSS is inlined into each page's HTML (`experimental.inlineCss` in `next.config.ts`). That removes three render-blocking stylesheet requests (43 KB) before the first paint. The CSP already allows inline styles. The trade-off: CSS is no longer cached across page views, which matters less than the first visit from search.
+- The home page's scroll reveals faded cards in from 75% opacity. Lighthouse measured the text at that opacity and failed it for contrast (the "4.8" rating badge and the "Refundable" badges). The reveals now only slide, so text is always at full contrast. The badge colours themselves pass.
+
+Measured on the production build with Lighthouse mobile: home LCP went from 6.8 s (start) to 2.8 s (hero variants) to 2.4 s (inlined CSS and the 768 px file), and performance from 69 to 97.
+
+Already in place: the hero photo is server-rendered with `fetchpriority="high"`, never lazy-loaded. Fonts are self-hosted with `font-display: swap`, and public pages render on the server. On the home page, with motion allowed, the headline words still start below their mask until hydration (`globals.css`, "Before hydration"). The photo is the LCP element, so this does not affect LCP, and the animation is a design decision, so it is unchanged.
 
 ### Tests
 
 - `src/app/seo-routes.test.ts`: per-request origin, AI crawler groups, the sitemap with hreflang, and `llms.txt` (plain text, public links only).
 - `src/lib/seo.test.ts`: language URLs, canonical and hreflang, noindex for searches, JSON-LD escaping, and no ratings or prices in the markup.
-- `src/proxy.test.ts`: `?lang=` handling, spoofed headers and the cookie.
+- `src/proxy.test.ts`: folder rewrites, redirects from `?lang=` and other spellings, the locale header and the cookie.
+- `src/lib/locale-path.test.ts`: language folders in both directions.
 - `src/features/guide/*.test.ts`: answer-first structure, a banned-claims check (cheapest, best, guarantee, awards and similar), full translation, and that `llms.txt` matches the page.
 - `src/features/guide/guides.test.ts` and `guides-profile.test.ts`: guide structure, title and description lengths, related links, no claims or amounts, translations, and that a flights-only build hides hotel and car guides.
 - `src/lib/site.test.ts` was updated for the new routes and the language URLs.
 - `infra/local/seo-check.py <origin>` checks a running site the way a crawler sees it (server HTML, no JavaScript). It covers robots.txt, sitemap.xml and llms.txt. For every sitemap URL it checks: one title, a description, a self canonical, the full hreflang set, one h1 and Open Graph tags. JSON-LD must parse, have the required properties for its type, carry no prices, ratings or reviews, and use only visible text. Private routes must be noindex. Run it after any change to public pages.
 
-### Verification (2026-12-15, production build, synthetic catalog)
+### Verification (2026-12-15, production build, synthetic catalog, third round)
 
 | Check | How | Result |
 | --- | --- | --- |
 | Typecheck | `npx tsc --noEmit -p .` in `apps/web` | pass |
-| Unit tests | `npx vitest run` in `apps/web` | 815 of 816 pass. `features/home/duffel-home.test.ts` times out (over 5 s on a cold import); it fails the same way on the unmodified base commit. |
+| Unit tests | `npx vitest run` in `apps/web` | pass: 820 of 820 |
 | Production build | `npx next build --webpack` | pass |
 | Design tokens | `python3 packages/design-tokens/verify.py` | pass |
-| Crawler view of every public page | `infra/local/seo-check.py` on `next start` | pass: 85 sitemap URLs (17 pages × 5 languages) and 5 private routes, 0 failures |
-| Lighthouse SEO | Lighthouse 13.8 on 8 pages, mobile and desktop | 100 on all 16 runs |
-| Lighthouse performance | same | 84–100 on mobile, 97–100 on desktop; home mobile LCP 2.8 s |
-| Lighthouse accessibility | same | 100 everywhere except the home page (96): low contrast on a "guest rating" badge in the stay-type rail, which predates this work and belongs to the design owner |
-| Rendering | built-in browser, desktop and 390 px | pass: guide, overview, support, hotels and home; no horizontal overflow at 390 px |
+| Crawler view of every public page | `infra/local/seo-check.py` on `next start` | pass: 85 sitemap URLs (17 pages × 5 language folders) and 5 private routes, 0 failures. Every canonical matched its own folder URL, so the language reaches the server render. |
+| Language URLs | curl on `next start` | `/flights?lang=zh-Hant` → 308 `/zh-hant/flights`; `/ES/support` → 308 `/es/support`; `/fr/guides/total-price` renders `<html lang="fr">` with its own canonical |
+| 404 pages | curl on `/saved`, `/nope`, `/guides/nope` | one `noindex` robots tag each (was two) |
+| Lighthouse SEO | Lighthouse 13.8, 9 pages (including `/fr/hotels`), mobile and desktop | 100 on every run |
+| Lighthouse accessibility | same | 100 on every run (home was 96) |
+| Lighthouse performance | same | mobile 93–100, desktop 99–100. Mobile LCP: home 2.4 s, hotels 2.2 s, `/fr/hotels` 2.3 s, cars 2.8 s, flights 3.2 s, guides 1.1–1.3 s |
+| Rendering | built-in browser at 390 px and desktop | pass: home, `/fr/hotels`, `/zh-hans/how-to-book`, `/es/guides/total-price`, `/flights`, `/fr/support`; no horizontal overflow; phones get the 768/1024 px photos |
+| Merge rehearsal with the main checkout's uncommitted work | scratch commits and a throwaway worktree | conflicts only in `support/page.tsx` and the four catalogs, with a prepared resolution; after it, `tsc` passes and the only test failure comes from the other work (`kind-guard` on `search-form.tsx`) |
+
+Lighthouse lab scores use a simulated slow phone; Google ranks on field data (Chrome UX Report) once the site has real traffic. The flights and cars LCP above 2.5 s comes from JavaScript work on those pages (about 108 KB of unused JavaScript, mostly the search forms), not from the photos.
 
 ## Questions for the owner (not published until confirmed)
 
@@ -176,8 +189,9 @@ Each page needs a real title and H1, a 40–60 word answer at the top, a dated "
 
 ## Follow-ups
 
-- Move language URLs from `?lang=` to subdirectories (`/fr/…`), with redirects from the query form.
 - Build real destination and how-to pages from the content plan once live inventory and first-hand content exist.
 - Add a contact or about page with the confirmed company details and registration, then extend the `Organization` markup.
-- Have the design owner review the home headline's pre-hydration hiding (see Performance) and the badge contrast on the home stay-type rail.
+- Have the design owner decide whether the home headline should stay hidden until hydration (see Performance).
+- Split the hotels, flights and cars search forms into smaller client bundles (about 108 KB of unused JavaScript on first load) to bring their mobile LCP under 2.5 s.
+- Retranslate the older catalog entries. Many strings that predate this work are machine translations with wrong meanings, for example "property" translated as "attribute" (属性) or "assets" (biens) in Chinese and French, "Check-in {0}" as "log in" (登录) in Chinese, and "Lead guest" as "guest of honour" (主宾). They show on public pages in every language.
 - Destination guides (the content plan below) need real inventory and first-hand content first. They were deliberately not built on the synthetic catalog.

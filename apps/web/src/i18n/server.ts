@@ -1,7 +1,7 @@
 import { cache, use } from "react";
 import { cookies, headers } from "next/headers";
 import { resolveLocale, localeCookie, catalog, createCopy } from "../../../../packages/i18n/translate";
-// A language URL (?lang=, applied by src/proxy.ts as x-djl-locale) wins over the cookie and Accept-Language.
+// A language URL (/fr/…, applied by src/proxy.ts as x-djl-locale) wins over the cookie and Accept-Language.
 export const requestCopy = cache(async () => {
   const locale =
     process.env.NODE_ENV === "test"

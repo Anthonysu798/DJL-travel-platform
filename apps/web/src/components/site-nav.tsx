@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { splitLocalePath } from "@/lib/locale-path";
 import { useEffect, useRef, useState } from "react";
 import { Dialog } from "radix-ui";
 import { LayoutGroup, motion, useReducedMotion } from "motion/react";
@@ -279,8 +280,9 @@ export function SiteNav({ alias }: { alias: string | null }) {
     observer.observe(sentinel.current);
     return () => observer.disconnect();
   }, []);
+  const route = splitLocalePath(path).path; // /fr/hotels is the hotels page too
   const current = [explore, ...routes, support].find(
-    ({ href }) => path === href || path.startsWith(href + "/"),
+    ({ href }) => route === href || route.startsWith(href + "/"),
   )?.href;
   return (
     <>

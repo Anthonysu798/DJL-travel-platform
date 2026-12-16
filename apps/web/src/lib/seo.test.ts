@@ -7,10 +7,10 @@ import {
 afterEach(() => vi.unstubAllEnvs());
 
 describe("language URLs", () => {
-  it("keep English on the bare path and add ?lang= for the other four languages", () => {
+  it("keep English on the bare path and put the other four languages in folders", () => {
     expect(localizedUrl("/", "en", "https://travel.example.test")).toBe("https://travel.example.test");
-    expect(localizedUrl("/", "fr", "https://travel.example.test")).toBe("https://travel.example.test/?lang=fr");
-    expect(localizedUrl("/hotels", "zh-Hant", "https://travel.example.test")).toBe("https://travel.example.test/hotels?lang=zh-Hant");
+    expect(localizedUrl("/", "fr", "https://travel.example.test")).toBe("https://travel.example.test/fr");
+    expect(localizedUrl("/hotels", "zh-Hant", "https://travel.example.test")).toBe("https://travel.example.test/zh-hant/hotels");
     expect(Object.keys(languageAlternates("/hotels"))).toEqual(["en", "zh-Hans", "zh-Hant", "fr", "es", "x-default"]);
     expect(isLocale("es")).toBe(true);
     expect(isLocale("de")).toBe(false);
@@ -21,9 +21,9 @@ describe("page metadata", () => {
   it("gives an indexable page one self-referencing canonical, hreflang alternates and social cards", () => {
     vi.stubEnv("DJL_PUBLIC_WEB_ORIGIN", "https://travel.example.test");
     const metadata = pageMetadata({ path: "/how-to-book", title: "Comment réserver", description: "Étapes", locale: "fr" });
-    expect(metadata.alternates?.canonical).toBe("https://travel.example.test/how-to-book?lang=fr");
+    expect(metadata.alternates?.canonical).toBe("https://travel.example.test/fr/how-to-book");
     expect(metadata.alternates?.languages).toMatchObject({ en: "https://travel.example.test/how-to-book", "x-default": "https://travel.example.test/how-to-book" });
-    expect(metadata.openGraph).toMatchObject({ url: "https://travel.example.test/how-to-book?lang=fr", locale: "fr_CA", title: "Comment réserver" });
+    expect(metadata.openGraph).toMatchObject({ url: "https://travel.example.test/fr/how-to-book", locale: "fr_CA", title: "Comment réserver" });
     expect(metadata.twitter).toMatchObject({ card: "summary_large_image", images: [shareImage] });
     // A page's own openGraph replaces the inherited one, so the share image must be named on every page.
     expect(metadata.openGraph).toMatchObject({ images: [shareImage] });
@@ -70,8 +70,8 @@ describe("JSON-LD", () => {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Accueil", item: "https://t.example.test/?lang=fr" },
-        { "@type": "ListItem", position: 2, name: "Guide", item: "https://t.example.test/how-to-book?lang=fr" },
+        { "@type": "ListItem", position: 1, name: "Accueil", item: "https://t.example.test/fr" },
+        { "@type": "ListItem", position: 2, name: "Guide", item: "https://t.example.test/fr/how-to-book" },
       ],
     });
     expect(faqLd([{ question: "Q?", answer: "A." }], "en").mainEntity).toEqual([

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { languages, type Locale } from "../../../../packages/i18n/translate";
+import { localizePath } from "./locale-path";
 import { isSearchKind } from "./products";
 import { siteOrigin } from "./site";
 
@@ -7,8 +8,9 @@ import { siteOrigin } from "./site";
 // languages, Open Graph and Twitter cards, and JSON-LD builders that only describe what the page shows.
 //
 // Language URLs: the site picks a language from the djl_language cookie or Accept-Language, so one path
-// serves every language. Crawlers send neither, so each language also has its own URL, the path plus
-// ?lang=<code> (src/proxy.ts applies it). English, the source locale, is the bare path and x-default.
+// serves every language. Crawlers send neither, so each language also has its own URL in a language
+// folder, /fr/hotels (src/lib/locale-path.ts; src/proxy.ts serves it). English, the source locale, is
+// the bare path and x-default.
 
 export const siteName = "DJL Travel";
 export const langParam = "lang";
@@ -26,10 +28,9 @@ export function isLocale(value: unknown): value is Locale {
   return typeof value === "string" && Object.hasOwn(languages, value);
 }
 
-/** The absolute URL of a public path in one language. English is the bare path. */
+/** The absolute URL of a public path in one language. English is the bare path, others a folder. */
 export function localizedUrl(path: string, locale: Locale = "en", origin = siteOrigin()) {
-  const url = new URL(path, origin);
-  if (locale !== "en") url.searchParams.set(langParam, locale);
+  const url = new URL(localizePath(path, locale), origin);
   return url.toString().replace(/\/$/, "") || origin;
 }
 

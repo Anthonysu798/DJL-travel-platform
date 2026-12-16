@@ -73,11 +73,21 @@ const config: NextConfig = {
   output: "standalone",
   outputFileTracingRoot: resolve(process.cwd(), "../.."),
   devIndicators: false,
+  // Inline the CSS into each page's HTML: on a first visit (what search engines and new travellers
+  // see) this removes three render-blocking requests before the hero can paint. CSP already
+  // allows inline styles.
+  experimental: { inlineCss: true },
   async redirects() {
     const mode = process.env.NEXT_PUBLIC_DJL_DUFFEL;
     const disabled = mode === "flights" ? ["hotels"] : [];
-    return [...disabled.map(route => ({ source: `/${route}/:path*`, destination: "/", permanent: false })),
-      ...(mode ? [{ source: "/cars/:id", destination: "/cars", permanent: false }] : [])];
+    // Language folders (/fr/hotels, src/lib/locale-path.ts) redirect the same way, to their own home.
+    const folder = "/:lang(fr|es|zh-hans|zh-hant)";
+    return [...disabled.flatMap(route => [
+        { source: `/${route}/:path*`, destination: "/", permanent: false },
+        { source: `${folder}/${route}/:path*`, destination: "/:lang", permanent: false },
+      ]),
+      ...(mode ? [{ source: "/cars/:id", destination: "/cars", permanent: false },
+        { source: `${folder}/cars/:id`, destination: "/:lang/cars", permanent: false }] : [])];
   },
   async headers() {
     return [...securityHeaders(), ...["/account", "/checkout", "/trips/:path*"].map((source) => ({

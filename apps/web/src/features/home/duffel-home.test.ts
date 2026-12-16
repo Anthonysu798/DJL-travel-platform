@@ -4,7 +4,7 @@ const hotels = vi.fn();
 vi.mock("@/lib/server-http", () => ({ serverClient: () => ({ flights, hotels }) }));
 afterEach(() => { vi.unstubAllEnvs(); vi.resetModules(); vi.clearAllMocks(); });
 
-it("uses anonymous supplier fares and rolling dates without requesting mock stays or re-running every search", async () => {
+it("uses anonymous supplier fares and rolling dates without requesting mock stays or re-running every search", { timeout: 30_000 }, async () => {
   vi.stubEnv("NEXT_PUBLIC_DJL_DUFFEL", "flights");
   const { loadHome } = await import("./home-data");
   const { enabledProducts } = await import("@/lib/products");

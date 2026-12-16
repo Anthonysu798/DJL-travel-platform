@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
+import { splitLocalePath } from "./locale-path";
 import { legalReviewPending, legalRobots, localWebOrigin, privateRoutes, publicRoutes, siteOrigin } from "./site";
 
 describe("site origin", () => {
@@ -15,7 +16,7 @@ describe("site origin", () => {
 describe("robots and sitemap", () => {
   it("lists only public pages; account, checkout and trips stay out", () => {
     const entries = sitemap().map((entry) => new URL(entry.url));
-    const urls = [...new Set(entries.map((url) => url.pathname))];
+    const urls = [...new Set(entries.map((url) => splitLocalePath(url.pathname).path))];
     expect(urls).toEqual([
       "/", "/hotels", "/flights", "/cars", "/how-to-book",
       "/guides", "/guides/book-a-hotel", "/guides/book-a-flight", "/guides/rent-a-car", "/guides/total-price",
@@ -25,8 +26,8 @@ describe("robots and sitemap", () => {
     ]);
     for (const path of ["/account", "/checkout", "/trips"]) expect(urls).not.toContain(path);
     // Only collections are listed: no search (places, dates, counters or age band) ever reaches the sitemap.
-    // The only query is a language URL.
-    expect(entries.every((url) => [...url.searchParams.keys()].every((key) => key === "lang"))).toBe(true);
+    // Languages are folders, so no URL carries a query.
+    expect(entries.every((url) => url.search === "")).toBe(true);
   });
 
   it("keeps the draft legal pages out of the sitemap until counsel approves them", () => {

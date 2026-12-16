@@ -5,7 +5,9 @@ import { ArrowRight, Compass } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { enabledProducts } from "@/lib/products";
 
-export const metadata: Metadata = { title: "Page not found", robots: { index: false } };
+// Next adds `robots: noindex` to every not-found response itself. `null` drops the layout's
+// index tag so that noindex is the only robots tag on the page.
+export const metadata: Metadata = { title: "Page not found", robots: null };
 
 export default function NotFound() {
   const tx=useCopy();
