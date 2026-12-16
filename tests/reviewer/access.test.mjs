@@ -16,11 +16,11 @@ assert.match(name, /^\/djl_mock_reviewer_[a-f0-9]{12}$/);
 let clock = new Date('2026-12-04T07:00:00Z');
 config.now = () => clock;
 const roles = {
-  support: ['cases'], manager: ['cases'], risk_analyst: ['risk'],
+  support: ['cases', 'support'], manager: ['cases', 'support'], risk_analyst: ['risk'],
   finance: ['refunds'], admin_A: ['access'], admin_B: ['access'], auditor: ['audit'],
-  support_peer: ['cases'], support_other: ['cases'], risk_peer: ['risk'], reviewer_risk_unassigned: ['risk'],
+  support_peer: ['cases', 'support'], support_other: ['cases', 'support'], risk_peer: ['risk'], reviewer_risk_unassigned: ['risk'],
 };
-const groups = ['cases', 'risk', 'refunds', 'access', 'audit'];
+const groups = ['cases', 'risk', 'refunds', 'access', 'audit', 'support'];
 const auth = {};
 const diagnostics = [];
 const canaries = ['Review Canary Name', 'review-canary@example.invalid', 'Independent canary note'];
@@ -214,6 +214,66 @@ test('risk, refund and access mutations require the expected principals', async 
   });
   await checked(401, '/v1/staff/cases', { token: session.data.token });
   await staff('auditor', casePath, { action: 'add_note', version: 1, reason: 'forbidden' }, 404);
+});
+
+test('support desk: a traveler case reaches same-team support staff only, with versioned replies and audit', async () => {
+  const opened = await checked(201, '/v1/support/cases', { token: traveler,
+    body: { topic: 'refund', subject: 'Refund not received', message: 'Where is my refund?', bookingId: primary, priority: 'urgent' } });
+  assert.match(opened.reference, /^DJL-[0-9A-F]{6}$/);
+  // Another traveler's booking cannot be attached, and another traveler cannot read the case.
+  await checked(400, '/v1/support/cases', { token: foreign, body: { topic: 'refund', subject: 'Probe', message: 'Probe', bookingId: primary } });
+  assert.deepEqual(await checked(404, '/v1/support/cases/' + opened.id, { token: foreign }),
+    await checked(404, '/v1/support/cases/' + randomUUID(), { token: foreign }));
+
+  const listed = await staff('support', '/support?limit=50');
+  const row = listed.items.find(item => item.id === opened.id);
+  assert.ok(row, 'same-team support sees the case');
+  assert.equal(row.fields.priority, 'urgent');
+  assert.equal(row.fields.messages, undefined, 'the queue carries no thread');
+  const detail = await staff('manager', '/support/' + opened.id);
+  assert.deepEqual(detail.fields.messages.map(m => m.author), ['traveler', 'system']);
+  assert.deepEqual(detail.actions, ['reply_support_case', 'resolve_support_case']);
+  assert.equal(JSON.stringify(detail).includes('traveler_A'), false, 'the traveler alias stays out of the staff view');
+  assert.equal((await staff('support', '/support?q=' + opened.reference)).items[0]?.id, opened.id, 'search by reference');
+
+  // Other org, other roles and a missing id all read as the same unavailable record.
+  const missing = await staff('support', '/support/' + randomUUID(), undefined, 404);
+  assert.deepEqual(await staff('support_other', '/support/' + opened.id, undefined, 404), missing);
+  for (const role of ['risk_analyst', 'finance', 'auditor', 'admin_A']) {
+    await staff(role, '/support/' + opened.id, undefined, 404);
+    await staff(role, '/support/' + opened.id, { action: 'reply_support_case', version: detail.version, message: 'Probe' }, 404);
+  }
+
+  await staff('support', '/support/' + opened.id, { action: 'reply_support_case', version: detail.version + 1, message: 'Stale' }, 409);
+  await staff('support', '/support/' + opened.id, { action: 'reply_support_case', version: detail.version, message: '   ' }, 400);
+  await staff('support', '/support/' + opened.id, { action: 'assign', version: detail.version, target: 'support_peer' }, 403);
+  const replied = await staff('support', '/support/' + opened.id,
+    { action: 'reply_support_case', version: detail.version, message: 'The refund settles within 5 business days.' });
+  assert.equal(replied.status, 'awaiting_traveler');
+  assert.equal(replied.version, detail.version + 1);
+
+  const seen = await checked(200, '/v1/support/cases/' + opened.id, { token: traveler });
+  assert.equal(seen.status, 'awaiting_traveler');
+  assert.deepEqual(seen.messages.at(-1), { ...seen.messages.at(-1), author: 'agent', body: 'The refund settles within 5 business days.' });
+  for (const m of seen.messages) assert.deepEqual(Object.keys(m).sort(), ['author', 'body', 'createdAt', 'id'], 'no staff alias reaches the traveler');
+
+  const resolved = await staff('manager', '/support/' + opened.id, { action: 'resolve_support_case', version: replied.version });
+  assert.equal(resolved.status, 'resolved');
+  assert.deepEqual(resolved.actions, ['reply_support_case']);
+  const reopened = await checked(200, '/v1/support/cases/' + opened.id + '/messages', { token: traveler, body: { message: 'Still nothing on my card.' } });
+  assert.equal(reopened.status, 'open');
+  const closed = await checked(200, '/v1/support/cases/' + opened.id + '/close', { token: traveler, body: {} });
+  assert.equal(closed.status, 'closed');
+  await checked(409, '/v1/support/cases/' + opened.id + '/messages', { token: traveler, body: { message: 'After close' } });
+  const final = await staff('support', '/support/' + opened.id);
+  assert.deepEqual(final.actions, []);
+  await staff('support', '/support/' + opened.id, { action: 'reply_support_case', version: final.version, message: 'Too late' }, 403);
+
+  const replies = (await staff('auditor', '/audit?q=reply_support_case&limit=100')).items;
+  const resolves = (await staff('auditor', '/audit?q=resolve_support_case&limit=100')).items;
+  assert.ok(replies.some(e => e.status === 'allow' && e.fields.reason === 'support_reply' && e.fields.actor === 'support'));
+  assert.ok(replies.some(e => e.status === 'deny' && e.fields.reason === 'STALE_VERSION'));
+  assert.ok(resolves.some(e => e.status === 'allow' && e.fields.reason === 'support_resolved' && e.fields.actor === 'manager'));
 });
 
 test('synthetic canaries stay out of normal staff/client responses, persisted envelopes, audit and diagnostics', async () => {

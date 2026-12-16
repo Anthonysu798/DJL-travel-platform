@@ -1042,6 +1042,9 @@
   "One-way rentals are not offered from this location.": "不从该地点提供单程租金。",
   "Online payment": "在线支付",
   "Only part of your history is shown. Open My trips for older bookings.": "只展示你历史的一部分打开我的行程,为旧的订房。",
+  "Only your 1,000 most recent bookings are shown.": "仅显示最近的 1,000 个预订。",
+  "Hide filters": "隐藏筛选条件",
+  "Show filters": "显示筛选条件",
   "Only saved destinations will be added. Your search history stays on this device.": "仅添加收藏的目的地。搜索记录保留在此设备上。",
   "Ontario": "安大略省",
   "Open": "打开",
@@ -2270,5 +2273,15 @@
   "{0} late fee until pick-up at {1}": "在 {1} 取车前取消，需支付 {0} 的临近取车取消费",
   "Free cancellation ended at {0}.": "免费取消期已于 {0} 结束。",
   "The cancellation deadline passed at {0}.": "取消期限已于 {0} 截止。",
-  "The free cancellation window has ended.": "免费取消期已结束。"
+  "The free cancellation window has ended.": "免费取消期已结束。",
+  "Your session ended, so your earlier quote no longer holds. This is a fresh quote: check the total and agree again before you pay.": "您的登录已结束，之前的报价已失效。这是最新报价：请核对总价并再次同意后付款。",
+  "Adults": "成人",
+  "Children": "儿童",
+  "Ages 18 or older": "18 岁及以上",
+  "Ages 0 to 17": "0 至 17 岁",
+  "1 adult": "1 位成人",
+  "{0} adults": "{0} 位成人",
+  "1 child": "1 名儿童",
+  "{0} children": "{0} 名儿童",
+  "One room, up to 6 guests": "一间客房，最多 6 位客人"
 }

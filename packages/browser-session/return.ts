@@ -3,10 +3,17 @@ import { closeSessionDrawers } from "./transition";
 type Identity = { alias: string; role: string; audience: string };
 type Phase = "checking" | "offline" | "idle";
 export type ReturnDenial = "expired" | "mismatch";
+/**
+ * quietReturnMs: a return within this long of leaving (another tab, another window) is checked in the background
+ * with the page left in place. The cover appears only if the check finds a different or expired session; a failed
+ * network check leaves the page as it is, since the server still checks every request. A longer absence covers the
+ * page while hidden and checks as before. Leave it out to cover on every return (staff).
+ */
+export type ReturnOptions = { quietReturnMs?: number };
 
 // A visibility guard, never an authority for access. Leave the server idle
 // timer alone until someone actually returns. No credentials cross tabs.
-export function watchSessionReturn(owner: Identity, denied: (reason: ReturnDenial) => void) {
+export function watchSessionReturn(owner: Identity, denied: (reason: ReturnDenial) => void, options: ReturnOptions = {}) {
   const cover = document.getElementById("session-return");
   const buttons = cover?.querySelectorAll("button");
   const flags = document.body.dataset;
@@ -17,6 +24,8 @@ export function watchSessionReturn(owner: Identity, denied: (reason: ReturnDenia
   let blurred = false;
   let restoreFocus: HTMLElement | null = null;
   let previousAlert: HTMLElement | null = null;
+  const quietMs = options.quietReturnMs ?? 0;
+  let away: ReturnType<typeof setTimeout> | undefined;
 
   function protect(phase: Phase) {
     clearTimeout(idle);
@@ -59,10 +68,12 @@ export function watchSessionReturn(owner: Identity, denied: (reason: ReturnDenia
     }, idleLimit);
   }
 
-  async function verify() {
+  async function verify(quiet = false) {
     if (stopped || flags.travelSession || controller || document.visibilityState === "hidden") return;
     blurred = false;
-    protect("checking");
+    // A quiet check never covers a page the traveler is looking at; a covered page is checked as usual.
+    quiet = quiet && !flags.travelReturn;
+    if (!quiet) protect("checking");
     const current = new AbortController();
     controller = current;
     const timeout = setTimeout(() => current.abort(), 12_000);
@@ -73,7 +84,7 @@ export function watchSessionReturn(owner: Identity, denied: (reason: ReturnDenia
       });
       if (stale()) return;
       if (!res.ok && ![401, 403].includes(res.status)) {
-        protect("offline");
+        if (!quiet) protect("offline");
         return;
       }
       const viewer = res.ok ? await res.json() : null;
@@ -81,13 +92,14 @@ export function watchSessionReturn(owner: Identity, denied: (reason: ReturnDenia
       if (!viewer || viewer.alias !== owner.alias || viewer.role !== owner.role ||
           viewer.audience !== owner.audience) {
         stopped = true;
+        if (quiet) protect("checking");
         denied(res.status === 401 ? "expired" : "mismatch");
         return;
       }
-      release();
+      if (flags.travelReturn) release();
       activity();
     } catch {
-      if (!stale()) protect("offline");
+      if (!stale() && !quiet) protect("offline");
     } finally {
       clearTimeout(timeout);
       if (controller === current) controller = undefined;
@@ -99,9 +111,19 @@ export function watchSessionReturn(owner: Identity, denied: (reason: ReturnDenia
     if (document.visibilityState === "hidden") {
       controller?.abort();
       controller = undefined;
-      protect("checking");
+      if (!quietMs) protect("checking");
+      else {
+        clearTimeout(away);
+        away = setTimeout(() => {
+          if (!stopped && !flags.travelSession && document.visibilityState === "hidden") protect("checking");
+        }, quietMs);
+      }
     } else if (flags.travelReturn) {
+      clearTimeout(away);
       void verify();
+    } else if (quietMs) {
+      clearTimeout(away);
+      void verify(true);
     }
   }
   // Minimizing a window can leave visibilityState at "visible".
@@ -114,22 +136,25 @@ export function watchSessionReturn(owner: Identity, denied: (reason: ReturnDenia
   function focus() {
     // A modal closing or Tab crossing a focus boundary can re-focus the
     // window. Offline and idle prompts need an explicit user decision.
-    if (blurred && !flags.travelReturn) void verify();
+    if (blurred && !flags.travelReturn) void verify(quietMs > 0);
     blurred = false;
   }
-  buttons?.forEach(button => button.addEventListener("click", verify));
+  const retry = () => void verify();
+  buttons?.forEach(button => button.addEventListener("click", retry));
   document.addEventListener("visibilitychange", visibility);
   document.addEventListener("pointerdown", activity, true);
   document.addEventListener("keydown", activity, true);
   window.addEventListener("blur", blur);
   window.addEventListener("focus", focus);
   activity();
-  visibility();
+  // On mount, only a hidden or already covered page needs anything; a visible page was just rendered for this session.
+  if (document.visibilityState === "hidden" || flags.travelReturn) visibility();
   return () => {
     stopped = true;
     clearTimeout(idle);
+    clearTimeout(away);
     controller?.abort();
-    buttons?.forEach(button => button.removeEventListener("click", verify));
+    buttons?.forEach(button => button.removeEventListener("click", retry));
     document.removeEventListener("visibilitychange", visibility);
     document.removeEventListener("pointerdown", activity, true);
     document.removeEventListener("keydown", activity, true);

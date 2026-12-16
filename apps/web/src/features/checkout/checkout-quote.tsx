@@ -10,6 +10,8 @@ import type { Offer, Quote } from "@contract";
 import { RateChips } from "@/features/hotels/rate-chips";
 import { quoteStatus } from "@/features/products/offer-cancellation";
 import { LiveGenericTerms, LiveTermsLine } from "@/features/products/live-terms";
+import { useCopy } from "#copy";
+import { money } from "@/lib/format";
 
 type CurrentQuote = { quote: Quote | null; setQuote: (quote: Quote | null) => void };
 
@@ -45,4 +47,27 @@ export function CheckoutSummaryTerms({ offer }: { offer: Offer }) {
     <LiveTermsLine offer={offer} status={status} className="mt-4" />
     <LiveGenericTerms offer={offer} status={status} terms={quote?.terms ?? offer.terms} className="panel-note" />
   </>;
+}
+
+/**
+ * True when the server's quote confirms the offer's own total, so the offer's server lines (subtotal and taxes)
+ * still add up to what the traveler pays. A changed price shows its new total alone.
+ */
+export function quoteMatchesOffer(quote: Pick<Quote, "totalMinor" | "currency">, offer: Offer) {
+  return quote.totalMinor === offer.totalMinor && quote.currency === offer.currency
+    && offer.baseMinor + offer.taxMinor === offer.totalMinor;
+}
+
+/**
+ * The amount in the summary aside: the listed online total before a quote, the quote's total once there is one,
+ * and any amount collected at the property as its own line. Amounts are the server's; nothing is added up here.
+ */
+export function CheckoutSummaryTotal({ offer }: { offer: Offer }) {
+  const tx = useCopy();
+  const quote = useCurrentQuote();
+  const currency = quote?.currency ?? offer.currency;
+  return <dl className="costs summary-total mt-4" aria-live="polite">
+    <div className="total"><dt>{tx(quote ? "Pay now" : "Listed online total")}</dt><dd>{tx(money(quote?.totalMinor ?? offer.totalMinor, currency))}</dd></div>
+    {offer.propertyFeeMinor > 0 && <div><dt>{tx("Pay at property")}</dt><dd>{tx(money(offer.propertyFeeMinor, currency))}</dd></div>}
+  </dl>;
 }

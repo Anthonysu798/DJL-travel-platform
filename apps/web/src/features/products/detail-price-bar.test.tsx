@@ -19,7 +19,7 @@ afterEach(() => { scope.IntersectionObserver = original; });
 
 function setup() {
   return render(<>
-    <div id="price-card"><a href="/checkout?offer=x">Check final price</a></div>
+    <div id="price-card"><a href="/checkout?offer=x">Continue to checkout</a></div>
     <DetailPriceBar total="USD 132.21" note="Rental total for your dates" href="/checkout?offer=x" cardId="price-card" />
   </>);
 }
@@ -41,9 +41,9 @@ describe("detail price bar", () => {
     expect(bar()).not.toHaveAttribute("inert");
     expect(bar()).toHaveTextContent("USD 132.21");
     expect(bar()).toHaveTextContent("Rental total for your dates");
-    // Same destination as the card's link, but a name of its own: never two "Check final price" links.
-    expect(screen.getByRole("link", { name: "Continue to checkout" })).toHaveAttribute("href", "/checkout?offer=x");
-    expect(screen.getAllByRole("link", { name: /Check final price/ })).toHaveLength(1);
+    // Same destination as the card's link, but a name of its own: never two "Continue to checkout" links.
+    expect(screen.getByRole("link", { name: "Continue" })).toHaveAttribute("href", "/checkout?offer=x");
+    expect(screen.getAllByRole("link", { name: "Continue to checkout" })).toHaveLength(1);
   });
 
   it("hides when the price card comes into view, and stays hidden once the card has been scrolled past (footer)", () => {

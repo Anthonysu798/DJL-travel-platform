@@ -30,6 +30,8 @@ try {
       const matchesQuery = (url, fields) => url.pathname === '/' + search.kind &&
         Object.entries(fields).every(([name, value]) => url.searchParams.get(name) === value);
       await page.goto(origin + '/' + search.kind + '?' + new URLSearchParams(search.dates));
+      // Up to 940 px the filters fold behind one button so the results come first.
+      if (width <= 940) await page.getByRole('button', {name:'Show filters', exact:true}).press('Enter');
       for (const [field, value] of Object.entries(search.choice)) {
         if (search.kind === 'flights') {
           const choice = field === 'sort' ? 'Shortest flight' : 'Nonstop';

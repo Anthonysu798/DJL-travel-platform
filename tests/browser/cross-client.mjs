@@ -42,7 +42,7 @@ try{
    await p.locator('select[name=guests]').selectOption('2');await button('Search hotels').click();
    await p.waitForURL('**/hotels?**');
    const row=p.getByRole('article').filter({has:p.getByRole('heading',{name:'Grand Resort & Residences',exact:true})});
-   await row.getByRole('link',{name:'View room'}).click();await p.getByRole('link',{name:'Check final price'}).click();
+   await row.getByRole('link',{name:'View room'}).click();await p.getByRole('link',{name:'Continue to checkout'}).click();
    stage='fresh total and consent';
    await button('Check final price').click();
    const consent=p.getByRole('checkbox',{name:/I accept the total/});

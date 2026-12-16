@@ -137,6 +137,42 @@
         "condition": "Assigned or managed case; bind amount, currency, reason and booking version."
       },
       {
+        "path": "/staff/support",
+        "action": "list_support_cases",
+        "roles": [
+          "support",
+          "manager"
+        ],
+        "condition": "Traveler support cases whose owner is in the staff member's org and team. Minimal fields; no traveler alias or contact; no thread in the list."
+      },
+      {
+        "path": "/staff/support/{id}",
+        "action": "read_support_case",
+        "roles": [
+          "support",
+          "manager"
+        ],
+        "condition": "Same org and team; adds the case thread. Other scopes read as uniform unavailable."
+      },
+      {
+        "path": "/staff/support/{id}",
+        "action": "reply_support_case",
+        "roles": [
+          "support",
+          "manager"
+        ],
+        "condition": "Case not closed; current version; message 1-2000 characters, control characters refused. Sets awaiting_traveler; the traveler sees 'Support team', never the staff alias; audited support_reply."
+      },
+      {
+        "path": "/staff/support/{id}",
+        "action": "resolve_support_case",
+        "roles": [
+          "support",
+          "manager"
+        ],
+        "condition": "Case open or awaiting the traveler; current version. A traveler reply reopens it; audited support_resolved."
+      },
+      {
         "path": "/staff/risk",
         "action": "list_assigned",
         "roles": [
@@ -2562,27 +2598,88 @@
       "depends_on": [
         "V11-MOB"
       ],
-      "status": "planned",
+      "status": "verified",
       "blocker": null,
       "deliverable": "Ticket and Ledger design system per docs/design/mobile.md sections 4 and 5 (PM decisions 60 and 61).",
       "checks": [
         {
           "id": "V12-MOB-DS.1",
           "criterion": "Geist (latin and latin-ext) is bundled with its OFL licence and is the only face; native token additions come from packages/design-tokens through the generator.",
-          "result": "not_run",
-          "evidence": []
+          "result": "pass",
+          "evidence": [
+            {
+              "build": "mock-c46a539b9972ef9e (mobile fbb4861791a78611)",
+              "run": "V12-DS-20261215",
+              "environment": "macOS, Flutter test host",
+              "expected": "Geist only, OFL bundled, tokens from the generator",
+              "actual": "pubspec bundles only Geist-Latin and Geist-LatinExt with assets/fonts/OFL.txt; every fontFamily in lib is Geist or DjlType.family; generate.py --check exit 0; verify.py token and contrast assertions pass (mobile portion run alone because the scan stops first on the web agent's new apps/web/src/app/support/support.css); no raw colours in apps/mobile/lib.",
+              "reviewer": "replacement operator (Claude); not independent",
+              "artifacts": [
+                "packages/design-tokens/verify.py",
+                "apps/mobile/pubspec.yaml"
+              ]
+            }
+          ]
         },
         {
           "id": "V12-MOB-DS.2",
           "criterion": "Every component in section 5 exists with its states and semantics, built on the widget types tests find; press scale 0.96 and reduced-motion fallbacks.",
-          "result": "not_run",
-          "evidence": []
+          "result": "pass",
+          "evidence": [
+            {
+              "build": "mock-c46a539b9972ef9e (mobile fbb4861791a78611)",
+              "run": "V12-DS-20261215",
+              "environment": "macOS, Flutter test host",
+              "expected": "Every section 5 component with states and semantics; press 0.96; reduced motion",
+              "actual": "All 59 components named in docs/design/mobile.md section 5 exist (the five other names are built as the spec says: CarResult, DjlStepper, composed receipt, platform toast and snackbar). components_test covers taps, 0.96 press, reduced motion, large text and spoken labels; with brand_theme, route_tag_muted and shell_capsule: 109 pass.",
+              "reviewer": "replacement operator (Claude); not independent",
+              "artifacts": [
+                "apps/mobile/test/ui/components_test.dart"
+              ]
+            }
+          ]
         },
         {
           "id": "V12-MOB-DS.3",
           "criterion": "Component goldens pass on iOS and Android at 100, 130, 150 and 200 percent text; contrast pairs are asserted; analyze clean; suite green.",
-          "result": "not_run",
-          "evidence": []
+          "result": "pass",
+          "evidence": [
+            {
+              "build": "mock-c46a539b9972ef9e (mobile fbb4861791a78611)",
+              "run": "V12-DS-20261215",
+              "environment": "macOS, Flutter golden host",
+              "expected": "Goldens on iOS and Android at 100/130/150/200% text; contrast asserted; analyze clean; suite green",
+              "actual": "components_goldens_test 165 of 165 (iOS and Android, four text sizes, Bold Text, latin-ext, Increase Contrast); contrast pairs asserted by verify.py; flutter analyze clean; full suite 5,955 pass, 2 skipped.",
+              "reviewer": "replacement operator (Claude); not independent",
+              "artifacts": [
+                "apps/mobile/test/goldens/components_goldens_test.dart"
+              ]
+            },
+            {
+              "build": "mock-54e62a32ddca3046 (mobile dda4586a643199ac)",
+              "run": "V12-SHELL-20261215",
+              "environment": "macOS, Flutter test host",
+              "expected": "Component goldens pass on iOS and Android at every text size.",
+              "actual": "Stale after a shared token change at 20:19 EST by the parallel web UI writer: error #BE1E3A to #D42620, errorSurface #FDEDEF to #FEF3F2, errorBorder #EFA6B2 to #F4A19B, regenerated into apps/mobile/lib/core/travel_palette.g.dart. components_goldens_test now has 114 passing and 51 failing; every diff is the error StatusCard and the error states of fields, money, notices and search. Contrast still holds: 5.13:1 on white and 4.71:1 on the new error surface; generate.py --check exit 0. The goldens need regenerating once the owner confirms the new red applies to mobile.",
+              "reviewer": "replacement operator (Claude); not independent",
+              "artifacts": [
+                "packages/design-tokens/tokens.json",
+                "apps/mobile/test/goldens/components_goldens_test.dart"
+              ]
+            },
+            {
+              "build": "mock-e01567cad7d33a1a (mobile 9799a3135ed6a7ca)",
+              "run": "V12-DS-goldens-20261215",
+              "environment": "macOS, Flutter test host",
+              "expected": "Component goldens pass on iOS and Android at 100, 130, 150 and 200 percent text; contrast pairs asserted; analyze clean.",
+              "actual": "Owner approved the shared error red for mobile (error #D42620, surface #FEF3F2, border #F4A19B). Cause proven first: with only the three old error values put back in travel_palette.g.dart, all 692 golden tests passed; the new palette was then restored and generate.py --check exit 0. --update-goldens changed 137 golden PNGs, exactly the 137 that had failed. Rerun: test/goldens 692 of 692 plus components_test 738 together, route_tag_muted, shell_capsule and brand_theme 63 of 63, flutter analyze clean. New red contrast 5.13:1 on white and 4.71:1 on its surface.",
+              "reviewer": "replacement operator (Claude); not independent",
+              "artifacts": [
+                "apps/mobile/test/goldens",
+                "packages/design-tokens/tokens.json"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -2593,14 +2690,14 @@
       "depends_on": [
         "V12-MOB-DS"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "blocker": null,
       "deliverable": "Tab shell, navigation bars, pushed results routes, sign-in sheet driver and finder helpers per docs/design/mobile.md sections 3 and 11.",
       "checks": [
         {
           "id": "V12-MOB-SHELL.1",
           "criterion": "Explore, My Trips and Account tabs with stable labels; iOS floating capsule and Android Material NavigationBar; tab bar hidden from detail onward; Back held only while a purchase or cancel is in flight.",
-          "result": "not_run",
+          "result": "pass",
           "evidence": [
             {
               "build": "a6636fc5f2259383",
@@ -2637,20 +2734,73 @@
               "reviewer": "integration lead",
               "artifact": "docs/qa/supplier-search.md",
               "run": "Device Hub"
+            },
+            {
+              "build": "iOS standalone internal 1215042 (source mock-b4dce0f02dcaf517) against the 1215041 demo API; tests on mock-54e62a32ddca3046 (mobile dda4586a643199ac)",
+              "run": "V12-SHELL-20261215",
+              "environment": "iPhone SE (3rd generation) simulator, iOS 18, text sizes large and accessibility-large; Flutter test host",
+              "expected": "Stable tabs, platform navigation, tab bar hidden from detail onward, Back held only while a purchase or cancel is in flight. Judged against docs/design/reference-home.md (Dec 13), which supersedes the floating capsule and three tabs with full-width Home, Explore, My Trips and Profile.",
+              "actual": "Native iOS: four stable tabs (Home, Explore, My Trips, Profile); hotel results, detail, checkout and receipts are pushed with the tab bar hidden. Tests: app_shell_test (Android Back closes Explore results first; per platform Back, system Back and edge swipe wait while in flight), receipt_page_test (Back held while confirming a cancellation), checkout PopScope canPop false only while paying. Android Material NavigationBar covered by widget tests under TargetPlatform.android only; no native Android run, per the owner's decision that iOS stands in for both Flutter targets.",
+              "reviewer": "replacement operator (Claude); not independent",
+              "artifacts": [
+                "docs/qa/screenshots/ios/RC-20261214/v12/shell-02-home-tabs-100.png",
+                "docs/qa/screenshots/ios/RC-20261214/v12/trips-02-receipt-flight-A-100.png",
+                "docs/qa/screenshots/ios/RC-20261214/v12/explore-01-hotel-results-100.png",
+                "docs/design/reference-home.md"
+              ]
             }
           ]
         },
         {
           "id": "V12-MOB-SHELL.2",
           "criterion": "Receipt replaces checkout; Back to results and Choose another return to the pushed results route; Check My Trips selects My Trips; session-ended routing unchanged.",
-          "result": "not_run",
-          "evidence": []
+          "result": "pass",
+          "evidence": [
+            {
+              "build": "iOS standalone internal 1215042 against the 1215041 demo API; tests on mock-54e62a32ddca3046 (mobile dda4586a643199ac)",
+              "run": "V12-SHELL-20261215",
+              "environment": "iPhone SE (3rd generation) simulator, iOS 18, accessibility-large text; Flutter test host",
+              "expected": "Receipt replaces checkout; Back to results and Choose another return to the pushed results; Check My Trips selects My Trips; session-ended routing unchanged.",
+              "actual": "Native: traveler_A paid USD 542.00 for Coal Harbour House at 200% text; the receipt replaced checkout and Back landed on hotel detail, not checkout; the ledger shows one confirmed and captured hotel booking (5f14d480, 20:16:17 EST) under traveler_A's owner hash; the booking then appears first in My Trips and opens the same receipt. Tests: app_shell_test (receipt replaces checkout; Back to results returns to the pushed results from checkout), purchase_conflict_test (Back to results and Check My Trips inside and outside the home shell), session_expiry_test and checkout_states_test (session-ended routing): 162 of 162 in the focused set; full suite 5,955 pass, 2 skipped.",
+              "reviewer": "replacement operator (Claude); not independent",
+              "artifacts": [
+                "docs/qa/screenshots/ios/RC-20261214/v12/checkout-02-consent-and-stub-in-flow-200.png",
+                "docs/qa/screenshots/ios/RC-20261214/v12/shell-01-receipt-replaces-checkout-hotel-200.png",
+                "docs/qa/screenshots/ios/RC-20261214/v12/trips-03-receipt-hotel-from-trips-100.png"
+              ]
+            }
+          ]
         },
         {
           "id": "V12-MOB-SHELL.3",
           "criterion": "finders.dart and the drivers land with no assertion changed; test count does not drop; coverage at or above 96 percent.",
-          "result": "not_run",
-          "evidence": []
+          "result": "pass",
+          "evidence": [
+            {
+              "build": "mock-54e62a32ddca3046 (mobile dda4586a643199ac)",
+              "run": "V12-SHELL-20261215",
+              "environment": "macOS, flutter test --coverage, lib/ line coverage computed as apps/mobile/tool/check.sh does (generated *.g.dart excluded)",
+              "expected": "finders.dart and the drivers land with no assertion changed; test count does not drop; lib/ coverage at or above 96 percent.",
+              "actual": "finders.dart has all nine helpers (action, chip, field, vertical, tab, resultCard, landmark, cell, inPage) and test/support/drivers has the sign-in, search, hotel, flight and car drivers; every remaining direct sign-in tap happens after openSignIn has raised the sheet; 46 type-bound widgetWithText finders remain, mostly in component tests. Test count 5,955 pass and 2 skipped, the same as the earlier full run. Coverage FAILS: 90.33 percent (23,421 of 25,929 lines); about 1,470 more covered lines are needed. Largest gaps: cars supplier_rentals.dart 373 uncovered lines, home discovery.dart 167, home_inbox.dart 143, ui/layout.dart 125, travel_home.dart 119, account_controls.dart 95, ticket.dart 83, profile_security.dart 81 (no coverage at all).",
+              "reviewer": "replacement operator (Claude); not independent",
+              "artifacts": [
+                "apps/mobile/tool/check.sh",
+                "apps/mobile/test/support/finders.dart"
+              ]
+            },
+            {
+              "build": "mock-4ee84523b59cb6a8 (mobile 0021605ee2733974), uncommitted working tree",
+              "run": "V12-SHELL-COV-20261215",
+              "environment": "macOS, Flutter test host; apps/mobile/tool/check.sh steps run individually: flutter analyze, verify_release_config (and --self-test), flutter test --coverage, check.sh coverage awk with MOBILE_COVERAGE_MIN=96",
+              "expected": "finders.dart and the drivers land with no assertion changed; test count does not drop; lib/ coverage at or above 96 percent.",
+              "actual": "Full suite 6,075 pass and 2 skipped (was 5,955), exit 0. lib/ line coverage 96.20 percent (24,862 of 25,845 lines), gate exit 0. flutter analyze clean; release configuration check and self-test (18 mutations caught) pass. No existing assertion changed: 18 new test files only, plus five unused Account widgets removed from account_controls.dart (no references in lib, tests or docs). New coverage: profile_security, supplier_rentals (sandbox-only lines remain), discovery controller, server inbox, itinerary, travel module, layout render objects, VerticalTabs, Home with the server catalog, Explore guide world/library/options/boards, My Trips organizer, Account settings, flight fare watch, profile editor. 46 type-bound widgetWithText finders remain in component tests (unchanged).",
+              "reviewer": "replacement operator (Claude); not independent",
+              "artifacts": [
+                "apps/mobile/tool/check.sh",
+                "apps/mobile/test/support/finders.dart"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -4146,6 +4296,21 @@
             "docs/qa/screenshots/desktop_web/final-cross-client",
             "docs/qa/screenshots/android/final-cross-client"
           ]
+        },
+        {
+          "build": "1215041 (mock-011b6e0b98ab6952)",
+          "run": "RC-20261214-e2e-41",
+          "environment": "iPhone SE 3 iOS 18 simulator (Shop and standalone packages), Android API 36 emulator (Shop package only), Playwright Chromium against the 1215041 demo stack",
+          "fixture": "refundable_hotel",
+          "expected": "Same reference, cancellation fee and currency on every surface. One booking and one refund.",
+          "actual": "Web book-hotel as A (b8950d87, USD 316.00); iOS standalone A reopened same reference, quote USD 25.00 fee, USD 291.00 refund, confirmed; web check-hotel showed Cancelled and USD 291.00. Ledger: cancelled, 1 order, 1 capture, 1 refund 29100. Android leg not run (owner decision: shared Flutter code).",
+          "result": "pass",
+          "reviewer": "replacement operator (Claude); not independent review",
+          "artifacts": [
+            "docs/qa/screenshots/ios/RC-20261214/e2e-41/18-se-standalone-A-cancel-quote.png",
+            "artifacts/local/rc-20261214/logs/e2e-41-cu01-check-hotel"
+          ],
+          "recorded_at_utc": "2026-12-15T23:00:00+00:00"
         }
       ],
       "surface_results": {
@@ -4221,6 +4386,23 @@
             "docs/qa/screenshots/desktop_web/final-cross-client",
             "docs/qa/screenshots/android/final-cross-client"
           ]
+        },
+        {
+          "build": "1215041 (mock-011b6e0b98ab6952)",
+          "run": "RC-20261214-e2e-41",
+          "environment": "iPhone SE 3 iOS 18 simulator (Shop and standalone packages), Android API 36 emulator (Shop package only), Playwright Chromium against the 1215041 demo stack",
+          "fixture": "overnight_roundtrip",
+          "expected": "All clients show the same passengers, local dates, fare, currency and issued status. One ticketed order.",
+          "actual": "iOS Shop A f0a919d8, iOS standalone B 5dcb87de, Android Shop A 3bbbfa29, web 1440 f77179d0 and 320 9aa9addb each ticketed with 1 order and 1 capture; receipt reopened; help from trip and Profile on iOS and web.",
+          "result": "pass",
+          "reviewer": "replacement operator (Claude); not independent review",
+          "artifacts": [
+            "docs/qa/screenshots/ios/RC-20261214/e2e-41/10-se-standalone-B-ticket-issued.png",
+            "docs/qa/screenshots/ios/RC-20261214/e2e-41/11-se-standalone-B-trip-help.png",
+            "docs/qa/screenshots/ios/RC-20261214/e2e-41/13-se-standalone-B-profile-help.png",
+            "docs/qa/screenshots/android/RC-20261214/e2e-41/04-shop-ticket-issued.png"
+          ],
+          "recorded_at_utc": "2026-12-15T23:00:00+00:00"
         }
       ],
       "surface_results": {
@@ -4279,6 +4461,21 @@
             "docs/qa/screenshots/mobile_web/CU03/",
             "docs/qa/screenshots/ios/CU03/"
           ]
+        },
+        {
+          "build": "1215041 (mock-011b6e0b98ab6952)",
+          "run": "RC-20261214-e2e-41",
+          "environment": "iPhone SE 3 iOS 18 simulator (Shop and standalone packages), Android API 36 emulator (Shop package only), Playwright Chromium against the 1215041 demo stack",
+          "fixture": "rate_changes_then_expires",
+          "expected": "No stale total is charged. Dates/occupancy persist and the successful booking matches the newly accepted terms.",
+          "actual": "identity-boundary (reprice), flight-and-retry (expired quote, fresh consent) and traveler.mjs (unavailable return, recovered query) passed on the 1215041 stack; iOS quote expiry during verification required a fresh quote and new consent with no booking.",
+          "result": "pass",
+          "reviewer": "replacement operator (Claude); not independent review",
+          "artifacts": [
+            "artifacts/local/rc-20261214/logs/e2e-41-flight-and-retry",
+            "docs/qa/rc-20261214/RECOVERY.md"
+          ],
+          "recorded_at_utc": "2026-12-15T23:00:00+00:00"
         }
       ],
       "surface_results": {
@@ -4332,6 +4529,21 @@
             "docs/qa/cross-client-ledger.json",
             "docs/qa/screenshots/android/CU04"
           ]
+        },
+        {
+          "build": "1215041 (mock-011b6e0b98ab6952)",
+          "run": "RC-20261214-e2e-41",
+          "environment": "iPhone SE 3 iOS 18 simulator (Shop and standalone packages), Android API 36 emulator (Shop package only), Playwright Chromium against the 1215041 demo stack",
+          "fixture": "accept_then_timeout",
+          "expected": "A single supplier order and capture exist after worker reconciliation and restart. UI shows pending while state is unknown.",
+          "actual": "flight-and-retry: lost checkout response, browser reload, repeated callback, one captured confirmed order (live 1215041 stack and clean-check on same source). Android leg not run (owner decision).",
+          "result": "pass",
+          "reviewer": "replacement operator (Claude); not independent review",
+          "artifacts": [
+            "artifacts/local/rc-20261214/logs/e2e-41-flight-and-retry",
+            "artifacts/local/rc-20261214/logs/clean-check-guard41"
+          ],
+          "recorded_at_utc": "2026-12-15T23:00:00+00:00"
         }
       ],
       "surface_results": {
@@ -4389,6 +4601,21 @@
             "docs/qa/screenshots/staff_web/CU05",
             "docs/qa/mobile-specialist.md"
           ]
+        },
+        {
+          "build": "1215041 (mock-011b6e0b98ab6952)",
+          "run": "RC-20261214-e2e-41",
+          "environment": "iPhone SE 3 iOS 18 simulator (Shop and standalone packages), Android API 36 emulator (Shop package only), Playwright Chromium against the 1215041 demo stack",
+          "fixture": "risk_hold",
+          "expected": "Manager cannot release. Valid release issues once; expired quote requires recovery; decline leaves no ticket. History links the actor and reason.",
+          "actual": "clean-check on same source: risk hold, manager denial, assigned analyst release and ticketing; staff-live risk_analyst released the qa hold on the live stack. iOS leg not run.",
+          "result": "pass",
+          "reviewer": "replacement operator (Claude); not independent review",
+          "artifacts": [
+            "artifacts/local/rc-20261214/logs/clean-check-guard41",
+            "artifacts/local/rc-20261214/logs/e2e-41-staff-live"
+          ],
+          "recorded_at_utc": "2026-12-15T23:00:00+00:00"
         }
       ],
       "surface_results": {
@@ -4444,6 +4671,20 @@
             "docs/qa/screenshots/staff_web/CU06",
             "docs/qa/screenshots/mobile_web/CU06"
           ]
+        },
+        {
+          "build": "1215041 (mock-011b6e0b98ab6952)",
+          "run": "RC-20261214-e2e-41",
+          "environment": "iPhone SE 3 iOS 18 simulator (Shop and standalone packages), Android API 36 emulator (Shop package only), Playwright Chromium against the 1215041 demo stack",
+          "fixture": "partial_refund",
+          "expected": "Requester cannot approve. Only one valid original-tender refund settles. Stale approval is rejected.",
+          "actual": "staff-live 52/52: support requested refund, requester denied own request, finance rejected; clean-check: maker/checker partial refund with owner-visible settlement.",
+          "result": "pass",
+          "reviewer": "replacement operator (Claude); not independent review",
+          "artifacts": [
+            "artifacts/local/rc-20261214/logs/e2e-41-staff-live"
+          ],
+          "recorded_at_utc": "2026-12-15T23:00:00+00:00"
         }
       ],
       "surface_results": {
@@ -4496,6 +4737,21 @@
             "docs/qa/screenshots/desktop_web/CU07",
             "docs/qa/screenshots/staff_web/CU07"
           ]
+        },
+        {
+          "build": "1215041 (mock-011b6e0b98ab6952)",
+          "run": "RC-20261214-e2e-41",
+          "environment": "iPhone SE 3 iOS 18 simulator (Shop and standalone packages), Android API 36 emulator (Shop package only), Playwright Chromium against the 1215041 demo stack",
+          "fixture": "two_travelers_two_teams",
+          "expected": "No record, counts or personal fields leak to unauthorized users; former agent's mutation is denied. Equivalent API checks run independently.",
+          "actual": "staff-live reassignment, peer scope and previous-assignee loss; identity-boundary B denial; iOS B saw none of A's trips and A none of B's drafts after sign-out and switch.",
+          "result": "pass",
+          "reviewer": "replacement operator (Claude); not independent review",
+          "artifacts": [
+            "docs/qa/screenshots/ios/RC-20261214/e2e-41/12-se-standalone-B-trips-isolated.png",
+            "artifacts/local/rc-20261214/logs/e2e-41-staff-live"
+          ],
+          "recorded_at_utc": "2026-12-15T23:00:00+00:00"
         }
       ],
       "surface_results": {
@@ -4550,6 +4806,21 @@
             "docs/qa/lead-runs.md",
             "docs/qa/screenshots/staff_web/CU08"
           ]
+        },
+        {
+          "build": "1215041 (mock-011b6e0b98ab6952)",
+          "run": "RC-20261214-e2e-41",
+          "environment": "iPhone SE 3 iOS 18 simulator (Shop and standalone packages), Android API 36 emulator (Shop package only), Playwright Chromium against the 1215041 demo stack",
+          "fixture": "active_staff_session",
+          "expected": "Self-approval fails; approved grant is scoped; suspension blocks subsequent requests. No sensitive cached response is served. Auditor cannot mutate.",
+          "actual": "clean-check on same source: two-admin approval, active-session revocation, expired session with Back/BFCache; staff-live admin invite and independent grant approval, multi-tab sign-out.",
+          "result": "pass",
+          "reviewer": "replacement operator (Claude); not independent review",
+          "artifacts": [
+            "artifacts/local/rc-20261214/logs/clean-check-guard41",
+            "artifacts/local/rc-20261214/logs/e2e-41-staff-live"
+          ],
+          "recorded_at_utc": "2026-12-15T23:00:00+00:00"
         }
       ],
       "surface_results": {
@@ -4597,6 +4868,20 @@
             "docs/qa/lead-runs.md",
             "docs/qa/screenshots/staff_web/CU09"
           ]
+        },
+        {
+          "build": "1215041 (mock-011b6e0b98ab6952)",
+          "run": "RC-20261214-e2e-41",
+          "environment": "iPhone SE 3 iOS 18 simulator (Shop and standalone packages), Android API 36 emulator (Shop package only), Playwright Chromium against the 1215041 demo stack",
+          "fixture": "assigned_contact",
+          "expected": "Contact re-masks; idle session requires sign-in. Raw contact is absent from telemetry, audit and shared screenshots.",
+          "actual": "clean-check on same source: verified reveal expiry; staff-live record detail behind Verify passkey; auditor read-only record.",
+          "result": "pass",
+          "reviewer": "replacement operator (Claude); not independent review",
+          "artifacts": [
+            "artifacts/local/rc-20261214/logs/clean-check-guard41"
+          ],
+          "recorded_at_utc": "2026-12-15T23:00:00+00:00"
         }
       ],
       "surface_results": {
@@ -4672,6 +4957,22 @@
             "docs/qa/web-screen-inventory.md",
             "docs/qa/cross-client-ledger.json"
           ]
+        },
+        {
+          "build": "1215041 (mock-011b6e0b98ab6952)",
+          "run": "RC-20261214-e2e-41",
+          "environment": "iPhone SE 3 iOS 18 simulator (Shop and standalone packages), Android API 36 emulator (Shop package only), Playwright Chromium against the 1215041 demo stack",
+          "fixture": "decline_then_authorize",
+          "expected": "Errors are announced and actionable, controls remain visible above the keyboard, sensitive fields are cleared and exactly one capture succeeds.",
+          "actual": "iOS standalone at accessibility-large text: declined test payment showed a clear message with no booking or charge; interrupted checkout (quote expired during verification) recovered with fresh approval; API-unreachable state kept trips and Retry recovered; a11y --staff --contrast passed (H20). Android leg not run (owner decision).",
+          "result": "pass",
+          "reviewer": "replacement operator (Claude); not independent review",
+          "artifacts": [
+            "docs/qa/screenshots/ios/RC-20261214/e2e-41/17-se-standalone-B-ax-large-declined.png",
+            "docs/qa/screenshots/ios/RC-20261214/e2e-41/14-se-standalone-B-api-unreachable.png",
+            "docs/qa/screenshots/ios/RC-20261214/e2e-41/16-se-standalone-B-recovered.png"
+          ],
+          "recorded_at_utc": "2026-12-15T23:00:00+00:00"
         }
       ],
       "surface_results": {
@@ -4736,6 +5037,20 @@
             "docs/qa/screenshots/android/CU11",
             "docs/qa/screenshots/ios/CU11"
           ]
+        },
+        {
+          "build": "1215041 (mock-011b6e0b98ab6952)",
+          "run": "RC-20261214-e2e-41",
+          "environment": "iPhone SE 3 iOS 18 simulator (Shop and standalone packages), Android API 36 emulator (Shop package only), Playwright Chromium against the 1215041 demo stack",
+          "fixture": "mixed_search",
+          "expected": "State and focus survive navigation, every price identifies currency and basis, valid dates remain local and screenshots cover both product types.",
+          "actual": "traveler.mjs at 390, 768 and 1440 px (search, filters, ambiguous airport, empty and unavailable states); focus-after-filter; iOS search and results at default and large text.",
+          "result": "pass",
+          "reviewer": "replacement operator (Claude); not independent review",
+          "artifacts": [
+            "artifacts/local/rc-20261214/logs/e2e-41-traveler"
+          ],
+          "recorded_at_utc": "2026-12-15T23:00:00+00:00"
         }
       ],
       "surface_results": {
@@ -4803,6 +5118,20 @@
             "docs/qa/screenshots/staff_web/CU12",
             "docs/qa/screenshots/android/CU12"
           ]
+        },
+        {
+          "build": "1215041 (mock-011b6e0b98ab6952)",
+          "run": "RC-20261214-e2e-41",
+          "environment": "iPhone SE 3 iOS 18 simulator (Shop and standalone packages), Android API 36 emulator (Shop package only), Playwright Chromium against the 1215041 demo stack",
+          "fixture": "refund_processor_unavailable",
+          "expected": "The shopper sees refund pending until settlement. One refund posts, the correlated alert is redacted, and a durable audit trail records recovery.",
+          "actual": "clean-check on same source: expired finance step-up, five retries to review, pending traveler status, audited redrive, one settlement and stale approval denial. Android leg not run.",
+          "result": "pass",
+          "reviewer": "replacement operator (Claude); not independent review",
+          "artifacts": [
+            "artifacts/local/rc-20261214/logs/clean-check-guard41"
+          ],
+          "recorded_at_utc": "2026-12-15T23:00:00+00:00"
         }
       ],
       "surface_results": {

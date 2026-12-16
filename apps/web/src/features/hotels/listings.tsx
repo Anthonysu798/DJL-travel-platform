@@ -21,6 +21,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { TravelerNotice } from "@/components/traveler-notice";
 import { cn } from "@/components/ui/utils";
 import { SearchForm } from "./search-form";
+import { PhoneFilters } from "./phone-filters";
 import { ResultLink } from "./result-link";
 import { RateChips } from "./rate-chips";
 import { offerTotal } from "@/features/products/offer-parts";
@@ -292,8 +293,9 @@ function ResultsFrame({kind, query, children}: {kind: SearchKind; query: SearchQ
   return <div className="results-layout">
     <aside className="filter-panel" aria-labelledby="filter-heading">
       {config.backdrop&&<RouteMap from={queryValue(query,"origin")} to={queryValue(query,"destination")}/>}
-      <h2 id="filter-heading"><SlidersHorizontal size={16} aria-hidden className="mr-2 inline" />{tx("Filter and sort")}</h2>
-      <FilterForm kind={kind} query={query} />
+      <PhoneFilters heading={<h2 id="filter-heading"><SlidersHorizontal size={16} aria-hidden className="mr-2 inline" />{tx("Filter and sort")}</h2>}>
+        <FilterForm kind={kind} query={query} />
+      </PhoneFilters>
     </aside>
     <section aria-labelledby="result-count" className="results-collection">
       {config.backdrop&&<FareDays query={query}/>}

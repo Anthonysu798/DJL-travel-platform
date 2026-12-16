@@ -168,7 +168,7 @@ All values map to DESIGN.md names. Where DESIGN.md has no native value, the nati
 | lemon / onLemon | `lemon` / `on-lemon` | #F3EF6B / #0E0E10 | Selected or next only |
 | success / successSurface | same | #0B7347 / #E5F4EC | Free tier, confirmed, issued, paid, refund settled |
 | warning / warningSurface | same | #8A5800 / #FFF2D6 | Fee, late and ended tiers, pending, due at property, next-day, offline |
-| error / errorSurface / errorBorder | same | #BE1E3A / #FDEDEF / #EFA6B2 | Field errors, failed regions, declined, needs attention |
+| error / errorSurface / errorBorder | same | #D42620 / #FEF3F2 / #F4A19B | Field errors, failed regions, declined, needs attention |
 | onInk / onInkQuiet / onInkRule (native) | (new) | #FFFFFF / 74% white / 22% white | Text and perforation on the price stub and the refund tracker |
 | inkRaised (native) | (new) | #2C2C31 | A disabled Lemon action on Ink |
 

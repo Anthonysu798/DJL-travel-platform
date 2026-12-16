@@ -84,6 +84,9 @@ const items = {
     fields: { type: "member", role: "support", team: "north", target: "invitee" }, actions: ["invite_suspend_revoke", "request_or_approve_grant"] },
   grant: { id: id(5), title: "Access request", status: "pending", version: 1,
     fields: { type: "grant", role: "auditor", target: "invitee" }, actions: ["request_or_approve_grant"] },
+  support: { id: id(6), title: "Refund not received", status: "open", version: 1,
+    fields: { reference: "DJL-A1B2C3", topic: "refund", priority: "urgent", kind: "hotel", booking: "Lakeside hotel stay", messageCount: 2, lastAuthor: "system" },
+    actions: ["reply_support_case", "resolve_support_case"] },
   audit: { id: "41", title: "add_note", status: "allow", version: 1, fields: { actor: "qa_support", role: "support", objectId: id(1), reason: "case_note" }, actions: [] },
 } satisfies Record<string, StaffItem>;
 const carFacts = { kind: "car", pickup: "YYZ · Mon, Jan 11, 2027 · 10:00 (Toronto time)", dropoff: "YYZ · Thu, Jan 14, 2027 · 10:00 (Toronto time)",
@@ -191,7 +194,7 @@ const screens: Record<string, () => Promise<HTMLElement>> = {
     mocks.session.getSession.mockResolvedValue(null);
     return render(await StaffLayout({ children: <p>Synthetic page</p> })).container;
   },
-  ...Object.fromEntries((["cases", "risk", "refunds", "access", "audit"] as const).map((module) => [`queue:${module}`, async () => {
+  ...Object.fromEntries((["cases", "support", "risk", "refunds", "access", "audit"] as const).map((module) => [`queue:${module}`, async () => {
     const rows: StaffItem[] = module === "audit" ? [items.audit, { ...items.audit, id: "42", title: "invite_suspend_revoke" }]
       : [module === "access" ? items.member : items[module]];
     return render(<QueueView module={module} q="" page={{ items: rows, nextCursor: null }} />).container;

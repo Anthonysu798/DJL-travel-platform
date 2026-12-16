@@ -102,7 +102,7 @@ try {
   await button(main,'Watching fare').waitFor();
   stage = 'inspect and reprice';
   await main.getByRole('link',{name:'View flight'}).first().click();
-  await main.getByRole('link',{ name:'Check final price' }).click();
+  await main.getByRole('link',{ name:'Continue to checkout' }).click();
   await button(main,'Check final price').click();
   await main.getByRole('heading',{name:'Review final price'}).waitFor();
   const consent = main.getByRole('checkbox',{name:/I accept the total/});
@@ -125,7 +125,9 @@ try {
   await refund.locator('summary').press('Enter');
   await refund.getByText(/original payment method/).waitFor();
   assert.equal(await main.locator('main details').count(),6);
-  assert.equal(await main.locator('main a[href^="tel:"],main a[href^="mailto:"],main form').count(),0);
+  // The support desk adds the in-app assistant and owner-scoped cases; still no phone or email channel.
+  assert.equal(await main.locator('main a[href^="tel:"],main a[href^="mailto:"],main .sd-faq form').count(),0);
+  await main.getByRole('textbox',{name:'Message the assistant'}).waitFor();
   await capture(main,'refund-troubleshooting');
   await main.getByRole('link',{name:'Open my trips'}).click();
   await main.locator('main a[href="'+receipt+'"]').first().click();

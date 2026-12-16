@@ -50,7 +50,7 @@ try {
   await page.waitForURL('**/hotels?**');
   const row = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Grand Resort & Residences', exact: true }) });
   await row.getByRole('link', { name: 'View room' }).click();
-  await page.getByRole('link', { name: 'Check final price' }).click();
+  await page.getByRole('link', { name: 'Continue to checkout' }).click();
   await button('Check final price').click();
   await page.getByRole('checkbox').check();
   await button(/^Pay USD/).click();

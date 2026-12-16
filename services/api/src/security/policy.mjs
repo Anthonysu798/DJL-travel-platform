@@ -5,6 +5,8 @@ export const policy = {
   list_assigned:['risk_analyst'],hold_release_or_decline:['risk_analyst'],list_pending:['finance'],
   approve_or_reject:['finance'],read_reconciliation:['finance'],invite_suspend_revoke:['admin'],
   request_or_approve_grant:['admin'],read_filtered_history:['auditor'],
+  list_support_cases:['support','manager'],read_support_case:['support','manager'],
+  reply_support_case:['support','manager'],resolve_support_case:['support','manager'],
 };
 export const allowed = (action, role) => Object.hasOwn(policy, action) && policy[action].includes(role);
 

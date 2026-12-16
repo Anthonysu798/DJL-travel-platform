@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "DJL Hotel and Flight local mock",
-    "version": "1.3.1",
-    "description": "v1.3.1 adds GET /v1/capabilities and an optional X-DJL-Require-Profile header for internal clients. v1.3.0 adds discovery, favorites, history and notifications. v1.2.8 adds pay-at-counter reservations. v1.2.7 adds read-only car rates. v1.2.6 adds (additive, no new required fields): Quote.travelerRequirements (TravelerRequirements: what the quote's supplier needs to book, omitted when nothing beyond today's fields is needed), Purchase.travelers (PurchaseTraveler: title, givenName, familyName, gender, bornOn) and Purchase.contactPhone, sent only when the quote asks for them, and Trip.supplierReferences (SupplierReferences: the supplier's confirmation code and its e-ticket or voucher documents, owner views only). v1.2.5 adds (additive, no new required fields): GET /v1/payment-config (PaymentConfig: provider mock, stripe with the mode's publishableKey, or unavailable), Error.error.clientSecret on 402 PAYMENT_STEP_UP_REQUIRED when the provider is stripe (complete the step with handleNextAction and resubmit the same purchase under the same Idempotency-Key), and Purchase.paymentToken accepted per provider (tok_mock_ in mock mode; ctoken_ or pm_ in stripe mode; anything else INVALID_PAYMENT_TOKEN). v1.2.4 documents (wording only; no new fields, API behaviour unchanged): the hotel destination limit and the hidden-character refusal apply to the value as sent, which the API counts and checks without trimming, so clients trim before sending (v1.2.3 said after trimming); GET /v1/offers/{id} publishes the same rules for hotel offers (maxLength 100 on destination and q). v1.2.3 publishes (additive, no new fields): the hotel destination limit, 100 UTF-16 code units (limits.json hotelDestination, maxLength on GET /v1/hotels destination and q), and the hidden-character refusal (INVALID_QUERY 'Remove hidden characters from the destination.', checked before the length). v1.2.2 adds (additive, no new required fields): CancellationStatus as Offer.details.cancellation on search results and offer detail and as Quote.details.cancellation, computed by the server for the request instant with the same rule as Trip.details.cancellation (inside 24 hours of a car pick-up a refundable rate is tier late); a passed cancellation deadline (cancellationDeadline, cancellationTimeZone, cancellationDeadlineAt) is omitted from offers and quotes; traveler-facing terms name the currency (USD 15.00, never $15.00) and say pick-up; staff car rows show pick-up and drop-off as '<counter> \u00b7 <weekday, month day, year> \u00b7 <HH:MM> (<place> time)'; PUT /v1/account INVALID_DETAILS names error.field name or email; POST /v1/session refuses a traveler alias that has a password (SESSION_UNAVAILABLE). v1.2.1 documents (additive, no new required fields): CancellationQuote.expiresAt as an RFC 3339 date-time; car counter amounts (depositMinor, extraKmMinor) in depositCurrency while young-driver and one-way fees are charged online in totalMinor; the POST /v1/bookings payment-method verification responses and the paymentStatus/supplierStatus a trip reports right after purchase; StaffItem.fields.kind on case and refund rows; details.cancellation omitted when supplier terms do not arrive within 1.5 seconds. v1.2 adds cancellation tiers (CancellationTier; CancellationQuote tier, deadlineAt and lateFeeMinor; CancellationStatus as Trip.details.cancellation), GET /v1/trips/{id}/receipt, Error.error.field on 4xx validation errors, the Retry-After values, the 550-day booking horizon and the purchase, account and password-route error responses. v1.1 added car rentals (GET /v1/cars, kind car, CarDetails, car quote fields), required QuoteRequest.startDate and documented rate-limit and busy responses, error codes and the /livez and /readyz probes. Changes within v1 are additive for readers: clients must tolerate unknown enum values and new optional fields."
+    "version": "1.5.0",
+    "description": "v1.5.0 adds the staff support inbox: GET /v1/staff/support, GET /v1/staff/support/{id} (with the message thread) and POST /v1/staff/support/{id} (actions reply_support_case with StaffCommand.message, and resolve_support_case) for support and manager roles in the traveler's org and team. v1.4.0 adds the traveler support desk: GET/POST /v1/support/cases, GET /v1/support/cases/{id}, POST /v1/support/cases/{id}/messages and /close, and POST /v1/support/assistant. v1.3.1 adds GET /v1/capabilities and an optional X-DJL-Require-Profile header for internal clients. v1.3.0 adds discovery, favorites, history and notifications. v1.2.8 adds pay-at-counter reservations. v1.2.7 adds read-only car rates. v1.2.6 adds (additive, no new required fields): Quote.travelerRequirements (TravelerRequirements: what the quote's supplier needs to book, omitted when nothing beyond today's fields is needed), Purchase.travelers (PurchaseTraveler: title, givenName, familyName, gender, bornOn) and Purchase.contactPhone, sent only when the quote asks for them, and Trip.supplierReferences (SupplierReferences: the supplier's confirmation code and its e-ticket or voucher documents, owner views only). v1.2.5 adds (additive, no new required fields): GET /v1/payment-config (PaymentConfig: provider mock, stripe with the mode's publishableKey, or unavailable), Error.error.clientSecret on 402 PAYMENT_STEP_UP_REQUIRED when the provider is stripe (complete the step with handleNextAction and resubmit the same purchase under the same Idempotency-Key), and Purchase.paymentToken accepted per provider (tok_mock_ in mock mode; ctoken_ or pm_ in stripe mode; anything else INVALID_PAYMENT_TOKEN). v1.2.4 documents (wording only; no new fields, API behaviour unchanged): the hotel destination limit and the hidden-character refusal apply to the value as sent, which the API counts and checks without trimming, so clients trim before sending (v1.2.3 said after trimming); GET /v1/offers/{id} publishes the same rules for hotel offers (maxLength 100 on destination and q). v1.2.3 publishes (additive, no new fields): the hotel destination limit, 100 UTF-16 code units (limits.json hotelDestination, maxLength on GET /v1/hotels destination and q), and the hidden-character refusal (INVALID_QUERY 'Remove hidden characters from the destination.', checked before the length). v1.2.2 adds (additive, no new required fields): CancellationStatus as Offer.details.cancellation on search results and offer detail and as Quote.details.cancellation, computed by the server for the request instant with the same rule as Trip.details.cancellation (inside 24 hours of a car pick-up a refundable rate is tier late); a passed cancellation deadline (cancellationDeadline, cancellationTimeZone, cancellationDeadlineAt) is omitted from offers and quotes; traveler-facing terms name the currency (USD 15.00, never $15.00) and say pick-up; staff car rows show pick-up and drop-off as '<counter> \u00b7 <weekday, month day, year> \u00b7 <HH:MM> (<place> time)'; PUT /v1/account INVALID_DETAILS names error.field name or email; POST /v1/session refuses a traveler alias that has a password (SESSION_UNAVAILABLE). v1.2.1 documents (additive, no new required fields): CancellationQuote.expiresAt as an RFC 3339 date-time; car counter amounts (depositMinor, extraKmMinor) in depositCurrency while young-driver and one-way fees are charged online in totalMinor; the POST /v1/bookings payment-method verification responses and the paymentStatus/supplierStatus a trip reports right after purchase; StaffItem.fields.kind on case and refund rows; details.cancellation omitted when supplier terms do not arrive within 1.5 seconds. v1.2 adds cancellation tiers (CancellationTier; CancellationQuote tier, deadlineAt and lateFeeMinor; CancellationStatus as Trip.details.cancellation), GET /v1/trips/{id}/receipt, Error.error.field on 4xx validation errors, the Retry-After values, the 550-day booking horizon and the purchase, account and password-route error responses. v1.1 added car rentals (GET /v1/cars, kind car, CarDetails, car quote fields), required QuoteRequest.startDate and documented rate-limit and busy responses, error codes and the /livez and /readyz probes. Changes within v1 are additive for readers: clients must tolerate unknown enum values and new optional fields."
   },
   "servers": [
     {
@@ -3558,6 +3558,204 @@
         ]
       }
     },
+    "/v1/staff/support": {
+      "get": {
+        "operationId": "listSupport",
+        "description": "Staff audience and explicit action permission required. Responses scope rows before pagination. Staff actions revalidate current grant, scope and object version at execution.",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "headers": {
+              "X-Correlation-ID": {
+                "$ref": "#/components/headers/CorrelationId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffPage"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Uniform unavailable for inaccessible objects. Retry only transport failures with the same intent. A 429 or 503 may carry Retry-After (for example a provider 503 with a hint); wait that long before retrying.",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              },
+              "X-Correlation-ID": {
+                "$ref": "#/components/headers/CorrelationId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          }
+        ]
+      }
+    },
+    "/v1/staff/support/{id}": {
+      "get": {
+        "operationId": "getSupport",
+        "description": "Staff audience and explicit action permission required. Responses scope rows before pagination. Staff actions revalidate current grant, scope and object version at execution.",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "headers": {
+              "X-Correlation-ID": {
+                "$ref": "#/components/headers/CorrelationId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffItem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Uniform unavailable for inaccessible objects. Retry only transport failures with the same intent. A 429 or 503 may carry Retry-After (for example a provider 503 with a hint); wait that long before retrying.",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              },
+              "X-Correlation-ID": {
+                "$ref": "#/components/headers/CorrelationId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          }
+        ]
+      },
+      "post": {
+        "operationId": "actSupport",
+        "description": "Staff audience and explicit action permission required. Responses scope rows before pagination. Staff actions revalidate current grant, scope and object version at execution.",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "headers": {
+              "X-Correlation-ID": {
+                "$ref": "#/components/headers/CorrelationId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffItem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Uniform unavailable for inaccessible objects. Retry only transport failures with the same intent. A 429 or 503 may carry Retry-After (for example a provider 503 with a hint); wait that long before retrying.",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              },
+              "X-Correlation-ID": {
+                "$ref": "#/components/headers/CorrelationId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StaffCommand"
+              }
+            }
+          }
+        }
+      }
+    },
     "/health": {
       "get": {
         "operationId": "health",
@@ -5350,6 +5548,374 @@
           }
         ]
       }
+    },
+    "/v1/support/cases": {
+      "get": {
+        "operationId": "supportCases",
+        "description": "Owner-scoped. Another traveler's case or booking is unavailable. Most recently updated first, without messages.",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "headers": {
+              "X-Correlation-ID": {
+                "$ref": "#/components/headers/CorrelationId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupportCaseList"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Uniform unavailable for inaccessible objects. Retry only transport failures with the same intent. A 429 or 503 may carry Retry-After (for example a provider 503 with a hint); wait that long before retrying.",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              },
+              "X-Correlation-ID": {
+                "$ref": "#/components/headers/CorrelationId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          }
+        ]
+      },
+      "post": {
+        "operationId": "openSupportCase",
+        "description": "Owner-scoped. Another traveler's case or booking is unavailable. bookingId must be one of the traveler's bookings.",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "headers": {
+              "X-Correlation-ID": {
+                "$ref": "#/components/headers/CorrelationId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupportCase"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Uniform unavailable for inaccessible objects. Retry only transport failures with the same intent. A 429 or 503 may carry Retry-After (for example a provider 503 with a hint); wait that long before retrying.",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              },
+              "X-Correlation-ID": {
+                "$ref": "#/components/headers/CorrelationId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenSupportCase"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/support/cases/{id}": {
+      "get": {
+        "operationId": "supportCase",
+        "description": "Owner-scoped. Another traveler's case or booking is unavailable. Includes the full message thread.",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "headers": {
+              "X-Correlation-ID": {
+                "$ref": "#/components/headers/CorrelationId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupportCase"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Uniform unavailable for inaccessible objects. Retry only transport failures with the same intent. A 429 or 503 may carry Retry-After (for example a provider 503 with a hint); wait that long before retrying.",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              },
+              "X-Correlation-ID": {
+                "$ref": "#/components/headers/CorrelationId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          }
+        ]
+      }
+    },
+    "/v1/support/cases/{id}/messages": {
+      "post": {
+        "operationId": "replySupportCase",
+        "description": "Owner-scoped. Another traveler's case or booking is unavailable. A closed case refuses replies with CASE_CLOSED.",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "headers": {
+              "X-Correlation-ID": {
+                "$ref": "#/components/headers/CorrelationId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupportCase"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Uniform unavailable for inaccessible objects. Retry only transport failures with the same intent. A 429 or 503 may carry Retry-After (for example a provider 503 with a hint); wait that long before retrying.",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              },
+              "X-Correlation-ID": {
+                "$ref": "#/components/headers/CorrelationId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupportReply"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/support/cases/{id}/close": {
+      "post": {
+        "operationId": "closeSupportCase",
+        "description": "Owner-scoped. Another traveler's case or booking is unavailable. Idempotent.",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "headers": {
+              "X-Correlation-ID": {
+                "$ref": "#/components/headers/CorrelationId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupportCase"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Uniform unavailable for inaccessible objects. Retry only transport failures with the same intent. A 429 or 503 may carry Retry-After (for example a provider 503 with a hint); wait that long before retrying.",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              },
+              "X-Correlation-ID": {
+                "$ref": "#/components/headers/CorrelationId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Empty"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/support/assistant": {
+      "post": {
+        "operationId": "supportAssistant",
+        "description": "Answers from the published help topics and a summary of the traveler's own bookings. It never changes a booking. provider names the adapter that answered (mock when no live provider is configured or it failed). RATE_LIMITED after 30 questions in 10 minutes.",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Success",
+            "headers": {
+              "X-Correlation-ID": {
+                "$ref": "#/components/headers/CorrelationId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantReply"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Uniform unavailable for inaccessible objects. Retry only transport failures with the same intent. A 429 or 503 may carry Retry-After (for example a provider 503 with a hint); wait that long before retrying.",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              },
+              "X-Correlation-ID": {
+                "$ref": "#/components/headers/CorrelationId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssistantRequest"
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -6286,6 +6852,10 @@
               "CANCELLATION_DEADLINE": {
                 "status": 409,
                 "description": "The cancellation window has closed (past the last deadline; the trip's details.cancellation.tier is then none)."
+              },
+              "CASE_CLOSED": {
+                "status": 409,
+                "description": "The support case is closed. Open a new case to continue."
               },
               "CONSENT_REQUIRED": {
                 "status": 400,
@@ -7285,7 +7855,7 @@
           "fields": {
             "type": "object",
             "additionalProperties": true,
-            "description": "Minimal record facts for the staff role. Case, risk and refund rows carry kind (a ProductKind value: label the row by product and show a generic label for an unknown kind). Car rows on cases, risk and refunds add pickup and dropoff (counter code, local date and 24-hour time and the counter's place-style zone, for example \"YYZ \u00b7 Mon, Jan 11, 2027 \u00b7 10:00 (Toronto time)\"; v1.2.2, previously \"YYZ 2027-01-11 10:00 local\"), vehicleClass and supplier; never the driver's name, age band or contact."
+            "description": "Minimal record facts for the staff role. Case, risk and refund rows carry kind (a ProductKind value: label the row by product and show a generic label for an unknown kind). Car rows on cases, risk and refunds add pickup and dropoff (counter code, local date and 24-hour time and the counter's place-style zone, for example \"YYZ \u00b7 Mon, Jan 11, 2027 \u00b7 10:00 (Toronto time)\"; v1.2.2, previously \"YYZ 2027-01-11 10:00 local\"), vehicleClass and supplier; never the driver's name, age band or contact. Support desk rows (v1.5) carry reference, topic, priority (normal or urgent), kind and booking (empty when the case names no booking), messageCount, lastAuthor, openedAt and updatedAt; the detail adds messages (author traveler, agent or system; body; time). Never the traveler's alias or contact."
           },
           "actions": {
             "type": "array",
@@ -7353,6 +7923,10 @@
           },
           "decision": {
             "type": "string"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 2000
           }
         },
         "required": [
@@ -8149,6 +8723,271 @@
         },
         "required": [
           "items"
+        ],
+        "additionalProperties": false
+      },
+      "SupportTopic": {
+        "type": "string",
+        "enum": [
+          "receipt",
+          "cancellation",
+          "pending",
+          "refund",
+          "checkIn",
+          "carReturn",
+          "other"
+        ]
+      },
+      "SupportMessage": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string",
+            "enum": [
+              "traveler",
+              "agent",
+              "system"
+            ]
+          },
+          "body": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "author",
+          "body",
+          "createdAt"
+        ],
+        "additionalProperties": false
+      },
+      "SupportPreview": {
+        "type": "object",
+        "properties": {
+          "author": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author",
+          "body"
+        ],
+        "additionalProperties": false
+      },
+      "SupportCase": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "string"
+          },
+          "topic": {
+            "$ref": "#/components/schemas/SupportTopic"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "urgent"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "awaiting_traveler",
+              "resolved",
+              "closed"
+            ]
+          },
+          "version": {
+            "type": "integer"
+          },
+          "bookingId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "bookingTitle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          },
+          "messageCount": {
+            "type": "integer"
+          },
+          "lastMessage": {
+            "$ref": "#/components/schemas/SupportPreview"
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SupportMessage"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "reference",
+          "topic",
+          "subject",
+          "priority",
+          "status",
+          "version",
+          "bookingId",
+          "bookingTitle",
+          "createdAt",
+          "updatedAt",
+          "messageCount"
+        ],
+        "additionalProperties": false
+      },
+      "SupportCaseList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SupportCase"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "OpenSupportCase": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "$ref": "#/components/schemas/SupportTopic"
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 120
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "bookingId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "urgent"
+            ]
+          }
+        },
+        "required": [
+          "subject",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "SupportReply": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "AssistantTurn": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "role",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "AssistantRequest": {
+        "type": "object",
+        "properties": {
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssistantTurn"
+            },
+            "description": "1 to 20 turns, starting and ending with the traveler."
+          }
+        },
+        "required": [
+          "messages"
+        ],
+        "additionalProperties": false
+      },
+      "AssistantReply": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "topic": {
+            "$ref": "#/components/schemas/SupportTopic"
+          },
+          "suggestCase": {
+            "type": "boolean"
+          },
+          "provider": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "topic",
+          "suggestCase",
+          "provider"
         ],
         "additionalProperties": false
       }

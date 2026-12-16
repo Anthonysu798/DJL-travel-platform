@@ -1,0 +1,7 @@
+/* Placeholder shapes for task routes while the server render works (components/route-loading.tsx). */
+.route-loading { min-height: 70vh; }
+.route-loading-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.route-loading-grid > :last-child { grid-column: 1 / -1; }
+@media (max-width: 760px) {
+  .route-loading-grid { grid-template-columns: minmax(0, 1fr); }
+}

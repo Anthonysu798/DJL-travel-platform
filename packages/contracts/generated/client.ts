@@ -1,6 +1,6 @@
 // Generated from openapi.json by generate.py. Do not edit.
 
-export const contractVersion = "1.3.1";
+export const contractVersion = "1.5.0";
 
 /** Product kind. Clients must tolerate kinds added in later minor versions and show a generic row for them. */
 export type ProductKind = "hotel" | "flight" | "car";
@@ -77,6 +77,9 @@ export const checkoutPaymentProviderValues: readonly CheckoutPaymentProvider[] =
 
 export type TravelProfile = "mock" | "sandbox" | "unavailable";
 export const travelProfileValues: readonly TravelProfile[] = ["mock", "sandbox", "unavailable"];
+
+export type SupportTopic = "receipt" | "cancellation" | "pending" | "refund" | "checkIn" | "carReturn" | "other";
+export const supportTopicValues: readonly SupportTopic[] = ["receipt", "cancellation", "pending", "refund", "checkIn", "carReturn", "other"];
 
 export interface Offer {
   id: string;
@@ -507,7 +510,7 @@ export interface StaffItem {
   title: string;
   status: string;
   version: number;
-  /** Minimal record facts for the staff role. Case, risk and refund rows carry kind (a ProductKind value: label the row by product and show a generic label for an unknown kind). Car rows on cases, risk and refunds add pickup and dropoff (counter code, local date and 24-hour time and the counter's place-style zone, for example "YYZ · Mon, Jan 11, 2027 · 10:00 (Toronto time)"; v1.2.2, previously "YYZ 2027-01-11 10:00 local"), vehicleClass and supplier; never the driver's name, age band or contact. */
+  /** Minimal record facts for the staff role. Case, risk and refund rows carry kind (a ProductKind value: label the row by product and show a generic label for an unknown kind). Car rows on cases, risk and refunds add pickup and dropoff (counter code, local date and 24-hour time and the counter's place-style zone, for example "YYZ · Mon, Jan 11, 2027 · 10:00 (Toronto time)"; v1.2.2, previously "YYZ 2027-01-11 10:00 local"), vehicleClass and supplier; never the driver's name, age band or contact. Support desk rows (v1.5) carry reference, topic, priority (normal or urgent), kind and booking (empty when the case names no booking), messageCount, lastAuthor, openedAt and updatedAt; the detail adds messages (author traveler, agent or system; body; time). Never the traveler's alias or contact. */
   fields: Record<string, unknown>;
   actions: Array<string>;
 }
@@ -526,6 +529,7 @@ export interface StaffCommand {
   target?: string;
   role?: string;
   decision?: string;
+  message?: string;
 }
 
 export interface StaffWorkspace {
@@ -743,6 +747,68 @@ export interface FareWatchList {
   items: Array<FareWatch>;
 }
 
+export interface SupportMessage {
+  id: string;
+  author: "traveler" | "agent" | "system";
+  body: string;
+  createdAt: string;
+}
+
+export interface SupportPreview {
+  author: string;
+  body: string;
+}
+
+export interface SupportCase {
+  id: string;
+  reference: string;
+  topic: SupportTopic;
+  subject: string;
+  priority: "normal" | "urgent";
+  status: "open" | "awaiting_traveler" | "resolved" | "closed";
+  version: number;
+  bookingId: string | null;
+  bookingTitle: string | null;
+  createdAt: string;
+  updatedAt: string;
+  messageCount: number;
+  lastMessage?: SupportPreview;
+  messages?: Array<SupportMessage>;
+}
+
+export interface SupportCaseList {
+  items: Array<SupportCase>;
+}
+
+export interface OpenSupportCase {
+  topic?: SupportTopic;
+  subject: string;
+  message: string;
+  bookingId?: string | null;
+  priority?: "normal" | "urgent";
+}
+
+export interface SupportReply {
+  message: string;
+}
+
+export interface AssistantTurn {
+  role: "user" | "assistant";
+  text: string;
+}
+
+export interface AssistantRequest {
+  /** 1 to 20 turns, starting and ending with the traveler. */
+  messages: Array<AssistantTurn>;
+}
+
+export interface AssistantReply {
+  text: string;
+  topic: SupportTopic;
+  suggestCase: boolean;
+  provider: string;
+}
+
 export type Transport = (method: string, path: string, body?: unknown, headers?: Record<string,string>) => Promise<unknown>;
 export class DjlClient {
   constructor(private readonly transport: Transport) {}
@@ -794,6 +860,9 @@ export class DjlClient {
   actAccess(id: string, body: StaffCommand): Promise<StaffItem> { return this.transport('POST', `/v1/staff/access/${encodeURIComponent(id)}`, body) as Promise<StaffItem>; }
   listAudit(query: Record<string,string> = {}): Promise<StaffPage> { return this.transport('GET', `/v1/staff/audit` + (Object.keys(query).length ? '?' + new URLSearchParams(query).toString() : '')) as Promise<StaffPage>; }
   getAudit(id: string): Promise<StaffItem> { return this.transport('GET', `/v1/staff/audit/${encodeURIComponent(id)}`) as Promise<StaffItem>; }
+  listSupport(query: Record<string,string> = {}): Promise<StaffPage> { return this.transport('GET', `/v1/staff/support` + (Object.keys(query).length ? '?' + new URLSearchParams(query).toString() : '')) as Promise<StaffPage>; }
+  getSupport(id: string): Promise<StaffItem> { return this.transport('GET', `/v1/staff/support/${encodeURIComponent(id)}`) as Promise<StaffItem>; }
+  actSupport(id: string, body: StaffCommand): Promise<StaffItem> { return this.transport('POST', `/v1/staff/support/${encodeURIComponent(id)}`, body) as Promise<StaffItem>; }
   health(): Promise<Health> { return this.transport('GET', `/health`) as Promise<Health>; }
   liveness(): Promise<Liveness> { return this.transport('GET', `/livez`) as Promise<Liveness>; }
   readiness(): Promise<Readiness> { return this.transport('GET', `/readyz`) as Promise<Readiness>; }
@@ -824,4 +893,10 @@ export class DjlClient {
   fareWatches(): Promise<FareWatchList> { return this.transport('GET', `/v1/fare-watches`) as Promise<FareWatchList>; }
   watchFare(body: FareWatchRequest): Promise<FareWatchList> { return this.transport('POST', `/v1/fare-watches`, body) as Promise<FareWatchList>; }
   unwatchFare(id: string): Promise<FareWatchList> { return this.transport('DELETE', `/v1/fare-watches/${encodeURIComponent(id)}`) as Promise<FareWatchList>; }
+  supportCases(): Promise<SupportCaseList> { return this.transport('GET', `/v1/support/cases`) as Promise<SupportCaseList>; }
+  openSupportCase(body: OpenSupportCase): Promise<SupportCase> { return this.transport('POST', `/v1/support/cases`, body) as Promise<SupportCase>; }
+  supportCase(id: string): Promise<SupportCase> { return this.transport('GET', `/v1/support/cases/${encodeURIComponent(id)}`) as Promise<SupportCase>; }
+  replySupportCase(id: string, body: SupportReply): Promise<SupportCase> { return this.transport('POST', `/v1/support/cases/${encodeURIComponent(id)}/messages`, body) as Promise<SupportCase>; }
+  closeSupportCase(id: string, body: Empty): Promise<SupportCase> { return this.transport('POST', `/v1/support/cases/${encodeURIComponent(id)}/close`, body) as Promise<SupportCase>; }
+  supportAssistant(body: AssistantRequest): Promise<AssistantReply> { return this.transport('POST', `/v1/support/assistant`, body) as Promise<AssistantReply>; }
 }

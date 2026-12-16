@@ -8,6 +8,7 @@ const roles = ["support", "manager", "risk_analyst", "finance", "admin", "audito
 // The client-side mirror of the server permission matrix. The API stays authoritative.
 const matrix: Record<Module, readonly string[]> = {
   cases: ["support", "manager"],
+  support: ["support", "manager"],
   risk: ["risk_analyst"],
   refunds: ["finance"],
   access: ["admin"],
@@ -15,8 +16,8 @@ const matrix: Record<Module, readonly string[]> = {
 };
 
 describe("module rules", () => {
-  it("lists the five modules in navigation order", () => {
-    expect(moduleOrder).toEqual(["cases", "risk", "refunds", "access", "audit"]);
+  it("lists the six modules in navigation order", () => {
+    expect(moduleOrder).toEqual(["cases", "support", "risk", "refunds", "access", "audit"]);
   });
 
   for (const module of moduleOrder) {

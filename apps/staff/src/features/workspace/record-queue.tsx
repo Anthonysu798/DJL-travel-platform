@@ -4,6 +4,7 @@ import type { StaffPage } from "@contract";
 import { ArrowUpRight, Inbox, Search } from "@/components/icons";
 import { StatusChip } from "@/components/status-chip";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { ItemGroup, Item, ItemTitle, ItemDescription } from "@/components/ui/item";
@@ -32,6 +33,15 @@ export async function RecordQueue({ module, search }: {module: Module; search: R
   }
 }
 
+// Support inbox order within a page: open cases first, urgent before normal, then the most recently updated.
+const supportRank: Record<string, number> = { open: 0, awaiting_traveler: 1, resolved: 2, closed: 3 };
+function supportOrder(items: StaffPage["items"]) {
+  const rank = (s: string) => supportRank[s] ?? 4;
+  return [...items].sort((a, b) => rank(a.status) - rank(b.status)
+    || Number(b.fields.priority === "urgent") - Number(a.fields.priority === "urgent")
+    || String(b.fields.updatedAt ?? "").localeCompare(String(a.fields.updatedAt ?? "")));
+}
+
 // What an empty, unfiltered queue holds. Audit history and staff access are not review queues.
 const emptyHints: Record<Module, string> = {
   cases: "Records appear here when they need your review.",
@@ -39,6 +49,7 @@ const emptyHints: Record<Module, string> = {
   refunds: "Records appear here when they need your review.",
   access: "Staff accounts and access requests appear here.",
   audit: "Events appear here as staff act on records.",
+  support: "Traveler support cases appear here when they are opened.",
 };
 
 // Presentational queue: an exact-reference search card, then one row per record. The row link's
@@ -78,13 +89,13 @@ export function QueueView({ module, q, page }: { module: Module; q: string; page
     {page.items.length > 0 && <Card className="queue-results">
       <CardContent className="p-0">
         <ItemGroup>
-          {page.items.map((item) => <Item role="listitem" key={item.id} className="staff-row">
+          {(module === "support" ? supportOrder(page.items) : page.items).map((item) => <Item role="listitem" key={item.id} className="staff-row" data-urgent={module === "support" && item.fields.priority === "urgent" || undefined}>
             <ItemTitle className="staff-row-title"><a href={itemHref(module, item)} className="record-link">
               <span>{tx(module === "audit" ? label(item.title) : item.title)}</span>
               <ArrowUpRight size={16} aria-hidden />
-            </a></ItemTitle>
+            </a>{module === "support" && item.fields.priority === "urgent" && <Badge className="status support-urgent" data-tone="danger">{tx("Urgent")}</Badge>}</ItemTitle>
             <StatusChip status={item.status} />
-            <ItemDescription className="queue-reference" title={item.id}>{item.id}</ItemDescription>
+            <ItemDescription className="queue-reference" title={item.id}>{module === "support" && typeof item.fields.reference === "string" ? item.fields.reference : item.id}</ItemDescription>
           </Item>)}
         </ItemGroup>
       </CardContent>

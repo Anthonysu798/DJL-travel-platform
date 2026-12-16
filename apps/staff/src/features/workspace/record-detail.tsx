@@ -13,6 +13,8 @@ import { CaseActionFields } from "@/features/cases/actions";
 import { RiskActionFields } from "@/features/risk/actions";
 import { RefundActionFields } from "@/features/refunds/actions";
 import { AccessActionFields } from "@/features/access/actions";
+import { SupportActionFields } from "@/features/support/actions";
+import { SupportThread } from "@/features/support/thread";
 import { ApiError, client, message } from "@/lib/http";
 import { passkeyError, passkeyProof } from "@/lib/passkey";
 import { itemHref, label, modules, type Module } from "@/lib/modules";
@@ -30,6 +32,8 @@ const actionLabels: Record<string, string> = {
   approve_or_reject: "Review refund request",
   invite_suspend_revoke: "Manage staff account",
   request_or_approve_grant: "Review access grant",
+  reply_support_case: "Reply to traveler",
+  resolve_support_case: "Mark resolved",
 };
 
 function fieldsFor(module: Module, action: string, kind: unknown) {
@@ -37,6 +41,7 @@ function fieldsFor(module: Module, action: string, kind: unknown) {
   if (module === "risk") return <RiskActionFields />;
   if (module === "refunds") return <RefundActionFields />;
   if (module === "access") return <AccessActionFields action={action} kind={kind} />;
+  if (module === "support") return <SupportActionFields action={action} />;
   return null;
 }
 
@@ -46,6 +51,8 @@ function formCommand(item: StaffItem, action: string, input: FormData): StaffCom
   const target = input.get("target");
   const role = input.get("role");
   const reason = input.get("reason");
+  const reply = input.get("message");
+  if (typeof reply === "string" && reply.trim()) command.message = reply.trim();
   if (typeof decision === "string" && decision) command.decision = decision;
   if (typeof target === "string" && target.trim()) command.target = target.trim();
   if (typeof role === "string" && role) command.role = role;
@@ -149,7 +156,8 @@ export function RecordDetail({ module, initial }: {module: Module; initial: Staf
         else setReplacement(updated);
         setFeedback({assign: "Case reassigned.", add_note: "Case note added.", request_refund: "Refund request sent for review.",
           hold_release_or_decline: "Risk decision recorded.", approve_or_reject: "Refund decision recorded.",
-          invite_suspend_revoke: "Staff account updated.", request_or_approve_grant: "Access decision recorded."}[action] || "Record updated.");
+          invite_suspend_revoke: "Staff account updated.", request_or_approve_grant: "Access decision recorded.",
+          reply_support_case: "Reply sent to the traveler.", resolve_support_case: "Case marked resolved."}[action] || "Record updated.");
         setAction("");
         setFocusFeedback((count) => count + 1);
       }
@@ -181,10 +189,11 @@ export function RecordDetail({ module, initial }: {module: Module; initial: Staf
     <div className={selectable.length ? "work-detail" : "work-detail single"}>
       <Card className="record-card">
         <CardHeader>
-          <CardTitle><h2 className="section-title">{tx(module === "refunds" ? "Refund and settlement" : "Record details")}</h2></CardTitle>
+          <CardTitle><h2 className="section-title">{tx(module === "refunds" ? "Refund and settlement" : module === "support" ? "Case and conversation" : "Record details")}</h2></CardTitle>
         </CardHeader>
         <CardContent className="card-body">
           <RecordFields item={item} module={module} revealed={revealed} />
+          {module === "support" && <SupportThread item={item} />}
           {revealed && <Button variant="outline" className="w-fit" onClick={() => setRevealed("")}>{tx("Mask contact details")}</Button>}
           {module === "refunds" && <Button variant="outline" className="w-fit" onClick={refresh} disabled={busy}>{tx("Refresh status")}</Button>}
           {module !== "audit" && failure && module !== "refunds" && <Button variant="outline" className="w-fit" onClick={refresh}>{tx("Refresh record")}</Button>}

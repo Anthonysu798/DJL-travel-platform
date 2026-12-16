@@ -129,3 +129,15 @@ The [separate browser check](../../../tests/browser/session-return.mjs) used a f
 
 These [traveler](../screenshots/mobile_web/RC-20261214/session/rc36-idle.png) and [staff](../screenshots/staff_web/RC-20261214/session/rc36-idle.png) captures show the privacy covers before choosing **Continue** on integrated-36. Neither view exposed its underlying private screen.
 
+
+## Unattended receipt on build 1215041 (RC-S12)
+
+Repeated on the [installed 1215041 Shop package](BOARD.md) on iPhone SE 3 (iOS 18) by the replacement operator. This is not independent review.
+
+Synthetic A's ticketed receipt was left open and untouched from 16:19:45 to 16:35:52 EST. The API log shows no requests from the device during that time. Afterwards [the screen](../screenshots/ios/RC-20261214/e2e-41/05-se-shop-idle-cover.png) showed only "Resume this session?" with **Continue** and **Continue as guest**. No booking reference, payment or refund was visible.
+
+**Continue** called the server. The server rejected the session, which had been idle for more than 15 minutes, and the app showed [Your session ended. Sign in again.](../screenshots/ios/RC-20261214/e2e-41/06-se-shop-continue-signin.png) Closing the sheet landed on public Explore.
+
+The standalone app behaved the same way over an open checkout from 17:23:55 to 17:39:18 ([cover](../screenshots/ios/RC-20261214/e2e-41/08-se-standalone-B-cover-after-expiry.png)).
+
+An earlier run from 16:01 was interrupted by user input at 16:15 and is not counted. The accessibility tree under the cover was not dumped separately in this run. The 1215041 Flutter suite covers that through `resume_privacy_test.dart`.

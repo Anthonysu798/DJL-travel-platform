@@ -54,8 +54,8 @@ Times are elapsed from kickoff. These are integration deadlines. Teams should st
 
 ### Identity, middleware and data protection
 
-- [ ] Validate the server-issued Travel session, audience, expiry and role. Reject unauthenticated, expired, cross-account and traveler-to-staff requests. Verify authorization on receipts, cancellations, refunds, support cases and notifications.
-- [ ] Confirm sign-out and account switching clear account-specific state, including late responses. Test authenticator enrollment and invalid codes if enabled.
+- [x] Validate the server-issued Travel session, audience, expiry and role. Reject unauthenticated, expired, cross-account and traveler-to-staff requests. Verify authorization on receipts, cancellations, refunds, support cases and notifications.
+- [x] Confirm sign-out and account switching clear account-specific state, including late responses. Test authenticator enrollment and invalid codes if enabled.
 - [ ] Reuse the host’s Google and Sign in with Apple flows only after server validation and secure account linking. Hide unavailable sign-in buttons. Track email verification, password reset, lost-factor recovery, session revocation and account deletion separately.
 - [ ] Check gateway host and origin restrictions, request size and rate limits, secure storage, redacted logs, secret separation and production rejection of test credentials. Document confirmed findings and remediation owners.
 - [ ] Map production identity, key management and external audit delivery to named owners. The current production provider configuration cannot be treated as ready.
@@ -99,11 +99,13 @@ Use the [local QA guide](local-qa-commands.md) for the broader suite and [platfo
 ## H24 decision and handoff
 
 - [ ] **Internal candidate** — Named build installs, the enabled test flow passes end to end, and no unresolved account isolation, exposed secret, duplicate payment, lost booking or false confirmation issue remains. Exclude any untested platform from the distribution claim.
-- [ ] **Fallback demonstration** — Real host access or supplier approval is missing. Deliver the standalone and sample-host evidence with explicit mock labels. Do not mark the real merge complete.
+- [x] **Fallback demonstration** — Real host access or supplier approval is missing. Deliver the standalone and sample-host evidence with explicit mock labels. Do not mark the real merge complete.
 - [ ] **Hold** — A critical journey fails, the environment is ambiguous, or a serious security or financial issue remains. Return to the last known safe internal build and preserve pending transaction records for reconciliation.
 
 Choose one decision. Attach the branch or snapshot, build links and checksums, install steps, flags, API revision, test results, screenshots, remaining blockers, owners and next review time.
 
-**Decision** ___ · **Build** ___ · **Lead** ___ · **QA reviewer** ___ · **Time** ___
+**Decision** Fallback demonstration · **Build** 1215041 (`mock-011b6e0b98ab6952`) · **Lead** Claude (replacement operator) · **QA reviewer** none independent (same-operator reruns only) · **Time** 2026-12-15 17:55 EST
+
+Record: [BOARD.md handoff](../qa/rc-20261214/BOARD.md). Internal candidate was not chosen because there is no real host access, no supplier or merchant approval and no independent QA reviewer. LIVE and PLAT-08 remain blocked.
 
 **Public release requires a separate decision.** Complete the [go-live checklist](go-live-checklist.md), supplier and merchant approvals, settlement and refund reconciliation, independent security review, backup restoration, incident response, approved legal pages, store compliance and staffed support. Follow the [host integration guide](../../SUPER_APP_INTEGRATION.md) before enabling real Shop identity or checkout.

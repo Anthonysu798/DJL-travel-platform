@@ -269,7 +269,7 @@ export function SiteNav({ alias }: { alias: string | null }) {
     };
     const stop = observeSessionChanges(changed);
     const stopReturn = alias
-      ? watchSessionReturn({ alias, audience: "traveler", role: "traveler" }, changed)
+      ? watchSessionReturn({ alias, audience: "traveler", role: "traveler" }, changed, { quietReturnMs: 5 * 60_000 })
       : undefined;
     return () => { stop(); stopReturn?.(); };
   }, [alias]);

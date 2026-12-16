@@ -22,6 +22,8 @@ export const gatewayRoutes: Readonly<Record<GatewayMethod, readonly string[]>> =
     "v1/staff/access/{id}",
     "v1/staff/audit",
     "v1/staff/audit/{id}",
+    "v1/staff/support",
+    "v1/staff/support/{id}",
   ],
   POST: [
     "v1/session",
@@ -33,6 +35,7 @@ export const gatewayRoutes: Readonly<Record<GatewayMethod, readonly string[]>> =
     "v1/staff/risk/{id}",
     "v1/staff/refunds/{id}",
     "v1/staff/access/{id}",
+    "v1/staff/support/{id}",
   ],
   DELETE: ["v1/session"],
 };

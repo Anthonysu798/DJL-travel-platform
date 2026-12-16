@@ -48,6 +48,12 @@ const _reselectCodes = {
   'unavailable_return',
 };
 
+/// Shown above consent when a fresh quote replaces one the ended session took
+/// with it: the earlier total and agreement no longer hold.
+const quoteRenewedMessage =
+    'Your session ended, so your earlier quote no longer holds. This is a '
+    'fresh quote: check the total and agree again before you pay.';
+
 /// Refusals that leave no payable quote: the expired state, with "Request
 /// fresh quote" (mobile.md 6.10).
 const _staleQuoteCodes = {
@@ -241,6 +247,11 @@ class _CheckoutPageState extends State<CheckoutPage> {
   bool _needAnotherOffer = false;
   bool _showPurchaseRecovery = false;
 
+  /// A priced quote was lost when the server ended the session; the next
+  /// fresh quote says so ([quoteRenewedMessage]).
+  bool _lostQuote = false;
+  bool _quoteRenewed = false;
+
   /// A purchase request is in flight. Back is held until it answers (PM
   /// decision 20): leaving then would drop the receipt of a payment that may
   /// succeed, and a checkout opened again could pay a second time.
@@ -379,7 +390,9 @@ class _CheckoutPageState extends State<CheckoutPage> {
     }
     _close(_priceRoute);
     _retry.release();
+    if (session.ended && _priced != null) _lostQuote = true;
     setState(() {
+      _quoteRenewed = false;
       _working = false;
       _paying = false;
       _payment = TestPayment.approved;
@@ -536,14 +549,19 @@ class _CheckoutPageState extends State<CheckoutPage> {
       _accepted = false;
       _verify = false;
       _needAnotherOffer = false;
+      _quoteRenewed = false;
     });
     try {
       final priced = await widget.repository.quote(widget.offer);
       if (!_current(generation)) return;
+      final renewed = _lostQuote;
+      _lostQuote = false;
       setState(() {
         _priced = priced;
         _endedTier = null;
+        _quoteRenewed = renewed;
       });
+      if (renewed) _announceOnIOS(quoteRenewedMessage);
       unawaited(_loadSaved());
     } on Object catch (problem) {
       if (_current(generation)) {
@@ -863,8 +881,9 @@ class _CheckoutPageState extends State<CheckoutPage> {
   void _announceOnIOS(String message) {
     if (Theme.of(context).platform != TargetPlatform.iOS) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      final showing = _error ?? (_quoteRenewed ? quoteRenewedMessage : null);
       if (!mounted ||
-          _error != message ||
+          showing != message ||
           !MediaQuery.supportsAnnounceOf(context)) {
         return;
       }
@@ -1358,7 +1377,9 @@ class _CheckoutPageState extends State<CheckoutPage> {
       ),
       _ => null,
     };
-    final notice = paymentNotice == null && _error != null ? _error : null;
+    final notice = paymentNotice != null
+        ? null
+        : _error ?? (_quoteRenewed ? quoteRenewedMessage : null);
     return [
       _document(
         context,

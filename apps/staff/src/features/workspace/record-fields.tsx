@@ -8,12 +8,13 @@ const fields = {
   refunds: { kind: "Booking type", execution: "Processing status", attempts: "Processing attempts", nextAttempt: "Next check", amountMinor: "Refund amount", beneficiary: "Payment destination", bookingId: "Trip reference", reason: "Reason", remainingMinor: "Remaining refundable", pickup: "Pick-up", dropoff: "Drop-off", vehicleClass: "Vehicle class", supplier: "Rental company" },
   access: { type: "Record type", role: "Role", team: "Team", target: "Staff account", expiresAt: "Expires" },
   audit: { actor: "Actor", role: "Role", objectId: "Record", reason: "Reason code", time: "Recorded at" },
+  support: { reference: "Case reference", topic: "Topic", priority: "Priority", kind: "Booking type", booking: "Booking", messageCount: "Messages", openedAt: "Opened", updatedAt: "Last update" },
 } as const satisfies Record<Module, Record<string, string>>;
 
 // Car facts arrive as plain projection strings already worded by the API
 // ("YYZ · Mon, Jan 11, 2027 · 10:00 (Toronto time)"), shown verbatim; only the class is a code.
-const labelValues = ["kind", "decision", "type", "role", "reason", "beneficiary", "signal", "execution", "vehicleClass"];
-const dates = ["expiresAt", "time", "nextAttempt"];
+const labelValues = ["kind", "decision", "type", "role", "reason", "beneficiary", "signal", "execution", "vehicleClass", "topic", "priority"];
+const dates = ["expiresAt", "time", "nextAttempt", "openedAt", "updatedAt"];
 
 export function RecordFields({ item, module, revealed }: {item: StaffItem; module: Module; revealed?: string}) {
   const tx=useCopy();

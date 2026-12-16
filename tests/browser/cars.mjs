@@ -659,8 +659,8 @@ async function journey(browser, run) {
     });
 
     await step('checkout quotes on the server and requires the lead driver\'s name', async () => {
-      if (run.keyboard) { await tab({ text: 'Check final price' }); await page.keyboard.press('Enter'); }
-      else await page.getByRole('link', { name: 'Check final price' }).click();
+      if (run.keyboard) { await tab({ text: 'Continue to checkout' }); await page.keyboard.press('Enter'); }
+      else await page.getByRole('link', { name: 'Continue to checkout' }).click();
       await page.waitForURL(/\/checkout\?/);
       const url = new URL(page.url());
       assert.equal(url.searchParams.get('kind'), 'cars');

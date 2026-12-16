@@ -1,0 +1,63 @@
+/* Phone results: a complete search shows as its one-line summary (it opens the same editor) and the filters fold
+   behind one button, so the first result sits near the top of the screen. Wider screens keep both open. */
+.journey-desk .desk-itinerary,
+.filter-panel .filter-toggle {
+  display: none;
+}
+@media (max-width: 940px) {
+  .filter-panel .filter-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .filter-panel .filter-head h2 {
+    margin: 0;
+  }
+  .filter-panel .filter-toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--journey-filter-line);
+    border-radius: 11px;
+    background: white;
+    color: var(--atlas-ink);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.18s;
+  }
+  .filter-panel .filter-toggle:hover {
+    background: var(--journey-paper);
+  }
+  .filter-panel .filter-body:not([data-open]) {
+    display: none;
+  }
+  .filter-panel .filter-body[data-open] {
+    margin-top: 16px;
+  }
+}
+@media (max-width: 760px) {
+  /* A refused search (or a summary the traveler opened) shows the form, so the fields can be corrected. */
+  .journey-desk[data-summary]:not([data-editing]) > .journey-desk-form {
+    display: none;
+  }
+  .journey:has(+ .journey-body :is(.results-error, [role="alert"])) .journey-desk[data-summary] > .journey-desk-form {
+    display: block;
+  }
+  .journey-desk[data-summary]:not([data-editing]) > .desk-itinerary {
+    display: grid;
+    background: white;
+    box-shadow: var(--atlas-shadow);
+    border-radius: 16px;
+    padding: 12px 12px 12px 16px;
+  }
+  .journey:has(+ .journey-body :is(.results-error, [role="alert"])) .journey-desk > .desk-itinerary {
+    display: none;
+  }
+  .journey:has(.journey-desk[data-summary]) + .journey-body {
+    margin-top: 24px;
+  }
+}

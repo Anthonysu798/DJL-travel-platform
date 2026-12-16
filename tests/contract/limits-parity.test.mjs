@@ -834,11 +834,11 @@ test('limits.json publishes the hotel destination limit (PM decisions 56 and 64,
   assert.match(limits.$comment, /hotelDestination is counted on the value as sent \(the API does not trim it\)/);
   assert.match(limits.$comment, /control or format character \(Unicode Cc or Cf\) is refused before its length is counted; clients trim before sending/);
   // The contract version moved with it, in the document and both generated clients (contract drift pins it).
-  assert.equal(openapi.info.version, '1.3.1');
-  assert.match(read('packages/contracts/generated/client.ts'), /export const contractVersion = "1\.3\.1";/);
-  assert.match(read('packages/contracts/generated/dart/lib/djl_contracts.dart'), /const contractVersion = '1\.3\.1';/);
-  assert.match(read('packages/contracts/generated/dart/pubspec.yaml'), /^version: 1\.3\.1$/m);
-  assert.match(read('packages/contracts/README.md'), /^# Travel API v1\.3 \(1\.3\.1\)$/m);
+  assert.equal(openapi.info.version, '1.5.0');
+  assert.match(read('packages/contracts/generated/client.ts'), /export const contractVersion = "1\.5\.0";/);
+  assert.match(read('packages/contracts/generated/dart/lib/djl_contracts.dart'), /const contractVersion = '1\.5\.0';/);
+  assert.match(read('packages/contracts/generated/dart/pubspec.yaml'), /^version: 1\.5\.0$/m);
+  assert.match(read('packages/contracts/README.md'), /^# Travel API v1\.5 \(1\.5\.0\)$/m);
   // The published descriptions carry both sentences of the API.
   const destination = openapi.paths['/v1/hotels'].get.parameters.find(parameter => parameter.name === 'destination');
   assert.ok(destination.description.includes(`'${apiDestinationRule().message}'`), 'the length sentence is published');

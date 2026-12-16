@@ -8,7 +8,8 @@ const tabs = ["All", "Active", "History"] as const;
 
 export function TripLibrary({ entries }: { entries: TripEntry[] }) {
   const tx = useCopy();
-  const [tab, setTab] = useState<(typeof tabs)[number]>("All");
+  // Open on the trips still ahead; history is one tap away. With nothing ahead, show everything.
+  const [tab, setTab] = useState<(typeof tabs)[number]>(() => (entries.some((entry) => !entry.closed) ? "Active" : "All"));
   const [query, setQuery] = useState("");
   const term = query.trim().toLocaleLowerCase(tx.locale);
   const matches = entries.filter((entry) => entry.search.toLocaleLowerCase(tx.locale).includes(term));

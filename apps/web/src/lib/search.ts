@@ -17,7 +17,7 @@ export function searchParams(query: SearchQuery, keys: readonly string[]) {
 }
 
 export const searchKeys = [
-  "q", "origin", "destination", "category", "startDate", "endDate", "guests", "cabin", "rooms", "stops", "refundable", "sort", "journey",
+  "q", "origin", "destination", "category", "startDate", "endDate", "guests", "children", "cabin", "rooms", "stops", "refundable", "sort", "journey",
   // Car rentals: the counters, local wall times and the driver's age band (never a date of birth).
   "pickup", "dropoff", "pickupDate", "pickupTime", "dropoffDate", "dropoffTime", "driverAge", "vehicleClass", "transmission", "supplier", "seats",
   "cursor",

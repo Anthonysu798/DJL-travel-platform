@@ -232,8 +232,8 @@ describe("an unknown kind falls back safely (PM decision 39)", () => {
     expect(aside).not.toBeNull();
     expect(within(aside as HTMLElement).getByRole("heading", { name: "Inside Passage" })).toBeInTheDocument();
     expect(textOf(aside)).toContain("Vancouver round trip");
-    // fallbackView.SummaryFacts renders nothing: no kind facts list in the summary.
-    expect(aside.querySelector("dl")).toBeNull();
+    // fallbackView.SummaryFacts renders nothing: no kind facts list in the summary (the total is its own list).
+    expect(aside.querySelector("dl:not(.summary-total)")).toBeNull();
     expect(textOf(aside)).not.toMatch(flightWording);
     // The form beside it keeps the neutral optional traveler field and never asks for flight details.
     expect(screen.getByRole("button", { name: "Check final price" })).toBeInTheDocument();

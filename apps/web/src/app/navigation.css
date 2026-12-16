@@ -1,11 +1,3 @@
-.internal-run {
-  background: var(--atlas-sun);
-  color: var(--atlas-ink);
-  text-align: center;
-  font-size: .875rem;
-  font-weight: 650;
-  padding: .3rem 1rem;
-}
 /* Keep the same document height across all header states. */
 .topbar-sentinel {
   position: absolute;

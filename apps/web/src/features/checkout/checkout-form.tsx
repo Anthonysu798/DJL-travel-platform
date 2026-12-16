@@ -23,7 +23,8 @@ import { LiveGenericTerms, LiveTermsLine } from "@/features/products/live-terms"
 import { detailsZone } from "@/features/trips/cancellation-status";
 import { useDeadline } from "@/lib/use-deadline";
 import { fieldMessages } from "@/lib/field-messages";
-import { usePublishQuote } from "./checkout-quote";
+import { quoteMatchesOffer, usePublishQuote } from "./checkout-quote";
+import { productForKind } from "@/lib/products";
 import type { PaymentSetup } from "./payment-setup";
 import { cardUnreadable, StripeCardField, type CardEntry } from "./stripe-card";
 import {
@@ -470,6 +471,12 @@ function CheckoutAttempt({offer, quoteRequest, account, storageKey, back, travel
         {quote ? <>
           {(quote.totalMinor !== offer.totalMinor || quote.currency !== offer.currency) && <TravelerNotice role="status">{tx("The price changed from")} {tx(money(offer.totalMinor, offer.currency))} {tx("to")} {tx(money(quote.totalMinor, quote.currency))}{tx(". Review and accept the updated total to continue.")}</TravelerNotice>}
           <dl className="costs">
+            {/* The offer's own server lines, shown only while the quote confirms that same total: a changed
+                price shows the new total alone (no client arithmetic, no stale lines). */}
+            {quoteMatchesOffer(quote, offer) && <>
+              <div><dt>{tx(productForKind(offer.kind).copy.subtotalLabel)}</dt><dd>{tx(money(offer.baseMinor, offer.currency))}</dd></div>
+              <div><dt>{tx("Taxes")}</dt><dd>{tx(money(offer.taxMinor, offer.currency))}</dd></div>
+            </>}
             <div className="total"><dt>{tx("Pay now")}</dt><dd>{tx(money(quote.totalMinor, quote.currency))}</dd></div>
             {offer.propertyFeeMinor > 0 && <>
               <div><dt>{tx("Pay at property")}</dt><dd>{tx(money(offer.propertyFeeMinor, quote.currency))}</dd></div>

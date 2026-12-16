@@ -108,7 +108,7 @@ export async function OfferDetail({id, kind, query}: {id: string; kind: SearchKi
             <Breakdown offer={offer} />
             {bookable
               ? <Button asChild variant="accent" size="lg" className="mt-5 w-full min-h-12">
-                <Link href={`/checkout?${checkout}`}>{tx("Check final price")} <ArrowRight data-icon="inline-end" aria-hidden /></Link>
+                <Link href={`/checkout?${checkout}`}>{tx("Continue to checkout")} <ArrowRight data-icon="inline-end" aria-hidden /></Link>
               </Button>
               : <TravelerNotice role="status" className="mt-5">{tx("This option cannot be booked online right now. Go back to the results to choose another.")}</TravelerNotice>}
             <ul className="assurance">
