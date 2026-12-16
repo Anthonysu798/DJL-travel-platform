@@ -11,6 +11,8 @@ const stay = (height: number): Source => ({ width: 1000, height, variants: [480]
 
 export const imageManifest: Record<string, Source> = {
   "/images/home/hero-cove.webp": { width: 2400, height: 1029, variants: [960, 1600] },
+  // Home hero (LCP image): phones load the 640 or 1024 copy instead of the 1536 original.
+  "/images/journey/sail.webp": { width: 1536, height: 1024, variants: [640, 1024] },
   "/images/home/wing-clouds.webp": { width: 1400, height: 934, variants: [700] },
   "/images/home/business-lounge.webp": { width: 1400, height: 1045, variants: [700] },
   "/images/home/shoreline.webp": { width: 1200, height: 1500, variants: [600] },

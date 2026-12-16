@@ -163,6 +163,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                     <Link href="/how-to-book">{tx("How booking works")}</Link>
                   </li>
                   <li>
+                    <Link href="/guides">{tx("Travel guides")}</Link>
+                  </li>
+                  <li>
                     <Link href="/support">{tx("Support")}</Link>
                   </li>
                 </ul>

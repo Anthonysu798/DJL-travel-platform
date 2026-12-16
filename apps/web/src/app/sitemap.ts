@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const languages = languageAlternates(path, origin);
     return locales.map((locale) => ({
       url: localizedUrl(path, locale, origin),
-      changeFrequency: path === "/terms" || path === "/privacy" || path === "/how-to-book" ? "monthly" : "weekly",
+      changeFrequency: path === "/terms" || path === "/privacy" || path === "/how-to-book" || path.startsWith("/guides") ? "monthly" : "weekly",
       priority: path === "/" ? 1 : 0.6,
       alternates: { languages },
     }));

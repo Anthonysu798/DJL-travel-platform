@@ -8,12 +8,18 @@ import { Trail } from "@/components/trail";
 import { demoNotice, guideDescription, guideSections, guideTitle } from "@/features/guide/content";
 import { enabledProducts } from "@/lib/products";
 import { breadcrumbLd, faqLd, pageMetadata } from "@/lib/seo";
+import { guideBySlug } from "@/features/guide/guides";
 import "@/features/guide/guide.css";
+
+// The full guide behind each overview answer.
+const guideFor: Record<string, string> = {
+  hotels: "book-a-hotel", flights: "book-a-flight", cars: "rent-a-car", total: "total-price", cancellation: "cancellation-and-refunds",
+};
+const guideTitleFor = (slug: string) => guideBySlug(slug)?.title ?? "";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { tx, locale } = await requestCopy();
-  const metadata = pageMetadata({ path: "/how-to-book", title: tx(guideTitle), description: tx(guideDescription), locale });
-  return { ...metadata, title: { absolute: tx(guideTitle) } };
+  return pageMetadata({ path: "/how-to-book", title: tx(guideTitle), description: tx(guideDescription), locale });
 }
 
 // A public, plain-language answer to "how do I book?": the steps, what the total includes, and cancellation.
@@ -44,7 +50,8 @@ export default async function HowToBookPage() {
         <h2 id={`${section.id}-heading`}>{tx(section.question)}</h2>
         {section.answer.map((text) => <p key={text}>{tx(text)}</p>)}
         {section.steps && <ol className="guide-steps">{section.steps.map((step) => <li key={step}>{tx(step)}</li>)}</ol>}
-        {section.id === "help" && <p><Link href="/support">{tx("Travel support")}</Link></p>}
+        {guideFor[section.id] && <p><Link href={`/guides/${guideFor[section.id]}`}>{tx(guideTitleFor(guideFor[section.id]))}</Link></p>}
+        {section.id === "help" && <p><Link href="/support">{tx("Travel support")}</Link> · <Link href="/guides">{tx("All travel guides")}</Link></p>}
       </section>)}
     </div>
     <div className="guide-actions">

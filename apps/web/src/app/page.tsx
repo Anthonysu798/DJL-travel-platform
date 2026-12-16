@@ -32,8 +32,7 @@ const homeDescription = duffel
 
 export async function generateMetadata(): Promise<Metadata> {
   const { tx, locale } = await requestCopy();
-  const metadata = pageMetadata({ path: "/", title: `${siteName}: ${tx(homeTitle)}`, description: tx(homeDescription), locale });
-  return { ...metadata, title: { absolute: `${siteName}: ${tx(homeTitle)}` } };
+  return pageMetadata({ path: "/", title: `${siteName}: ${tx(homeTitle)}`, description: tx(homeDescription), locale });
 }
 
 

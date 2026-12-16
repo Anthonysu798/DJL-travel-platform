@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { enabledProducts } from "./products";
+import { guides } from "@/features/guide/guides";
 
 // The traveler site's public origin, used for canonical metadata, robots.txt and the sitemap.
 // Production sets DJL_PUBLIC_WEB_ORIGIN; local builds fall back to the loopback web origin.
@@ -34,6 +35,8 @@ export function publicRoutes(pending = legalReviewPending) {
     "/",
     ...enabledProducts().map((product) => `/${product.route}`),
     "/how-to-book",
+    "/guides",
+    ...guides().map((guide) => `/guides/${guide.slug}`),
     "/support",
     ...(pending ? [] : legalRoutes),
   ];

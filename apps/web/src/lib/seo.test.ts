@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   breadcrumbLd, faqLd, hasSearchInput, isLocale, jsonLdText, languageAlternates, localizedUrl, organizationLd,
-  pageMetadata, websiteLd,
+  pageMetadata, shareImage, websiteLd,
 } from "./seo";
 
 afterEach(() => vi.unstubAllEnvs());
@@ -24,8 +24,16 @@ describe("page metadata", () => {
     expect(metadata.alternates?.canonical).toBe("https://travel.example.test/how-to-book?lang=fr");
     expect(metadata.alternates?.languages).toMatchObject({ en: "https://travel.example.test/how-to-book", "x-default": "https://travel.example.test/how-to-book" });
     expect(metadata.openGraph).toMatchObject({ url: "https://travel.example.test/how-to-book?lang=fr", locale: "fr_CA", title: "Comment réserver" });
-    expect(metadata.twitter).toMatchObject({ card: "summary_large_image" });
+    expect(metadata.twitter).toMatchObject({ card: "summary_large_image", images: [shareImage] });
+    // A page's own openGraph replaces the inherited one, so the share image must be named on every page.
+    expect(metadata.openGraph).toMatchObject({ images: [shareImage] });
+    expect(metadata.title).toBe("Comment réserver");
     expect(metadata.robots).toBeUndefined();
+  });
+
+  it("does not repeat the brand when the title already names it", () => {
+    expect(pageMetadata({ path: "/guides/book-a-hotel", title: "How to book a hotel on DJL Travel", description: "…", locale: "en" }).title)
+      .toEqual({ absolute: "How to book a hotel on DJL Travel" });
   });
 
   it("marks search result pages noindex, follow with no canonical", () => {

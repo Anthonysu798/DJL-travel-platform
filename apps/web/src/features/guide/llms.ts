@@ -3,6 +3,7 @@ import { enabledProducts } from "@/lib/products";
 import { languages } from "../../../../../packages/i18n/translate";
 import { localizedUrl, locales, siteName } from "@/lib/seo";
 import { siteOrigin } from "@/lib/site";
+import { guides } from "./guides";
 
 /**
  * /llms.txt (https://llmstxt.org): a plain summary of the public site for AI assistants. It repeats the booking
@@ -23,6 +24,7 @@ export function llmsText(origin = siteOrigin()) {
     "## Guides",
     "",
     `- [${guideTitle}](${url("/how-to-book")}): step-by-step booking, what the total includes, cancellation and refunds.`,
+    ...guides().map((guide) => `- [${guide.title}](${url(`/guides/${guide.slug}`)}): ${guide.summary}`),
     `- [Travel support](${url("/support")}): receipts, pending status, cancellation, refunds, flight check-in and car returns.`,
     "",
     "## Answers",

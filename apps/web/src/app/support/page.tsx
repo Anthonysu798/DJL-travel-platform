@@ -35,12 +35,13 @@ export default function SupportPage() {
     </div>
     <section aria-label={tx("Help topics")}>
       <BookingQuestions />
-      <Button asChild variant="accent" className="mt-6">
-        <Link href="/trips">{tx("Open my trips")} <ArrowRight data-icon="inline-end" aria-hidden /></Link>
-      </Button>
-      <p className="lead mt-6">
-        <Link href="/how-to-book" className="underline underline-offset-4">{tx("How to book with DJL Travel")}</Link>
-      </p>
+      <div className="mt-6 flex flex-wrap gap-2.5">
+        <Button asChild variant="accent">
+          <Link href="/trips">{tx("Open my trips")} <ArrowRight data-icon="inline-end" aria-hidden /></Link>
+        </Button>
+        <Button asChild variant="outline"><Link href="/how-to-book">{tx("How to book with DJL Travel")}</Link></Button>
+        <Button asChild variant="outline"><Link href="/guides">{tx("All travel guides")}</Link></Button>
+      </div>
     </section>
   </div>;
 }

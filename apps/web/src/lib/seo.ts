@@ -51,12 +51,26 @@ type PageInput = {
   indexable?: boolean;
 };
 
+/**
+ * The share image (src/app/opengraph-image.jpg). A page that sets its own openGraph replaces the inherited one
+ * entirely, so every page names the image again.
+ */
+export const shareImage = {
+  url: "/opengraph-image.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "A misty turquoise cove with a boathouse, the DJL Travel home page photograph",
+};
+
 /** Metadata for a public page: canonical, hreflang, Open Graph and Twitter in the request's language. */
 export function pageMetadata({ path, title, description, locale, indexable = true }: PageInput): Metadata {
   const url = localizedUrl(path, locale);
-  if (!indexable) return { title, description, robots: { index: false, follow: true } };
+  // The layout's template appends " | DJL Travel"; a title that already names the brand is used as is.
+  const pageTitle = title.includes(siteName) ? { absolute: title } : title;
+  if (!indexable) return { title: pageTitle, description, robots: { index: false, follow: true } };
   return {
-    title,
+    title: pageTitle,
     description,
     alternates: { canonical: url, languages: languageAlternates(path) },
     openGraph: {
@@ -67,8 +81,9 @@ export function pageMetadata({ path, title, description, locale, indexable = tru
       description,
       locale: ogLocales[locale],
       alternateLocale: locales.filter((code) => code !== locale).map((code) => ogLocales[code]),
+      images: [shareImage],
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description, images: [shareImage] },
   };
 }
 

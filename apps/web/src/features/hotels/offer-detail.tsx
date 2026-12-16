@@ -92,7 +92,7 @@ export async function OfferDetail({id, kind, query}: {id: string; kind: SearchKi
         <DetailMain offer={offer} />
         <section className="panel detail-notes" aria-label={tx("More details")}>
           <PolicyNotes items={[
-            { id: "price", title: "How this price works", body: <p>{tx(product.copy.priceExplainer)}</p> },
+            { id: "price", title: "How this price works", body: <><p>{tx(product.copy.priceExplainer)}</p><p><Link className="underline underline-offset-4" href="/guides/total-price">{tx("What the total price includes")}</Link></p></> },
             { id: "change", title: "If something changes before you pay", body: <p>{tx("Prices are checked again when you continue. If the total changes, you will see the new amount and can choose whether to accept it.")}</p> },
           ]} />
         </section>

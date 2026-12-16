@@ -17,6 +17,7 @@ The domain is not set yet. Every absolute URL (canonical links, hreflang, sitema
 | `/` home | yes | self | yes, 5 languages |
 | `/hotels`, `/flights`, `/cars` (no search) | yes | self | yes, 5 languages (enabled products only) |
 | `/how-to-book` (new) | yes | self | yes, 5 languages |
+| `/guides` and 10 `/guides/<slug>` pages (new) | yes | self | yes, 5 languages (guides about a product only while it is offered) |
 | `/support` | yes | self | yes, 5 languages |
 | A search, e.g. `/hotels?destination=Toronto&startDate=…` | no (`noindex, follow`) | none | no |
 | An offer, e.g. `/hotels/<id>` | no (`noindex, follow`) | none | no |
@@ -42,7 +43,8 @@ Google supports language URLs that use a query parameter but prefers subdirector
 
 - Home: "DJL Travel: Book hotels, flights and rental cars". The wording follows the build: flights only, or hotels and flights.
 - Collections: "Hotels: compare stay totals with taxes included", "Flights: compare fares with taxes included", "Airport car rentals with taxes included". Each one has a description that says what the total includes.
-- Open Graph and Twitter cards on every page. The share image is `src/app/opengraph-image.jpg`, 1200×630, cropped from the project's own generated hero photo (see `docs/design/licenses/photo-credits.md`). It has alt text.
+- A title that already contains "DJL Travel" is not given a second " | DJL Travel".
+- Open Graph and Twitter cards on every public page, each naming the share image. A page that sets its own Open Graph data replaces the inherited image; the live check found this, and it is fixed. The share image is `src/app/opengraph-image.jpg`, 1200×630, cropped from the project's own generated hero photo (see `docs/design/licenses/photo-credits.md`). It has alt text.
 
 ### Structured data (JSON-LD)
 
@@ -50,6 +52,8 @@ Only what the page shows, built in `src/lib/seo.ts`:
 
 - Home: `Organization` (name, URL, logo `public/logo.png`) and `WebSite` with a `SearchAction` to hotel search. The action is left out when hotels are off.
 - `/how-to-book`: `BreadcrumbList` (it matches the visible trail) and `FAQPage` (the page's own questions and answers).
+- `/guides`: `BreadcrumbList` and an `ItemList` of the guides.
+- Each guide: `BreadcrumbList` and `Article` (translated headline and summary, the organization as author, the check date shown on the page).
 - `/support`: `FAQPage` from the six help topics in `packages/i18n/booking-help.json`, in the visitor's language.
 - No prices, ratings, reviews, offers, awards or social profiles. The site has no real reviews, and prices change with dates.
 - `TravelAgency` is not used. It is a local-business type that needs a real address and phone number. Add it only once the owner confirms those (see the questions below).
@@ -59,14 +63,32 @@ Google stopped showing FAQ rich results in 2026 and the search box in 2024. This
 ### Answer content (AEO/GEO)
 
 - New public page `/how-to-book`, written as questions with direct answers: how booking works, how to book a hotel, a flight or a car (only the products the build offers), what the total includes, cancellation and refunds, whether you need an account, languages and where to get help. Every sentence describes what the product does today. The text is in `src/features/guide/content.ts`.
-- The home page has a short "How booking works" answer that links to the guide. The footer and the support page link to it too.
+- Ten public guides under `/guides` (`src/features/guide/guides.ts`), one traveler question per page. Each opens with a 35–60 word answer, then follow-up questions as H2s, a "last checked" date, a search button and related guides:
+
+  | Guide | Shown when |
+  | --- | --- |
+  | `/guides/book-a-hotel`: How to book a hotel on DJL Travel | hotels are offered |
+  | `/guides/book-a-flight`: How to book a flight on DJL Travel | always (flights are always on) |
+  | `/guides/rent-a-car`: How to rent a car on DJL Travel | cars are offered |
+  | `/guides/total-price`: What the total price includes | always; product sections follow the build |
+  | `/guides/cancellation-and-refunds`: Cancellation and refunds | always |
+  | `/guides/refundable-or-nonrefundable`: Refundable or nonrefundable rate: how to choose | always |
+  | `/guides/hotel-property-fees`: Taxes and fees paid at the hotel | hotels are offered |
+  | `/guides/car-rental-deposit`: Car rental deposits and counter charges | cars are offered |
+  | `/guides/young-driver-and-one-way-fees`: Driver age and one-way rental fees | cars are offered |
+  | `/guides/booking-status`: What a pending booking, ticket or refund means | always |
+
+  Facts come only from the product: `PRODUCT.md`, `docs/integrations/car-rentals-spec.md`, the product registry and the booking help. No amount from the synthetic fixtures is quoted; each option shows its own fee and deposit.
+- Internal links: the home page has a short "How booking works" answer that links to the guide. Each bare collection page (`/hotels`, `/flights`, `/cars`) ends with "Good to know before you book", three guide answers that link to the full guides. The offer page's "How this price works" links to the total-price guide. `/how-to-book` links each answer to its full guide. The footer links to "How booking works" and "Travel guides", and the support page links to both.
 - `/llms.txt` (`src/features/guide/llms.ts`) gives AI assistants a plain-text summary of the site, built from the guide's own text and linking only to public pages. On demo builds it repeats the "synthetic inventory" notice.
 - The robots.txt `aiCrawlers` group (`src/lib/site.ts`) explicitly welcomes the major AI crawlers on public pages. It covers the agents that fetch pages to answer or cite (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, DuckAssistBot, MistralAI-User) and the training crawlers (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, Amazonbot, meta-externalagent, CCBot). Private pages stay blocked for all of them.
-- All new copy goes through `tx()`, with 54 new keys in all four catalogs (fr, es, zh-Hans, zh-Hant). A test fails if any guide string has no translation. The translations are the developer's own and need the same human review as the rest of the catalogs (`packages/i18n/README.md`).
+- All new copy goes through `tx()`, with 151 new keys (54 for the overview, 97 for the guides) in all four catalogs (fr, es, zh-Hans, zh-Hant). A test fails if any guide string has no translation. The translations are the developer's own and need the same human review as the rest of the catalogs (`packages/i18n/README.md`).
 
 ### Performance (Core Web Vitals)
 
-The audit found no blocking problem. The hero photo is server-rendered with `fetchpriority="high"` and responsive sources, never lazy-loaded. Fonts are self-hosted with `font-display: swap`, and public pages render on the server. One item stays open: on the home page, with motion allowed, the headline words start below their mask until hydration (`globals.css`, "Before hydration"). That delays when the headline appears, though the photo is the likely LCP element. It is a design decision for the design owner, so it is unchanged.
+Fixed: the home hero photo (`images/journey/sail.webp`, 316 KB at 1536 px) had no smaller versions, so phones downloaded the full file. Responsive 640 and 1024 px WebP versions (40 KB and 94 KB) are now in the image manifest. On Lighthouse mobile, home LCP went from 6.8 s to 2.8 s and performance from 69 to 84.
+
+Already in place: the hero photo is server-rendered with `fetchpriority="high"` and responsive sources, never lazy-loaded. Fonts are self-hosted with `font-display: swap`, and public pages render on the server. One item stays open: on the home page, with motion allowed, the headline words start below their mask until hydration (`globals.css`, "Before hydration"). That delays when the headline appears, though the photo is the likely LCP element. It is a design decision for the design owner, so it is unchanged.
 
 ### Tests
 
@@ -74,7 +96,23 @@ The audit found no blocking problem. The hero photo is server-rendered with `fet
 - `src/lib/seo.test.ts`: language URLs, canonical and hreflang, noindex for searches, JSON-LD escaping, and no ratings or prices in the markup.
 - `src/proxy.test.ts`: `?lang=` handling, spoofed headers and the cookie.
 - `src/features/guide/*.test.ts`: answer-first structure, a banned-claims check (cheapest, best, guarantee, awards and similar), full translation, and that `llms.txt` matches the page.
-- `src/lib/site.test.ts` was updated for the new route and the language URLs.
+- `src/features/guide/guides.test.ts` and `guides-profile.test.ts`: guide structure, title and description lengths, related links, no claims or amounts, translations, and that a flights-only build hides hotel and car guides.
+- `src/lib/site.test.ts` was updated for the new routes and the language URLs.
+- `infra/local/seo-check.py <origin>` checks a running site the way a crawler sees it (server HTML, no JavaScript). It covers robots.txt, sitemap.xml and llms.txt. For every sitemap URL it checks: one title, a description, a self canonical, the full hreflang set, one h1 and Open Graph tags. JSON-LD must parse, have the required properties for its type, carry no prices, ratings or reviews, and use only visible text. Private routes must be noindex. Run it after any change to public pages.
+
+### Verification (2026-12-15, production build, synthetic catalog)
+
+| Check | How | Result |
+| --- | --- | --- |
+| Typecheck | `npx tsc --noEmit -p .` in `apps/web` | pass |
+| Unit tests | `npx vitest run` in `apps/web` | 815 of 816 pass. `features/home/duffel-home.test.ts` times out (over 5 s on a cold import); it fails the same way on the unmodified base commit. |
+| Production build | `npx next build --webpack` | pass |
+| Design tokens | `python3 packages/design-tokens/verify.py` | pass |
+| Crawler view of every public page | `infra/local/seo-check.py` on `next start` | pass: 85 sitemap URLs (17 pages × 5 languages) and 5 private routes, 0 failures |
+| Lighthouse SEO | Lighthouse 13.8 on 8 pages, mobile and desktop | 100 on all 16 runs |
+| Lighthouse performance | same | 84–100 on mobile, 97–100 on desktop; home mobile LCP 2.8 s |
+| Lighthouse accessibility | same | 100 everywhere except the home page (96): low contrast on a "guest rating" badge in the stay-type rail, which predates this work and belongs to the design owner |
+| Rendering | built-in browser, desktop and 390 px | pass: guide, overview, support, hotels and home; no horizontal overflow at 390 px |
 
 ## Questions for the owner (not published until confirmed)
 
@@ -141,4 +179,5 @@ Each page needs a real title and H1, a 40–60 word answer at the top, a dated "
 - Move language URLs from `?lang=` to subdirectories (`/fr/…`), with redirects from the query form.
 - Build real destination and how-to pages from the content plan once live inventory and first-hand content exist.
 - Add a contact or about page with the confirmed company details and registration, then extend the `Organization` markup.
-- Have the design owner review the home headline's pre-hydration hiding (see Performance).
+- Have the design owner review the home headline's pre-hydration hiding (see Performance) and the badge contrast on the home stay-type rail.
+- Destination guides (the content plan below) need real inventory and first-hand content first. They were deliberately not built on the synthetic catalog.
