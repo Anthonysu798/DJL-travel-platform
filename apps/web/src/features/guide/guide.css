@@ -1,0 +1,6 @@
+/* The booking guide reuses the legal page frame (.legal-page, .legal-toc, .legal-body). Only the step list and
+   the call to action are its own. */
+.guide-steps { display: grid; gap: 10px; margin: 4px 0 12px; padding: 0; list-style: none; counter-reset: guide-step; }
+.legal-body .guide-steps li { position: relative; padding-inline-start: 40px; color: var(--color-foreground); counter-increment: guide-step; }
+.guide-steps li::before { content: counter(guide-step); position: absolute; inset-inline-start: 0; top: -1px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; background: var(--color-muted); color: var(--color-foreground); font-size: .8125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.guide-actions { display: flex; flex-wrap: wrap; gap: 10px; }

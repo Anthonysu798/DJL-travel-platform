@@ -29,7 +29,12 @@ export function LanguagePicker() {
       code +
       "; Path=/; Max-Age=31536000; SameSite=Lax" +
       (location.protocol === "https:" ? "; Secure" : "");
-    window.location.reload();
+    // A language URL (?lang=) would override the new choice: drop it, otherwise reload in place.
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("lang")) {
+      url.searchParams.delete("lang");
+      window.location.replace(url);
+    } else window.location.reload();
   }
 
   return (

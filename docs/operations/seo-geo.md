@@ -1,0 +1,144 @@
+# Search and AI visibility (SEO, AEO, GEO)
+
+What the traveler website (`apps/web`) does so search engines index it and AI assistants (Google AI Overviews, ChatGPT, Claude, Perplexity, Copilot) can find, quote and link it. It ends with the launch steps only the owner can take, a content plan and how to measure progress.
+
+No change to a website can guarantee a ranking, a click or an AI recommendation. Search engines and assistants decide that themselves. This work removes technical obstacles and gives them accurate, quotable answers. Results build over weeks to months, mostly from useful content and other sites mentioning DJL Travel.
+
+## Production domain
+
+The domain is not set yet. Every absolute URL (canonical links, hreflang, sitemap, robots, Open Graph, JSON-LD, `llms.txt`) comes from `DJL_PUBLIC_WEB_ORIGIN` (see `apps/web/.env.example`). If it is unset or invalid, the site falls back to `http://localhost:3000`. That is safe for local runs but must never ship. Set it to the final `https://` origin, with no path, before launch. robots.txt, the sitemap and `llms.txt` read it per request, so changing it needs a restart, not a rebuild.
+
+## What changed
+
+### Crawling and indexing
+
+| Page | Indexed | Canonical | In sitemap |
+| --- | --- | --- | --- |
+| `/` home | yes | self | yes, 5 languages |
+| `/hotels`, `/flights`, `/cars` (no search) | yes | self | yes, 5 languages (enabled products only) |
+| `/how-to-book` (new) | yes | self | yes, 5 languages |
+| `/support` | yes | self | yes, 5 languages |
+| A search, e.g. `/hotels?destination=Toronto&startDate=…` | no (`noindex, follow`) | none | no |
+| An offer, e.g. `/hotels/<id>` | no (`noindex, follow`) | none | no |
+| `/terms`, `/privacy` | no until counsel approves (`legalReviewPending` in `src/lib/site.ts`) | none | no |
+| `/account`, `/checkout`, `/trips`, `/saved` | no (`noindex, nofollow`) and blocked in robots.txt | none | no |
+
+- Search and offer pages are priced for one visitor's dates. Indexing them would create endless near-duplicate URLs, so crawlers follow their links but do not index them.
+- `robots.txt` (`src/app/robots.ts`) allows all public pages, blocks `/account`, `/checkout`, `/trips` and `/backend/`, and points to the sitemap.
+- The layout sets `max-snippet:-1` and `max-image-preview:large` for Google. Snippet limits also limit what AI Overviews can quote, so none are set.
+
+### Languages (hreflang)
+
+The site chooses a language from a cookie or the browser's `Accept-Language` header. Crawlers send neither, so before this change every language lived at the same URL and search engines only saw English. Each language now has its own URL: English is the bare path and the other four add `?lang=fr`, `?lang=es`, `?lang=zh-Hans` or `?lang=zh-Hant`.
+
+- `src/proxy.ts` applies `?lang=` to the server render (the `<html lang>`, title, description and page copy) and saves it in the language cookie, so links followed from that page stay in the same language.
+- Every indexable page has a self-referencing canonical and `hreflang` links for all five languages plus `x-default` (English). The sitemap lists every language URL with the same alternates.
+- Choosing a language in the globe menu drops `?lang=` from the URL, so the new choice wins.
+- Titles and descriptions are now translated on the server. Before, only the browser translated the tab title, so search results in every language showed English.
+
+Google supports language URLs that use a query parameter but prefers subdirectories (`/fr/hotels`). Moving to subdirectories is a larger routing change. It is listed as a follow-up below.
+
+### Titles, descriptions and social cards
+
+- Home: "DJL Travel: Book hotels, flights and rental cars". The wording follows the build: flights only, or hotels and flights.
+- Collections: "Hotels: compare stay totals with taxes included", "Flights: compare fares with taxes included", "Airport car rentals with taxes included". Each one has a description that says what the total includes.
+- Open Graph and Twitter cards on every page. The share image is `src/app/opengraph-image.jpg`, 1200×630, cropped from the project's own generated hero photo (see `docs/design/licenses/photo-credits.md`). It has alt text.
+
+### Structured data (JSON-LD)
+
+Only what the page shows, built in `src/lib/seo.ts`:
+
+- Home: `Organization` (name, URL, logo `public/logo.png`) and `WebSite` with a `SearchAction` to hotel search. The action is left out when hotels are off.
+- `/how-to-book`: `BreadcrumbList` (it matches the visible trail) and `FAQPage` (the page's own questions and answers).
+- `/support`: `FAQPage` from the six help topics in `packages/i18n/booking-help.json`, in the visitor's language.
+- No prices, ratings, reviews, offers, awards or social profiles. The site has no real reviews, and prices change with dates.
+- `TravelAgency` is not used. It is a local-business type that needs a real address and phone number. Add it only once the owner confirms those (see the questions below).
+
+Google stopped showing FAQ rich results in 2026 and the search box in 2024. This markup will not change how a Google result looks. It helps search engines and assistants understand the pages and match answers to questions.
+
+### Answer content (AEO/GEO)
+
+- New public page `/how-to-book`, written as questions with direct answers: how booking works, how to book a hotel, a flight or a car (only the products the build offers), what the total includes, cancellation and refunds, whether you need an account, languages and where to get help. Every sentence describes what the product does today. The text is in `src/features/guide/content.ts`.
+- The home page has a short "How booking works" answer that links to the guide. The footer and the support page link to it too.
+- `/llms.txt` (`src/features/guide/llms.ts`) gives AI assistants a plain-text summary of the site, built from the guide's own text and linking only to public pages. On demo builds it repeats the "synthetic inventory" notice.
+- The robots.txt `aiCrawlers` group (`src/lib/site.ts`) explicitly welcomes the major AI crawlers on public pages. It covers the agents that fetch pages to answer or cite (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, DuckAssistBot, MistralAI-User) and the training crawlers (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, Amazonbot, meta-externalagent, CCBot). Private pages stay blocked for all of them.
+- All new copy goes through `tx()`, with 54 new keys in all four catalogs (fr, es, zh-Hans, zh-Hant). A test fails if any guide string has no translation. The translations are the developer's own and need the same human review as the rest of the catalogs (`packages/i18n/README.md`).
+
+### Performance (Core Web Vitals)
+
+The audit found no blocking problem. The hero photo is server-rendered with `fetchpriority="high"` and responsive sources, never lazy-loaded. Fonts are self-hosted with `font-display: swap`, and public pages render on the server. One item stays open: on the home page, with motion allowed, the headline words start below their mask until hydration (`globals.css`, "Before hydration"). That delays when the headline appears, though the photo is the likely LCP element. It is a design decision for the design owner, so it is unchanged.
+
+### Tests
+
+- `src/app/seo-routes.test.ts`: per-request origin, AI crawler groups, the sitemap with hreflang, and `llms.txt` (plain text, public links only).
+- `src/lib/seo.test.ts`: language URLs, canonical and hreflang, noindex for searches, JSON-LD escaping, and no ratings or prices in the markup.
+- `src/proxy.test.ts`: `?lang=` handling, spoofed headers and the cookie.
+- `src/features/guide/*.test.ts`: answer-first structure, a banned-claims check (cheapest, best, guarantee, awards and similar), full translation, and that `llms.txt` matches the page.
+- `src/lib/site.test.ts` was updated for the new route and the language URLs.
+
+## Questions for the owner (not published until confirmed)
+
+1. **Domain.** What is the production `https://` origin? Set `DJL_PUBLIC_WEB_ORIGIN` to it.
+2. **Company details.** What are the legal name, business address, support email or phone, and support hours? With these, the `Organization` markup can carry `contactPoint` and `address`, and a contact page can exist. Nothing is published today.
+3. **Travel seller registration.** Is DJL registered as a travel agent or seller where it sells, for example TICO in Ontario, Consumer Protection BC or Quebec's OPC? If so, publishing the registration number is a strong trust signal and makes `TravelAgency` markup accurate.
+4. **Who charges the card.** Is DJL or the supplier the merchant of record, and how long do refunds take in practice? The guide now says only that refunds go back to the original payment method.
+5. **Social and listing profiles.** Which official profiles exist (LinkedIn, Instagram, X, Facebook, YouTube)? They would go in `sameAs`. None are listed now.
+6. **Mobile apps.** The home page says trips are available "on the web, iOS and Android". Are the apps live in the App Store and Google Play? If so, add their store links.
+7. **Products at launch.** Which products will production offer: flights only, hotels and flights, or all three? The guide, titles, sitemap and `llms.txt` follow the build profile automatically.
+8. **AI training crawlers.** Should GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, Amazonbot, meta-externalagent and CCBot be allowed? They are allowed now. Blocking them does not remove DJL from AI answers or Google AI Overviews, which use the search crawlers. To block one, add a `Disallow: /` group for it in `src/app/robots.ts`.
+9. **Marketing claims.** "Best", "cheapest", "beats competitors", traveler counts, awards and ratings are not used anywhere. Publish any of them only with data that backs it up and a date.
+10. **Legal pages.** Terms and privacy stay `noindex` until counsel approves them. After approval, set `legalReviewPending = false`.
+
+## Launch checklist (owner only)
+
+1. Set `DJL_PUBLIC_WEB_ORIGIN` to the production origin, deploy, and open `/robots.txt`, `/sitemap.xml` and `/llms.txt` to confirm they show the real domain.
+2. **Google Search Console.** Add a Domain property and verify it with the DNS TXT record at the domain registrar. Submit `https://<domain>/sitemap.xml` under Sitemaps. Use URL Inspection on `/`, `/how-to-book` and `/hotels` and request indexing.
+3. **Bing Webmaster Tools.** Import the property from Search Console, or verify it by DNS, and submit the sitemap. Bing's index feeds Copilot and other AI search products. Turn on IndexNow if Bing offers it.
+4. **Google Business Profile.** Create one only if DJL has a real address where customers are served or a service area with a phone line. An online-only business without either is not eligible, so skip this step in that case.
+5. **Listings and reviews.** Claim or create DJL Travel profiles on the sites travelers and AI assistants read: Trustpilot, the Better Business Bureau (Canada), Google Business Profile (if eligible), LinkedIn, Crunchbase, the App Store and Google Play (if the apps are live), and local tourism or chamber of commerce directories. Use the same name, URL and description everywhere. Ask real customers for reviews after their trips, never paid or incentivized ones.
+6. **Wikidata.** Once independent press coverage exists, add a DJL Travel item with the official website. Wikipedia needs independent coverage and should not be edited by the company.
+7. **Analytics.** In GA4, check the "AI Assistant" default channel. Add custom channel rules for referrers such as `perplexity.ai`, `copilot.microsoft.com`, `chatgpt.com` and `claude.ai` if they are not grouped.
+8. **Social preview.** Share the home page link in a private message and confirm the image, title and description appear.
+
+## Content plan
+
+Ranked by likely search demand. This is an estimate from general travel search patterns, not measured data. Check each topic in Google Keyword Planner or Search Console before writing. Write each guide from real experience or real supplier data, with dated facts and sources. Never publish synthetic prices. Destination pages should wait until live supplier inventory exists for that city.
+
+| # | Page | Intent | Notes |
+| --- | --- | --- | --- |
+| 1 | Hotels in Toronto: where to stay by neighbourhood | commercial | Link to `/hotels` searches for Toronto |
+| 2 | Car rental at Toronto Pearson (YYZ): what to know | transactional | Counter location, deposit, young driver fees |
+| 3 | Hotels in Vancouver: where to stay | commercial | |
+| 4 | Toronto to Vancouver flights: routes, flight times and baggage | commercial | Real schedules only |
+| 5 | Where to stay in Banff | commercial | Seasonality, park pass |
+| 6 | Hotels in New York for Canadian travellers | commercial | Currency, taxes, resort fees |
+| 7 | Toronto to London flights: what to know | commercial | |
+| 8 | Car rental at Vancouver airport (YVR) | transactional | |
+| 9 | What hotel taxes and property fees are, and how to see the full price | informational | Strong AEO topic |
+| 10 | Refundable or non-refundable hotel rate: how to choose | informational | Strong AEO topic |
+| 11 | Renting a car under 25 in Canada: young driver fees | informational | |
+| 12 | Why rental car deposits are held at the counter | informational | |
+| 13 | Where to stay in Whistler | commercial | |
+| 14 | Hotels in London | commercial | |
+| 15 | Where to stay in Tofino | commercial | |
+| 16 | Quebec City hotels: Old Town or beyond | commercial | French version first |
+| 17 | Hotels in Paris for first-time visitors | commercial | |
+| 18 | "Pending ticket issuance": what it means for your flight | informational | Brand-adjacent support query |
+
+Each page needs a real title and H1, a 40–60 word answer at the top, a dated "last checked" line, links to the matching search and to `/how-to-book`, and translations. It goes in `publicRoutes()` (and so the sitemap) only when the page is real.
+
+## Measuring progress
+
+- **Search Console → Performance.** Watch impressions, clicks, CTR and position over 28-day and 3-month windows. Use the query filter "contains `djl`" for brand searches and "doesn't contain `djl`" for category searches. Compare by page and by country. If the property shows a generative AI (AI Overviews or AI Mode) report, check those impressions separately: AI answers lower CTR even when visibility rises.
+- **Search Console → Indexing → Pages.** Indexable pages should be "Indexed". Searches and offers should show as "Excluded by noindex tag", which is expected. Treat "Crawled – currently not indexed" as a content-quality signal, not a technical bug.
+- **Search Console → Sitemaps.** The status should be "Success", with discovered URLs equal to 5 × the number of public pages.
+- **Rich results.** Check `/how-to-book` and `/support` in the Rich Results Test or the Schema Markup Validator for valid `FAQPage` and `BreadcrumbList`. Rich results will not show for FAQ, and that is expected.
+- **AI answers.** Once a month, ask ChatGPT, Claude, Perplexity, Copilot and Google (AI Mode) the same fixed questions, such as "What is DJL Travel?", "How do I book a hotel on DJL Travel?" and "Where can I book a hotel in Toronto with taxes included?". Record whether DJL is mentioned or linked. GA4's AI Assistant channel shows the visits that follow.
+- **Core Web Vitals.** Check the Search Console Core Web Vitals report (field data at the 75th percentile). Lab scores alone do not count.
+
+## Follow-ups
+
+- Move language URLs from `?lang=` to subdirectories (`/fr/…`), with redirects from the query form.
+- Build real destination and how-to pages from the content plan once live inventory and first-hand content exist.
+- Add a contact or about page with the confirmed company details and registration, then extend the `Organization` markup.
+- Have the design owner review the home headline's pre-hydration hiding (see Performance).

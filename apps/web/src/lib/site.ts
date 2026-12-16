@@ -30,8 +30,27 @@ export function legalRobots(pending = legalReviewPending): Metadata["robots"] {
 
 /** Public, indexable pages. Account, checkout, trips and the API proxy are never listed. */
 export function publicRoutes(pending = legalReviewPending) {
-  return ["/", ...enabledProducts().map((product) => `/${product.route}`), "/support", ...(pending ? [] : legalRoutes)];
+  return [
+    "/",
+    ...enabledProducts().map((product) => `/${product.route}`),
+    "/how-to-book",
+    "/support",
+    ...(pending ? [] : legalRoutes),
+  ];
 }
 
 /** Paths crawlers must not visit: signed-in and transactional pages, and the API proxy. */
 export const privateRoutes = ["/account", "/checkout", "/trips", "/backend/"] as const;
+
+/**
+ * AI assistants' crawlers, welcome on public pages (robots.ts). Retrieval agents fetch pages to answer a
+ * question or cite a source; training crawlers collect pages for model training. The owner decides on the
+ * training crawlers (docs/operations/seo-geo.md); blocking them does not remove the site from AI answers.
+ */
+export const aiCrawlers = [
+  // Answers and citations
+  "OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User",
+  "DuckAssistBot", "MistralAI-User",
+  // Training and grounding
+  "GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "Amazonbot", "meta-externalagent", "CCBot",
+] as const;

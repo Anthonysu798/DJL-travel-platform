@@ -14,18 +14,20 @@ describe("site origin", () => {
 
 describe("robots and sitemap", () => {
   it("lists only public pages; account, checkout and trips stay out", () => {
-    const urls = sitemap().map((entry) => new URL(entry.url).pathname);
-    expect(urls).toEqual(["/", "/hotels", "/flights", "/cars", "/support"]);
+    const entries = sitemap().map((entry) => new URL(entry.url));
+    const urls = [...new Set(entries.map((url) => url.pathname))];
+    expect(urls).toEqual(["/", "/hotels", "/flights", "/cars", "/how-to-book", "/support"]);
     for (const path of ["/account", "/checkout", "/trips"]) expect(urls).not.toContain(path);
-    // Only the collection is listed: no car search (counters, times or age band) ever reaches the sitemap.
-    expect(urls.some((url) => url.includes("?"))).toBe(false);
+    // Only collections are listed: no search (places, dates, counters or age band) ever reaches the sitemap.
+    // The only query is a language URL.
+    expect(entries.every((url) => [...url.searchParams.keys()].every((key) => key === "lang"))).toBe(true);
   });
 
   it("keeps the draft legal pages out of the sitemap until counsel approves them", () => {
     expect(legalReviewPending).toBe(true);
     expect(publicRoutes()).not.toContain("/terms");
     expect(publicRoutes()).not.toContain("/privacy");
-    expect(publicRoutes(false)).toEqual(["/", "/hotels", "/flights", "/cars", "/support", "/terms", "/privacy"]);
+    expect(publicRoutes(false)).toEqual(["/", "/hotels", "/flights", "/cars", "/how-to-book", "/support", "/terms", "/privacy"]);
     expect(legalRobots()).toEqual({ index: false, follow: true });
     expect(legalRobots(false)).toBeUndefined();
   });
@@ -37,7 +39,7 @@ describe("robots and sitemap", () => {
 
   it("disallows private routes and points at the sitemap", () => {
     const rules = robots();
-    expect(rules.rules).toMatchObject({ userAgent: "*", allow: "/", disallow: [...privateRoutes] });
+    expect(rules.rules).toContainEqual({ userAgent: "*", allow: "/", disallow: [...privateRoutes] });
     expect(rules.sitemap).toBe(`${localWebOrigin}/sitemap.xml`);
   });
 });

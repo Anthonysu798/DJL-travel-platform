@@ -17,8 +17,24 @@ import { counterReservationsAvailable } from "@/features/cars/counter-access";
 import { rentalCounters } from "@/lib/rental-locations";
 import { dateOnly, money } from "@/lib/format";
 import { responsiveImage } from "@/lib/images";
+import type { Metadata } from "next";
+import { JsonLd } from "@/components/json-ld";
+import { guideSummary, homeHowTitle } from "@/features/guide/content";
+import { organizationLd, pageMetadata, siteName, websiteLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+// The home page title names what this build sells; the description is the layout's, translated.
+const homeTitle = flightsOnly ? "Book flights from Canada" : duffel ? "Book hotels and flights" : "Book hotels, flights and rental cars";
+const homeDescription = duffel
+  ? "Search flights, compare fares and manage bookings with DJL Travel."
+  : "Search hotels, flights and rental cars, see the final price before you pay, and manage your trips.";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { tx, locale } = await requestCopy();
+  const metadata = pageMetadata({ path: "/", title: `${siteName}: ${tx(homeTitle)}`, description: tx(homeDescription), locale });
+  return { ...metadata, title: { absolute: `${siteName}: ${tx(homeTitle)}` } };
+}
 
 
 
@@ -33,6 +49,7 @@ export default async function Home() {
   const allStays = `/hotels?${new URLSearchParams(dates)}`;
 
   return <HomeMotion>
+    <JsonLd data={[organizationLd(), websiteLd(locale)]} />
     <section className="hero" data-hero aria-labelledby="booking-heading">
       <div className="hero-media" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -144,6 +161,16 @@ export default async function Home() {
         {rentalCounters.map((counter) => <li key={counter.code} data-reveal><CounterCard counter={counter} /></li>)}
       </ul>
     </section>}
+
+    <section className="wrap home-section" aria-labelledby="how-heading">
+      <div className="home-head">
+        <div>
+          <h2 className="home-title" id="how-heading">{tx(homeHowTitle)}</h2>
+          <p className="home-lead">{tx(guideSummary)}</p>
+        </div>
+        <Link className="pill-link" href="/how-to-book">{tx("Read the booking guide")} <ArrowRight size={18} aria-hidden /></Link>
+      </div>
+    </section>
 
     <AfterBooking sample={home.sample}/>
   </HomeMotion>;

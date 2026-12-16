@@ -46,6 +46,9 @@ export const metadata: Metadata = {
     : "Search hotels, flights and rental cars, see the final price before you pay, and manage your trips.",
   applicationName: "DJL Travel",
   openGraph: { type: "website", siteName: "DJL Travel", locale: "en_CA" },
+  twitter: { card: "summary_large_image" },
+  // Full snippets and large image previews: snippet limits also limit what AI Overviews can quote.
+  robots: { index: true, follow: true, googleBot: { "max-snippet": -1, "max-image-preview": "large", "max-video-preview": -1 } },
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -155,6 +158,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                   <li>
                     <Link href="/account">{tx("Account")}</Link>
                     {process.env.NEXT_PUBLIC_DJL_PLATFORM==="1"&&<Link href="/saved">{tx("Saved destinations")} · {tx("Notifications")}</Link>}
+                  </li>
+                  <li>
+                    <Link href="/how-to-book">{tx("How booking works")}</Link>
                   </li>
                   <li>
                     <Link href="/support">{tx("Support")}</Link>

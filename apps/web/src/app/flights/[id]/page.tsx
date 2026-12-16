@@ -6,7 +6,8 @@ type Props = { params: Promise<{ id: string }>; searchParams: Promise<SearchQuer
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { id } = await params;
-  return { title: await offerTitle(id, "flights", await searchParams) };
+  // An offer page is priced for one search's dates: crawled for links, never indexed.
+  return { title: await offerTitle(id, "flights", await searchParams), robots: { index: false, follow: true } };
 }
 
 export default async function Page({ params, searchParams }: Props) {

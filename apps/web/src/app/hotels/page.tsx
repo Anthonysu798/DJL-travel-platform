@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Listings, listingHeading } from "@/features/hotels/listings";
+import { Listings } from "@/features/hotels/listings";
+import { collectionMetadata } from "@/features/guide/collection-metadata";
 import type { SearchQuery } from "@/lib/search";
 
 type Props = { searchParams: Promise<SearchQuery> };
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const heading = listingHeading("hotels", await searchParams);
-  return { title: heading.replace(/\.$/, "") };
+  return collectionMetadata("hotels", await searchParams);
 }
 
 export default async function Page({ searchParams }: Props) {
